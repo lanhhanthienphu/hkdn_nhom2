@@ -1,0 +1,72 @@
+<section class="chatbot" data-chatbot data-chat-url="{% url 'kb_api:chat' %}" data-chat-user="{{ request.user.pk }}" aria-label="Trợ lý Helpdesk">
+    <button class="chatbot-launcher" type="button" data-chatbot-toggle
+            aria-label="Mở trợ lý Helpdesk" aria-controls="helpdesk-chat-panel"
+            aria-haspopup="dialog" aria-expanded="false">
+        <span class="chatbot-launcher-icon" aria-hidden="true">
+            <span class="chatbot-speech-icon"></span>
+        </span>
+        <span>Trợ lý</span>
+    </button>
+    <div class="chatbot-panel" id="helpdesk-chat-panel" data-chatbot-panel role="dialog"
+         aria-labelledby="chatbot-title" tabindex="-1" hidden>
+        <header class="chatbot-header">
+            <span class="chatbot-avatar" aria-hidden="true"><span class="chatbot-speech-icon"></span></span>
+            <div class="chatbot-heading">
+                <h2 id="chatbot-title">Trợ lý Helpdesk</h2>
+                <p>Tra cứu và xử lý sự cố mạng</p>
+            </div>
+            <button class="chatbot-icon-button" type="button" data-chatbot-clear
+                    aria-label="Bắt đầu cuộc trò chuyện mới" title="Cuộc trò chuyện mới">↻</button>
+            <button class="chatbot-icon-button" type="button" data-chatbot-close
+                    aria-label="Đóng khung chat" title="Đóng khung chat">×</button>
+        </header>
+
+        <div class="chatbot-scroll" data-chatbot-scroll tabindex="0" aria-label="Nội dung cuộc trò chuyện">
+            <div class="chatbot-welcome" data-chatbot-welcome>
+                <h3>Bạn cần hỗ trợ gì?</h3>
+                <p>Chọn một sự cố thường gặp hoặc mô tả vấn đề của bạn.</p>
+                <div class="chatbot-topics">
+                    <button type="button" data-chatbot-prompt="Máy tính không kết nối được Wi-Fi">
+                        <span class="chatbot-topic-mark chatbot-topic-network" aria-hidden="true"><i class="bi bi-wifi"></i></span>
+                        <span>Wi-Fi mất kết nối</span>
+                    </button>
+                    <button type="button" data-chatbot-prompt="Wi-Fi chậm hoặc chập chờn">
+                        <span class="chatbot-topic-mark chatbot-topic-speed" aria-hidden="true"><i class="bi bi-speedometer2"></i></span>
+                        <span>Mạng chậm</span>
+                    </button>
+                    <button type="button" data-chatbot-prompt="Không kết nối được VPN">
+                        <span class="chatbot-topic-mark chatbot-topic-vpn" aria-hidden="true"><i class="bi bi-shield-lock"></i></span>
+                        <span>VPN báo lỗi</span>
+                    </button>
+                    <button type="button" data-chatbot-prompt="Máy in mạng bị ngoại tuyến">
+                        <span class="chatbot-topic-mark chatbot-topic-printer" aria-hidden="true"><i class="bi bi-printer"></i></span>
+                        <span>Máy in ngoại tuyến</span>
+                    </button>
+                </div>
+                <a class="chatbot-ticket-shortcut" href="{% url 'tickets:create' %}">
+                    <span aria-hidden="true">+</span> Tạo ticket
+                </a>
+            </div>
+            <div class="chatbot-messages" data-chatbot-messages role="log" aria-live="polite" aria-relevant="additions"></div>
+            <div class="chatbot-typing" data-chatbot-typing aria-hidden="true" hidden>
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <footer class="chatbot-footer">
+            <div class="chatbot-retry" data-chatbot-error hidden>
+                <span data-chatbot-error-text></span>
+                <button type="button" data-chatbot-retry>Thử lại</button>
+            </div>
+            <span class="visually-hidden" data-chatbot-status role="status"></span>
+            <form class="chatbot-form" data-chatbot-form>
+                {% csrf_token %}
+                <label class="visually-hidden" for="chatbot-input">Nhập câu hỏi</label>
+                <textarea id="chatbot-input" data-chatbot-input rows="1" maxlength="1200" enterkeyhint="send"
+                          placeholder="Mô tả sự cố của bạn…" required></textarea>
+                <button type="submit" aria-label="Gửi câu hỏi" title="Gửi câu hỏi">↑</button>
+            </form>
+            <p class="chatbot-note">Giữ riêng mật khẩu và mã xác thực.</p>
+        </footer>
+    </div>
+</section>

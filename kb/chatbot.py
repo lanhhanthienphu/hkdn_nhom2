@@ -1,167 +1,245 @@
-"""Context-grounded helpdesk chatbot with an optional local Ollama model."""
+"""Helpdesk answers backed by published guides and an optional local Ollama model."""
 
 import json
 import os
 import re
 import unicodedata
-from urllib.error import URLError
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+
+from django.urls import reverse
+from django.utils.html import strip_tags
+from django.utils.text import Truncator
 
 from .models import Article
 
 
 MAX_MESSAGE_LENGTH = 1200
+MAX_ANSWER_LENGTH = 2400
+
+SEARCH_STOP_WORDS = frozenset(
+    "ban cach can cac cho chua cua dang duoc giup hay hoi huong dan ket khi "
+    "khong lam loi mang may minh mot muon nao nay noi nhung qua roi sao the "
+    "thi thiet tinh toi tren van voi xem".split()
+)
+
+NETWORK_TOPICS = (
+    (
+        "vpn",
+        ("vpn",),
+        "Kiểm tra kết nối VPN\n\n"
+        "1. Mở một trang web để kiểm tra Internet trước.\n"
+        "2. Kiểm tra ngày giờ trên thiết bị và chọn cấu hình VPN do đơn vị cấp.\n"
+        "3. Thử kết nối lại. Ghi mã lỗi nếu VPN vẫn báo lỗi.",
+    ),
+    (
+        "printer",
+        ("printer",),
+        "Kiểm tra máy in mạng\n\n"
+        "1. Xem máy in đã bật, có giấy và có báo kẹt giấy không.\n"
+        "2. Chọn đúng máy in trong hộp thoại In.\n"
+        "3. In thử một trang. Ghi tên máy in và vị trí nếu thiết bị vẫn ngoại tuyến.",
+    ),
+    (
+        "network",
+        ("cap mang", "day mang", "mang day", "lan", "ethernet"),
+        "Kiểm tra mạng dây\n\n"
+        "1. Cắm lại cáp ở máy tính và ổ mạng.\n"
+        "2. Kiểm tra đèn trên cổng mạng nếu cổng có đèn báo.\n"
+        "3. Thử một sợi cáp đang hoạt động nếu có. Ghi vị trí ổ mạng nếu sự cố còn tiếp diễn.",
+    ),
+    (
+        "network",
+        ("mang cham", "wifi cham", "mang chap chon", "wifi chap chon", "internet cham"),
+        "Kiểm tra mạng chậm\n\n"
+        "1. Mở vài trang web để xem lỗi xảy ra ở một trang hay nhiều trang.\n"
+        "2. Tạm dừng tải tệp hoặc xem video và thử lại.\n"
+        "3. Đến gần điểm phát Wi-Fi hơn hoặc hỏi xem thiết bị khác có bị chậm cùng lúc không.",
+    ),
+    (
+        "network",
+        (
+            "mat wifi", "loi wifi", "mat mang", "khong co internet", "khong vao duoc wifi",
+            "khong ket noi duoc wifi", "wifi khong ket noi", "wifi mat ket noi",
+            "wifi khong vao duoc", "wifi khong co internet",
+        ),
+        "Kiểm tra kết nối Wi-Fi\n\n"
+        "1. Tắt chế độ máy bay, bật Wi-Fi và chọn đúng tên mạng.\n"
+        "2. Ngắt kết nối rồi kết nối lại.\n"
+        "3. Mở một trang web khác hoặc hỏi xem thiết bị bên cạnh có kết nối được không.",
+    ),
+)
 
 
 def _normalize(value):
     value = unicodedata.normalize("NFD", value.lower().replace("đ", "d"))
     value = "".join(char for char in value if unicodedata.category(char) != "Mn")
     value = re.sub(r"[^a-z0-9]+", " ", value).strip()
-    return re.sub(r"\bwi fi\b", "wifi", value)
+    value = re.sub(r"\bwi fi\b", "wifi", value)
+    return re.sub(r"\bmay in\b", "printer", value)
 
 
-def _published_articles(question, limit=4):
-    terms = {term for term in _normalize(question).split() if len(term) > 2}
+def _mentions(text, phrases):
+    padded = f" {text} "
+    return any(f" {phrase} " in padded for phrase in phrases)
+
+
+def _published_articles(text, limit=3):
+    terms = {term for term in text.split() if len(term) > 2 or term == "ip"}
+    terms.difference_update(SEARCH_STOP_WORDS)
+    if not terms:
+        return []
+
     scored = []
-    for article in Article.objects.filter(is_published=True).only("title", "content"):
+    queryset = Article.objects.filter(is_published=True).only("title", "content")
+    for article in queryset.iterator():
         title = _normalize(article.title)
-        content = _normalize(article.content)
-        score = sum(3 for term in terms if term in title)
-        score += sum(1 for term in terms if term in content)
+        title_matches = terms.intersection(title.split())
+        content_matches = terms.intersection(_normalize(article.content).split())
+        score = 5 * len(title_matches) + len(content_matches)
         if score:
+            if _mentions(title, (text,)):
+                score += 3
             scored.append((score, article))
     scored.sort(key=lambda item: (-item[0], -item[1].pk))
     return [article for _, article in scored[:limit]]
 
 
-def _builtin_answer(question):
-    text = _normalize(question)
-    if any(word in text.split() for word in ("chao", "hello", "hi", "alo")):
-        return "Xin chào! Mình là trợ lý Helpdesk. Bạn có thể hỏi về cách dùng hệ thống hoặc mô tả lỗi mạng đang gặp."
+def _recent_history(history):
+    if not isinstance(history, list):
+        return []
 
-    if any(term in text for term in ("cong dung", "chuc nang", "web nay", "trang web", "du an nay", "helpdesk")):
-        return (
-            "Đây là hệ thống Helpdesk để gửi và theo dõi yêu cầu hỗ trợ. Người dùng có thể tạo ticket, "
-            "xem tiến độ và trao đổi với bộ phận kỹ thuật; kỹ thuật viên xử lý ticket, còn quản trị viên "
-            "quản lý hệ thống và xem báo cáo. Bạn cũng có thể hỏi mình cách kiểm tra một số lỗi mạng cơ bản."
-        )
+    turns = []
+    for item in history[-6:]:
+        if not isinstance(item, dict) or item.get("role") not in ("user", "assistant"):
+            continue
+        content = item.get("content")
+        if isinstance(content, str) and content.strip():
+            turns.append({"role": item["role"], "content": content.strip()[:MAX_MESSAGE_LENGTH]})
+    return turns
 
-    if any(term in text for term in ("tao ticket", "gui ticket", "bao su co", "bao loi")):
-        return (
-            "Để gửi yêu cầu, chọn Tạo ticket, điền tiêu đề, nhóm sự cố, vị trí và mô tả các bước đã thử; "
-            "có thể đính kèm ảnh thông báo lỗi rồi gửi. Sau đó vào **Ticket của tôi** để theo dõi và phản hồi. "
-            "Không ghi mật khẩu hoặc mã xác thực vào nội dung ticket."
-        )
 
-    if any(term in text for term in ("theo doi ticket", "xem ticket", "trang thai ticket")):
-        return (
-            "Mở mục Ticket của tôi để xem danh sách yêu cầu và trạng thái. Chọn một ticket để xem cập nhật "
-            "hoặc gửi thêm thông tin cho kỹ thuật viên."
-        )
+def _network_topic(text):
+    if text == "wifi":
+        text = "loi wifi"
+    for category, phrases, answer in NETWORK_TOPICS:
+        if _mentions(text, phrases):
+            return category, answer
+    return None, None
 
-    if any(term in text for term in ("mat wifi", "khong vao duoc wifi", "khong ket noi duoc wifi", "wifi khong ket noi", "khong co internet", "mat mang")):
-        return (
-            "Bạn thử lần lượt:\n1. Tắt chế độ máy bay và bật Wi-Fi.\n2. Kiểm tra đã chọn đúng mạng Wi-Fi; "
-            "ngắt kết nối rồi kết nối lại.\n3. Thử mở một trang web khác hoặc kiểm tra thiết bị khác có vào mạng được không.\n"
-            "4. Khởi động lại máy tính nếu đang không làm việc dở.\n\nNếu nhiều người cùng mất mạng hoặc vẫn không được, hãy tạo ticket và ghi tên mạng, vị trí, "
-            "thời điểm, thông báo lỗi. Đừng gửi mật khẩu Wi-Fi vào ticket."
-        )
 
-    if any(term in text for term in ("mang cham", "wifi cham", "mang chap chon", "internet cham")):
-        return (
-            "Bạn có thể kiểm tra:\n1. Thử mở vài trang web/ứng dụng để xem lỗi xảy ra ở tất cả hay chỉ một nơi.\n"
-            "2. Tạm dừng tải tệp hoặc xem video chất lượng cao.\n3. Đến gần điểm phát Wi-Fi hơn và kiểm tra lại.\n"
-            "4. Hỏi người bên cạnh xem họ có gặp tình trạng tương tự không.\n\nNếu cả khu vực cùng bị chậm, hãy tạo ticket kèm vị trí và khoảng thời gian xảy ra lỗi."
-        )
+def _ticket_link(category=None):
+    url = reverse("tickets:create")
+    if category:
+        url += "?" + urlencode({"category": category})
+    return {"label": "Tạo ticket hỗ trợ", "url": url}
 
-    if any(term in text for term in ("day mang", "cap mang", "lan", "mang day")):
-        return (
-            "Nếu dùng mạng dây, kiểm tra đầu cáp đã cắm chắc vào máy và ổ mạng, rồi xem đèn ở cổng mạng "
-            "có sáng không. Nếu có thể, thử một sợi cáp khác đã biết là hoạt động. Đừng tự tháo hoặc cấu hình "
-            "switch/router của trường. Nếu vẫn lỗi, gửi ticket kèm vị trí ổ mạng và thời điểm xảy ra."
-        )
 
-    if any(term in text for term in ("vpn", "ket noi vpn")):
-        return (
-            "Bạn kiểm tra Internet có hoạt động trước, ngày giờ thiết bị có chính xác và đã chọn đúng cấu hình VPN "
-            "do đơn vị cấp chưa. Ghi lại mã lỗi nếu có. Không gửi mật khẩu hoặc mã xác thực; nếu vẫn không kết nối được, "
-            "hãy tạo ticket để kỹ thuật viên kiểm tra."
-        )
-
-    if any(term in text for term in ("may in", "printer")):
-        return (
-            "Kiểm tra máy in đã bật, có giấy và không báo kẹt giấy; sau đó xác nhận bạn chọn đúng máy in của đơn vị. "
-            "Nếu máy in vẫn ngoại tuyến, ghi lại tên máy in, vị trí và thông báo lỗi rồi tạo ticket."
-        )
-
-    return None
+def _result(answer, *, articles=(), action=None, follow_up=""):
+    return {
+        "answer": answer,
+        "sources": [article.title for article in articles],
+        "articles": [
+            {"title": article.title, "url": reverse("kb:article_detail", args=[article.pk])}
+            for article in articles
+        ],
+        "actions": [action] if action else [],
+        "follow_up": follow_up,
+    }
 
 
 def _ollama_answer(question, history, articles):
     if os.environ.get("CHATBOT_OLLAMA_ENABLED", "0").lower() not in {"1", "true", "yes"}:
         return None
 
-    endpoint = os.environ.get(
-        "CHATBOT_OLLAMA_URL", "http://127.0.0.1:11434/api/chat"
-    )
+    endpoint = os.environ.get("CHATBOT_OLLAMA_URL", "http://127.0.0.1:11434/api/chat")
     model = os.environ.get("CHATBOT_OLLAMA_MODEL", "qwen2.5:3b")
-    context = [
-        "Hệ thống Helpdesk dùng để tạo/theo dõi ticket hỗ trợ, xử lý sự cố và xem báo cáo.",
-        "Chỉ hướng dẫn kiểm tra mạng ở mức cơ bản: Wi-Fi, cáp, kiểm tra thiết bị khác, ghi nhận vị trí/lỗi.",
-        "Không yêu cầu người dùng cung cấp mật khẩu, mã OTP; không hướng dẫn sửa router/switch hoặc thay đổi cấu hình quản trị.",
+    context = "\n\n".join(
+        f"Bài hướng dẫn: {article.title}\n{Truncator(article.content).chars(1500)}"
+        for article in articles
+    )
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "Bạn là trợ lý tiếng Việt của Helpdesk. Trả lời ngắn bằng văn bản thuần, "
+                "dùng danh sách đánh số khi hướng dẫn. Dựa vào bài hướng dẫn và cách kiểm tra "
+                "mạng cơ bản. Nếu thiếu dữ kiện, hỏi thêm hoặc đề nghị tạo ticket. Giữ riêng "
+                "mật khẩu và OTP. Chuyển các thao tác quản trị router/switch cho kỹ thuật viên.\n\n"
+                f"Kho kiến thức:\n{context}"
+            ),
+        },
+        *history,
+        {"role": "user", "content": question},
     ]
-    context.extend(f"Bài hướng dẫn: {item.title}\n{item.content}" for item in articles)
-    messages = [{
-        "role": "system",
-        "content": (
-            "Bạn là trợ lý tiếng Việt của hệ thống Helpdesk. Trả lời ngắn, dễ làm theo, dùng văn bản thuần "
-            "(không dùng ký hiệu Markdown), và chỉ dựa trên "
-            "ngữ cảnh bên dưới cùng hướng dẫn mạng phổ thông an toàn. Nếu thiếu dữ kiện, hỏi thêm hoặc đề nghị "
-            "tạo ticket; không bịa chức năng. Không yêu cầu mật khẩu/OTP, không hướng dẫn thay đổi cấu hình "
-            "router/switch.\n\nNGỮ CẢNH:\n" + "\n\n".join(context)
-        ),
-    }]
-    for item in history[-6:]:
-        if item.get("role") in {"user", "assistant"} and isinstance(item.get("content"), str):
-            messages.append({"role": item["role"], "content": item["content"][:MAX_MESSAGE_LENGTH]})
-    messages.append({"role": "user", "content": question})
 
     payload = json.dumps({"model": model, "messages": messages, "stream": False}).encode()
-    request = Request(endpoint, data=payload, headers={"Content-Type": "application/json"})
     try:
+        request = Request(endpoint, data=payload, headers={"Content-Type": "application/json"})
         with urlopen(request, timeout=4) as response:
-            data = json.loads(response.read().decode("utf-8"))
-        answer = data.get("message", {}).get("content", "").strip()
-        return answer or None
-    except (URLError, TimeoutError, ValueError, OSError, json.JSONDecodeError):
+            data = json.loads(response.read(65536))
+    except (OSError, ValueError):
         return None
+
+    message = data.get("message") if isinstance(data, dict) else None
+    answer = message.get("content") if isinstance(message, dict) else None
+    return Truncator(answer.strip()).chars(MAX_ANSWER_LENGTH) if isinstance(answer, str) and answer.strip() else None
 
 
 def answer_question(question, history=None):
     question = question.strip()[:MAX_MESSAGE_LENGTH]
-    articles = _published_articles(question)
+    text = _normalize(question)
+    turns = _recent_history(history)
+    category, prepared_answer = _network_topic(text)
 
-    # Use the local model when configured; fall back to prepared answers if it is offline.
-    answer = _ollama_answer(question, history or [], articles)
-    if answer:
-        return {"answer": answer, "sources": [item.title for item in articles]}
+    if text in {"xin chao", "chao ban", "chao", "hello", "hi", "alo"}:
+        return _result("Chào bạn! Bạn đang gặp lỗi về Wi-Fi, mạng dây, VPN hay máy in?")
 
-    answer = _builtin_answer(question)
+    if _mentions(text, ("van chua duoc", "van khong duoc", "chua khac phuc", "van loi", "da thu roi")):
+        for turn in reversed(turns):
+            if category:
+                break
+            if turn["role"] == "user":
+                category, _ = _network_topic(_normalize(turn["content"]))
+        return _result(
+            "Bạn hãy gửi ticket để kỹ thuật viên kiểm tra. Ghi vị trí, thời điểm xảy ra, "
+            "thông báo lỗi và các bước bạn đã thử. Bạn có thể đính kèm ảnh lỗi.",
+            action=_ticket_link(category),
+        )
+
+    if _mentions(text, ("tao ticket", "gui ticket", "tao phieu", "bao su co", "gui yeu cau")):
+        return _result(
+            "Điền tiêu đề, nhóm sự cố, vị trí và các bước đã thử. Thêm ảnh thông báo lỗi nếu có.",
+            action=_ticket_link(category),
+        )
+
+    if _mentions(text, ("theo doi ticket", "xem ticket", "trang thai ticket", "ticket cua toi")):
+        return _result(
+            "Mở danh sách ticket và chọn yêu cầu để xem trạng thái, lịch sử xử lý hoặc gửi phản hồi.",
+            action={"label": "Mở danh sách ticket", "url": reverse("tickets:list")},
+        )
+
+    if _mentions(text, ("cong dung", "chuc nang", "web nay", "trang web", "du an nay")) or text == "helpdesk":
+        return _result(
+            "Helpdesk tiếp nhận và theo dõi yêu cầu hỗ trợ sự cố mạng. "
+            "Bạn có thể tra cứu bài hướng dẫn, gửi ticket và trao đổi với kỹ thuật viên.",
+            action={"label": "Mở kho kiến thức", "url": reverse("kb:article_list")},
+        )
+
+    articles = _published_articles(text)
+    answer = _ollama_answer(question, turns, articles) or prepared_answer
     if answer:
-        return {"answer": answer, "sources": []}
+        return _result(answer, articles=articles, follow_up="Vẫn chưa được")
 
     if articles:
         article = articles[0]
-        return {
-            "answer": f"Mình tìm thấy hướng dẫn liên quan: {article.title}\n\n{article.content}",
-            "sources": [item.title for item in articles],
-        }
+        excerpt = Truncator(strip_tags(article.content).strip()).chars(600)
+        return _result(
+            f"{article.title}\n\n{excerpt}", articles=articles, follow_up="Vẫn chưa được",
+        )
 
-    return {
-        "answer": (
-            "Mình chưa tìm thấy hướng dẫn phù hợp trong nội dung hiện có. Bạn cho biết thiết bị, "
-            "vị trí, thông báo lỗi và những bước đã thử nhé. Nếu sự cố vẫn tiếp diễn, hãy tạo ticket "
-            "để bộ phận kỹ thuật hỗ trợ. Đừng gửi mật khẩu hoặc mã xác thực."
-        ),
-        "sources": [],
-    }
+    return _result(
+        "Bạn đang dùng Wi-Fi, mạng dây, VPN hay máy in? Cho mình biết vị trí và lỗi đang hiện. "
+        "Bạn cũng có thể gửi ticket nếu cần kỹ thuật viên hỗ trợ.",
+        action=_ticket_link(),
+    )
