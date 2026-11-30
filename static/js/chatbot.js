@@ -2,179 +2,338 @@
     const root = document.querySelector("[data-chatbot]");
     if (!root) return;
 
-    const bubble = root.querySelector("[data-chatbot-toggle]");
-    const panel = root.querySelector("[data-chatbot-panel]");
-    const messages = root.querySelector("[data-chatbot-messages]");
-    const form = root.querySelector("[data-chatbot-form]");
-    const input = root.querySelector("[data-chatbot-input]");
-    const status = root.querySelector("[data-chatbot-status]");
-    const endpoint = root.dataset.chatUrl;
-    const history = [];
+    const find = (name) => root.querySelector("[data-chatbot-" + name + "]");
+    const launcher = find("toggle");
+    const panel = find("panel");
+    const scroll = find("scroll");
+    const welcome = find("welcome");
+    const messages = find("messages");
+    const typing = find("typing");
+    const status = find("status");
+    const errorBox = find("error");
+    const errorText = find("error-text");
+    const retry = find("retry");
+    const clear = find("clear");
+    const form = find("form");
+    const input = find("input");
+    const submit = form.querySelector("button[type=submit]");
+    const csrfToken = form.querySelector("[name=csrfmiddlewaretoken]").value;
+    const touchScreen = window.matchMedia("(pointer: coarse)");
+    const openers = Array.from(document.querySelectorAll("[data-chatbot-open]"));
+    const storageKey = "helpdesk:chat:v2:" + root.dataset.chatUser;
+    const TURN_LIMIT = 8;
+
+    let opener = launcher;
     let pending = false;
+    let failed = "";
+    const conversation = readConversation();
 
-    const controls = [bubble, ...document.querySelectorAll("[data-chatbot-open]")];
-    controls.forEach((button) => {
-        button.setAttribute("aria-controls", panel.id);
-        button.setAttribute("aria-haspopup", "dialog");
-        button.setAttribute("aria-expanded", "false");
-    });
-
-    function setOpen(open) {
-        panel.hidden = !open;
-        controls.forEach((button) => button.setAttribute("aria-expanded", String(open)));
-        const label = open ? "Thu gọn khung chat" : "Mở chat với trợ lý Helpdesk";
-        bubble.setAttribute("aria-label", label);
-        bubble.title = label;
-        if (open) {
-            const focusTarget = window.matchMedia("(pointer: coarse)").matches ? panel : input;
-            focusTarget.focus({ preventScroll: true });
-            scrollToLatest();
-        } else {
-            bubble.focus({ preventScroll: true });
+    function internalUrl(value) {
+        if (typeof value !== "string" || !value.startsWith("/")) return "";
+        try {
+            const url = new URL(value, window.location.origin);
+            return url.origin === window.location.origin ? url.pathname + url.search : "";
+        } catch {
+            return "";
         }
     }
 
-    bubble.addEventListener("click", () => setOpen(panel.hidden));
+    function readLinks(entries, key, limit) {
+        if (!Array.isArray(entries)) return [];
+        const links = [];
+        for (const entry of entries.slice(0, limit)) {
+            const url = internalUrl(entry?.url);
+            const label = entry?.[key];
+            if (url && typeof label === "string" && label.trim()) {
+                links.push({ [key]: label.trim().slice(0, 200), url });
+            }
+        }
+        return links;
+    }
+
+    function readReply(value) {
+        if (typeof value?.answer !== "string" || !value.answer.trim()) return null;
+        return {
+            answer: value.answer.trim().slice(0, 2400),
+            articles: readLinks(value.articles, "title", 3),
+            actions: readLinks(value.actions, "label", 2),
+            follow_up: typeof value.follow_up === "string" ? value.follow_up.trim().slice(0, 80) : "",
+        };
+    }
+
+    function readConversation() {
+        try {
+            const saved = JSON.parse(sessionStorage.getItem(storageKey));
+            if (!Array.isArray(saved)) return [];
+            const turns = [];
+            for (const turn of saved.slice(-TURN_LIMIT)) {
+                const reply = readReply(turn?.reply);
+                if (reply && typeof turn.question === "string" && turn.question.trim()) {
+                    turns.push({ question: turn.question.trim().slice(0, input.maxLength), reply });
+                }
+            }
+            return turns;
+        } catch {
+            return [];
+        }
+    }
+
+    function saveConversation() {
+        try {
+            sessionStorage.setItem(storageKey, JSON.stringify(conversation));
+        } catch {
+            // Browsers that block storage can still use chat on the current page.
+        }
+    }
 
     function scrollToLatest() {
-        messages.scrollTop = messages.scrollHeight;
+        scroll.scrollTop = scroll.scrollHeight;
     }
 
-    function addMessage(text, kind, sourceTitles = []) {
-        const message = document.createElement("div");
-        message.className = `chatbot-message chatbot-message-${kind}`;
-        const content = document.createElement("span");
-        content.textContent = text;
-        message.append(content);
+    function focusChat() {
+        const target = touchScreen.matches ? panel : input;
+        target.focus({ preventScroll: true });
+    }
 
-        if (sourceTitles.length) {
-            const source = document.createElement("small");
-            source.className = "chatbot-sources";
-            source.textContent = `Tham khảo: ${sourceTitles.join(" · ")}`;
-            message.append(source);
+    function setOpen(open, trigger = launcher) {
+        if (open) opener = trigger;
+        panel.hidden = !open;
+        root.classList.toggle("is-open", open);
+        for (const button of [launcher, ...openers]) {
+            button.setAttribute("aria-expanded", String(open));
         }
-
-        messages.append(message);
-        scrollToLatest();
-        return message;
+        launcher.setAttribute("aria-label", open ? "Đóng trợ lý Helpdesk" : "Mở trợ lý Helpdesk");
+        if (open) {
+            updateComposer();
+            focusChat();
+            scrollToLatest();
+        } else {
+            const target = opener.getClientRects().length ? opener : launcher;
+            target.focus({ preventScroll: true });
+        }
     }
 
-    function addQuickPrompts() {
-        const wrap = document.createElement("div");
-        wrap.className = "chatbot-quick-prompts";
-        [
-            ["Web này dùng để làm gì?", "Web này dùng để làm gì?"],
-            ["Mất kết nối Wi-Fi", "Máy tính không kết nối được Wi-Fi"],
-            ["Mạng chậm", "Mạng Wi-Fi chậm hoặc chập chờn"],
-        ].forEach(([label, prompt]) => {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.dataset.chatbotPrompt = prompt;
-            button.textContent = label;
-            wrap.append(button);
-        });
-        messages.append(wrap);
+    function appendText(container, text) {
+        for (const paragraph of text.split(/\r?\n\s*\r?\n/)) {
+            const lines = paragraph.trim().split(/\r?\n/);
+            const steps = lines.map((line) => line.match(/^\s*\d+[.)]\s+(.+)$/));
+            if (steps.every(Boolean)) {
+                const list = document.createElement("ol");
+                for (const step of steps) {
+                    const item = document.createElement("li");
+                    item.textContent = step[1];
+                    list.append(item);
+                }
+                container.append(list);
+            } else {
+                const body = document.createElement("p");
+                body.textContent = paragraph;
+                container.append(body);
+            }
+        }
     }
 
-    async function sendMessage(rawText) {
-        const text = rawText.trim();
-        if (!text || pending) return;
+    function appendLinks(container, entries, key, heading) {
+        if (!entries.length) return;
+        const group = document.createElement("div");
+        group.className = "chatbot-message-links";
+        if (heading) {
+            const label = document.createElement("strong");
+            label.textContent = heading;
+            group.append(label);
+        }
+        for (const entry of entries) {
+            const link = document.createElement("a");
+            const label = document.createElement("span");
+            const arrow = document.createElement("span");
+            link.href = entry.url;
+            label.textContent = entry[key];
+            arrow.textContent = "→";
+            arrow.setAttribute("aria-hidden", "true");
+            if (!heading) link.className = "chatbot-action";
+            link.append(label, arrow);
+            group.append(link);
+        }
+        container.append(group);
+    }
 
-        messages.querySelector(".chatbot-quick-prompts")?.remove();
-        addMessage(text, "user");
-        input.value = "";
+    function appendTurn(question, reply, showFollowUp = true) {
+        const turn = document.createElement("div");
+        turn.className = reply ? "chatbot-turn" : "chatbot-turn chatbot-turn-user";
+        const author = document.createElement("span");
+        author.className = "chatbot-turn-author";
+        author.textContent = reply ? "Helpdesk" : "Bạn";
+        const bubble = document.createElement("div");
+        bubble.className = "chatbot-message";
+        turn.append(author, bubble);
+        if (reply) {
+            appendText(bubble, reply.answer);
+            appendLinks(bubble, reply.articles, "title", "Bài hướng dẫn liên quan");
+            appendLinks(bubble, reply.actions, "label", "");
+            if (showFollowUp && reply.follow_up) {
+                const followUp = document.createElement("button");
+                followUp.type = "button";
+                followUp.className = "chatbot-follow-up";
+                followUp.dataset.chatbotPrompt = reply.follow_up;
+                followUp.textContent = reply.follow_up;
+                turn.append(followUp);
+            }
+        } else {
+            bubble.textContent = question;
+        }
+        messages.append(turn);
+        return turn;
+    }
+
+    function updateComposer() {
         input.style.height = "auto";
-        status.textContent = "Đang soạn câu trả lời…";
-        pending = true;
-        form.querySelector("button[type='submit']").disabled = true;
-        const typing = addMessage("Đang tìm hướng dẫn phù hợp…", "typing");
+        input.style.height = Math.min(input.scrollHeight, 96) + "px";
+        submit.disabled = pending || !input.value.trim();
+        clear.disabled = pending;
+    }
 
+    async function ask(value) {
+        const question = value.trim().slice(0, input.maxLength);
+        if (!question || pending) return;
+
+        const active = document.activeElement;
+        if (active === submit || active?.closest("[data-chatbot-prompt], [data-chatbot-retry]")) {
+            focusChat();
+        }
+        welcome.hidden = true;
+        errorBox.hidden = true;
+        messages.querySelector("[data-chatbot-prompt]")?.remove();
+        if (failed !== question) appendTurn(question);
+        if (input.value.trim() === question) input.value = "";
+        failed = "";
+        pending = true;
+        typing.hidden = false;
+        status.textContent = "Đang tìm hướng dẫn phù hợp.";
+        updateComposer();
+        scrollToLatest();
+
+        const history = conversation.slice(-3).flatMap((turn) => [
+            { role: "user", content: turn.question },
+            { role: "assistant", content: turn.reply.answer },
+        ]);
+        const controller = new AbortController();
+        const timeout = window.setTimeout(() => controller.abort(), 12000);
         try {
-            const csrfToken = form.querySelector("[name=csrfmiddlewaretoken]").value;
-            const response = await fetch(endpoint, {
+            const response = await fetch(root.dataset.chatUrl, {
                 method: "POST",
                 credentials: "same-origin",
+                signal: controller.signal,
                 headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken },
-                body: JSON.stringify({ message: text, history: history.slice(-6) }),
+                body: JSON.stringify({ message: question, history }),
             });
-            const result = await response.json();
-            typing.remove();
-            if (!response.ok) throw new Error(result.message || "Không gửi được câu hỏi.");
 
-            addMessage(result.answer, "bot", result.sources || []);
-            history.push({ role: "user", content: text }, { role: "assistant", content: result.answer });
-            status.textContent = "";
-        } catch (error) {
-            typing.remove();
-            addMessage(error.message || "Có lỗi kết nối. Bạn thử gửi lại nhé.", "bot");
-            status.textContent = "Chưa gửi được câu hỏi.";
-        } finally {
-            pending = false;
-            form.querySelector("button[type='submit']").disabled = false;
-            if (!panel.hidden) {
-                if (form.contains(document.activeElement)) input.focus({ preventScroll: true });
+            if (response.status === 401 || response.status === 403) {
+                throw new Error("Hãy tải lại trang và đăng nhập để tiếp tục.");
+            }
+            if (!response.ok) throw new Error("Chưa nhận được phản hồi. Bạn có thể thử lại.");
+
+            const reply = readReply(await response.json().catch(() => null));
+            if (!reply) throw new Error("Chưa nhận được phản hồi. Bạn có thể thử lại.");
+
+            conversation.push({ question, reply });
+            if (conversation.length > TURN_LIMIT) conversation.shift();
+            saveConversation();
+            typing.hidden = true;
+            const turn = appendTurn(null, reply);
+            if (turn.offsetHeight > scroll.clientHeight - 24) {
+                scroll.scrollTop += turn.getBoundingClientRect().top - scroll.getBoundingClientRect().top - 12;
+            } else {
                 scrollToLatest();
             }
+            status.textContent = "";
+        } catch (error) {
+            failed = question;
+            const message = error instanceof TypeError || error.name === "AbortError"
+                ? "Kết nối gián đoạn. Bạn có thể gửi lại câu hỏi."
+                : error.message;
+            errorText.textContent = message;
+            status.textContent = message;
+            errorBox.hidden = false;
+        } finally {
+            window.clearTimeout(timeout);
+            pending = false;
+            typing.hidden = true;
+            updateComposer();
         }
     }
 
-    document.addEventListener("click", (event) => {
-        const launcher = event.target.closest("[data-chatbot-open]");
-        if (launcher) {
+    for (const trigger of openers) {
+        trigger.setAttribute("aria-controls", panel.id);
+        trigger.setAttribute("aria-haspopup", "dialog");
+        trigger.setAttribute("aria-expanded", "false");
+        trigger.addEventListener("click", (event) => {
             event.preventDefault();
-            if (launcher.dataset.chatbotPrompt && !input.value.trim()) {
-                input.value = launcher.dataset.chatbotPrompt;
+            if (trigger.dataset.chatbotPrompt && !input.value.trim()) {
+                input.value = trigger.dataset.chatbotPrompt;
+                updateComposer();
             }
-            const sidebar = launcher.closest("#sidebar.show");
-            const menu = sidebar && window.bootstrap?.Offcanvas.getInstance(sidebar);
+            const sidebar = trigger.closest("#sidebar.show");
+            const menu = sidebar && window.bootstrap?.Offcanvas?.getInstance(sidebar);
             if (menu) {
-                sidebar.addEventListener("hidden.bs.offcanvas", () => setOpen(true), { once: true });
+                sidebar.addEventListener(
+                    "hidden.bs.offcanvas",
+                    () => window.requestAnimationFrame(() => setOpen(true, trigger)),
+                    { once: true },
+                );
                 menu.hide();
             } else {
-                setOpen(true);
+                setOpen(true, trigger);
             }
-            return;
-        }
+        });
+    }
 
-        if (event.target.closest("[data-chatbot-close]")) {
-            setOpen(false);
-            return;
-        }
+    launcher.addEventListener("click", () => setOpen(panel.hidden));
+    find("close").addEventListener("click", () => setOpen(false));
+    retry.addEventListener("click", () => ask(failed));
 
+    clear.addEventListener("click", () => {
+        conversation.length = 0;
+        saveConversation();
+        messages.replaceChildren();
+        welcome.hidden = false;
+        errorBox.hidden = true;
+        failed = "";
+        input.value = "";
+        status.textContent = "Đã bắt đầu cuộc trò chuyện mới.";
+        updateComposer();
+        scroll.scrollTop = 0;
+        focusChat();
+    });
+
+    root.addEventListener("click", (event) => {
         const prompt = event.target.closest("[data-chatbot-prompt]");
-        if (prompt) sendMessage(prompt.dataset.chatbotPrompt);
-
-        if (event.target.closest("[data-chatbot-clear]")) {
-            if (pending) return;
-            history.length = 0;
-            messages.replaceChildren();
-            addMessage("Xin chào! Mình có thể hướng dẫn cách dùng hệ thống và kiểm tra một số lỗi mạng cơ bản. Bạn cần hỗ trợ gì?", "bot");
-            addQuickPrompts();
-            status.textContent = "Đã bắt đầu cuộc trò chuyện mới.";
-            input.focus();
-        }
+        if (prompt) ask(prompt.dataset.chatbotPrompt);
     });
 
     form.addEventListener("submit", (event) => {
         event.preventDefault();
-        sendMessage(input.value);
+        ask(input.value);
     });
 
+    input.addEventListener("input", updateComposer);
     input.addEventListener("keydown", (event) => {
         if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
             event.preventDefault();
-            form.requestSubmit();
+            if (!submit.disabled) form.requestSubmit();
         }
-    });
-
-    input.addEventListener("input", () => {
-        input.style.height = "auto";
-        input.style.height = `${Math.min(input.scrollHeight, 112)}px`;
     });
 
     root.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && !event.isComposing && !panel.hidden) {
+            event.preventDefault();
             setOpen(false);
         }
     });
+
+    welcome.hidden = conversation.length > 0;
+    conversation.forEach((turn, index) => {
+        appendTurn(turn.question);
+        appendTurn(null, turn.reply, index === conversation.length - 1);
+    });
+    updateComposer();
 })();

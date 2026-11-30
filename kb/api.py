@@ -107,6 +107,12 @@ def article_detail(request, pk):
 @never_cache
 def chat(request):
     """Answer a helpdesk question using published KB content and safe FAQs."""
+    if not request.user.is_authenticated:
+        return json_response({
+            "error": "authentication_required",
+            "message": "Vui lòng đăng nhập để sử dụng trợ lý Helpdesk.",
+        }, status=401)
+
     try:
         payload = json.loads(request.body or b"{}")
     except (json.JSONDecodeError, UnicodeDecodeError):
@@ -118,8 +124,4 @@ def chat(request):
     if len(message) > MAX_MESSAGE_LENGTH:
         return json_response({"error": "message_too_long", "message": f"Câu hỏi tối đa {MAX_MESSAGE_LENGTH} ký tự."}, status=400)
 
-    history = payload.get("history", [])
-    if not isinstance(history, list):
-        history = []
-    result = answer_question(message, history)
-    return json_response(result)
+    return json_response(answer_question(message, payload.get("history")))
