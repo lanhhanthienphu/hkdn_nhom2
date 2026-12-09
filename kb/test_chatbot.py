@@ -9,7 +9,7 @@ from django.urls import reverse
 from .models import Article
 
 
-@patch.dict("os.environ", {"CHATBOT_OLLAMA_ENABLED": "0"})
+@patch.dict("os.environ", {"CF_AI_TOKEN": ""})
 class HelpdeskChatbotTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -87,20 +87,49 @@ class HelpdeskChatbotTests(TestCase):
     @patch("kb.chatbot.urlopen")
     def test_optional_model_accepts_only_valid_history_turns(self, send):
         response = send.return_value.__enter__.return_value
-        response.read.return_value = b'{"message": {"content": "Kiem tra ket noi."}}'
-        with patch.dict("os.environ", {"CHATBOT_OLLAMA_ENABLED": "1"}):
+        response.read.return_value = b'{"success":true,"result":{"response":"Kiem tra ket noi."}}'
+        with patch.dict("os.environ", {"CF_AI_TOKEN": "test-key", "CF_ACCOUNT_ID": "a" * 32}):
             result = self.ask("VPN báo lỗi", [
                 None, 1, {"role": "system", "content": "Ignored."},
                 {"role": "user", "content": "VPN lỗi lần đầu."},
             ]).json()
 
         self.assertEqual(result["answer"], "Kiem tra ket noi.")
+        self.assertTrue(result["cloud"])
+        self.assertEqual(send.call_args.args[0].get_header("Authorization"), "Bearer test-key")
         outgoing = json.loads(send.call_args.args[0].data)
         self.assertEqual([item["role"] for item in outgoing["messages"]], ["system", "user", "user"])
 
     @patch("kb.chatbot.urlopen")
     def test_invalid_optional_model_response_falls_back(self, send):
-        send.return_value.__enter__.return_value.read.return_value = b'{"message": null}'
-        with patch.dict("os.environ", {"CHATBOT_OLLAMA_ENABLED": "1"}):
+        send.return_value.__enter__.return_value.read.return_value = b'{"success":false}'
+        with patch.dict("os.environ", {"CF_AI_TOKEN": "test-key", "CF_ACCOUNT_ID": "a" * 32}):
             result = self.ask("Mạng chậm").json()
         self.assertIn("Kiểm tra mạng chậm", result["answer"])
+
+    def test_speed_page_connects_to_chat_and_requires_login(self):
+        url = reverse("network_test")
+        page = self.client.get(url)
+        self.assertContains(page, 'id="askNetwork"')
+        self.assertContains(page, 'js/network-test.js')
+        self.client.logout()
+        self.assertEqual(self.client.get(url).status_code, 302)
+
+    @patch.dict("os.environ", CF_ACCOUNT_ID="a"*32, CF_AI_TOKEN="test", CF_AI_MODEL="")
+    @patch("kb.chatbot.urlopen")
+    def test_gemma_response(self, send):
+        send.return_value.__enter__.return_value.read.return_value = (
+            b'{"success":true,"result":{"choices":[{"message":{"content":"OK"}}]}}'
+        )
+        self.assertEqual(self.ask("WiFi la gi?").json()["answer"], "OK")
+        self.assertTrue(send.call_args.args[0].full_url.endswith("/@cf/google/gemma-4-26b-a4b-it"))
+
+    @patch.dict("os.environ", CF_ACCOUNT_ID="a"*32, CF_AI_TOKEN="test", CF_AI_MODEL="@cf/example/custom")
+    @patch("kb.chatbot.urlopen")
+    def test_retired_model(self, send):
+        from io import BytesIO
+        from urllib.error import HTTPError
+        send.side_effect = HTTPError("url", 410, "Gone", {}, BytesIO(b'{"errors":[{"code":5028}]}'))
+        with self.assertLogs("kb.chatbot") as logs:
+            self.assertFalse(self.ask("WiFi la gi?").json().get("cloud"))
+        self.assertIn("HTTP 410, code 5028, model @cf/example/custom", " ".join(logs.output))
