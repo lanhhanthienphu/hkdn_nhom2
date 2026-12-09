@@ -1,0 +1,17 @@
+#nt{max-width:960px;margin:auto;color:#15263c}
+#nt section{padding:clamp(16px,4vw,36px);border-radius:22px;background:#fff;margin-bottom:16px;border:1px solid #dce5ed}
+#nt .hero{background:#101e39;color:white;text-align:center}
+#nt .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:12px}
+#nt .metric{background:#203251;padding:14px;border-radius:14px;color:#cbd9ef}
+#nt strong{display:block;font-size:29px;color:#67f1da;font-variant-numeric:tabular-nums}
+#nt button{border:0;border-radius:24px;background:#60ead3;color:#10253a;font-weight:700;padding:12px 30px}
+#nt button:disabled{opacity:.6}
+#nt .ring{width:218px;height:218px;border-radius:50%;padding:9px;margin:22px auto;background:conic-gradient(#5cebd0 var(--fill,0%),#304465 0)}
+#nt .dial{background:#101e39;border-radius:50%;height:100%;display:grid;place-content:center}
+#nt #speed{font-size:42px;line-height:1.2}
+#nt h2{font-size:21px;margin-bottom:15px}
+#nt input[type=number]{width:100%;padding:7px;border:1px solid #bbc9da;border-radius:8px}
+#nt td,#nt th{padding:9px;border-bottom:1px solid #ddd;white-space:nowrap}
+#nt table{width:100%}
+#nt .bad{border-left:6px solid #d97706;background:#fff6e4}
+#nt .good{border-left:6px solid #059669;background:#ecfdf5}

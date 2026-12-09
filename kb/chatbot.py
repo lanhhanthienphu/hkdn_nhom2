@@ -1,6 +1,8 @@
-"""Helpdesk answers backed by published guides and an optional local Ollama model."""
+"""Helpdesk answers backed by published guides and an optional Cloudflare Workers AI model."""
 
 import json
+import logging
+from urllib.error import HTTPError
 import os
 import re
 import unicodedata
@@ -12,6 +14,8 @@ from django.utils.html import strip_tags
 from django.utils.text import Truncator
 
 from .models import Article
+
+logger = logging.getLogger(__name__)
 
 
 MAX_MESSAGE_LENGTH = 1200
@@ -148,12 +152,18 @@ def _result(answer, *, articles=(), action=None, follow_up=""):
     }
 
 
-def _ollama_answer(question, history, articles):
-    if os.environ.get("CHATBOT_OLLAMA_ENABLED", "0").lower() not in {"1", "true", "yes"}:
+def _cloud_answer(question, history, articles):
+    key = os.environ.get("CF_AI_TOKEN", "").strip()
+    account = os.environ.get("CF_ACCOUNT_ID", "").strip()
+    if not key or len(account) != 32 or any(c not in "0123456789abcdefABCDEF" for c in account):
+        logger.warning("Cloudflare AI: check CF_ACCOUNT_ID and CF_AI_TOKEN")
         return None
 
-    endpoint = os.environ.get("CHATBOT_OLLAMA_URL", "http://127.0.0.1:11434/api/chat")
-    model = os.environ.get("CHATBOT_OLLAMA_MODEL", "qwen2.5:3b")
+    model = os.getenv("CF_AI_MODEL", "").strip() or "@cf/google/gemma-4-26b-a4b-it"
+    if not re.fullmatch(r"@cf/[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+", model):
+        logger.warning("Cloudflare AI: invalid CF_AI_MODEL")
+        return None
+    endpoint = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{model}"
     context = "\n\n".join(
         f"Bài hướng dẫn: {article.title}\n{Truncator(article.content).chars(1500)}"
         for article in articles
@@ -164,7 +174,7 @@ def _ollama_answer(question, history, articles):
             "content": (
                 "Bạn là trợ lý tiếng Việt của Helpdesk. Trả lời ngắn bằng văn bản thuần, "
                 "dùng danh sách đánh số khi hướng dẫn. Dựa vào bài hướng dẫn và cách kiểm tra "
-                "mạng cơ bản. Nếu thiếu dữ kiện, hỏi thêm hoặc đề nghị tạo ticket. Giữ riêng "
+                "mạng cơ bản. Khi có số đo, nêu chỉ số bất thường, tác động và cách kiểm tra lại. Đừng khẳng định nguyên nhân khi thiếu bằng chứng. Nếu thiếu dữ kiện, hỏi thêm hoặc đề nghị tạo ticket. Giữ riêng "
                 "mật khẩu và OTP. Chuyển các thao tác quản trị router/switch cho kỹ thuật viên.\n\n"
                 f"Kho kiến thức:\n{context}"
             ),
@@ -173,17 +183,44 @@ def _ollama_answer(question, history, articles):
         {"role": "user", "content": question},
     ]
 
-    payload = json.dumps({"model": model, "messages": messages, "stream": False}).encode()
+    payload = json.dumps({"messages": messages, "max_tokens": 450}).encode()
     try:
-        request = Request(endpoint, data=payload, headers={"Content-Type": "application/json"})
-        with urlopen(request, timeout=4) as response:
+        headers = {"Content-Type": "application/json", "Authorization": f"Bearer {key}"}
+        request = Request(endpoint, data=payload, headers=headers)
+        with urlopen(request, timeout=15) as response:
             data = json.loads(response.read(65536))
-    except (OSError, ValueError):
+    except HTTPError as exc:
+        code = None
+        try:
+            with exc:
+                errors = json.loads(exc.read(65536)).get("errors", [])
+            code = errors[0].get("code")
+        except (OSError, ValueError, AttributeError, IndexError, KeyError, TypeError):
+            pass
+        logger.warning("Cloudflare AI HTTP %s, code %s, model %s", exc.code,
+                       code if isinstance(code, int) else "unknown", model)
+        if exc.code == 410:
+            logger.warning("Choose an active CF_AI_MODEL and restart Django.")
+        return None
+    except (OSError, ValueError) as exc:
+        logger.warning("Cloudflare AI request failed (%s)", type(exc).__name__)
         return None
 
-    message = data.get("message") if isinstance(data, dict) else None
-    answer = message.get("content") if isinstance(message, dict) else None
-    return Truncator(answer.strip()).chars(MAX_ANSWER_LENGTH) if isinstance(answer, str) and answer.strip() else None
+    if not isinstance(data, dict) or data.get("success") is False:
+        logger.warning("Cloudflare AI returned an unsuccessful response")
+        return None
+    result = data.get("result", data)
+    answer = result.get("response") if isinstance(result, dict) else None
+    if not answer and isinstance(result, dict):
+        choices = result.get("choices")
+        if isinstance(choices, list) and choices and isinstance(choices[0], dict):
+            message = choices[0].get("message")
+            if isinstance(message, dict):
+                answer = message.get("content")
+    if not isinstance(answer, str) or not answer.strip():
+        logger.warning("Cloudflare AI returned no text for %s", model)
+        return None
+    return Truncator(answer.strip()).chars(MAX_ANSWER_LENGTH)
 
 
 def answer_question(question, history=None):
@@ -227,9 +264,12 @@ def answer_question(question, history=None):
         )
 
     articles = _published_articles(text)
-    answer = _ollama_answer(question, turns, articles) or prepared_answer
+    cloud_answer = _cloud_answer(question, turns, articles)
+    answer = cloud_answer or prepared_answer
     if answer:
-        return _result(answer, articles=articles, follow_up="Vẫn chưa được")
+        result = _result(answer, articles=articles, follow_up="Vẫn chưa được")
+        result["cloud"] = bool(cloud_answer)
+        return result
 
     if articles:
         article = articles[0]

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Đo tốc độ mạng · Helpdesk{% endblock %}
+{% block page_title %}Đo tốc độ mạng{% endblock %}
+{% load static %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/network-test.css' %}">{% endblock %}
+{% block extra_js %}<script src="{% static 'js/network-test.js' %}" defer></script>{% endblock %}
+{% block content %}
+
+<div id="nt">
+<section class="hero">
+<h2>Kiểm tra tốc độ Internet</h2>
+<div>Thiết bị này ↔ Cloudflare</div>
+<div class="ring"><div class="dial"><b id="speed">—</b><small>Mbps</small><button id="go">GO</button></div></div>
+<noscript>Bật JavaScript để đo mạng.</noscript><p id="phase" role="status">Nhấn GO để bắt đầu</p>
+<div class="grid">
+<div class="metric">↓ Tải xuống<strong id="down">—</strong>Mbps</div>
+<div class="metric">↑ Tải lên<strong id="up">—</strong>Mbps</div>
+<div class="metric">Độ trễ HTTP<strong id="lat">—</strong>ms</div>
+<div class="metric">Jitter<strong id="jit">—</strong>ms</div>
+</div></section>
+<section id="result">
+<div id="diagnosis" role="alert">Chẩn đoán sẽ xuất hiện sau khi đo.</div>
+<button type="button" id="askNetwork" data-chatbot-open hidden>Phân tích với trợ lý</button>
+<small id="review" hidden>Xem lại số đo trong khung chat rồi nhấn Gửi.</small>
+<a class="ms-2" href="{% url 'tickets:create' %}">Tạo ticket</a>
+</section>
+<section><h2>Giám sát và cảnh báo</h2>
+<p>Ngưỡng gợi ý cho học trực tuyến. Bạn có thể điều chỉnh theo nhu cầu.</p>
+<form id="limits" class="grid">
+<label>Tải xuống tối thiểu (Mbps)<input id="minD" type="number" min="0" step="any" required value="10"></label>
+<label>Tải lên tối thiểu (Mbps)<input id="minU" type="number" min="0" step="any" required value="3"></label>
+<label>Độ trễ tối đa (ms)<input id="maxL" type="number" min="0" step="any" required value="100"></label>
+<label>Jitter tối đa (ms)<input id="maxJ" type="number" min="0" step="any" required value="30"></label>
+</form>
+<p class="mt-3"><label><input type="checkbox" id="auto"> Tự đo khi bật và lặp lại sau, mỗi
+<select id="interval"><option>5</option><option selected>15</option><option>30</option><option>60</option></select> phút</label></p>
+<label><input type="checkbox" id="notify"> Hiện thông báo trên máy khi trình duyệt cho phép</label>
+<p id="notice" role="status"></p>
+<small>Mỗi lượt truyền tối đa khoảng 18 MB dữ liệu thử nghiệm đến và từ Cloudflare. Máy chủ đo nhận được IP kết nối. Giữ tab mở để tự đo. Trình duyệt có thể trì hoãn tab chạy nền. Cảnh báo trên trang xuất hiện ngay, thông báo hệ thống sau hai lượt bất thường liên tiếp và khi phục hồi.</small>
+</section>
+<section><h2>10 lần đo gần nhất trong phiên</h2><div style="overflow:auto"><table><thead><tr><th>Thời gian</th><th>↓ Mbps</th><th>↑ Mbps</th><th>Trễ (ms)</th><th>Jitter (ms)</th><th>Kết quả</th></tr></thead><tbody id="historyRows"></tbody></table></div>
+<small>Độ trễ là trung vị của 8 yêu cầu HTTP sau khi làm nóng kết nối. Jitter là trung bình chênh lệch tuyệt đối giữa hai lần liên tiếp. Tốc độ là trung vị của 3 lần truyền mỗi chiều. Mẫu ngắn có thể đánh giá thấp đường truyền nhanh.</small></section>
+</div>
+{% endblock %}

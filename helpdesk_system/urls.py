@@ -17,7 +17,11 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
+from django.contrib.auth.decorators import login_required
+from django.views.generic import TemplateView
+
 urlpatterns = [
+    path("network-test/", login_required(TemplateView.as_view(template_name="network_test.html")), name="network_test"),
     path("admin/", admin.site.urls),
     path("api/kb/", include("kb.api_urls")),
     path("kb/", include("kb.urls")),

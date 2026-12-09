@@ -54,6 +54,7 @@
     function readReply(value) {
         if (typeof value?.answer !== "string" || !value.answer.trim()) return null;
         return {
+            cloud: value.cloud === true,
             answer: value.answer.trim().slice(0, 2400),
             articles: readLinks(value.articles, "title", 3),
             actions: readLinks(value.actions, "label", 2),
@@ -162,7 +163,7 @@
         turn.className = reply ? "chatbot-turn" : "chatbot-turn chatbot-turn-user";
         const author = document.createElement("span");
         author.className = "chatbot-turn-author";
-        author.textContent = reply ? "Helpdesk" : "Bạn";
+        author.textContent = reply ? (reply.cloud ? "Cloudflare AI" : "Helpdesk · Hướng dẫn có sẵn") : "Bạn";
         const bubble = document.createElement("div");
         bubble.className = "chatbot-message";
         turn.append(author, bubble);
@@ -217,7 +218,7 @@
             { role: "assistant", content: turn.reply.answer },
         ]);
         const controller = new AbortController();
-        const timeout = window.setTimeout(() => controller.abort(), 12000);
+        const timeout = window.setTimeout(() => controller.abort(), 24000);
         try {
             const response = await fetch(root.dataset.chatUrl, {
                 method: "POST",
@@ -268,6 +269,10 @@
         trigger.setAttribute("aria-expanded", "false");
         trigger.addEventListener("click", (event) => {
             event.preventDefault();
+            if (trigger.id === "askNetwork" && input.value.trim() && input.value !== trigger.dataset.chatbotPrompt) {
+                if (!window.confirm("Thay nội dung đang soạn bằng kết quả đo mới?")) return;
+                input.value = "";
+            }
             if (trigger.dataset.chatbotPrompt && !input.value.trim()) {
                 input.value = trigger.dataset.chatbotPrompt;
                 updateComposer();

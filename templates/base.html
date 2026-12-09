@@ -28,6 +28,9 @@
         </div>
         <div class="offcanvas-body sidebar-body">
             <nav aria-label="Điều hướng chính">
+{% if request.user.is_authenticated %}
+                <a class="sidebar-link{% if request.resolver_match.url_name == 'network_test' %} is-active{% endif %}" href="{% url 'network_test' %}"><i class="bi bi-speedometer2"></i> Đo tốc độ mạng</a>
+                {% endif %}
                 {% if is_admin %}
                     <p class="nav-caption">QUẢN TRỊ VIÊN</p>
                     <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:admin_dashboard' or request.resolver_match.view_name == 'tickets:dashboard' %} is-active{% endif %}" href="{% url 'tickets:admin_dashboard' %}">
@@ -188,7 +191,7 @@
 
     <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
     <script src="{% static 'js/site.js' %}" defer></script>
-    <script src="{% static 'js/chatbot.js' %}?v=assistant-2" defer></script>
+    <script src="{% static 'js/chatbot.js' %}?v=cloud-1" defer></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>
