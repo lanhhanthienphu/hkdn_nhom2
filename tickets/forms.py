@@ -1,4 +1,5 @@
 from django import forms
+from .locations import load_locations, get_building_choices, format_location
 
 from .attachment_validators import (
     ATTACHMENT_EXTENSIONS,
@@ -8,7 +9,100 @@ from .attachment_validators import (
 from .models import Ticket
 
 
-class TicketForm(forms.Form):
+class LocationFormMixin:
+    keep_legacy_location = False
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        # Requests from the existing text-location form have no building key.
+        # Keep that public contract; a submitted building (even blank) always
+        # opts into the new catalog validation below.
+        original_location_field = self.fields["location"]
+        self._legacy_location_post = (
+            self.is_bound and self.add_prefix("building") not in self.data
+        )
+
+        buildings = get_building_choices()
+        self.location_options = [
+            {
+                "building_id": str(room["building_id"]),
+                "value": format_location(room["building_id"], room["id"]),
+                "label": f'{room["code"]} · {room["name"]}',
+            }
+            for room in load_locations()["rooms"]
+        ]
+
+        self._location_buildings = {
+            item["value"]: item["building_id"]
+            for item in self.location_options
+        }
+
+        existing = str(self.initial.get("location") or "")
+
+        # Cho phép giữ vị trí của ticket cũ chưa khớp danh mục.
+        if (
+            self.keep_legacy_location
+            and existing
+            and existing not in self._location_buildings
+        ):
+            buildings.append(("legacy", "Giữ vị trí đã lưu"))
+            self.location_options.append({
+                "building_id": "legacy",
+                "value": existing,
+                "label": existing,
+            })
+            self._location_buildings[existing] = "legacy"
+
+        self.initial.setdefault(
+            "building",
+            self._location_buildings.get(existing, ""),
+        )
+
+        self.fields["building"] = forms.ChoiceField(
+            label="Tòa nhà",
+            choices=buildings,
+            required=not self._legacy_location_post,
+            widget=forms.Select(attrs={
+                "class": "form-select",
+                "data-building-select": "",
+            }),
+        )
+
+        self.fields["location"] = forms.ChoiceField(
+            label="Phòng học",
+            choices=[("", "Chọn phòng học")] + [
+                (item["value"], item["label"])
+                for item in self.location_options
+            ],
+            widget=forms.Select(attrs={
+                "class": "form-select",
+                "data-room-select": "",
+            }),
+        )
+
+        if self._legacy_location_post:
+            # Retain required/max_length/strip validation of the original
+            # CharField. Keep a select widget so error responses still render
+            # correctly with the location picker JavaScript.
+            original_location_field.widget = self.fields["location"].widget
+            self.fields["location"] = original_location_field
+
+    def clean(self):
+        cleaned = super().clean()
+        building = cleaned.get("building")
+        location = cleaned.get("location")
+
+        if not self._legacy_location_post and building and location:
+            if self._location_buildings.get(location) != building:
+                self.add_error(
+                    "location",
+                    "Phòng học không thuộc tòa nhà đã chọn.",
+                )
+
+        return cleaned
+
+class TicketForm(LocationFormMixin, forms.Form):
     title = forms.CharField(
         label='Tiêu đề sự cố', min_length=5, max_length=150,
         help_text='Mô tả ngắn gọn vấn đề bạn gặp (5–150 ký tự).',
@@ -53,7 +147,8 @@ class TicketForm(forms.Form):
         return attachment
 
 
-class TicketEditForm(forms.Form):
+class TicketEditForm(LocationFormMixin, forms.Form):
+    keep_legacy_location = True
     title = forms.CharField(
         label='Tiêu đề sự cố', min_length=5, max_length=150,
         help_text='Mô tả ngắn gọn vấn đề bạn gặp (5–150 ký tự).',

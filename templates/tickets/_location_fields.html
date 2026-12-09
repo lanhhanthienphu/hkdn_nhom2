@@ -1,0 +1,20 @@
+<!-- Helpdesk location panel refresh v1 -->
+<section class="location-panel" aria-labelledby="ticket-location-heading">
+    <div class="location-panel-heading">
+        <span class="location-panel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+        </span>
+        <div>
+            <h3 id="ticket-location-heading">Chọn vị trí phòng học</h3>
+            <p>Chọn tòa nhà trước, sau đó chọn phòng xảy ra sự cố.</p>
+        </div>
+    </div>
+    <div class="location-panel-body">
+<div class="form-grid" data-location-picker>
+    {% include 'tickets/_field.html' with field=form.building %}
+    {% include 'tickets/_field.html' with field=form.location %}
+</div>
+
+{{ form.location_options|json_script:"ticket-location-options" }}
+    </div>
+</section>

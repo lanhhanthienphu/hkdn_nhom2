@@ -6,7 +6,7 @@
 <nav class="ticket-breadcrumb" aria-label="Đường dẫn"><a href="{% url 'tickets:home' %}">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Tạo ticket</span></nav>
 <div class="page-heading"><div><p class="eyebrow">GỬI YÊU CẦU HỖ TRỢ</p><h1>Tạo ticket mới</h1><p>Một vài thông tin cụ thể sẽ giúp việc hỗ trợ thuận lợi hơn.</p></div></div>
 {% include 'tickets/_demo_banner.html' %}
-<div class="ticket-layout">
+<div class="ticket-layout ticket-ui-refresh">
     <section class="surface" aria-labelledby="form-heading">
         <div class="surface-heading"><h2 id="form-heading">Thông tin sự cố</h2><p>Các trường có dấu <span class="required-mark">*</span> là bắt buộc.</p></div>
         <form method="post" enctype="multipart/form-data" class="ticket-form" data-ticket-form>
@@ -17,7 +17,7 @@
                 {% include 'tickets/_field.html' with field=form.category %}
                 {% include 'tickets/_field.html' with field=form.priority %}
             </div>
-            {% include 'tickets/_field.html' with field=form.location %}
+            {% include 'tickets/_location_fields.html' %}
             <div>
                 {% include 'tickets/_field.html' with field=form.description %}
                 <p class="character-count" data-count-output hidden>0 / 5.000 ký tự</p>
@@ -44,4 +44,11 @@
     </aside>
 </div>
 {% endblock %}
-{% block extra_js %}<script src="{% static 'js/tickets.js' %}" defer></script>{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/tickets.js' %}" defer></script>
+<script src="{% static 'js/locations.js' %}?v=1" defer></script>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/ticket-form-refresh.css' %}?v=1">
+{% endblock %}
