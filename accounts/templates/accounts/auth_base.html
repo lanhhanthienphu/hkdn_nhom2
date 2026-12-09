@@ -19,7 +19,16 @@
             <p class="auth-intro-footer">Đồ án Helpdesk · Nhóm 2</p>
         </aside>
         <main id="auth-main" class="auth-main" tabindex="-1">
-            <div class="auth-form-wrap">{% block content %}{% endblock %}</div>
+            <div class="auth-form-wrap">
+                {% if messages %}
+                    <div class="auth-messages" aria-live="polite">
+                        {% for message in messages %}
+                            <div class="notice notice-{{ message.tags }}" role="status">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                {% block content %}{% endblock %}
+            </div>
             <p class="auth-footer">Hệ thống tiếp nhận và xử lý sự cố mạng</p>
         </main>
     </div>

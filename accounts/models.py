@@ -34,6 +34,8 @@ class UserProfile(models.Model):
     )
     phone = models.CharField(max_length=20, blank=True, verbose_name="Số điện thoại")
     department = models.CharField(max_length=100, blank=True, verbose_name="Phòng ban")
+    email_verified = models.BooleanField(default=True, verbose_name="Đã xác thực email")
+    email_verified_at = models.DateTimeField(null=True, blank=True, verbose_name="Thời điểm xác thực email")
 
     class Meta:
         db_table = "user_profiles"

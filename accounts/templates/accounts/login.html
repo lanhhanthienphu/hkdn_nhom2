@@ -8,8 +8,18 @@
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ next }}">
     {% include 'tickets/_errors.html' %}
+    {% if has_unverified_error %}
+    <div class="auth-inline-alert" role="note">
+        Chưa nhận được email xác thực?
+        <a href="{% url 'accounts:verify_email_resend' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Gửi lại liên kết xác thực</a>
+    </div>
+    {% endif %}
     {% for field in form %}{% include 'accounts/_auth_field.html' %}{% endfor %}
+    <div class="auth-meta-row">
+        <a href="{% url 'accounts:password_reset' %}">Quên mật khẩu?</a>
+    </div>
     <button class="btn btn-primary auth-submit" type="submit">Đăng nhập <span aria-hidden="true">→</span></button>
 </form>
 <p class="auth-switch">Chưa có tài khoản? <a href="{% url 'accounts:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Đăng ký tài khoản</a></p>
+<p class="auth-switch auth-switch-subtle"><a href="{% url 'accounts:verify_email_resend' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Gửi lại email xác thực</a></p>
 {% endblock %}

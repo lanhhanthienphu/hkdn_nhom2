@@ -1,0 +1,15 @@
+{% extends 'accounts/auth_base.html' %}
+{% block title %}Gửi lại email xác thực · Helpdesk{% endblock %}
+{% block content %}
+<p class="eyebrow">XÁC THỰC TÀI KHOẢN</p>
+<h1>Gửi lại email xác thực</h1>
+<p class="auth-subtitle">Nhập địa chỉ email bạn đã dùng khi đăng ký. Nếu tài khoản chưa được xác thực, hệ thống sẽ gửi lại liên kết mới.</p>
+<form method="post" class="auth-form">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% include 'tickets/_errors.html' %}
+    {% for field in form %}{% include 'accounts/_auth_field.html' %}{% endfor %}
+    <button class="btn btn-primary auth-submit" type="submit">Gửi lại liên kết xác thực <span aria-hidden="true">→</span></button>
+</form>
+<p class="auth-switch">Đã xác thực email? <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Quay lại đăng nhập</a></p>
+{% endblock %}

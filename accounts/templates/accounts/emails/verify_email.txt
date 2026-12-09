@@ -1,0 +1,13 @@
+{% autoescape off %}Xin chào {{ recipient_name }},
+
+Cảm ơn bạn đã đăng ký tài khoản ({{ username }}) trên hệ thống Helpdesk Nhóm 2.
+
+Vui lòng nhấn vào đường dẫn bên dưới để xác thực địa chỉ email và kích hoạt tài khoản của bạn:
+{{ verify_url }}
+
+Lưu ý: Liên kết này chỉ sử dụng được một lần và sẽ tự động hết hạn theo chính sách bảo mật của hệ thống.
+Nếu bạn không thực hiện đăng ký này, bạn có thể bỏ qua email này.
+
+--
+Hệ thống tiếp nhận và xử lý sự cố mạng · Helpdesk Nhóm 2
+{% endautoescape %}

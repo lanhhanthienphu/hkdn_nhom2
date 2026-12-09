@@ -1,8 +1,18 @@
 # accounts/forms.py
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
-from django.contrib.auth.models import User
+from django.contrib.auth import get_user_model
+from django.contrib.auth.forms import (
+    AuthenticationForm,
+    PasswordResetForm,
+    SetPasswordForm,
+    UserCreationForm,
+)
 from django.contrib.auth.validators import UnicodeUsernameValidator
+
+from .emails import get_trusted_protocol_and_domain
+from .models import UserProfile
+
+User = get_user_model()
 
 
 def style_fields(form):
@@ -15,7 +25,11 @@ def style_fields(form):
 class LoginForm(AuthenticationForm):
     error_messages = {
         'invalid_login': 'Tên đăng nhập hoặc mật khẩu không đúng. Vui lòng kiểm tra lại.',
-        'inactive': 'Tài khoản này chưa được kích hoạt.',
+        'inactive': 'Tài khoản này chưa được kích hoạt hoặc đã bị vô hiệu hóa.',
+        'unverified_email': (
+            'Email của bạn chưa được xác thực. Vui lòng kiểm tra hộp thư và nhấn vào liên kết xác thực '
+            'trước khi đăng nhập.'
+        ),
     }
 
     def __init__(self, *args, **kwargs):
@@ -26,17 +40,32 @@ class LoginForm(AuthenticationForm):
         self.fields['password'].label = 'Mật khẩu'
         self.fields['password'].widget.attrs['autocomplete'] = 'current-password'
 
+    def confirm_login_allowed(self, user):
+        super().confirm_login_allowed(user)
+        if user.is_superuser:
+            return
+        try:
+            profile = user.profile
+        except UserProfile.DoesNotExist:
+            return
+        if not profile.email_verified:
+            raise forms.ValidationError(
+                self.error_messages['unverified_email'],
+                code='unverified_email',
+            )
+
+
 class RegisterForm(UserCreationForm):
     username = forms.CharField(
         label="Tên đăng nhập",
         max_length=150,
         validators=[UnicodeUsernameValidator()],
         widget=forms.TextInput(attrs={'autocomplete': 'username'}),
-        help_text="Tối đa 150 ký tự. Chỉ bao gồm chữ cái, số và các ký tự @/./+/-/_."
+        help_text="Tối đa 150 ký tự. Chỉ bao gồm chữ cái, số và các ký tự @/./+/-/_.",
     )
     email = forms.EmailField(
         label="Địa chỉ email",
-        required=True
+        required=True,
     )
 
     class Meta:
@@ -47,3 +76,91 @@ class RegisterForm(UserCreationForm):
         super().__init__(*args, **kwargs)
         style_fields(self)
         self.fields['email'].widget.attrs['autocomplete'] = 'email'
+
+    def clean_email(self):
+        email = (self.cleaned_data.get('email') or '').strip().lower()
+        if User.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError('Địa chỉ email này đã được đăng ký cho một tài khoản khác.')
+        return email
+
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        user.email = self.cleaned_data['email']
+        if commit:
+            user.save()
+            profile, _ = UserProfile.objects.get_or_create(user=user)
+            profile.email_verified = False
+            profile.email_verified_at = None
+            profile.save(update_fields=['email_verified', 'email_verified_at'])
+            user.profile = profile
+        return user
+
+
+class ResendVerificationEmailForm(forms.Form):
+    email = forms.EmailField(
+        label='Địa chỉ email đã đăng ký',
+        required=True,
+        widget=forms.EmailInput(attrs={'autocomplete': 'email', 'placeholder': 'ban@example.com'}),
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        style_fields(self)
+        self.fields['email'].error_messages.update({
+            'required': 'Vui lòng nhập địa chỉ email.',
+            'invalid': 'Địa chỉ email không hợp lệ.',
+        })
+
+    def clean_email(self):
+        return (self.cleaned_data.get('email') or '').strip().lower()
+
+
+class HelpdeskPasswordResetForm(PasswordResetForm):
+    email = forms.EmailField(
+        label='Địa chỉ email',
+        max_length=254,
+        widget=forms.EmailInput(attrs={'autocomplete': 'email', 'placeholder': 'ban@example.com'}),
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        style_fields(self)
+        self.fields['email'].error_messages.update({
+            'required': 'Vui lòng nhập địa chỉ email.',
+            'invalid': 'Địa chỉ email không hợp lệ.',
+        })
+
+    def save(
+        self,
+        domain_override=None,
+        subject_template_name='accounts/emails/password_reset_subject.txt',
+        email_template_name='accounts/emails/password_reset_email.txt',
+        use_https=False,
+        token_generator=None,
+        from_email=None,
+        request=None,
+        html_email_template_name='accounts/emails/password_reset_email.html',
+        extra_email_context=None,
+    ):
+        protocol, trusted_domain = get_trusted_protocol_and_domain()
+        kwargs = {
+            'domain_override': domain_override or trusted_domain,
+            'subject_template_name': subject_template_name,
+            'email_template_name': email_template_name,
+            'use_https': use_https or (protocol == 'https'),
+            'from_email': from_email,
+            'request': request,
+            'html_email_template_name': html_email_template_name,
+            'extra_email_context': extra_email_context,
+        }
+        if token_generator is not None:
+            kwargs['token_generator'] = token_generator
+        return super().save(**kwargs)
+
+
+class HelpdeskSetPasswordForm(SetPasswordForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        style_fields(self)
+        self.fields['new_password1'].label = 'Mật khẩu mới'
+        self.fields['new_password2'].label = 'Xác nhận mật khẩu mới'

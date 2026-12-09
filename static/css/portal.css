@@ -70,6 +70,18 @@ a.stat-card:hover { border-color: #adc2ec; background: #fbfcff; }
 .auth-submit { width: 100%; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 13px; margin-top: 5px; }
 .auth-switch { text-align: center; font-size: 12px; color: var(--muted); margin: 25px 0 0; line-height: 1.8; }
 .auth-switch a { color: var(--brand); font-weight: 600; }
+.auth-switch-subtle { margin-top: 8px; font-size: 11px; }
+.auth-meta-row { display: flex; justify-content: flex-end; margin-top: -8px; font-size: 12px; }
+.auth-meta-row a { color: var(--brand); font-weight: 600; text-decoration: none; }
+.auth-meta-row a:hover { text-decoration: underline; }
+.auth-messages { display: grid; gap: 10px; margin-bottom: 18px; }
+.auth-inline-alert { padding: 12px 14px; border-radius: 8px; background: #fff8eb; border: 1px solid #f5d89e; color: #7a4b00; font-size: 12px; line-height: 1.6; }
+.auth-inline-alert a { color: var(--brand); font-weight: 600; }
+.auth-status-box { padding: 18px 20px; border-radius: 12px; border: 1px solid #dce5f8; background: #f6f9ff; font-size: 13px; color: #2b3c58; line-height: 1.75; margin-bottom: 22px; }
+.auth-status-box.is-success { border-color: #b7e4c7; background: #effaf3; color: #1b5e34; }
+.auth-status-box.is-danger { border-color: #f3c2c7; background: #fdf2f3; color: #8c232d; }
+.auth-actions { display: grid; gap: 10px; }
+.auth-actions .btn { width: 100%; padding: 12px; }
 .auth-footer { color: #7a879c; font-size: 10px; text-align: center; margin: 40px 0 0; }
 .auth-form .form-error-summary { overflow-wrap: anywhere; }
 .error-page { min-height: 100vh; display: grid; place-items: center; padding: 28px; }
