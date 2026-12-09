@@ -31,8 +31,10 @@ Người quản lý tài khoản nhóm vào Workers AI → Use REST API, lấy A
 Trong cùng cửa sổ PowerShell, nhập ID rồi dán token vào ô Password. Tên cloudflare chỉ là nhãn của hộp nhập.
 
 ```powershell
-$env:CF_ACCOUNT_ID = (Read-Host "Cloudflare Account ID").Trim()
-$env:CF_AI_TOKEN = (Get-Credential -UserName cloudflare -Message "Paste the new API token in Password").GetNetworkCredential().Password
+$env:CF_ACCOUNT_ID = (Read-Host "77a76334a32c4bce32005322fe3ae6f5").Trim()
+$env:CF_AI_TOKEN = (Get-Credential -UserName cloudflare -Message "cfut_x10XSt4AQ89zuucRMqoksHWHG36gk7zdNbduX2ww96e1f7fb").GetNetworkCredential().
+Password: cfut_x10XSt4AQ89zuucRMqoksHWHG36gk7zdNbduX2ww96e1f7fb
+$env:CF_AI_MODEL="@cf/google/gemma-4-26b-a4b-it"
 ```
 
 Biến có hiệu lực trong phiên PowerShell hiện tại. Khi mở terminal mới hãy đặt lại biến. Nếu chạy trên máy chủ chung, cấu hình hai biến trong phần quản lý bí mật của dịch vụ và khởi động lại Django. Giữ token ngoài Git, JavaScript và ảnh chụp màn hình.
