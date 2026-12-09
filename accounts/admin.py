@@ -47,13 +47,15 @@ class UserProfileInline(admin.StackedInline):
     can_delete = False
     verbose_name_plural = 'Hồ sơ người dùng'
     fk_name = 'user'
+    readonly_fields = ('email_verified_at',)
 
 
 @admin.register(UserProfile)
 class UserProfileAdmin(AccountAdminPermissionMixin, admin.ModelAdmin):
-    list_display = ('id', 'user', 'role', 'phone', 'department')
-    list_filter = ('role', 'department')
+    list_display = ('id', 'user', 'role', 'email_verified', 'phone', 'department')
+    list_filter = ('role', 'email_verified', 'department')
     search_fields = ('user__username', 'user__email', 'phone', 'department')
+    readonly_fields = ('email_verified_at',)
 
 
 # Apply the same policy to every account/role administration entry point.

@@ -1,0 +1,18 @@
+{% extends 'accounts/auth_base.html' %}
+{% block title %}Kiểm tra email xác thực · Helpdesk{% endblock %}
+{% block content %}
+<p class="eyebrow">XÁC THỰC TÀI KHOẢN</p>
+<h1>Kiểm tra hộp thư của bạn</h1>
+<p class="auth-subtitle">Chúng tôi đã gửi một liên kết xác thực tài khoản đến địa chỉ email của bạn.</p>
+<div class="auth-status-box" role="status">
+    {% if pending_email %}
+        <p class="mb-2">Email đã được gửi đến <strong>{{ pending_email }}</strong>.</p>
+    {% endif %}
+    <p class="mb-2">Vui lòng mở hộp thư (kiểm tra cả mục <strong>Thư rác / Spam</strong>) và nhấn vào liên kết xác thực để kích hoạt tài khoản trước khi đăng nhập.</p>
+    <p class="mb-0 small text-muted">Ở môi trường chạy thử cục bộ (console), nội dung email và đường dẫn xác thực được in trực tiếp trong cửa sổ Terminal chạy Django.</p>
+</div>
+<div class="auth-actions">
+    <a class="btn btn-primary" href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Đi đến trang đăng nhập <span aria-hidden="true">→</span></a>
+    <a class="btn btn-outline-secondary" href="{% url 'accounts:verify_email_resend' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Chưa nhận được email? Gửi lại</a>
+</div>
+{% endblock %}

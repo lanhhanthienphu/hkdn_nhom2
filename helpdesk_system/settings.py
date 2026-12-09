@@ -13,17 +13,24 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 import os
 from pathlib import Path
 
+from django.core.exceptions import ImproperlyConfigured
+
+from .env import load_dotenv
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load local .env if present (existing shell/system variables always take precedence).
+load_dotenv(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get(
-    'DJANGO_SECRET_KEY',
-    'django-insecure-local-development-only-change-me',
+SECRET_KEY = (
+    os.environ.get('DJANGO_SECRET_KEY', '').strip()
+    or 'django-insecure-local-development-only-change-me'
 )
 
 # SECURITY WARNING: don't run with debug turned on in production!
@@ -137,27 +144,41 @@ MAILERS = {
     },
 }
 
-if os.environ.get("HELPDESK_EMAIL_MODE", "console").strip().lower() == "smtp":
+_email_mode = os.environ.get("HELPDESK_EMAIL_MODE", "console").strip().lower()
+_smtp_user = os.environ.get("HELPDESK_SMTP_USER", "").strip()
+
+if _email_mode == "smtp":
+    smtp_password = os.environ.get("HELPDESK_SMTP_PASSWORD", "").strip()
+    if not _smtp_user or not smtp_password:
+        raise ImproperlyConfigured(
+            "HELPDESK_EMAIL_MODE='smtp' yêu cầu khai báo đủ HELPDESK_SMTP_USER và "
+            "HELPDESK_SMTP_PASSWORD trong file .env hoặc biến môi trường."
+        )
     MAILERS["default"] = {
         "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
         "OPTIONS": {
             "host": "smtp.gmail.com",
             "port": 587,
-            "username": os.environ["HELPDESK_SMTP_USER"],
-            "password": os.environ["HELPDESK_SMTP_PASSWORD"],
+            "username": _smtp_user,
+            "password": smtp_password,
             "use_tls": True,
             "timeout": 30,
         },
     }
 
-DEFAULT_FROM_EMAIL = os.environ.get(
-    "HELPDESK_FROM_EMAIL",
-    "helpdesk@example.test",
+DEFAULT_FROM_EMAIL = (
+    os.environ.get("HELPDESK_FROM_EMAIL", "").strip()
+    or (_smtp_user if _email_mode == "smtp" else "")
+    or "helpdesk@example.test"
 )
 
-HELPDESK_BASE_URL = os.environ.get(
-    "HELPDESK_BASE_URL",
-    "http://127.0.0.1:8000",
+HELPDESK_BASE_URL = (
+    os.environ.get("HELPDESK_BASE_URL", "").strip()
+    or "http://127.0.0.1:8000"
+)
+
+EMAIL_VERIFICATION_RESEND_COOLDOWN = int(
+    os.environ.get("EMAIL_VERIFICATION_RESEND_COOLDOWN", "").strip() or "60"
 )
 
 # Ticket files are served only by the permission-checked download view.

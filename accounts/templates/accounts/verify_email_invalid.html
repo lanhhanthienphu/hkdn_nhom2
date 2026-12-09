@@ -1,0 +1,14 @@
+{% extends 'accounts/auth_base.html' %}
+{% block title %}Liên kết xác thực không hợp lệ · Helpdesk{% endblock %}
+{% block content %}
+<p class="eyebrow">XÁC THỰC KHÔNG THÀNH CÔNG</p>
+<h1>Liên kết không hợp lệ hoặc đã hết hạn</h1>
+<p class="auth-subtitle">Liên kết xác thực này có thể đã được sử dụng trước đó, bị sai hoặc đã quá thời hạn hiệu lực.</p>
+<div class="auth-status-box is-danger" role="alert">
+    Nếu bạn chưa xác thực tài khoản, vui lòng yêu cầu gửi lại một liên kết xác thực mới. Nếu tài khoản đã xác thực trước đó, bạn có thể đăng nhập ngay.
+</div>
+<div class="auth-actions">
+    <a class="btn btn-primary" href="{% url 'accounts:verify_email_resend' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Gửi lại email xác thực</a>
+    <a class="btn btn-outline-secondary" href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Quay lại đăng nhập</a>
+</div>
+{% endblock %}

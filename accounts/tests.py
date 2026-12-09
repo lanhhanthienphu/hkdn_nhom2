@@ -42,19 +42,21 @@ class FrontendAccountIntegrationTests(TestCase):
             'password1': self.password, 'password2': self.password, 'next': target,
             'is_staff': 'true', 'is_superuser': 'true',
         })
-        self.assertRedirects(response, target)
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(response.url.startswith(reverse('accounts:verify_email_sent')))
+        self.assertEqual(parse_qs(urlsplit(response.url).query)['next'], [target])
         user = get_user_model().objects.get(username='new-frontend-user')
         self.assertFalse(user.is_staff)
         self.assertFalse(user.is_superuser)
-        self.assertEqual(int(self.client.session['_auth_user_id']), user.pk)
+        self.assertFalse(user.profile.email_verified)
+        self.assertNotIn('_auth_user_id', self.client.session)
 
     def test_registration_rejects_unsafe_next_and_invalid_fields(self):
         response = self.client.post(reverse('accounts:register'), {
             'username': 'valid-new-user', 'email': 'new@example.test',
             'password1': self.password, 'password2': self.password, 'next': '//external.invalid',
         })
-        self.assertRedirects(response, reverse('tickets:home'))
-        self.client.logout()
+        self.assertRedirects(response, reverse('accounts:verify_email_sent'))
         response = self.client.post(reverse('accounts:register'), {
             'username': 'bad name!', 'email': 'not-an-email', 'password1': 'x', 'password2': 'y',
         })
