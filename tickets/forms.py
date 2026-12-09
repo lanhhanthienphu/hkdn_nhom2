@@ -15,6 +15,14 @@ class LocationFormMixin:
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
+        # Requests from the existing text-location form have no building key.
+        # Keep that public contract; a submitted building (even blank) always
+        # opts into the new catalog validation below.
+        original_location_field = self.fields["location"]
+        self._legacy_location_post = (
+            self.is_bound and self.add_prefix("building") not in self.data
+        )
+
         buildings = get_building_choices()
         self.location_options = [
             {
@@ -54,6 +62,7 @@ class LocationFormMixin:
         self.fields["building"] = forms.ChoiceField(
             label="Tòa nhà",
             choices=buildings,
+            required=not self._legacy_location_post,
             widget=forms.Select(attrs={
                 "class": "form-select",
                 "data-building-select": "",
@@ -72,12 +81,19 @@ class LocationFormMixin:
             }),
         )
 
+        if self._legacy_location_post:
+            # Retain required/max_length/strip validation of the original
+            # CharField. Keep a select widget so error responses still render
+            # correctly with the location picker JavaScript.
+            original_location_field.widget = self.fields["location"].widget
+            self.fields["location"] = original_location_field
+
     def clean(self):
         cleaned = super().clean()
         building = cleaned.get("building")
         location = cleaned.get("location")
 
-        if building and location:
+        if not self._legacy_location_post and building and location:
             if self._location_buildings.get(location) != building:
                 self.add_error(
                     "location",
