@@ -17,7 +17,7 @@
         <p>Cập nhật thông tin sự cố để đội ngũ kỹ thuật hỗ trợ chính xác và nhanh hơn.</p>
     </div>
 </div>
-<div class="ticket-layout">
+<div class="ticket-layout ticket-ui-refresh">
     <section class="surface" aria-labelledby="edit-form-heading">
         <div class="surface-heading">
             <h2 id="edit-form-heading">Thông tin sự cố</h2>
@@ -31,7 +31,7 @@
                 {% include 'tickets/_field.html' with field=form.category %}
                 {% include 'tickets/_field.html' with field=form.priority %}
             </div>
-            {% include 'tickets/_field.html' with field=form.location %}
+            {% include 'tickets/_location_fields.html' %}
             <div>
                 {% include 'tickets/_field.html' with field=form.description %}
                 <p class="character-count" data-count-output hidden>0 / 5.000 ký tự</p>
@@ -57,4 +57,11 @@
     </aside>
 </div>
 {% endblock %}
-{% block extra_js %}<script src="{% static 'js/tickets.js' %}" defer></script>{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/tickets.js' %}" defer></script>
+<script src="{% static 'js/locations.js' %}?v=1" defer></script>
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/ticket-form-refresh.css' %}?v=1">
+{% endblock %}

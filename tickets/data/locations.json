@@ -1,0 +1,2162 @@
+{
+  "schema_version": 1,
+  "campuses": [
+    {
+      "id": 2,
+      "code": "CAMPUS1",
+      "name": "Cơ sở 1"
+    },
+    {
+      "id": 3,
+      "code": "CAMPUS2",
+      "name": "Cơ sở 2"
+    },
+    {
+      "id": 4,
+      "code": "CAMPUS3",
+      "name": "Cơ sở 3"
+    }
+  ],
+  "buildings": [
+    {
+      "id": 1,
+      "campus_id": 2,
+      "code": "A",
+      "name": "Khu giảng đường A"
+    },
+    {
+      "id": 2,
+      "campus_id": 2,
+      "code": "B",
+      "name": "Khu giảng đường B"
+    },
+    {
+      "id": 3,
+      "campus_id": 2,
+      "code": "C",
+      "name": "Khu giảng đường C"
+    },
+    {
+      "id": 11,
+      "campus_id": 2,
+      "code": "D",
+      "name": "Tòa nhà D"
+    },
+    {
+      "id": 12,
+      "campus_id": 2,
+      "code": "E",
+      "name": "Tòa nhà E"
+    },
+    {
+      "id": 13,
+      "campus_id": 2,
+      "code": "F",
+      "name": "Tòa nhà F"
+    },
+    {
+      "id": 17,
+      "campus_id": 3,
+      "code": "N",
+      "name": "Khu nhà N"
+    },
+    {
+      "id": 18,
+      "campus_id": 3,
+      "code": "P",
+      "name": "Khu nhà P"
+    },
+    {
+      "id": 15,
+      "campus_id": 4,
+      "code": "H",
+      "name": "Dãy H"
+    },
+    {
+      "id": 16,
+      "campus_id": 4,
+      "code": "I",
+      "name": "Dãy I"
+    },
+    {
+      "id": 14,
+      "campus_id": 4,
+      "code": "K",
+      "name": "Dãy K"
+    }
+  ],
+  "rooms": [
+    {
+      "id": 7,
+      "building_id": 1,
+      "code": "A001A",
+      "name": "Trung tâm tư vấn - tuyển sinh A001A",
+      "floor": 0
+    },
+    {
+      "id": 12,
+      "building_id": 1,
+      "code": "A101",
+      "name": "Phòng học A101",
+      "floor": 1
+    },
+    {
+      "id": 13,
+      "building_id": 1,
+      "code": "A102",
+      "name": "Phòng học A102",
+      "floor": 1
+    },
+    {
+      "id": 14,
+      "building_id": 1,
+      "code": "A103",
+      "name": "Phòng học A103",
+      "floor": 1
+    },
+    {
+      "id": 15,
+      "building_id": 1,
+      "code": "A104",
+      "name": "Phòng học A104",
+      "floor": 1
+    },
+    {
+      "id": 1,
+      "building_id": 1,
+      "code": "A201",
+      "name": "Phòng A.201",
+      "floor": 2
+    },
+    {
+      "id": 2,
+      "building_id": 1,
+      "code": "A203",
+      "name": "Phòng A.203",
+      "floor": 2
+    },
+    {
+      "id": 33,
+      "building_id": 2,
+      "code": "B.101A",
+      "name": "Trung tâm Đào tạo Thường xuyên - Viện Đào tạo Sau Đại học (B.101A)",
+      "floor": 1
+    },
+    {
+      "id": 21,
+      "building_id": 2,
+      "code": "B.2",
+      "name": "Tạp chí Khoa học Công nghệ Giao thông Vận tải (B.2)",
+      "floor": 0
+    },
+    {
+      "id": 45,
+      "building_id": 2,
+      "code": "B.201A",
+      "name": "Phòng Chuyên Đề B.201A",
+      "floor": 2
+    },
+    {
+      "id": 58,
+      "building_id": 2,
+      "code": "B.301A",
+      "name": "Thư viện Tòa B (Trung tâm TT-TV B.301A)",
+      "floor": 3
+    },
+    {
+      "id": 19,
+      "building_id": 2,
+      "code": "B001",
+      "name": "Phòng học B001",
+      "floor": 0
+    },
+    {
+      "id": 20,
+      "building_id": 2,
+      "code": "B002",
+      "name": "Phòng học B002",
+      "floor": 0
+    },
+    {
+      "id": 22,
+      "building_id": 2,
+      "code": "B003",
+      "name": "Phòng học B003",
+      "floor": 0
+    },
+    {
+      "id": 23,
+      "building_id": 2,
+      "code": "B004",
+      "name": "Phòng học B004",
+      "floor": 0
+    },
+    {
+      "id": 24,
+      "building_id": 2,
+      "code": "B005",
+      "name": "Phòng học B005",
+      "floor": 0
+    },
+    {
+      "id": 25,
+      "building_id": 2,
+      "code": "B006",
+      "name": "Phòng học B006",
+      "floor": 0
+    },
+    {
+      "id": 26,
+      "building_id": 2,
+      "code": "B007",
+      "name": "Phòng học B007",
+      "floor": 0
+    },
+    {
+      "id": 27,
+      "building_id": 2,
+      "code": "B007A",
+      "name": "Phòng học B007A",
+      "floor": 0
+    },
+    {
+      "id": 28,
+      "building_id": 2,
+      "code": "B008",
+      "name": "Phòng học B008",
+      "floor": 0
+    },
+    {
+      "id": 29,
+      "building_id": 2,
+      "code": "B009",
+      "name": "Phòng học B009",
+      "floor": 0
+    },
+    {
+      "id": 30,
+      "building_id": 2,
+      "code": "B010",
+      "name": "Phòng học B010",
+      "floor": 0
+    },
+    {
+      "id": 31,
+      "building_id": 2,
+      "code": "B011",
+      "name": "Phòng học B011",
+      "floor": 0
+    },
+    {
+      "id": 32,
+      "building_id": 2,
+      "code": "B101",
+      "name": "Phòng học B101",
+      "floor": 1
+    },
+    {
+      "id": 34,
+      "building_id": 2,
+      "code": "B102",
+      "name": "Phòng học B102",
+      "floor": 1
+    },
+    {
+      "id": 35,
+      "building_id": 2,
+      "code": "B103",
+      "name": "Phòng học B103",
+      "floor": 1
+    },
+    {
+      "id": 36,
+      "building_id": 2,
+      "code": "B104",
+      "name": "Phòng học B104",
+      "floor": 1
+    },
+    {
+      "id": 3,
+      "building_id": 2,
+      "code": "B105",
+      "name": "Phòng B.105",
+      "floor": 1
+    },
+    {
+      "id": 37,
+      "building_id": 2,
+      "code": "B106",
+      "name": "Phòng học B106",
+      "floor": 1
+    },
+    {
+      "id": 38,
+      "building_id": 2,
+      "code": "B107",
+      "name": "Phòng học B107",
+      "floor": 1
+    },
+    {
+      "id": 39,
+      "building_id": 2,
+      "code": "B107A",
+      "name": "Phòng học B107A",
+      "floor": 1
+    },
+    {
+      "id": 40,
+      "building_id": 2,
+      "code": "B108",
+      "name": "Phòng học B108",
+      "floor": 1
+    },
+    {
+      "id": 41,
+      "building_id": 2,
+      "code": "B109",
+      "name": "Phòng học B109",
+      "floor": 1
+    },
+    {
+      "id": 42,
+      "building_id": 2,
+      "code": "B110",
+      "name": "Phòng học B110",
+      "floor": 1
+    },
+    {
+      "id": 43,
+      "building_id": 2,
+      "code": "B111",
+      "name": "Phòng học B111",
+      "floor": 1
+    },
+    {
+      "id": 44,
+      "building_id": 2,
+      "code": "B201",
+      "name": "Phòng học B201",
+      "floor": 2
+    },
+    {
+      "id": 46,
+      "building_id": 2,
+      "code": "B202",
+      "name": "Phòng học B202",
+      "floor": 2
+    },
+    {
+      "id": 47,
+      "building_id": 2,
+      "code": "B203",
+      "name": "Phòng học B203",
+      "floor": 2
+    },
+    {
+      "id": 48,
+      "building_id": 2,
+      "code": "B204",
+      "name": "Phòng học B204",
+      "floor": 2
+    },
+    {
+      "id": 49,
+      "building_id": 2,
+      "code": "B205",
+      "name": "Phòng học B205",
+      "floor": 2
+    },
+    {
+      "id": 50,
+      "building_id": 2,
+      "code": "B206",
+      "name": "Phòng học B206",
+      "floor": 2
+    },
+    {
+      "id": 51,
+      "building_id": 2,
+      "code": "B207",
+      "name": "Phòng học B207",
+      "floor": 2
+    },
+    {
+      "id": 52,
+      "building_id": 2,
+      "code": "B207A",
+      "name": "Phòng học B207A",
+      "floor": 2
+    },
+    {
+      "id": 53,
+      "building_id": 2,
+      "code": "B208",
+      "name": "Phòng học B208",
+      "floor": 2
+    },
+    {
+      "id": 54,
+      "building_id": 2,
+      "code": "B209",
+      "name": "Phòng học B209",
+      "floor": 2
+    },
+    {
+      "id": 55,
+      "building_id": 2,
+      "code": "B210",
+      "name": "Phòng học B210",
+      "floor": 2
+    },
+    {
+      "id": 56,
+      "building_id": 2,
+      "code": "B211",
+      "name": "Phòng học B211",
+      "floor": 2
+    },
+    {
+      "id": 57,
+      "building_id": 2,
+      "code": "B301",
+      "name": "Phòng học B301",
+      "floor": 3
+    },
+    {
+      "id": 6,
+      "building_id": 2,
+      "code": "B302",
+      "name": "Phòng học B302",
+      "floor": 3
+    },
+    {
+      "id": 59,
+      "building_id": 2,
+      "code": "B303",
+      "name": "Phòng học B303",
+      "floor": 3
+    },
+    {
+      "id": 60,
+      "building_id": 2,
+      "code": "B304",
+      "name": "Phòng học B304",
+      "floor": 3
+    },
+    {
+      "id": 61,
+      "building_id": 2,
+      "code": "B305",
+      "name": "Phòng học B305",
+      "floor": 3
+    },
+    {
+      "id": 62,
+      "building_id": 2,
+      "code": "B306",
+      "name": "Phòng học B306",
+      "floor": 3
+    },
+    {
+      "id": 63,
+      "building_id": 2,
+      "code": "B307",
+      "name": "Phòng học B307",
+      "floor": 3
+    },
+    {
+      "id": 64,
+      "building_id": 2,
+      "code": "B308",
+      "name": "Phòng học B308",
+      "floor": 3
+    },
+    {
+      "id": 65,
+      "building_id": 2,
+      "code": "B309",
+      "name": "Phòng học B309",
+      "floor": 3
+    },
+    {
+      "id": 66,
+      "building_id": 2,
+      "code": "B310",
+      "name": "Phòng học B310",
+      "floor": 3
+    },
+    {
+      "id": 67,
+      "building_id": 2,
+      "code": "B311",
+      "name": "Phòng học B311",
+      "floor": 3
+    },
+    {
+      "id": 68,
+      "building_id": 3,
+      "code": "C001",
+      "name": "Phòng học C001",
+      "floor": 0
+    },
+    {
+      "id": 69,
+      "building_id": 3,
+      "code": "C002",
+      "name": "Phòng học C002",
+      "floor": 0
+    },
+    {
+      "id": 70,
+      "building_id": 3,
+      "code": "C003",
+      "name": "Phòng học C003",
+      "floor": 0
+    },
+    {
+      "id": 71,
+      "building_id": 3,
+      "code": "C004",
+      "name": "Phòng học C004",
+      "floor": 0
+    },
+    {
+      "id": 72,
+      "building_id": 3,
+      "code": "C005",
+      "name": "Phòng học C005",
+      "floor": 0
+    },
+    {
+      "id": 73,
+      "building_id": 3,
+      "code": "C006",
+      "name": "Phòng học C006",
+      "floor": 0
+    },
+    {
+      "id": 74,
+      "building_id": 3,
+      "code": "C007",
+      "name": "Phòng học C007",
+      "floor": 0
+    },
+    {
+      "id": 75,
+      "building_id": 3,
+      "code": "C008",
+      "name": "Phòng học C008",
+      "floor": 0
+    },
+    {
+      "id": 76,
+      "building_id": 3,
+      "code": "C009",
+      "name": "Phòng học C009",
+      "floor": 0
+    },
+    {
+      "id": 77,
+      "building_id": 3,
+      "code": "C101",
+      "name": "Phòng học C101",
+      "floor": 1
+    },
+    {
+      "id": 78,
+      "building_id": 3,
+      "code": "C102",
+      "name": "Phòng học C102",
+      "floor": 1
+    },
+    {
+      "id": 79,
+      "building_id": 3,
+      "code": "C103",
+      "name": "Phòng học C103",
+      "floor": 1
+    },
+    {
+      "id": 80,
+      "building_id": 3,
+      "code": "C104",
+      "name": "Phòng học C104",
+      "floor": 1
+    },
+    {
+      "id": 81,
+      "building_id": 3,
+      "code": "C105",
+      "name": "Phòng học C105",
+      "floor": 1
+    },
+    {
+      "id": 82,
+      "building_id": 3,
+      "code": "C106",
+      "name": "Phòng học C106",
+      "floor": 1
+    },
+    {
+      "id": 83,
+      "building_id": 3,
+      "code": "C107",
+      "name": "Phòng học C107",
+      "floor": 1
+    },
+    {
+      "id": 84,
+      "building_id": 3,
+      "code": "C108",
+      "name": "Phòng học C108",
+      "floor": 1
+    },
+    {
+      "id": 85,
+      "building_id": 3,
+      "code": "C109",
+      "name": "Phòng học C109",
+      "floor": 1
+    },
+    {
+      "id": 86,
+      "building_id": 3,
+      "code": "C201",
+      "name": "Phòng học C201",
+      "floor": 2
+    },
+    {
+      "id": 87,
+      "building_id": 3,
+      "code": "C202",
+      "name": "Phòng học C202",
+      "floor": 2
+    },
+    {
+      "id": 88,
+      "building_id": 3,
+      "code": "C203",
+      "name": "Phòng học C203",
+      "floor": 2
+    },
+    {
+      "id": 89,
+      "building_id": 3,
+      "code": "C204",
+      "name": "Phòng học C204",
+      "floor": 2
+    },
+    {
+      "id": 90,
+      "building_id": 3,
+      "code": "C205",
+      "name": "Phòng học C205",
+      "floor": 2
+    },
+    {
+      "id": 91,
+      "building_id": 3,
+      "code": "C206",
+      "name": "Phòng học C206",
+      "floor": 2
+    },
+    {
+      "id": 92,
+      "building_id": 3,
+      "code": "C207",
+      "name": "Phòng học C207",
+      "floor": 2
+    },
+    {
+      "id": 93,
+      "building_id": 3,
+      "code": "C208",
+      "name": "Phòng học C208",
+      "floor": 2
+    },
+    {
+      "id": 94,
+      "building_id": 3,
+      "code": "C209",
+      "name": "Phòng học C209",
+      "floor": 2
+    },
+    {
+      "id": 95,
+      "building_id": 3,
+      "code": "C301",
+      "name": "Phòng học C301",
+      "floor": 3
+    },
+    {
+      "id": 4,
+      "building_id": 3,
+      "code": "C302",
+      "name": "Phòng C.302",
+      "floor": 3
+    },
+    {
+      "id": 96,
+      "building_id": 3,
+      "code": "C303",
+      "name": "Phòng học C303",
+      "floor": 3
+    },
+    {
+      "id": 97,
+      "building_id": 11,
+      "code": "D101",
+      "name": "Phòng học D101",
+      "floor": 1
+    },
+    {
+      "id": 98,
+      "building_id": 11,
+      "code": "D102",
+      "name": "Phòng học D102",
+      "floor": 1
+    },
+    {
+      "id": 99,
+      "building_id": 11,
+      "code": "D103",
+      "name": "Phòng Phó Hiệu trưởng (D103)",
+      "floor": 1
+    },
+    {
+      "id": 100,
+      "building_id": 11,
+      "code": "D104",
+      "name": "Văn phòng (D104)",
+      "floor": 1
+    },
+    {
+      "id": 101,
+      "building_id": 11,
+      "code": "D201",
+      "name": "Phòng học D201",
+      "floor": 2
+    },
+    {
+      "id": 102,
+      "building_id": 11,
+      "code": "D202",
+      "name": "Phòng học D202",
+      "floor": 2
+    },
+    {
+      "id": 103,
+      "building_id": 11,
+      "code": "D203",
+      "name": "Phòng Kế toán (D203)",
+      "floor": 2
+    },
+    {
+      "id": 104,
+      "building_id": 11,
+      "code": "D204",
+      "name": "Phòng Viện trưởng (D204)",
+      "floor": 2
+    },
+    {
+      "id": 105,
+      "building_id": 11,
+      "code": "D300",
+      "name": "Phòng học D300",
+      "floor": 3
+    },
+    {
+      "id": 106,
+      "building_id": 11,
+      "code": "D301",
+      "name": "Phòng học D301",
+      "floor": 3
+    },
+    {
+      "id": 107,
+      "building_id": 11,
+      "code": "D302",
+      "name": "Phòng học D302",
+      "floor": 3
+    },
+    {
+      "id": 108,
+      "building_id": 11,
+      "code": "D303",
+      "name": "D303 - Seminar Room",
+      "floor": 3
+    },
+    {
+      "id": 109,
+      "building_id": 11,
+      "code": "D304",
+      "name": "Phòng học D304",
+      "floor": 3
+    },
+    {
+      "id": 110,
+      "building_id": 11,
+      "code": "D401",
+      "name": "Phòng học D401",
+      "floor": 4
+    },
+    {
+      "id": 111,
+      "building_id": 11,
+      "code": "D402",
+      "name": "Phòng học D402",
+      "floor": 4
+    },
+    {
+      "id": 112,
+      "building_id": 11,
+      "code": "D501",
+      "name": "D501 - Active Learning Room & Seminar Room",
+      "floor": 5
+    },
+    {
+      "id": 113,
+      "building_id": 11,
+      "code": "D502",
+      "name": "Phòng học D502",
+      "floor": 5
+    },
+    {
+      "id": 114,
+      "building_id": 11,
+      "code": "D503",
+      "name": "Phòng học D503",
+      "floor": 5
+    },
+    {
+      "id": 115,
+      "building_id": 11,
+      "code": "D504",
+      "name": "Phòng học D504",
+      "floor": 5
+    },
+    {
+      "id": 116,
+      "building_id": 11,
+      "code": "D505",
+      "name": "Phòng học D505",
+      "floor": 5
+    },
+    {
+      "id": 117,
+      "building_id": 11,
+      "code": "D601",
+      "name": "Phòng học D601",
+      "floor": 6
+    },
+    {
+      "id": 118,
+      "building_id": 11,
+      "code": "D602",
+      "name": "Phòng học D602",
+      "floor": 6
+    },
+    {
+      "id": 119,
+      "building_id": 11,
+      "code": "D603",
+      "name": "Phòng học D603",
+      "floor": 6
+    },
+    {
+      "id": 120,
+      "building_id": 11,
+      "code": "D604",
+      "name": "Phòng học D604",
+      "floor": 6
+    },
+    {
+      "id": 121,
+      "building_id": 11,
+      "code": "D605",
+      "name": "Phòng học D605",
+      "floor": 6
+    },
+    {
+      "id": 122,
+      "building_id": 12,
+      "code": "E001",
+      "name": "Gym E001",
+      "floor": 0
+    },
+    {
+      "id": 123,
+      "building_id": 12,
+      "code": "E002",
+      "name": "Trung tâm tư vấn tuyển sinh E002",
+      "floor": 0
+    },
+    {
+      "id": 124,
+      "building_id": 12,
+      "code": "E101",
+      "name": "Phòng học E101",
+      "floor": 1
+    },
+    {
+      "id": 125,
+      "building_id": 12,
+      "code": "E102",
+      "name": "Phòng học E102",
+      "floor": 1
+    },
+    {
+      "id": 126,
+      "building_id": 12,
+      "code": "E103",
+      "name": "Phòng học E103",
+      "floor": 1
+    },
+    {
+      "id": 127,
+      "building_id": 12,
+      "code": "E104",
+      "name": "Phòng học E104",
+      "floor": 1
+    },
+    {
+      "id": 128,
+      "building_id": 12,
+      "code": "E105",
+      "name": "Trung tâm ngôn ngữ, công nghệ thông tin và đào tạo nghiệp vụ E105",
+      "floor": 1
+    },
+    {
+      "id": 131,
+      "building_id": 12,
+      "code": "E201",
+      "name": "Phòng học E201",
+      "floor": 2
+    },
+    {
+      "id": 132,
+      "building_id": 12,
+      "code": "E202",
+      "name": "Phòng học E202",
+      "floor": 2
+    },
+    {
+      "id": 133,
+      "building_id": 12,
+      "code": "E203",
+      "name": "Phòng học E203",
+      "floor": 2
+    },
+    {
+      "id": 134,
+      "building_id": 12,
+      "code": "E204",
+      "name": "Phòng học E204",
+      "floor": 2
+    },
+    {
+      "id": 135,
+      "building_id": 12,
+      "code": "E205",
+      "name": "Văn phòng ThS. Cao Hữu Vinh - Phó Trưởng phòng đào tạo E205",
+      "floor": 2
+    },
+    {
+      "id": 138,
+      "building_id": 12,
+      "code": "E301",
+      "name": "Phòng học E301",
+      "floor": 3
+    },
+    {
+      "id": 139,
+      "building_id": 12,
+      "code": "E302",
+      "name": "Phòng học E302",
+      "floor": 3
+    },
+    {
+      "id": 142,
+      "building_id": 13,
+      "code": "F001",
+      "name": "Phòng ăn căn tin F001",
+      "floor": 0
+    },
+    {
+      "id": 143,
+      "building_id": 13,
+      "code": "F101",
+      "name": "Phòng học F101",
+      "floor": 1
+    },
+    {
+      "id": 144,
+      "building_id": 13,
+      "code": "F102",
+      "name": "Phòng học F102",
+      "floor": 1
+    },
+    {
+      "id": 145,
+      "building_id": 13,
+      "code": "F103",
+      "name": "Phòng học F103",
+      "floor": 1
+    },
+    {
+      "id": 146,
+      "building_id": 13,
+      "code": "F201",
+      "name": "Phòng học F201",
+      "floor": 2
+    },
+    {
+      "id": 147,
+      "building_id": 13,
+      "code": "F202",
+      "name": "Phòng học F202",
+      "floor": 2
+    },
+    {
+      "id": 148,
+      "building_id": 13,
+      "code": "F203",
+      "name": "Phòng học F203",
+      "floor": 2
+    },
+    {
+      "id": 149,
+      "building_id": 13,
+      "code": "F301",
+      "name": "Phòng học F301",
+      "floor": 3
+    },
+    {
+      "id": 150,
+      "building_id": 13,
+      "code": "F302",
+      "name": "Phòng học F302",
+      "floor": 3
+    },
+    {
+      "id": 151,
+      "building_id": 13,
+      "code": "F303",
+      "name": "Phòng học F303",
+      "floor": 3
+    },
+    {
+      "id": 152,
+      "building_id": 13,
+      "code": "F401",
+      "name": "Phòng học F401",
+      "floor": 4
+    },
+    {
+      "id": 153,
+      "building_id": 13,
+      "code": "F402",
+      "name": "Phòng học F402",
+      "floor": 4
+    },
+    {
+      "id": 154,
+      "building_id": 13,
+      "code": "F403",
+      "name": "Phòng học F403",
+      "floor": 4
+    },
+    {
+      "id": 155,
+      "building_id": 13,
+      "code": "F501",
+      "name": "Phòng học F501",
+      "floor": 5
+    },
+    {
+      "id": 156,
+      "building_id": 13,
+      "code": "F502",
+      "name": "Phòng học F502",
+      "floor": 5
+    },
+    {
+      "id": 157,
+      "building_id": 13,
+      "code": "F503",
+      "name": "Phòng học F503",
+      "floor": 5
+    },
+    {
+      "id": 158,
+      "building_id": 13,
+      "code": "F601",
+      "name": "Phòng học F601",
+      "floor": 6
+    },
+    {
+      "id": 159,
+      "building_id": 13,
+      "code": "F602",
+      "name": "Phòng học F602",
+      "floor": 6
+    },
+    {
+      "id": 160,
+      "building_id": 13,
+      "code": "F603",
+      "name": "Phòng học F603",
+      "floor": 6
+    },
+    {
+      "id": 167,
+      "building_id": 15,
+      "code": "H001",
+      "name": "Phòng học H001",
+      "floor": 0
+    },
+    {
+      "id": 168,
+      "building_id": 15,
+      "code": "H002",
+      "name": "Phòng học H002",
+      "floor": 0
+    },
+    {
+      "id": 169,
+      "building_id": 15,
+      "code": "H003",
+      "name": "Phòng học H003",
+      "floor": 0
+    },
+    {
+      "id": 170,
+      "building_id": 15,
+      "code": "H004",
+      "name": "Phòng học H004",
+      "floor": 0
+    },
+    {
+      "id": 171,
+      "building_id": 15,
+      "code": "H005",
+      "name": "Phòng học H005",
+      "floor": 0
+    },
+    {
+      "id": 172,
+      "building_id": 15,
+      "code": "H006",
+      "name": "Phòng học H006",
+      "floor": 0
+    },
+    {
+      "id": 173,
+      "building_id": 15,
+      "code": "H007",
+      "name": "Phòng học H007",
+      "floor": 0
+    },
+    {
+      "id": 174,
+      "building_id": 15,
+      "code": "H008",
+      "name": "Phòng học H008",
+      "floor": 0
+    },
+    {
+      "id": 175,
+      "building_id": 15,
+      "code": "H009",
+      "name": "Phòng học H009",
+      "floor": 0
+    },
+    {
+      "id": 176,
+      "building_id": 15,
+      "code": "H010",
+      "name": "Phòng học H010",
+      "floor": 0
+    },
+    {
+      "id": 177,
+      "building_id": 15,
+      "code": "H011",
+      "name": "Phòng học H011",
+      "floor": 0
+    },
+    {
+      "id": 178,
+      "building_id": 15,
+      "code": "H012",
+      "name": "Phòng học H012",
+      "floor": 0
+    },
+    {
+      "id": 179,
+      "building_id": 15,
+      "code": "H013",
+      "name": "Phòng học H013",
+      "floor": 0
+    },
+    {
+      "id": 180,
+      "building_id": 15,
+      "code": "H014",
+      "name": "Phòng học H014",
+      "floor": 0
+    },
+    {
+      "id": 181,
+      "building_id": 15,
+      "code": "H015",
+      "name": "Phòng học H015",
+      "floor": 0
+    },
+    {
+      "id": 182,
+      "building_id": 15,
+      "code": "H101",
+      "name": "Phòng học H101",
+      "floor": 1
+    },
+    {
+      "id": 183,
+      "building_id": 15,
+      "code": "H102",
+      "name": "Phòng học H102",
+      "floor": 1
+    },
+    {
+      "id": 184,
+      "building_id": 15,
+      "code": "H103",
+      "name": "Phòng học H103",
+      "floor": 1
+    },
+    {
+      "id": 185,
+      "building_id": 15,
+      "code": "H104",
+      "name": "Phòng học H104",
+      "floor": 1
+    },
+    {
+      "id": 191,
+      "building_id": 15,
+      "code": "H104A",
+      "name": "Phòng giáo viên H104A",
+      "floor": 1
+    },
+    {
+      "id": 186,
+      "building_id": 15,
+      "code": "H105",
+      "name": "Phòng học H105",
+      "floor": 1
+    },
+    {
+      "id": 187,
+      "building_id": 15,
+      "code": "H106",
+      "name": "Phòng học H106",
+      "floor": 1
+    },
+    {
+      "id": 188,
+      "building_id": 15,
+      "code": "H107",
+      "name": "Phòng học H107",
+      "floor": 1
+    },
+    {
+      "id": 189,
+      "building_id": 15,
+      "code": "H108",
+      "name": "Phòng học H108",
+      "floor": 1
+    },
+    {
+      "id": 190,
+      "building_id": 15,
+      "code": "H109",
+      "name": "Phòng học H109",
+      "floor": 1
+    },
+    {
+      "id": 192,
+      "building_id": 15,
+      "code": "H201",
+      "name": "Phòng học H201",
+      "floor": 2
+    },
+    {
+      "id": 193,
+      "building_id": 15,
+      "code": "H202",
+      "name": "Phòng học H202",
+      "floor": 2
+    },
+    {
+      "id": 194,
+      "building_id": 15,
+      "code": "H203",
+      "name": "Phòng học H203",
+      "floor": 2
+    },
+    {
+      "id": 195,
+      "building_id": 15,
+      "code": "H204",
+      "name": "Phòng học H204",
+      "floor": 2
+    },
+    {
+      "id": 201,
+      "building_id": 15,
+      "code": "H204A",
+      "name": "Phòng giáo viên H204A",
+      "floor": 2
+    },
+    {
+      "id": 196,
+      "building_id": 15,
+      "code": "H205",
+      "name": "Phòng học H205",
+      "floor": 2
+    },
+    {
+      "id": 197,
+      "building_id": 15,
+      "code": "H206",
+      "name": "Phòng học H206",
+      "floor": 2
+    },
+    {
+      "id": 198,
+      "building_id": 15,
+      "code": "H207",
+      "name": "Phòng học H207",
+      "floor": 2
+    },
+    {
+      "id": 199,
+      "building_id": 15,
+      "code": "H208",
+      "name": "Phòng học H208",
+      "floor": 2
+    },
+    {
+      "id": 200,
+      "building_id": 15,
+      "code": "H209",
+      "name": "Phòng học H209",
+      "floor": 2
+    },
+    {
+      "id": 202,
+      "building_id": 15,
+      "code": "H301",
+      "name": "Phòng học H301",
+      "floor": 3
+    },
+    {
+      "id": 203,
+      "building_id": 15,
+      "code": "H302",
+      "name": "Phòng học H302",
+      "floor": 3
+    },
+    {
+      "id": 204,
+      "building_id": 15,
+      "code": "H303",
+      "name": "Phòng học H303",
+      "floor": 3
+    },
+    {
+      "id": 205,
+      "building_id": 15,
+      "code": "H304",
+      "name": "Phòng học H304",
+      "floor": 3
+    },
+    {
+      "id": 211,
+      "building_id": 15,
+      "code": "H304A",
+      "name": "Phòng giáo viên H304A",
+      "floor": 3
+    },
+    {
+      "id": 206,
+      "building_id": 15,
+      "code": "H305",
+      "name": "Phòng học H305",
+      "floor": 3
+    },
+    {
+      "id": 207,
+      "building_id": 15,
+      "code": "H306",
+      "name": "Phòng học H306",
+      "floor": 3
+    },
+    {
+      "id": 208,
+      "building_id": 15,
+      "code": "H307",
+      "name": "Phòng học H307",
+      "floor": 3
+    },
+    {
+      "id": 209,
+      "building_id": 15,
+      "code": "H308",
+      "name": "Phòng học H308",
+      "floor": 3
+    },
+    {
+      "id": 210,
+      "building_id": 15,
+      "code": "H309",
+      "name": "Phòng học H309",
+      "floor": 3
+    },
+    {
+      "id": 212,
+      "building_id": 15,
+      "code": "H401",
+      "name": "Phòng học H401",
+      "floor": 4
+    },
+    {
+      "id": 213,
+      "building_id": 15,
+      "code": "H402",
+      "name": "Phòng học H402",
+      "floor": 4
+    },
+    {
+      "id": 214,
+      "building_id": 15,
+      "code": "H403",
+      "name": "Phòng học H403",
+      "floor": 4
+    },
+    {
+      "id": 215,
+      "building_id": 15,
+      "code": "H404",
+      "name": "Phòng học H404",
+      "floor": 4
+    },
+    {
+      "id": 221,
+      "building_id": 15,
+      "code": "H404A",
+      "name": "Phòng giáo viên H404A",
+      "floor": 4
+    },
+    {
+      "id": 216,
+      "building_id": 15,
+      "code": "H405",
+      "name": "Phòng học H405",
+      "floor": 4
+    },
+    {
+      "id": 217,
+      "building_id": 15,
+      "code": "H406",
+      "name": "Phòng học H406",
+      "floor": 4
+    },
+    {
+      "id": 218,
+      "building_id": 15,
+      "code": "H407",
+      "name": "Phòng học H407",
+      "floor": 4
+    },
+    {
+      "id": 219,
+      "building_id": 15,
+      "code": "H408",
+      "name": "Phòng học H408",
+      "floor": 4
+    },
+    {
+      "id": 220,
+      "building_id": 15,
+      "code": "H409",
+      "name": "Phòng học H409",
+      "floor": 4
+    },
+    {
+      "id": 222,
+      "building_id": 15,
+      "code": "H501",
+      "name": "Phòng học H501",
+      "floor": 5
+    },
+    {
+      "id": 223,
+      "building_id": 15,
+      "code": "H502",
+      "name": "Phòng học H502",
+      "floor": 5
+    },
+    {
+      "id": 224,
+      "building_id": 15,
+      "code": "H503",
+      "name": "Phòng học H503",
+      "floor": 5
+    },
+    {
+      "id": 225,
+      "building_id": 15,
+      "code": "H504",
+      "name": "Phòng học H504",
+      "floor": 5
+    },
+    {
+      "id": 231,
+      "building_id": 15,
+      "code": "H504A",
+      "name": "Phòng giáo viên H504A",
+      "floor": 5
+    },
+    {
+      "id": 226,
+      "building_id": 15,
+      "code": "H505",
+      "name": "Phòng học H505",
+      "floor": 5
+    },
+    {
+      "id": 227,
+      "building_id": 15,
+      "code": "H506",
+      "name": "Phòng học H506",
+      "floor": 5
+    },
+    {
+      "id": 228,
+      "building_id": 15,
+      "code": "H507",
+      "name": "Phòng học H507",
+      "floor": 5
+    },
+    {
+      "id": 229,
+      "building_id": 15,
+      "code": "H508",
+      "name": "Phòng học H508",
+      "floor": 5
+    },
+    {
+      "id": 230,
+      "building_id": 15,
+      "code": "H509",
+      "name": "Phòng học H509",
+      "floor": 5
+    },
+    {
+      "id": 18,
+      "building_id": 1,
+      "code": "Hội trường",
+      "name": "Hội trường Khu A",
+      "floor": 1
+    },
+    {
+      "id": 232,
+      "building_id": 16,
+      "code": "I001",
+      "name": "Phòng I001",
+      "floor": 0
+    },
+    {
+      "id": 233,
+      "building_id": 16,
+      "code": "I002",
+      "name": "Phòng I002",
+      "floor": 0
+    },
+    {
+      "id": 234,
+      "building_id": 16,
+      "code": "I101",
+      "name": "Phòng I101",
+      "floor": 1
+    },
+    {
+      "id": 235,
+      "building_id": 16,
+      "code": "I102",
+      "name": "Phòng I102",
+      "floor": 1
+    },
+    {
+      "id": 236,
+      "building_id": 16,
+      "code": "I201",
+      "name": "Phòng I201",
+      "floor": 2
+    },
+    {
+      "id": 237,
+      "building_id": 16,
+      "code": "I202",
+      "name": "Phòng I202",
+      "floor": 2
+    },
+    {
+      "id": 238,
+      "building_id": 16,
+      "code": "I301",
+      "name": "Phòng I301",
+      "floor": 3
+    },
+    {
+      "id": 239,
+      "building_id": 16,
+      "code": "I302",
+      "name": "Phòng I302",
+      "floor": 3
+    },
+    {
+      "id": 240,
+      "building_id": 16,
+      "code": "I401",
+      "name": "Phòng I401",
+      "floor": 4
+    },
+    {
+      "id": 241,
+      "building_id": 16,
+      "code": "I402",
+      "name": "Phòng I402",
+      "floor": 4
+    },
+    {
+      "id": 166,
+      "building_id": 14,
+      "code": "K-HOITRUONG",
+      "name": "Hội trường kỹ năng",
+      "floor": 2
+    },
+    {
+      "id": 165,
+      "building_id": 14,
+      "code": "K-TTTV-L1",
+      "name": "Trung tâm Thông tin - Thư viện (Lầu 1)",
+      "floor": 1
+    },
+    {
+      "id": 161,
+      "building_id": 14,
+      "code": "K001",
+      "name": "Viện Nghiên cứu - Đào tạo Đèo Cả (K.001)",
+      "floor": 0
+    },
+    {
+      "id": 162,
+      "building_id": 14,
+      "code": "K002",
+      "name": "Viện Công nghệ thông tin và Điện, Điện tử (K.002)",
+      "floor": 0
+    },
+    {
+      "id": 163,
+      "building_id": 14,
+      "code": "K003",
+      "name": "Viện Cơ khí (K.003)",
+      "floor": 0
+    },
+    {
+      "id": 164,
+      "building_id": 14,
+      "code": "K004",
+      "name": "Phòng K.004",
+      "floor": 0
+    },
+    {
+      "id": 8,
+      "building_id": 1,
+      "code": "Khu A",
+      "name": "Khu A (Trệt)",
+      "floor": 0
+    },
+    {
+      "id": 242,
+      "building_id": 17,
+      "code": "N101",
+      "name": "Phòng học N101",
+      "floor": 1
+    },
+    {
+      "id": 243,
+      "building_id": 17,
+      "code": "N102",
+      "name": "Phòng học N102",
+      "floor": 1
+    },
+    {
+      "id": 244,
+      "building_id": 17,
+      "code": "N103",
+      "name": "Phòng học N103",
+      "floor": 1
+    },
+    {
+      "id": 245,
+      "building_id": 17,
+      "code": "N201",
+      "name": "Phòng học N201",
+      "floor": 2
+    },
+    {
+      "id": 246,
+      "building_id": 17,
+      "code": "N202",
+      "name": "Phòng học N202",
+      "floor": 2
+    },
+    {
+      "id": 247,
+      "building_id": 17,
+      "code": "N203",
+      "name": "Phòng học N203",
+      "floor": 2
+    },
+    {
+      "id": 248,
+      "building_id": 17,
+      "code": "N301",
+      "name": "Phòng học N301",
+      "floor": 3
+    },
+    {
+      "id": 249,
+      "building_id": 17,
+      "code": "N302",
+      "name": "Phòng học N302",
+      "floor": 3
+    },
+    {
+      "id": 250,
+      "building_id": 17,
+      "code": "N303",
+      "name": "Phòng học N303",
+      "floor": 3
+    },
+    {
+      "id": 251,
+      "building_id": 17,
+      "code": "N601",
+      "name": "Phòng học N601",
+      "floor": 6
+    },
+    {
+      "id": 252,
+      "building_id": 17,
+      "code": "N602",
+      "name": "Phòng học N602",
+      "floor": 6
+    },
+    {
+      "id": 253,
+      "building_id": 17,
+      "code": "N603",
+      "name": "Phòng học N603",
+      "floor": 6
+    },
+    {
+      "id": 10,
+      "building_id": 1,
+      "code": "P.ĐSTĐC",
+      "name": "Phòng mô phỏng điều khiển và khai thác đường sắt tốc độ cao",
+      "floor": 0
+    },
+    {
+      "id": 16,
+      "building_id": 1,
+      "code": "P.ĐT",
+      "name": "Phòng đào tạo, Trung tâm TT-TV",
+      "floor": 1
+    },
+    {
+      "id": 9,
+      "building_id": 1,
+      "code": "P.HTSV",
+      "name": "Phòng hỗ trợ sinh viên",
+      "floor": 0
+    },
+    {
+      "id": 11,
+      "building_id": 1,
+      "code": "P.TTĐH",
+      "name": "Trung tâm điều hành",
+      "floor": 0
+    },
+    {
+      "id": 254,
+      "building_id": 18,
+      "code": "P101",
+      "name": "Phòng học P101",
+      "floor": 1
+    },
+    {
+      "id": 255,
+      "building_id": 18,
+      "code": "P102",
+      "name": "Phòng học P102",
+      "floor": 1
+    },
+    {
+      "id": 256,
+      "building_id": 18,
+      "code": "P103",
+      "name": "Phòng học P103",
+      "floor": 1
+    },
+    {
+      "id": 257,
+      "building_id": 18,
+      "code": "P104",
+      "name": "Phòng học P104",
+      "floor": 1
+    },
+    {
+      "id": 258,
+      "building_id": 18,
+      "code": "P105",
+      "name": "Phòng học P105",
+      "floor": 1
+    },
+    {
+      "id": 259,
+      "building_id": 18,
+      "code": "P106",
+      "name": "Phòng học P106",
+      "floor": 1
+    },
+    {
+      "id": 260,
+      "building_id": 18,
+      "code": "P107",
+      "name": "Phòng học P107",
+      "floor": 1
+    },
+    {
+      "id": 261,
+      "building_id": 18,
+      "code": "P108",
+      "name": "Phòng học P108",
+      "floor": 1
+    },
+    {
+      "id": 262,
+      "building_id": 18,
+      "code": "P109",
+      "name": "Phòng học P109",
+      "floor": 1
+    },
+    {
+      "id": 263,
+      "building_id": 18,
+      "code": "P110",
+      "name": "Phòng học P110",
+      "floor": 1
+    },
+    {
+      "id": 264,
+      "building_id": 18,
+      "code": "P111",
+      "name": "Phòng học P111",
+      "floor": 1
+    },
+    {
+      "id": 265,
+      "building_id": 18,
+      "code": "P201",
+      "name": "Phòng học P201",
+      "floor": 2
+    },
+    {
+      "id": 266,
+      "building_id": 18,
+      "code": "P202",
+      "name": "Phòng học P202",
+      "floor": 2
+    },
+    {
+      "id": 267,
+      "building_id": 18,
+      "code": "P203",
+      "name": "Phòng học P203",
+      "floor": 2
+    },
+    {
+      "id": 268,
+      "building_id": 18,
+      "code": "P204",
+      "name": "Phòng học P204",
+      "floor": 2
+    },
+    {
+      "id": 269,
+      "building_id": 18,
+      "code": "P205",
+      "name": "Phòng học P205",
+      "floor": 2
+    },
+    {
+      "id": 270,
+      "building_id": 18,
+      "code": "P206",
+      "name": "Phòng học P206",
+      "floor": 2
+    },
+    {
+      "id": 271,
+      "building_id": 18,
+      "code": "P207",
+      "name": "Phòng học P207",
+      "floor": 2
+    },
+    {
+      "id": 272,
+      "building_id": 18,
+      "code": "P208",
+      "name": "Phòng học P208",
+      "floor": 2
+    },
+    {
+      "id": 273,
+      "building_id": 18,
+      "code": "P209",
+      "name": "Phòng học P209",
+      "floor": 2
+    },
+    {
+      "id": 274,
+      "building_id": 18,
+      "code": "P210",
+      "name": "Phòng học P210",
+      "floor": 2
+    },
+    {
+      "id": 275,
+      "building_id": 18,
+      "code": "P211",
+      "name": "Phòng học P211",
+      "floor": 2
+    },
+    {
+      "id": 276,
+      "building_id": 18,
+      "code": "P301",
+      "name": "Phòng học P301",
+      "floor": 3
+    },
+    {
+      "id": 277,
+      "building_id": 18,
+      "code": "P302",
+      "name": "Phòng học P302",
+      "floor": 3
+    },
+    {
+      "id": 278,
+      "building_id": 18,
+      "code": "P303",
+      "name": "Phòng học P303",
+      "floor": 3
+    },
+    {
+      "id": 279,
+      "building_id": 18,
+      "code": "P304",
+      "name": "Phòng học P304",
+      "floor": 3
+    },
+    {
+      "id": 280,
+      "building_id": 18,
+      "code": "P305",
+      "name": "Phòng học P305",
+      "floor": 3
+    },
+    {
+      "id": 281,
+      "building_id": 18,
+      "code": "P306",
+      "name": "Phòng học P306",
+      "floor": 3
+    },
+    {
+      "id": 282,
+      "building_id": 18,
+      "code": "P307",
+      "name": "Phòng học P307",
+      "floor": 3
+    },
+    {
+      "id": 283,
+      "building_id": 18,
+      "code": "P308",
+      "name": "Phòng học P308",
+      "floor": 3
+    },
+    {
+      "id": 284,
+      "building_id": 18,
+      "code": "P309",
+      "name": "Phòng học P309",
+      "floor": 3
+    },
+    {
+      "id": 285,
+      "building_id": 18,
+      "code": "P310",
+      "name": "Phòng học P310",
+      "floor": 3
+    },
+    {
+      "id": 286,
+      "building_id": 18,
+      "code": "P311",
+      "name": "Phòng học P311",
+      "floor": 3
+    },
+    {
+      "id": 287,
+      "building_id": 18,
+      "code": "P601",
+      "name": "Phòng học P601",
+      "floor": 6
+    },
+    {
+      "id": 288,
+      "building_id": 18,
+      "code": "P602",
+      "name": "Phòng học P602",
+      "floor": 6
+    },
+    {
+      "id": 289,
+      "building_id": 18,
+      "code": "P603",
+      "name": "Phòng học P603",
+      "floor": 6
+    },
+    {
+      "id": 290,
+      "building_id": 18,
+      "code": "P604",
+      "name": "Phòng học P604",
+      "floor": 6
+    },
+    {
+      "id": 291,
+      "building_id": 18,
+      "code": "P605",
+      "name": "Phòng học P605",
+      "floor": 6
+    },
+    {
+      "id": 292,
+      "building_id": 18,
+      "code": "P606",
+      "name": "Phòng học P606",
+      "floor": 6
+    },
+    {
+      "id": 293,
+      "building_id": 18,
+      "code": "P607",
+      "name": "Phòng học P607",
+      "floor": 6
+    },
+    {
+      "id": 294,
+      "building_id": 18,
+      "code": "P608",
+      "name": "Phòng học P608",
+      "floor": 6
+    },
+    {
+      "id": 295,
+      "building_id": 18,
+      "code": "P609",
+      "name": "Phòng học P609",
+      "floor": 6
+    },
+    {
+      "id": 296,
+      "building_id": 18,
+      "code": "P610",
+      "name": "Phòng học P610",
+      "floor": 6
+    },
+    {
+      "id": 297,
+      "building_id": 18,
+      "code": "P611",
+      "name": "Phòng học P611",
+      "floor": 6
+    },
+    {
+      "id": 129,
+      "building_id": 12,
+      "code": "WC-E-T1-NAM",
+      "name": "Nhà vệ sinh nam",
+      "floor": 1
+    },
+    {
+      "id": 130,
+      "building_id": 12,
+      "code": "WC-E-T1-NU",
+      "name": "Nhà vệ sinh nữ",
+      "floor": 1
+    },
+    {
+      "id": 136,
+      "building_id": 12,
+      "code": "WC-E-T2-NAM",
+      "name": "Nhà vệ sinh nam",
+      "floor": 2
+    },
+    {
+      "id": 137,
+      "building_id": 12,
+      "code": "WC-E-T2-NU",
+      "name": "Nhà vệ sinh nữ",
+      "floor": 2
+    },
+    {
+      "id": 140,
+      "building_id": 12,
+      "code": "WC-E-T3-NAM",
+      "name": "Nhà vệ sinh nam",
+      "floor": 3
+    },
+    {
+      "id": 141,
+      "building_id": 12,
+      "code": "WC-E-T3-NU",
+      "name": "Nhà vệ sinh nữ",
+      "floor": 3
+    },
+    {
+      "id": 17,
+      "building_id": 1,
+      "code": "WC-T1-Nam/Nữ",
+      "name": "Nhà vệ sinh nam/nữ",
+      "floor": 1
+    }
+  ]
+}
