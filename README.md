@@ -24,20 +24,35 @@ Với cơ sở dữ liệu mới, tạo quản trị viên và xuất bản các
 
 Lệnh tạo bài mẫu bỏ qua tiêu đề đã tồn tại. Quản trị viên có thể xuất bản bản nháp trong Django Admin.
 
-## 2. Bật Cloudflare Workers AI
+## 2. Cấu hình biến môi trường (`.env`) và Cloudflare Workers AI
 
-Người quản lý tài khoản nhóm vào Workers AI → Use REST API, lấy Account ID và tạo Workers AI API Token cho đúng tài khoản. Dùng token mới nếu token cũ từng được chia sẻ. Chọn Workers Free nếu muốn giới hạn sử dụng trong hạn mức miễn phí. Xem [hướng dẫn REST](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) và [hạn mức](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+Dự án tự động đọc file `.env` (nằm cùng cấp với `manage.py`) nếu tồn tại, đồng thời vẫn ưu tiên biến đặt trực tiếp trong Terminal (`$env:...`).
 
-Trong cùng cửa sổ PowerShell, nhập ID rồi dán token vào ô Password. Tên cloudflare chỉ là nhãn của hộp nhập.
+Tạo file `.env` từ file mẫu `.env.example` (chỉ cần làm 1 lần, file `.env` đã bị chặn trong `.gitignore`):
 
 ```powershell
-$env:CF_ACCOUNT_ID = (Read-Host "77a76334a32c4bce32005322fe3ae6f5").Trim()
-$env:CF_AI_TOKEN = (Get-Credential -UserName cloudflare -Message "cfut_x10XSt4AQ89zuucRMqoksHWHG36gk7zdNbduX2ww96e1f7fb").GetNetworkCredential().
-Password: cfut_x10XSt4AQ89zuucRMqoksHWHG36gk7zdNbduX2ww96e1f7fb
-$env:CF_AI_MODEL="@cf/google/gemma-4-26b-a4b-it"
+Copy-Item .env.example .env
 ```
 
-Biến có hiệu lực trong phiên PowerShell hiện tại. Khi mở terminal mới hãy đặt lại biến. Nếu chạy trên máy chủ chung, cấu hình hai biến trong phần quản lý bí mật của dịch vụ và khởi động lại Django. Giữ token ngoài Git, JavaScript và ảnh chụp màn hình.
+Mở `.env` và điền các biến cần thiết:
+
+- **Cloudflare Workers AI (tùy chọn)**: Người quản lý tài khoản nhóm vào Workers AI → Use REST API, lấy Account ID và tạo Workers AI API Token cho đúng tài khoản. Chọn Workers Free nếu muốn giới hạn sử dụng trong hạn mức miễn phí. Xem [hướng dẫn REST](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) và [hạn mức](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+
+```env
+CF_ACCOUNT_ID=<Account ID Cloudflare>
+CF_AI_TOKEN=<Workers AI API Token>
+CF_AI_MODEL=@cf/google/gemma-4-26b-a4b-it
+```
+
+Nếu không muốn dùng file `.env`, vẫn có thể đặt trực tiếp biến trong phiên PowerShell hiện tại:
+
+```powershell
+$env:CF_ACCOUNT_ID = (Read-Host "Cloudflare Account ID").Trim()
+$env:CF_AI_TOKEN = (Get-Credential -UserName cloudflare -Message "Workers AI API Token").GetNetworkCredential().Password
+$env:CF_AI_MODEL = "@cf/google/gemma-4-26b-a4b-it"
+```
+
+Giữ token ngoài Git, JavaScript và ảnh chụp màn hình.
 
 Mô hình mặc định là `@cf/google/gemma-4-26b-a4b-it`. Có thể đổi bằng biến `CF_AI_MODEL` và khởi động lại Django.
 
@@ -83,16 +98,16 @@ Khi cần AI, Django gửi câu hỏi, một phần hội thoại gần đây v�
 
 Quản lý tài khoản và hồ sơ vai trò tại [Django Admin](http://127.0.0.1:8000/admin/). Các đường dẫn thường dùng gồm `/accounts/login/`, `/tickets/`, `/tickets/new/`, `/dashboard/`, `/dashboard/reports/` và `/network-test/`. Quyền truy cập tùy tài khoản. Tệp ticket được tải qua xử lý kiểm tra quyền.
 
-## 5. Email tùy chọn
+## 5. Email tùy chọn (Xác thực email, Quên mật khẩu & Thông báo Ticket)
 
-Mặc định email hiển thị trong terminal để demo. Nếu nhóm dùng Gmail SMTP, đặt các biến bên dưới trước khi khởi động Django. Dùng mật khẩu ứng dụng của tài khoản gửi. Đặt HELPDESK_BASE_URL thành địa chỉ người nhận truy cập được khi triển khai chung.
+Mặc định `HELPDESK_EMAIL_MODE=console` sẽ in email (bao gồm đường dẫn xác thực email và đặt lại mật khẩu) trực tiếp trong Terminal để dễ demo. Nếu nhóm dùng Gmail SMTP, chỉ cần cập nhật trong `.env` (hoặc đặt biến PowerShell trước khi khởi động Django) bằng mật khẩu ứng dụng (App Password) của tài khoản gửi:
 
-```powershell
-$env:HELPDESK_EMAIL_MODE = "smtp"
-$env:HELPDESK_SMTP_USER = Read-Host "Gmail"
-$env:HELPDESK_SMTP_PASSWORD = (Get-Credential -UserName gmail -Message "App password").GetNetworkCredential().Password
-$env:HELPDESK_FROM_EMAIL = $env:HELPDESK_SMTP_USER
-$env:HELPDESK_BASE_URL = "http://127.0.0.1:8000"
+```env
+HELPDESK_EMAIL_MODE=smtp
+HELPDESK_SMTP_USER=your-gmail@gmail.com
+HELPDESK_SMTP_PASSWORD=your-app-password
+HELPDESK_FROM_EMAIL=your-gmail@gmail.com
+HELPDESK_BASE_URL=http://127.0.0.1:8000
 ```
 
 ## 6. Kiểm thử và bảo trì
