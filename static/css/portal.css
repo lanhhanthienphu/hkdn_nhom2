@@ -2,11 +2,11 @@
 .noscript-nav { display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 14px 20px; background: white; border-bottom: 1px solid var(--border); }
 .noscript-nav a { color: var(--brand); font-size: 12px; }
 .account-menu { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.account-avatar { display: grid; place-items: center; width: 31px; height: 31px; flex-shrink: 0; color: #2456c4; background: #edf2ff; border: 1px solid #dce5f8; border-radius: 50%; font-weight: 700; font-size: 12px; }
-.account-name { font-size: 12px; color: #40526d; max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.account-avatar { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; color: var(--white, #fff); background: var(--brand-gradient, linear-gradient(135deg, #102D49, #087FA5)); border: 1px solid rgba(0, 184, 240, 0.35); border-radius: 50%; font-weight: 700; font-size: 13px; }
+.account-name { font-size: 12.5px; color: #334155; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .account-menu form { margin: 0; }
-.logout-button { background: white; color: #4e617e; font-size: 11px; border: 1px solid #dce4ef; border-radius: 7px; padding: 8px 11px; white-space: nowrap; }
-.logout-button:hover { background: #edf2fc; color: var(--brand); }
+.logout-button { background: white; color: #475569; font-size: 12px; font-weight: 600; border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; white-space: nowrap; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+.logout-button:hover { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
 .home-heading h1 { overflow-wrap: anywhere; }
 .personal-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 a.stat-card { color: var(--text); text-decoration: none; min-width: 0; }

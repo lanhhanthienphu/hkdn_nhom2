@@ -1,36 +1,205 @@
 {% extends 'base.html' %}
-{% block title %}{% if is_admin %}Quản lý Ticket · Helpdesk Nhóm 2{% else %}Ticket của tôi · Helpdesk Nhóm 2{% endif %}{% endblock %}
-{% block page_title %}{% if is_admin %}Quản lý Ticket{% else %}Ticket của tôi{% endif %}{% endblock %}
+
+{% block title %}{% if is_admin %}Quản lý Ticket · Helpdesk Nhóm 2{% elif is_technician %}Danh sách Ticket · Helpdesk Nhóm 2{% else %}Ticket của tôi · Helpdesk Nhóm 2{% endif %}{% endblock %}
+{% block page_title %}{% if is_admin or is_technician %}Quản lý Ticket{% else %}Ticket của tôi{% endif %}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .ticket-filter-panel {
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
-<div class="page-heading"><div><p class="eyebrow">{% if is_admin %}NOC DISPATCH &amp; MONITORING{% else %}THEO DÕI YÊU CẦU{% endif %}</p><h1>{% if is_admin %}Quản lý tất cả Ticket{% else %}Ticket của tôi{% endif %}</h1><p>{% if is_admin %}Quản lý và điều phối toàn bộ yêu cầu sự cố trong hệ thống mạng.{% else %}Xem trạng thái và tiếp tục trao đổi về các sự cố đã báo.{% endif %}</p></div><a class="btn btn-primary" href="{% url 'tickets:create' %}"><span aria-hidden="true">+</span> Tạo ticket</a></div>
-{% include 'tickets/_demo_banner.html' %}
-{% include 'tickets/_stats.html' %}
-<section class="surface ticket-list-panel" aria-labelledby="list-heading">
-    <div class="surface-heading"><h2 id="list-heading">Danh sách ticket</h2><span class="result-count">{{ page_obj.paginator.count }} kết quả</span></div>
-    <form method="get" class="ticket-filters" role="search" aria-label="Tìm ticket">
-        <div class="filter-search"><label for="ticket-query">Tìm kiếm</label><input class="form-control" id="ticket-query" name="q" type="search" maxlength="150" value="{{ query }}" placeholder="Mã, tiêu đề, phòng hoặc người gửi…"></div>
-        <div><label for="ticket-status">Trạng thái</label><select class="form-select" name="status" id="ticket-status"><option value="">Tất cả trạng thái</option>{% for value,label in statuses %}<option value="{{ value }}"{% if status == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
-        <div><label for="ticket-category">Nhóm sự cố</label><select class="form-select" name="category" id="ticket-category"><option value="">Tất cả nhóm</option>{% for value,label in categories %}<option value="{{ value }}"{% if category == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
-        <div><label for="ticket-priority">Độ ưu tiên</label><select class="form-select" name="priority" id="ticket-priority"><option value="">Tất cả mức độ</option>{% for value,label in priorities %}<option value="{{ value }}"{% if priority == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
-        <div><label for="ticket-sort">Sắp xếp</label><select class="form-select" name="sort" id="ticket-sort"><option value="newest"{% if sort == 'newest' %} selected{% endif %}>Mới nhất</option><option value="oldest"{% if sort == 'oldest' %} selected{% endif %}>Cũ nhất</option><option value="priority"{% if sort == 'priority' %} selected{% endif %}>Ưu tiên cao trước</option></select></div>
-        <button class="btn btn-primary" type="submit">Áp dụng</button>
-    </form>
-    {% if has_filters %}<p class="filter-summary">Đang lọc kết quả{% if query %} cho “{{ query }}”{% endif %}. <a href="{% url 'tickets:list' %}">Xóa bộ lọc</a></p>{% endif %}
-    {% if page_obj %}
-        <div class="ticket-table-heading" aria-hidden="true"><span>YÊU CẦU HỖ TRỢ</span><span>ĐỘ ƯU TIÊN</span><span>TRẠNG THÁI</span><span>NGÀY TẠO</span></div>
-        <ul class="ticket-rows">
-            {% for ticket in page_obj %}
-            <li class="ticket-row">
-                <div class="ticket-summary"><span class="ticket-code">{{ ticket.code }}</span><h3><a href="{% url 'tickets:detail' ticket.id %}">{{ ticket.title }}</a></h3><p>{{ ticket.category_label }} <span aria-hidden="true">·</span> {{ ticket.location }}{% if ticket.assigned_to %} <span aria-hidden="true">·</span> <span class="text-primary"><i class="bi bi-person-check"></i> {{ ticket.assignee_name }}</span>{% endif %}</p></div>
-                <div class="ticket-row-priority"><span class="mobile-label">Ưu tiên</span><span class="priority-label priority-{{ ticket.priority }}"><i aria-hidden="true"></i>{{ ticket.priority_label }}</span></div>
-                <div class="ticket-row-status"><span class="mobile-label">Trạng thái</span><span class="status-pill status-{{ ticket.status }}">{{ ticket.status_label }}</span></div>
-                <div class="ticket-row-date"><span class="mobile-label">Ngày tạo</span><time datetime="{{ ticket.created_at|date:'c' }}">{{ ticket.created_at|date:'d/m/Y' }}<small>{{ ticket.created_at|date:'H:i' }}</small></time></div>
-            </li>
-            {% endfor %}
-        </ul>
-        <div class="ticket-pagination"><p>Hiển thị {{ page_obj.start_index }}–{{ page_obj.end_index }} / {{ page_obj.paginator.count }} ticket</p><nav aria-label="Phân trang ticket">{% if page_obj.has_previous %}<a class="pagination-button" href="?{{ filter_query }}&amp;page={{ page_obj.previous_page_number }}" aria-label="Trang trước">←</a>{% endif %}<span>Trang {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a class="pagination-button" href="?{{ filter_query }}&amp;page={{ page_obj.next_page_number }}" aria-label="Trang sau">→</a>{% endif %}</nav></div>
-    {% else %}
-        <div class="ticket-empty"><div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5Z"/><path d="M8 8h8M8 12h5"/></svg></div>{% if has_filters %}<h3>Không tìm thấy ticket phù hợp</h3><p>Thử từ khóa khác hoặc bỏ bớt điều kiện lọc.</p><a class="btn btn-outline-primary" href="{% url 'tickets:list' %}">Xóa bộ lọc</a>{% else %}<h3>Bạn chưa có ticket nào</h3><p>Tạo ticket đầu tiên khi cần hỗ trợ sự cố mạng.</p><a class="btn btn-primary" href="{% url 'tickets:create' %}">Tạo ticket</a>{% endif %}</div>
-    {% endif %}
-</section>
+<div class="d-flex flex-column gap-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+            <p class="eyebrow text-primary mb-1">{% if is_admin or is_technician %}QUẢN LÝ &amp; ĐIỀU PHỐI{% else %}THEO DÕI YÊU CẦU{% endif %}</p>
+            <h1 class="h3 fw-bold text-dark mb-1">{% if is_admin or is_technician %}Quản lý tất cả Ticket{% else %}Ticket của tôi{% endif %}</h1>
+            <p class="text-muted small mb-0">{% if is_admin or is_technician %}Tìm kiếm, lọc và theo dõi toàn bộ phiếu hỗ trợ trong hệ thống.{% else %}Xem trạng thái và tiếp tục trao đổi về các sự cố đã báo.{% endif %}</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'tickets:create' %}">
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Tạo ticket
+        </a>
+    </div>
+
+    {% include 'tickets/_demo_banner.html' %}
+    {% include 'tickets/_stats.html' %}
+
+    <section class="saas-card p-4" aria-labelledby="list-heading">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+            <h2 id="list-heading" class="h5 fw-bold text-dark mb-0">
+                <i class="bi bi-ticket-perforated text-primary me-2"></i>Danh sách ticket
+            </h2>
+            <span class="badge-pastel badge-status-closed">{{ page_obj.paginator.count }} kết quả</span>
+        </div>
+
+        <form method="get" class="ticket-filter-panel mb-3" role="search" aria-label="Tìm và lọc ticket">
+            <div class="row g-2 align-items-end">
+                <div class="col-12 col-lg-3">
+                    <label for="ticket-query" class="form-label mb-1">Tìm kiếm</label>
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                        <input class="form-control border-start-0" id="ticket-query" name="q" type="search" maxlength="150" value="{{ query }}" placeholder="Mã HD-*, tiêu đề, phòng, người gửi…">
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <label for="ticket-status" class="form-label mb-1">Trạng thái</label>
+                    <select class="form-select form-select-sm" name="status" id="ticket-status">
+                        <option value="">Tất cả trạng thái</option>
+                        {% for value,label in statuses %}
+                            <option value="{{ value }}"{% if status == value %} selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <label for="ticket-category" class="form-label mb-1">Nhóm sự cố</label>
+                    <select class="form-select form-select-sm" name="category" id="ticket-category">
+                        <option value="">Tất cả nhóm</option>
+                        {% for value,label in categories %}
+                            <option value="{{ value }}"{% if category == value %} selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <label for="ticket-priority" class="form-label mb-1">Độ ưu tiên</label>
+                    <select class="form-select form-select-sm" name="priority" id="ticket-priority">
+                        <option value="">Tất cả mức độ</option>
+                        {% for value,label in priorities %}
+                            <option value="{{ value }}"{% if priority == value %} selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <label for="ticket-sort" class="form-label mb-1">Sắp xếp</label>
+                    <select class="form-select form-select-sm" name="sort" id="ticket-sort">
+                        <option value="newest"{% if sort == 'newest' %} selected{% endif %}>Mới nhất</option>
+                        <option value="oldest"{% if sort == 'oldest' %} selected{% endif %}>Cũ nhất</option>
+                        <option value="priority"{% if sort == 'priority' %} selected{% endif %}>Ưu tiên cao trước</option>
+                    </select>
+                </div>
+                <div class="col-12 col-lg-1 d-flex gap-1">
+                    <button class="btn btn-primary btn-sm w-100" type="submit" title="Áp dụng lọc">Lọc</button>
+                    {% if has_filters %}
+                        <a href="{% url 'tickets:list' %}" class="btn btn-outline-secondary btn-sm" title="Xóa bộ lọc">
+                            <i class="bi bi-x-lg"></i>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </form>
+
+        {% if has_filters %}
+        <p class="small text-muted mb-3">
+            Đang lọc kết quả{% if query %} cho “<strong>{{ query }}</strong>”{% endif %}.
+            <a href="{% url 'tickets:list' %}" class="ms-1 text-decoration-none">Xóa bộ lọc</a>
+        </p>
+        {% endif %}
+
+        {% if page_obj %}
+            <div class="table-responsive border rounded-3">
+                <table class="table table-hover table-enterprise mb-0">
+                    <thead>
+                        <tr>
+                            <th style="width: 100px;">Mã</th>
+                            <th>Tiêu đề sự cố</th>
+                            <th>Người gửi</th>
+                            <th>Người được phân công</th>
+                            <th>Ưu tiên</th>
+                            <th>Trạng thái</th>
+                            <th>Ngày tạo</th>
+                            <th class="text-end" style="width: 110px;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ticket in page_obj %}
+                        <tr>
+                            <td>
+                                <a href="{% url 'tickets:detail' ticket.id %}" class="ticket-code-pill">{{ ticket.code }}</a>
+                            </td>
+                            <td>
+                                <a href="{% url 'tickets:detail' ticket.id %}" class="text-dark fw-semibold text-decoration-none d-block">
+                                    {{ ticket.title }}
+                                </a>
+                                <small class="text-muted">
+                                    {{ ticket.category_label }} <span aria-hidden="true">·</span>
+                                    <i class="bi bi-geo-alt"></i> {{ ticket.location }}
+                                </small>
+                            </td>
+                            <td>
+                                <span class="fw-medium text-dark d-block">{{ ticket.reporter }}</span>
+                                {% if not ticket_demo_enabled and ticket.created_by.email %}
+                                    <small class="text-muted">{{ ticket.created_by.email }}</small>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if ticket_demo_enabled %}
+                                    <span class="badge-pastel badge-status-closed">Phiên xem thử</span>
+                                {% elif ticket.assigned_to %}
+                                    <span class="badge-pastel badge-role-tech">
+                                        <i class="bi bi-person-check"></i>{{ ticket.assignee_name }}
+                                    </span>
+                                {% else %}
+                                    <span class="badge-pastel badge-status-new">Chưa phân công</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <span class="badge-pastel badge-priority-{{ ticket.priority }}">
+                                    {% if ticket.priority == 'urgent' %}<i class="bi bi-exclamation-circle"></i>{% endif %}
+                                    {{ ticket.priority_label }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge-pastel badge-status-{{ ticket.status }}">{{ ticket.status_label }}</span>
+                            </td>
+                            <td class="text-muted font-monospace small text-nowrap">
+                                <time datetime="{{ ticket.created_at|date:'c' }}">{{ ticket.created_at|date:'d/m/Y H:i' }}</time>
+                            </td>
+                            <td class="text-end">
+                                <a href="{% url 'tickets:detail' ticket.id %}" class="btn btn-sm btn-outline-primary">
+                                    Chi tiết
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mt-3 pt-3 border-top">
+                <p class="mb-0 text-muted small">
+                    Hiển thị <strong>{{ page_obj.start_index }}–{{ page_obj.end_index }}</strong> / <strong>{{ page_obj.paginator.count }}</strong> ticket
+                </p>
+                <nav aria-label="Phân trang ticket" class="d-flex align-items-center gap-2">
+                    {% if page_obj.has_previous %}
+                        <a class="btn btn-sm btn-outline-secondary" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" aria-label="Trang trước">← Trước</a>
+                    {% endif %}
+                    <span class="text-muted small px-2">Trang {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+                    {% if page_obj.has_next %}
+                        <a class="btn btn-sm btn-outline-secondary" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}" aria-label="Trang sau">Sau →</a>
+                    {% endif %}
+                </nav>
+            </div>
+        {% else %}
+            <div class="ticket-empty">
+                <div class="empty-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M5 3h14v18H5Z"/><path d="M8 8h8M8 12h5"/></svg>
+                </div>
+                {% if has_filters %}
+                    <h3>Không tìm thấy ticket phù hợp</h3>
+                    <p>Thử từ khóa khác hoặc bỏ bớt điều kiện lọc.</p>
+                    <a class="btn btn-outline-primary" href="{% url 'tickets:list' %}">Xóa bộ lọc</a>
+                {% else %}
+                    <h3>Bạn chưa có ticket nào</h3>
+                    <p>Tạo ticket đầu tiên khi cần hỗ trợ sự cố mạng.</p>
+                    <a class="btn btn-primary" href="{% url 'tickets:create' %}">Tạo ticket</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    </section>
+</div>
 {% endblock %}

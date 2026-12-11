@@ -4,14 +4,17 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Cổng hỗ trợ và hướng dẫn báo sự cố mạng nội bộ.">
+    <meta name="description" content="Cổng hỗ trợ và quản lý sự cố IT Helpdesk.">
     <title>{% block title %}Helpdesk · Nhóm 2{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
     <link href="{% static 'vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=assistant-2">
-    <link rel="stylesheet" href="{% static 'css/tickets.css' %}">
-    <link rel="stylesheet" href="{% static 'css/portal.css' %}">
-    <noscript><style>.menu-toggle, [data-chatbot-open], .chatbot { display: none !important; }</style></noscript>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=navy-1">
+    <link rel="stylesheet" href="{% static 'css/tickets.css' %}?v=navy-1">
+    <link rel="stylesheet" href="{% static 'css/portal.css' %}?v=navy-1">
+    <noscript><style>.menu-toggle, .sidebar-collapse-btn, [data-chatbot-open], .chatbot { display: none !important; }</style></noscript>
     <link rel="stylesheet" href="{% static 'css/chatbot.css' %}?v=assistant-2">
     {% block extra_css %}{% endblock %}
 </head>
@@ -22,150 +25,192 @@
         <div class="sidebar-brand">
             <a class="brand-link" href="{% url 'tickets:home' %}">
                 <span class="brand-mark" aria-hidden="true">H</span>
-                <span><strong id="sidebar-title">Helpdesk</strong><small>Hỗ trợ sự cố mạng</small></span>
+                <span class="brand-text"><strong id="sidebar-title">Helpdesk</strong><small>IT Service Desk</small></span>
             </a>
+            <button class="sidebar-collapse-btn d-none d-lg-inline-flex" type="button" data-sidebar-toggle aria-pressed="false" title="Thu gọn thanh bên" aria-label="Thu gọn hoặc mở rộng thanh bên">
+                <i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i>
+            </button>
             <button class="btn-close d-lg-none" type="button" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Đóng menu"></button>
         </div>
+
         <div class="offcanvas-body sidebar-body">
             <nav aria-label="Điều hướng chính">
-{% if request.user.is_authenticated %}
-                <a class="sidebar-link{% if request.resolver_match.url_name == 'network_test' %} is-active{% endif %}" href="{% url 'network_test' %}"><i class="bi bi-speedometer2"></i> Đo tốc độ mạng</a>
-                {% endif %}
                 {% if is_admin %}
-                    <p class="nav-caption">QUẢN TRỊ VIÊN</p>
-                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:admin_dashboard' or request.resolver_match.view_name == 'tickets:dashboard' %} is-active{% endif %}" href="{% url 'tickets:admin_dashboard' %}">
-                        <i class="bi bi-speedometer2" aria-hidden="true"></i>
-                        Dashboard
+                    <p class="nav-caption">Quản trị hệ thống</p>
+                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:admin_dashboard' or request.resolver_match.view_name == 'tickets:dashboard' %} is-active{% endif %}" href="{% url 'tickets:admin_dashboard' %}" title="Dashboard">
+                        <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+                        <span class="sidebar-link-label">Dashboard</span>
                     </a>
-                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:list' and not request.GET.reporter %} is-active{% endif %}" href="{% url 'tickets:list' %}">
+                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:list' or request.resolver_match.view_name == 'tickets:detail' or request.resolver_match.view_name == 'tickets:edit' %} is-active{% endif %}" href="{% url 'tickets:list' %}" title="Quản lý Ticket">
                         <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
-                        Quản lý Ticket
+                        <span class="sidebar-link-label">Quản lý Ticket</span>
                     </a>
-                    <a class="sidebar-link{% if request.GET.reporter == 'me' %} is-active{% endif %}" href="{% url 'tickets:list' %}?reporter=me">
-                        <i class="bi bi-person-lines-fill" aria-hidden="true"></i>
-                        Ticket của tôi
-                    </a>
-                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:reports' %} is-active{% endif %}" href="{% url 'tickets:reports' %}">
+                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:reports' %} is-active{% endif %}" href="{% url 'tickets:reports' %}" title="Thống kê báo cáo">
                         <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
-                        Thống kê báo cáo
+                        <span class="sidebar-link-label">Thống kê báo cáo</span>
                     </a>
-                    <a class="sidebar-link" href="/admin/auth/user/" target="_blank" rel="noopener">
-                        <i class="bi bi-people" aria-hidden="true"></i>
-                        Quản lý tài khoản
+                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:management' %} is-active{% endif %}" href="{% url 'tickets:management' %}" title="Cấu hình & Quản lý">
+                        <i class="bi bi-sliders2" aria-hidden="true"></i>
+                        <span class="sidebar-link-label">Cấu hình &amp; Quản lý</span>
                     </a>
-                    <p class="nav-caption mt-4">CỔNG TIẾP NHẬN SỰ CỐ</p>
-                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:home' %} is-active{% endif %}" href="{% url 'tickets:home' %}">
+                    <a class="sidebar-link" href="/admin/auth/user/" target="_blank" rel="noopener" title="Django Admin">
+                        <i class="bi bi-shield-lock" aria-hidden="true"></i>
+                        <span class="sidebar-link-label">Django Admin</span>
+                    </a>
+
+                    <p class="nav-caption">Cổng hỗ trợ</p>
+                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:home' %} is-active{% endif %}" href="{% url 'tickets:home' %}" title="Trang chủ">
                         <i class="bi bi-house" aria-hidden="true"></i>
-                        Trang chủ
+                        <span class="sidebar-link-label">Trang chủ</span>
                     </a>
-                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:create' %} is-active{% endif %}" href="{% url 'tickets:create' %}">
+                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:create' %} is-active{% endif %}" href="{% url 'tickets:create' %}" title="Tạo ticket">
                         <i class="bi bi-plus-circle" aria-hidden="true"></i>
-                        Tạo ticket
+                        <span class="sidebar-link-label">Tạo ticket</span>
                     </a>
-                    <button class="sidebar-link bg-transparent border-0 w-100 text-start" type="button" data-chatbot-open>
-                        <i class="bi bi-chat-dots" aria-hidden="true"></i> Trợ lý Helpdesk
+                    <a class="sidebar-link{% if request.resolver_match.app_name == 'kb' %} is-active{% endif %}" href="{% url 'kb:article_list' %}" title="Kho kiến thức">
+                        <i class="bi bi-journal-text" aria-hidden="true"></i>
+                        <span class="sidebar-link-label">Kho kiến thức</span>
+                    </a>
+                    <a class="sidebar-link{% if request.resolver_match.url_name == 'network_test' %} is-active{% endif %}" href="{% url 'network_test' %}" title="Đo tốc độ mạng">
+                        <i class="bi bi-speedometer2" aria-hidden="true"></i>
+                        <span class="sidebar-link-label">Đo tốc độ mạng</span>
+                    </a>
+                    <button class="sidebar-link bg-transparent border-0 w-100 text-start" type="button" data-chatbot-open title="Trợ lý Helpdesk">
+                        <i class="bi bi-chat-dots" aria-hidden="true"></i>
+                        <span class="sidebar-link-label">Trợ lý Helpdesk</span>
                     </button>
+
                 {% elif is_technician %}
-                    <p class="nav-caption">KỸ THUẬT VIÊN</p>
-                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:technician_dashboard' or request.resolver_match.view_name == 'tickets:dashboard' %} is-active{% endif %}" href="{% url 'tickets:technician_dashboard' %}">
-                        <i class="bi bi-speedometer2" aria-hidden="true"></i>
-                        Dashboard
+                    <p class="nav-caption">Kỹ thuật viên</p>
+                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:technician_dashboard' or request.resolver_match.view_name == 'tickets:dashboard' %} is-active{% endif %}" href="{% url 'tickets:technician_dashboard' %}" title="Dashboard">
+                        <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+                        <span class="sidebar-link-label">Dashboard</span>
                     </a>
-                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:list' %} is-active{% endif %}" href="{% url 'tickets:list' %}">
+                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:list' or request.resolver_match.view_name == 'tickets:detail' or request.resolver_match.view_name == 'tickets:edit' %} is-active{% endif %}" href="{% url 'tickets:list' %}" title="Quản lý Ticket">
                         <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
-                        Quản lý Ticket
+                        <span class="sidebar-link-label">Quản lý Ticket</span>
                     </a>
-                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:technician_dashboard' %} is-active{% endif %}" href="{% url 'tickets:technician_dashboard' %}">
-                        <i class="bi bi-check2-square" aria-hidden="true"></i>
-                        Ticket của tôi
-                    </a>
-                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:reports' %} is-active{% endif %}" href="{% url 'tickets:reports' %}">
+                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:reports' %} is-active{% endif %}" href="{% url 'tickets:reports' %}" title="Thống kê báo cáo">
                         <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
-                        Thống kê báo cáo
+                        <span class="sidebar-link-label">Thống kê báo cáo</span>
                     </a>
-                    <p class="nav-caption mt-4">CỔNG TIẾP NHẬN SỰ CỐ</p>
-                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:home' %} is-active{% endif %}" href="{% url 'tickets:home' %}">
+
+                    <p class="nav-caption">Cổng hỗ trợ</p>
+                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:home' %} is-active{% endif %}" href="{% url 'tickets:home' %}" title="Trang chủ">
                         <i class="bi bi-house" aria-hidden="true"></i>
-                        Trang chủ
+                        <span class="sidebar-link-label">Trang chủ</span>
                     </a>
-                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:create' %} is-active{% endif %}" href="{% url 'tickets:create' %}">
+                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:create' %} is-active{% endif %}" href="{% url 'tickets:create' %}" title="Tạo ticket">
                         <i class="bi bi-plus-circle" aria-hidden="true"></i>
-                        Tạo ticket
+                        <span class="sidebar-link-label">Tạo ticket</span>
                     </a>
-                    <button class="sidebar-link bg-transparent border-0 w-100 text-start" type="button" data-chatbot-open>
-                        <i class="bi bi-chat-dots" aria-hidden="true"></i> Trợ lý Helpdesk
+                    <a class="sidebar-link{% if request.resolver_match.app_name == 'kb' %} is-active{% endif %}" href="{% url 'kb:article_list' %}" title="Kho kiến thức">
+                        <i class="bi bi-journal-text" aria-hidden="true"></i>
+                        <span class="sidebar-link-label">Kho kiến thức</span>
+                    </a>
+                    <a class="sidebar-link{% if request.resolver_match.url_name == 'network_test' %} is-active{% endif %}" href="{% url 'network_test' %}" title="Đo tốc độ mạng">
+                        <i class="bi bi-speedometer2" aria-hidden="true"></i>
+                        <span class="sidebar-link-label">Đo tốc độ mạng</span>
+                    </a>
+                    <button class="sidebar-link bg-transparent border-0 w-100 text-start" type="button" data-chatbot-open title="Trợ lý Helpdesk">
+                        <i class="bi bi-chat-dots" aria-hidden="true"></i>
+                        <span class="sidebar-link-label">Trợ lý Helpdesk</span>
                     </button>
+
                 {% else %}
-                    <p class="nav-caption">KHÔNG GIAN LÀM VIỆC</p>
-                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:home' %} is-active{% endif %}" href="{% url 'tickets:home' %}"{% if request.resolver_match.view_name == 'tickets:home' %} aria-current="page"{% endif %}>
+                    <p class="nav-caption">Không gian làm việc</p>
+                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:home' %} is-active{% endif %}" href="{% url 'tickets:home' %}"{% if request.resolver_match.view_name == 'tickets:home' %} aria-current="page"{% endif %} title="Trang chủ">
                         <i class="bi bi-house" aria-hidden="true"></i>
-                        Trang chủ
+                        <span class="sidebar-link-label">Trang chủ</span>
                     </a>
-                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:create' %} is-active{% endif %}" href="{% url 'tickets:create' %}"{% if request.resolver_match.view_name == 'tickets:create' %} aria-current="page"{% endif %}>
+                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:create' %} is-active{% endif %}" href="{% url 'tickets:create' %}"{% if request.resolver_match.view_name == 'tickets:create' %} aria-current="page"{% endif %} title="Tạo ticket">
                         <i class="bi bi-plus-circle" aria-hidden="true"></i>
-                        Tạo ticket
+                        <span class="sidebar-link-label">Tạo ticket</span>
                     </a>
-                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:list' or request.resolver_match.view_name == 'tickets:detail' %} is-active{% endif %}" href="{% url 'tickets:list' %}"{% if request.resolver_match.view_name == 'tickets:list' %} aria-current="page"{% endif %}>
+                    <a class="sidebar-link{% if request.resolver_match.view_name == 'tickets:list' or request.resolver_match.view_name == 'tickets:detail' or request.resolver_match.view_name == 'tickets:edit' %} is-active{% endif %}" href="{% url 'tickets:list' %}"{% if request.resolver_match.view_name == 'tickets:list' %} aria-current="page"{% endif %} title="Ticket của tôi">
                         <i class="bi bi-ticket-perforated" aria-hidden="true"></i>
-                        Ticket của tôi
+                        <span class="sidebar-link-label">Ticket của tôi</span>
                     </a>
-                    <p class="nav-caption mt-4">HƯỚNG DẪN</p>
-                    <button class="sidebar-link bg-transparent border-0 w-100 text-start" type="button" data-chatbot-open>
-                        <i class="bi bi-chat-dots" aria-hidden="true"></i> Trợ lý Helpdesk
+
+                    <p class="nav-caption">Tiện ích &amp; Hướng dẫn</p>
+                    <a class="sidebar-link{% if request.resolver_match.app_name == 'kb' %} is-active{% endif %}" href="{% url 'kb:article_list' %}" title="Kho kiến thức">
+                        <i class="bi bi-journal-text" aria-hidden="true"></i>
+                        <span class="sidebar-link-label">Kho kiến thức</span>
+                    </a>
+                    {% if request.user.is_authenticated %}
+                    <a class="sidebar-link{% if request.resolver_match.url_name == 'network_test' %} is-active{% endif %}" href="{% url 'network_test' %}" title="Đo tốc độ mạng">
+                        <i class="bi bi-speedometer2" aria-hidden="true"></i>
+                        <span class="sidebar-link-label">Đo tốc độ mạng</span>
+                    </a>
+                    <button class="sidebar-link bg-transparent border-0 w-100 text-start" type="button" data-chatbot-open title="Trợ lý Helpdesk">
+                        <i class="bi bi-chat-dots" aria-hidden="true"></i>
+                        <span class="sidebar-link-label">Trợ lý Helpdesk</span>
                     </button>
-                    <a class="sidebar-link" href="{% url 'tickets:home' %}#incident-types">
+                    {% endif %}
+                    <a class="sidebar-link" href="{% url 'tickets:home' %}#incident-types" title="Nhóm sự cố">
                         <i class="bi bi-grid" aria-hidden="true"></i>
-                        Nhóm sự cố
+                        <span class="sidebar-link-label">Nhóm sự cố</span>
                     </a>
-                    <a class="sidebar-link" href="{% url 'tickets:home' %}#report-guide">
+                    <a class="sidebar-link" href="{% url 'tickets:home' %}#report-guide" title="Thông tin cần chuẩn bị">
                         <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
-                        Thông tin cần chuẩn bị
+                        <span class="sidebar-link-label">Thông tin cần chuẩn bị</span>
                     </a>
                 {% endif %}
-
             </nav>
 
-            <div class="sidebar-footer"><span class="group-dot" aria-hidden="true"></span> Đồ án Helpdesk · Nhóm 2</div>
+            <div class="sidebar-footer">
+                <span class="group-dot" aria-hidden="true"></span>
+                <span class="sidebar-footer-text">Helpdesk IT · Nhóm 2</span>
+            </div>
         </div>
     </aside>
 
     <div class="page-shell">
         <header class="topbar">
-            <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center gap-2 gap-sm-3 min-w-0">
                 <button class="btn menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Mở menu">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
-                <span class="topbar-title">{% block page_title %}Trang chủ{% endblock %}</span>
+                <a class="topbar-brand-pill d-lg-none" href="{% url 'tickets:home' %}">
+                    <span class="topbar-brand-dot" aria-hidden="true">H</span>
+                    <span>Helpdesk</span>
+                </a>
+                <div class="topbar-title-wrap">
+                    <span class="topbar-title d-block text-truncate">{% block page_title %}Trang chủ{% endblock %}</span>
+                </div>
             </div>
             {% if request.user.is_authenticated %}
-                <div class="d-flex align-items-center gap-3">
-                    <div class="dropdown d-none d-sm-block">
-                        <button class="btn btn-sm btn-light border position-relative rounded-pill px-2.5 py-1 text-secondary" type="button" id="topNotifDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Thông báo hệ thống">
-                            <i class="bi bi-bell"></i>
-                            <span class="position-absolute top-0 start-100 translate-middle p-1 bg-primary border border-light rounded-circle">
-                                <span class="visually-hidden">Thông báo</span>
-                            </span>
-                        </button>
-                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="topNotifDropdown" style="min-width: 260px;">
-                            <li class="dropdown-header fw-bold text-uppercase small">Hệ thống NOC</li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li class="px-3 py-2 text-muted small"><i class="bi bi-check-circle-fill text-success me-1"></i> Hạ tầng mạng hoạt động 99.98% uptime.</li>
-                        </ul>
-                    </div>
+                <div class="d-flex align-items-center gap-2 gap-sm-3 flex-shrink-0">
+                    <a href="{% url 'tickets:create' %}" class="btn btn-primary btn-sm d-none d-md-inline-flex align-items-center gap-1">
+                        <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                        <span>Tạo ticket</span>
+                    </a>
                     <div class="account-menu">
                         <span class="account-avatar" aria-hidden="true">{{ request.user.get_username|first|upper }}</span>
                         <div class="account-name text-end">
-                            <span class="d-block text-truncate" title="{{ request.user.get_username }}">
-                                Xin chào, <strong>{{ request.user.get_full_name|default:request.user.get_username }}</strong>
-                                <span class="badge {{ role_badge_class }} ms-1" style="font-size: 11px;">{{ role_name }}</span>
+                            <span class="d-flex align-items-center justify-content-end gap-1 text-truncate" title="{{ request.user.get_username }}">
+                                <strong class="text-truncate">{{ request.user.get_full_name|default:request.user.get_username }}</strong>
+                                <span class="badge-pastel {{ role_badge_class }}">{{ role_name }}</span>
                             </span>
-                            {% if request.user.email %}<small class="d-block text-truncate" title="{{ request.user.email }}">{{ request.user.email }}</small>{% endif %}
+                            {% if request.user.email or request.user.profile.department %}
+                                <small class="d-block text-muted text-truncate" style="font-size: 11px;">
+                                    {% if request.user.profile.department %}{{ request.user.profile.department }}{% if request.user.email %} · {% endif %}{% endif %}{{ request.user.email }}
+                                </small>
+                            {% endif %}
                         </div>
-                        <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="logout-button" type="submit" title="Đăng xuất">Đăng xuất</button></form>
+                        <form method="post" action="{% url 'accounts:logout' %}">
+                            {% csrf_token %}
+                            <button class="logout-button" type="submit" title="Đăng xuất">
+                                <i class="bi bi-box-arrow-right me-1 d-none d-sm-inline" aria-hidden="true"></i>Đăng xuất
+                            </button>
+                        </form>
                     </div>
                 </div>
-            {% else %}<a class="text-link" href="{% url 'accounts:login' %}">Đăng nhập</a>{% endif %}
+            {% else %}
+                <a class="btn btn-outline-primary btn-sm" href="{% url 'accounts:login' %}">Đăng nhập</a>
+            {% endif %}
         </header>
+
         <noscript>
             <nav class="noscript-nav d-lg-none" aria-label="Điều hướng khi tắt JavaScript">
                 <a href="{% url 'tickets:home' %}">Trang chủ</a>
@@ -174,6 +219,7 @@
                 <a href="{% url 'kb:article_list' %}">Bài hướng dẫn</a>
             </nav>
         </noscript>
+
         <main id="main-content" class="main-content" tabindex="-1">
             {% if messages %}
                 <div class="notice-stack" aria-live="polite">
@@ -182,7 +228,10 @@
             {% endif %}
             {% block content %}{% endblock %}
         </main>
-        <footer class="page-footer">Helpdesk Nhóm 2 <span>Hệ thống tiếp nhận và xử lý sự cố mạng</span></footer>
+        <footer class="page-footer">
+            <span>Helpdesk Nhóm 2 · Hệ thống quản lý sự cố CNTT</span>
+            <span>{{ role_name|default:"Cổng hỗ trợ" }}</span>
+        </footer>
     </div>
 
     {% if request.user.is_authenticated %}
@@ -190,7 +239,7 @@
     {% endif %}
 
     <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
-    <script src="{% static 'js/site.js' %}" defer></script>
+    <script src="{% static 'js/site.js' %}?v=saas-1" defer></script>
     <script src="{% static 'js/chatbot.js' %}?v=cloud-1" defer></script>
     {% block extra_js %}{% endblock %}
 </body>

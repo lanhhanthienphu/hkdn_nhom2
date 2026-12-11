@@ -19,11 +19,13 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods, require_POST, require_safe
 
+from accounts.models import Role, UserProfile
 from kb.models import Article
 
 from . import demo_store
 from .attachment_services import create_ticket_with_attachment
 from .forms import ReplyForm, TicketEditForm, TicketForm
+from .locations import load_locations
 from .models import Attachment, Comment, Ticket
 from .reporting import ReportFilterForm, report_csv_rows, report_technician_stats, report_time_series
 from .resolution_metrics import first_resolution_row, first_resolution_summary, with_first_resolution
@@ -578,6 +580,163 @@ def attachment_download(request, ticket_id, attachment_id):
     return response
 
 
+@login_required
+@never_cache
+@require_safe
+def management_view(request):
+    if not is_admin_user(request.user):
+        return HttpResponseForbidden('Bạn không có quyền truy cập trang cấu hình và quản lý.')
+
+    tab = request.GET.get('tab', 'users').strip()
+    if tab not in ('users', 'categories', 'departments'):
+        tab = 'users'
+
+    query = request.GET.get('q', '').strip()[:150]
+    role_filter = request.GET.get('role', '').strip()
+    active_filter = request.GET.get('active', '').strip()
+    department_filter = request.GET.get('department', '').strip()
+
+    all_users_qs = User.objects.select_related('profile', 'profile__role').all()
+    user_totals = all_users_qs.aggregate(
+        total=Count('pk', distinct=True),
+        active=Count('pk', filter=Q(is_active=True), distinct=True),
+        inactive=Count('pk', filter=Q(is_active=False), distinct=True),
+        verified=Count('pk', filter=Q(profile__email_verified=True), distinct=True),
+    )
+
+    users_qs = all_users_qs.annotate(
+        created_ticket_count=Count('created_tickets', distinct=True),
+        assigned_ticket_count=Count('assigned_tickets', distinct=True),
+    ).order_by('-is_active', 'username')
+
+    if query:
+        users_qs = users_qs.alias(full_name=Concat('first_name', Value(' '), 'last_name')).filter(
+            Q(username__icontains=query)
+            | Q(first_name__icontains=query)
+            | Q(last_name__icontains=query)
+            | Q(full_name__icontains=query)
+            | Q(email__icontains=query)
+            | Q(profile__department__icontains=query)
+            | Q(profile__phone__icontains=query)
+        )
+
+    if role_filter == 'none':
+        users_qs = users_qs.filter(Q(profile__isnull=True) | Q(profile__role__isnull=True), is_superuser=False)
+    elif role_filter == 'superuser':
+        users_qs = users_qs.filter(is_superuser=True)
+    elif role_filter:
+        try:
+            users_qs = users_qs.filter(profile__role_id=int(role_filter))
+        except (TypeError, ValueError):
+            role_filter = ''
+
+    if active_filter == '1':
+        users_qs = users_qs.filter(is_active=True)
+    elif active_filter == '0':
+        users_qs = users_qs.filter(is_active=False)
+    else:
+        active_filter = ''
+
+    if department_filter == '__empty__':
+        users_qs = users_qs.filter(Q(profile__isnull=True) | Q(profile__department=''))
+    elif department_filter:
+        users_qs = users_qs.filter(profile__department=department_filter)
+
+    users_page_obj = Paginator(users_qs, 15).get_page(request.GET.get('page'))
+    params = request.GET.copy()
+    params.pop('page', None)
+    params.pop('tab', None)
+
+    roles = list(Role.objects.annotate(user_count=Count('user_profiles', distinct=True)).order_by('id'))
+    no_role_users_count = User.objects.filter(
+        Q(profile__isnull=True) | Q(profile__role__isnull=True),
+        is_superuser=False,
+    ).count()
+
+    # Category aggregation from real Ticket records
+    category_counts = {
+        row['category']: row
+        for row in Ticket.objects.order_by().values('category').annotate(
+            total=Count('pk', distinct=True),
+            open_count=Count('pk', filter=Q(status='new'), distinct=True),
+            in_progress_count=Count('pk', filter=Q(status='in_progress'), distinct=True),
+            resolved_count=Count('pk', filter=Q(status__in=['resolved', 'closed']), distinct=True),
+        )
+    }
+    category_rows = []
+    known_categories = dict(Ticket.CATEGORY_CHOICES)
+    for key, label in Ticket.CATEGORY_CHOICES:
+        row = category_counts.get(key, {})
+        category_rows.append({
+            'key': key,
+            'label': label,
+            'total': row.get('total', 0),
+            'open_count': row.get('open_count', 0),
+            'in_progress_count': row.get('in_progress_count', 0),
+            'resolved_count': row.get('resolved_count', 0),
+        })
+
+    unclassified_category_count = sum(
+        row['total'] for cat, row in category_counts.items() if cat not in known_categories
+    )
+
+    # Department aggregation from real UserProfile records
+    department_rows = list(
+        UserProfile.objects.exclude(department='').values('department').annotate(
+            user_count=Count('pk', distinct=True),
+            active_count=Count('pk', filter=Q(user__is_active=True), distinct=True),
+            staff_count=Count(
+                'pk',
+                filter=Q(user__is_superuser=True)
+                | Q(role__name__iexact='admin')
+                | Q(role__name__iexact='technician')
+                | Q(role__name__iexact='it support')
+                | Q(role__name__iexact='support'),
+                distinct=True,
+            ),
+        ).order_by('-user_count', 'department')
+    )
+    department_names = [row['department'] for row in department_rows]
+    no_department_count = User.objects.filter(Q(profile__isnull=True) | Q(profile__department='')).count()
+
+    locations_data = load_locations()
+    campuses_map = {item['id']: item for item in locations_data.get('campuses', [])}
+    buildings_map = {item['id']: item for item in locations_data.get('buildings', [])}
+    room_rows = []
+    for room in locations_data.get('rooms', []):
+        building = buildings_map.get(room.get('building_id'), {})
+        campus = campuses_map.get(building.get('campus_id'), {})
+        room_rows.append({
+            'campus_name': campus.get('name', ''),
+            'building_name': building.get('name', ''),
+            'code': room.get('code', ''),
+            'name': room.get('name', ''),
+        })
+
+    return render(request, 'tickets/management.html', {
+        'active_tab': tab,
+        'query': query,
+        'role_filter': role_filter,
+        'active_filter': active_filter,
+        'department_filter': department_filter,
+        'has_user_filters': bool(query or role_filter or active_filter or department_filter),
+        'filter_query': params.urlencode(),
+        'user_totals': user_totals,
+        'users_page_obj': users_page_obj,
+        'roles': roles,
+        'no_role_users_count': no_role_users_count,
+        'category_rows': category_rows,
+        'unclassified_category_count': unclassified_category_count,
+        'total_tickets_count': Ticket.objects.count(),
+        'department_rows': department_rows,
+        'department_names': department_names,
+        'no_department_count': no_department_count,
+        'room_rows': room_rows,
+        'campuses_count': len(locations_data.get('campuses', [])),
+        'buildings_count': len(locations_data.get('buildings', [])),
+    })
+
+
 @require_POST
 @never_cache
 def ticket_assign(request, ticket_id):
@@ -1049,3 +1208,160 @@ def reports_export_csv(request):
     )
     response['X-Content-Type-Options'] = 'nosniff'
     return response
+
+
+@login_required
+@never_cache
+@require_safe
+def management_view(request):
+    if not is_admin_user(request.user):
+        return HttpResponseForbidden('Bạn không có quyền truy cập trang cấu hình và quản lý.')
+
+    tab = request.GET.get('tab', 'users').strip()
+    if tab not in ('users', 'categories', 'departments'):
+        tab = 'users'
+
+    query = request.GET.get('q', '').strip()[:150]
+    role_filter = request.GET.get('role', '').strip()
+    active_filter = request.GET.get('active', '').strip()
+    department_filter = request.GET.get('department', '').strip()
+
+    all_users_qs = User.objects.select_related('profile', 'profile__role').all()
+    user_totals = all_users_qs.aggregate(
+        total=Count('pk', distinct=True),
+        active=Count('pk', filter=Q(is_active=True), distinct=True),
+        inactive=Count('pk', filter=Q(is_active=False), distinct=True),
+        verified=Count('pk', filter=Q(profile__email_verified=True), distinct=True),
+    )
+
+    users_qs = all_users_qs.annotate(
+        created_ticket_count=Count('created_tickets', distinct=True),
+        assigned_ticket_count=Count('assigned_tickets', distinct=True),
+    ).order_by('-is_active', 'username')
+
+    if query:
+        users_qs = users_qs.alias(full_name=Concat('first_name', Value(' '), 'last_name')).filter(
+            Q(username__icontains=query)
+            | Q(first_name__icontains=query)
+            | Q(last_name__icontains=query)
+            | Q(full_name__icontains=query)
+            | Q(email__icontains=query)
+            | Q(profile__department__icontains=query)
+            | Q(profile__phone__icontains=query)
+        )
+
+    if role_filter == 'none':
+        users_qs = users_qs.filter(Q(profile__isnull=True) | Q(profile__role__isnull=True), is_superuser=False)
+    elif role_filter == 'superuser':
+        users_qs = users_qs.filter(is_superuser=True)
+    elif role_filter:
+        try:
+            users_qs = users_qs.filter(profile__role_id=int(role_filter))
+        except (TypeError, ValueError):
+            role_filter = ''
+
+    if active_filter == '1':
+        users_qs = users_qs.filter(is_active=True)
+    elif active_filter == '0':
+        users_qs = users_qs.filter(is_active=False)
+    else:
+        active_filter = ''
+
+    if department_filter == '__empty__':
+        users_qs = users_qs.filter(Q(profile__isnull=True) | Q(profile__department=''))
+    elif department_filter:
+        users_qs = users_qs.filter(profile__department=department_filter)
+
+    users_page_obj = Paginator(users_qs, 15).get_page(request.GET.get('page'))
+    params = request.GET.copy()
+    params.pop('page', None)
+    params.pop('tab', None)
+
+    roles = list(Role.objects.annotate(user_count=Count('user_profiles', distinct=True)).order_by('id'))
+    no_role_users_count = User.objects.filter(
+        Q(profile__isnull=True) | Q(profile__role__isnull=True),
+        is_superuser=False,
+    ).count()
+
+    # Category aggregation from real Ticket records
+    category_counts = {
+        row['category']: row
+        for row in Ticket.objects.order_by().values('category').annotate(
+            total=Count('pk', distinct=True),
+            open_count=Count('pk', filter=Q(status='new'), distinct=True),
+            in_progress_count=Count('pk', filter=Q(status='in_progress'), distinct=True),
+            resolved_count=Count('pk', filter=Q(status__in=['resolved', 'closed']), distinct=True),
+        )
+    }
+    category_rows = []
+    known_categories = dict(Ticket.CATEGORY_CHOICES)
+    for key, label in Ticket.CATEGORY_CHOICES:
+        row = category_counts.get(key, {})
+        category_rows.append({
+            'key': key,
+            'label': label,
+            'total': row.get('total', 0),
+            'open_count': row.get('open_count', 0),
+            'in_progress_count': row.get('in_progress_count', 0),
+            'resolved_count': row.get('resolved_count', 0),
+        })
+
+    unclassified_category_count = sum(
+        row['total'] for cat, row in category_counts.items() if cat not in known_categories
+    )
+
+    # Department aggregation from real UserProfile records
+    department_rows = list(
+        UserProfile.objects.exclude(department='').values('department').annotate(
+            user_count=Count('pk', distinct=True),
+            active_count=Count('pk', filter=Q(user__is_active=True), distinct=True),
+            staff_count=Count(
+                'pk',
+                filter=Q(user__is_superuser=True)
+                | Q(role__name__iexact='admin')
+                | Q(role__name__iexact='technician')
+                | Q(role__name__iexact='it support')
+                | Q(role__name__iexact='support'),
+                distinct=True,
+            ),
+        ).order_by('-user_count', 'department')
+    )
+    department_names = [row['department'] for row in department_rows]
+    no_department_count = User.objects.filter(Q(profile__isnull=True) | Q(profile__department='')).count()
+
+    locations_data = load_locations()
+    campuses_map = {item['id']: item for item in locations_data.get('campuses', [])}
+    buildings_map = {item['id']: item for item in locations_data.get('buildings', [])}
+    room_rows = []
+    for room in locations_data.get('rooms', []):
+        building = buildings_map.get(room.get('building_id'), {})
+        campus = campuses_map.get(building.get('campus_id'), {})
+        room_rows.append({
+            'campus_name': campus.get('name', ''),
+            'building_name': building.get('name', ''),
+            'code': room.get('code', ''),
+            'name': room.get('name', ''),
+        })
+
+    return render(request, 'tickets/management.html', {
+        'active_tab': tab,
+        'query': query,
+        'role_filter': role_filter,
+        'active_filter': active_filter,
+        'department_filter': department_filter,
+        'has_user_filters': bool(query or role_filter or active_filter or department_filter),
+        'filter_query': params.urlencode(),
+        'user_totals': user_totals,
+        'users_page_obj': users_page_obj,
+        'roles': roles,
+        'no_role_users_count': no_role_users_count,
+        'category_rows': category_rows,
+        'unclassified_category_count': unclassified_category_count,
+        'total_tickets_count': Ticket.objects.count(),
+        'department_rows': department_rows,
+        'department_names': department_names,
+        'no_department_count': no_department_count,
+        'room_rows': room_rows,
+        'campuses_count': len(locations_data.get('campuses', [])),
+        'buildings_count': len(locations_data.get('buildings', [])),
+    })

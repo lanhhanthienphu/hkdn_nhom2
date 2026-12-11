@@ -1,5 +1,36 @@
-// Dong menu sau khi chon mot muc tren dien thoai.
+// Dong menu sau khi chon mot muc tren dien thoai va ho tro thu gon sidebar tren desktop.
 document.addEventListener("DOMContentLoaded", () => {
+    const STORAGE_KEY = "helpdesk.sidebar.collapsed";
+    const toggleBtn = document.querySelector("[data-sidebar-toggle]");
+
+    const applyCollapsed = (collapsed) => {
+        document.body.classList.toggle("sidebar-collapsed", collapsed);
+        if (toggleBtn) {
+            toggleBtn.setAttribute("aria-pressed", collapsed ? "true" : "false");
+            toggleBtn.title = collapsed ? "Mở rộng thanh bên" : "Thu gọn thanh bên";
+        }
+    };
+
+    try {
+        if (window.localStorage.getItem(STORAGE_KEY) === "1") {
+            applyCollapsed(true);
+        }
+    } catch (_) {
+        // Ignore storage errors in private mode.
+    }
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => {
+            const next = !document.body.classList.contains("sidebar-collapsed");
+            applyCollapsed(next);
+            try {
+                window.localStorage.setItem(STORAGE_KEY, next ? "1" : "0");
+            } catch (_) {
+                // Ignore storage errors.
+            }
+        });
+    }
+
     const sidebar = document.getElementById("sidebar");
     if (!sidebar || !window.bootstrap) return;
 

@@ -1,22 +1,31 @@
 /**
  * dashboard-charts.js
- * Quản lý khởi tạo và tương tác cho 4 biểu đồ Chart.js trên Admin Dashboard
- * 1. Doughnut Chart: Thống kê Ticket theo trạng thái
- * 2. Bar Chart: Thống kê theo mức độ ưu tiên
- * 3. Line Chart: Thống kê sự cố theo thời gian (7 ngày / 30 ngày / Theo tháng)
- * 4. Horizontal Bar Chart: Thống kê theo loại sự cố mạng
+ * Khởi tạo và tương tác 4 biểu đồ Chart.js trên Admin Dashboard
+ * Dùng dữ liệu thực tế truyền an toàn qua Django json_script.
  */
 
 let timeSeriesChartInstance = null;
 let currentChartData = null;
 
 function initDashboardCharts(data) {
-    if (!data || !data.has_data) {
+    if (!data || !data.has_data || typeof Chart === 'undefined') {
         return;
     }
     currentChartData = data;
 
-    // 1. Biểu đồ trạng thái Ticket (Doughnut Chart)
+    const baseTooltip = {
+        backgroundColor: '#0f172a',
+        titleColor: '#f8fafc',
+        bodyColor: '#e2e8f0',
+        padding: 10,
+        cornerRadius: 8,
+        displayColors: true,
+    };
+
+    const gridColor = '#f1f5f9';
+    const tickColor = '#64748b';
+
+    // 1. Doughnut Chart: Trạng thái Ticket
     const elStatus = document.getElementById('statusChart');
     if (elStatus && data.status) {
         new Chart(elStatus.getContext('2d'), {
@@ -28,23 +37,37 @@ function initDashboardCharts(data) {
                     backgroundColor: data.status.colors,
                     borderWidth: 2,
                     borderColor: '#ffffff',
+                    hoverOffset: 4,
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                cutout: '68%',
                 plugins: {
                     legend: {
                         position: 'bottom',
-                        labels: { boxWidth: 12, font: { size: 11.5 }, padding: 12 }
+                        labels: {
+                            boxWidth: 10,
+                            usePointStyle: true,
+                            pointStyle: 'circle',
+                            color: '#334155',
+                            font: { size: 11.5 },
+                            padding: 14,
+                        }
+                    },
+                    tooltip: {
+                        ...baseTooltip,
+                        callbacks: {
+                            label: (ctx) => ` ${ctx.label}: ${ctx.raw} ticket`,
+                        }
                     }
-                },
-                cutout: '65%'
+                }
             }
         });
     }
 
-    // 2. Biểu đồ mức độ ưu tiên (Bar Chart)
+    // 2. Bar Chart: Mức độ ưu tiên
     const elPriority = document.getElementById('priorityChart');
     if (elPriority && data.priority) {
         new Chart(elPriority.getContext('2d'), {
@@ -52,11 +75,12 @@ function initDashboardCharts(data) {
             data: {
                 labels: data.priority.labels,
                 datasets: [{
-                    label: 'Số lượng sự cố',
+                    label: 'Số ticket',
                     data: data.priority.data,
                     backgroundColor: data.priority.colors,
                     borderRadius: 6,
-                    maxBarThickness: 45,
+                    borderSkipped: false,
+                    maxBarThickness: 42,
                 }]
             },
             options: {
@@ -65,66 +89,88 @@ function initDashboardCharts(data) {
                 plugins: {
                     legend: { display: false },
                     tooltip: {
+                        ...baseTooltip,
                         callbacks: {
-                            label: function(ctx) { return ` ${ctx.raw} sự cố`; }
+                            label: (ctx) => ` ${ctx.raw} ticket`,
                         }
                     }
                 },
                 scales: {
                     y: {
                         beginAtZero: true,
-                        ticks: { precision: 0 }
+                        ticks: { precision: 0, color: tickColor, font: { size: 11 } },
+                        grid: { color: gridColor, drawBorder: false },
+                        border: { display: false },
                     },
                     x: {
-                        ticks: { font: { size: 11 } }
+                        ticks: { color: tickColor, font: { size: 11 } },
+                        grid: { display: false },
+                        border: { display: false },
                     }
                 }
             }
         });
     }
 
-    // 3. Biểu đồ sự cố theo thời gian (Line Chart)
+    // 3. Line Chart: Xu hướng theo thời gian
     const elTime = document.getElementById('timeSeriesChart');
     if (elTime && data.time_series) {
         const initialRange = data.time_series.days_7 || { labels: [], data: [] };
-        timeSeriesChartInstance = new Chart(elTime.getContext('2d'), {
+        const ctx = elTime.getContext('2d');
+        const gradient = ctx.createLinearGradient(0, 0, 0, 260);
+        gradient.addColorStop(0, 'rgba(37, 99, 235, 0.18)');
+        gradient.addColorStop(1, 'rgba(37, 99, 235, 0.0)');
+
+        timeSeriesChartInstance = new Chart(ctx, {
             type: 'line',
             data: {
                 labels: initialRange.labels,
                 datasets: [{
-                    label: 'Sự cố phát sinh',
+                    label: 'Ticket phát sinh',
                     data: initialRange.data,
                     borderColor: '#2563eb',
-                    backgroundColor: 'rgba(37, 99, 235, 0.12)',
+                    borderWidth: 2.25,
+                    backgroundColor: gradient,
                     tension: 0.35,
                     fill: true,
-                    pointRadius: 4,
+                    pointRadius: 3.5,
                     pointHoverRadius: 6,
-                    pointBackgroundColor: '#2563eb'
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 1.5,
+                    pointBackgroundColor: '#2563eb',
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
                 plugins: {
                     legend: { display: false },
                     tooltip: {
+                        ...baseTooltip,
                         callbacks: {
-                            label: function(ctx) { return ` ${ctx.raw} ticket`; }
+                            label: (ctx) => ` ${ctx.raw} ticket`,
                         }
                     }
                 },
                 scales: {
                     y: {
                         beginAtZero: true,
-                        ticks: { precision: 0 }
+                        ticks: { precision: 0, color: tickColor, font: { size: 11 } },
+                        grid: { color: gridColor },
+                        border: { display: false },
+                    },
+                    x: {
+                        ticks: { color: tickColor, font: { size: 11 } },
+                        grid: { display: false },
+                        border: { display: false },
                     }
                 }
             }
         });
     }
 
-    // 4. Biểu đồ theo loại sự cố mạng (Horizontal Bar Chart)
+    // 4. Horizontal Bar Chart: Nhóm sự cố
     const elNetwork = document.getElementById('networkTypeChart');
     if (elNetwork && data.category) {
         new Chart(elNetwork.getContext('2d'), {
@@ -132,34 +178,40 @@ function initDashboardCharts(data) {
             data: {
                 labels: data.category.labels,
                 datasets: [{
-                    label: 'Số sự cố',
+                    label: 'Số ticket',
                     data: data.category.data,
                     backgroundColor: data.category.colors || [
-                        '#2563eb', '#06b6d4', '#10b981', '#f59e0b', '#8b5cf6', '#64748b'
+                        '#2563eb', '#8b5cf6', '#0d9488', '#ea580c', '#64748b'
                     ],
-                    borderRadius: 5,
-                    maxBarThickness: 24,
+                    borderRadius: 6,
+                    borderSkipped: false,
+                    maxBarThickness: 22,
                 }]
             },
             options: {
-                indexAxis: 'y', // Biểu đồ dạng thanh ngang
+                indexAxis: 'y',
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
                     legend: { display: false },
                     tooltip: {
+                        ...baseTooltip,
                         callbacks: {
-                            label: function(ctx) { return ` ${ctx.raw} sự cố`; }
+                            label: (ctx) => ` ${ctx.raw} ticket`,
                         }
                     }
                 },
                 scales: {
                     x: {
                         beginAtZero: true,
-                        ticks: { precision: 0 }
+                        ticks: { precision: 0, color: tickColor, font: { size: 11 } },
+                        grid: { color: gridColor },
+                        border: { display: false },
                     },
                     y: {
-                        ticks: { font: { size: 11.5 } }
+                        ticks: { color: '#334155', font: { size: 11.5 } },
+                        grid: { display: false },
+                        border: { display: false },
                     }
                 }
             }
@@ -201,4 +253,3 @@ function switchTimeRange(rangeKey) {
         timeSeriesChartInstance.update();
     }
 }
-

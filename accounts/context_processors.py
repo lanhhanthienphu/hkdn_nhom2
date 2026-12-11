@@ -11,26 +11,26 @@ def user_roles(request):
     is_admin = False
     is_tech = False
     role_name = 'Người dùng'
-    role_badge_class = 'bg-secondary'
+    role_badge_class = 'badge-role-user'
 
     if user.is_superuser:
         is_admin = True
         is_tech = True
         role_name = 'Quản trị viên'
-        role_badge_class = 'bg-danger'
+        role_badge_class = 'badge-role-admin'
     elif hasattr(user, 'profile'):
         if user.profile.is_admin():
             is_admin = True
             is_tech = True
             role_name = 'Quản trị viên'
-            role_badge_class = 'bg-danger'
+            role_badge_class = 'badge-role-admin'
         elif user.profile.is_technician():
             is_tech = True
             role_name = 'Kỹ thuật viên'
-            role_badge_class = 'bg-primary'
+            role_badge_class = 'badge-role-tech'
         else:
             role_name = 'Người dùng'
-            role_badge_class = 'bg-secondary'
+            role_badge_class = 'badge-role-user'
 
     return {
         'is_admin': is_admin,

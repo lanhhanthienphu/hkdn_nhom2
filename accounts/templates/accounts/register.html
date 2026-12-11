@@ -1,15 +1,18 @@
 {% extends 'accounts/auth_base.html' %}
 {% block title %}Đăng ký · Helpdesk{% endblock %}
 {% block content %}
-<p class="eyebrow">BẮT ĐẦU SỬ DỤNG</p>
-<h1>Tạo tài khoản</h1>
-<p class="auth-subtitle">Đăng ký để gửi yêu cầu hỗ trợ và theo dõi tiến độ.</p>
+<p class="eyebrow auth-stagger">BẮT ĐẦU SỬ DỤNG</p>
+<h1 class="auth-stagger">Tạo tài khoản</h1>
+<p class="auth-subtitle auth-stagger">Đăng ký tài khoản mới để gửi yêu cầu hỗ trợ và theo dõi tiến độ xử lý.</p>
 <form method="post" class="auth-form">
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ next }}">
     {% include 'tickets/_errors.html' %}
     {% for field in form %}{% include 'accounts/_auth_field.html' %}{% endfor %}
-    <button class="btn btn-primary auth-submit" type="submit">Tạo tài khoản <span aria-hidden="true">→</span></button>
+    <button class="btn btn-primary auth-submit auth-stagger" type="submit">
+        <span>Tạo tài khoản</span>
+        <span aria-hidden="true">→</span>
+    </button>
 </form>
-<p class="auth-switch">Đã có tài khoản? <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Đăng nhập</a></p>
+<p class="auth-switch auth-stagger">Đã có tài khoản? <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Đăng nhập</a></p>
 {% endblock %}

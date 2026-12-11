@@ -1,6 +1,7 @@
 /* Frontend 1: reusable ticket screens. Keep the existing site layout and brand. */
-.btn-primary { --bs-btn-bg: var(--brand); --bs-btn-border-color: var(--brand); --bs-btn-hover-bg: #1945a5; --bs-btn-hover-border-color: #1945a5; --bs-btn-active-bg: #163c91; --bs-btn-active-border-color: #163c91; }
-.btn { font-size: 13px; font-weight: 600; padding: 10px 16px; border-radius: 8px; }
+.btn-primary { --bs-btn-bg: var(--bright-blue, #0875F5); --bs-btn-border-color: var(--bright-blue, #0875F5); --bs-btn-hover-bg: var(--teal-blue, #087FA5); --bs-btn-hover-border-color: var(--teal-blue, #087FA5); --bs-btn-active-bg: var(--deep-navy, #102D49); --bs-btn-active-border-color: var(--deep-navy, #102D49); }
+.btn { font-size: 13px; font-weight: 600; padding: 8px 15px; border-radius: 8px; }
+.btn-sm { font-size: 12px; padding: 6px 11px; border-radius: 7px; }
 .welcome-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .welcome-actions .btn-outline-light { color: white; }
 .welcome-actions .btn-outline-light:hover { color: #244eab; }
@@ -20,11 +21,11 @@
 .demo-banner p { font-size: 11px; line-height: 1.75; margin: 0; }
 .demo-badge { flex-shrink: 0; font-size: 9px; font-weight: 750; letter-spacing: .7px; padding: 4px 7px; background: #f7e8c4; border-radius: 4px; }
 .ticket-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
-.surface { min-width: 0; background: white; border: 1px solid var(--border); border-radius: 12px; }
-.surface-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 22px 26px; border-bottom: 1px solid var(--border); }
-.surface h2 { font-size: 16px; letter-spacing: -.2px; }
-.surface-heading p { color: var(--muted); font-size: 11px; margin: 0; }
-.surface-body { padding: 26px; }
+.surface { min-width: 0; background: var(--surface, #fff); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-sm); }
+.surface-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 22px; border-bottom: 1px solid var(--border); }
+.surface h2 { font-size: 15.5px; font-weight: 650; letter-spacing: -0.015em; }
+.surface-heading p { color: var(--muted); font-size: 12px; margin: 0; }
+.surface-body { padding: 22px; }
 .ticket-form { display: grid; gap: 23px; padding: 26px; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .form-label { font-size: 12px; font-weight: 650; margin-bottom: 9px; }
@@ -59,15 +60,16 @@ textarea.form-control { min-height: 110px; resize: vertical; line-height: 1.8; }
 .notice-stack { margin-bottom: 22px; display: grid; gap: 10px; }
 .notice { padding: 14px 18px; background: #eaf3ff; border: 1px solid #c4d9f3; color: #234f87; border-radius: 9px; font-size: 12px; line-height: 1.7; }
 .notice-success { background: #eaf7ef; border-color: #bbdfca; color: #236740; }
-.ticket-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 26px; }
-.stat-card { border: 1px solid var(--border); border-radius: 11px; background: white; padding: 18px 20px; }
-.stat-card > span { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 7px; }
-.stat-card strong { display: block; font-size: 28px; line-height: 1.2; font-weight: 700; margin: 12px 0 7px; letter-spacing: -.6px; }
-.stat-card small { color: var(--muted); font-size: 10px; }
-.status-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-.dot-new { background: #b7801b; }
-.dot-active { background: #356bce; }
-.dot-resolved { background: #359067; }
+.ticket-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+.stat-card { border: 1px solid var(--border); border-radius: 12px; background: white; padding: 16px 18px; box-shadow: var(--shadow-sm); transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+.stat-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); border-color: #cbd5e1; }
+.stat-card > span { font-size: 12px; font-weight: 500; color: var(--muted); display: flex; align-items: center; gap: 7px; }
+.stat-card strong { display: block; font-size: 26px; line-height: 1.2; font-weight: 700; margin: 10px 0 6px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat-card small { color: var(--muted); font-size: 11px; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot-new { background: var(--teal-blue, #087FA5); }
+.dot-active { background: var(--bright-blue, #0875F5); }
+.dot-resolved { background: #16a34a; }
 .result-count { font-size: 11px; color: var(--muted); white-space: nowrap; }
 .ticket-filters { display: grid; grid-template-columns: minmax(180px, 1.5fr) repeat(3, minmax(120px, 1fr)) auto; gap: 12px; align-items: end; padding: 22px 26px; }
 .ticket-filters label { display: block; color: var(--muted); font-size: 11px; margin-bottom: 7px; }
@@ -93,11 +95,11 @@ textarea.form-control { min-height: 110px; resize: vertical; line-height: 1.8; }
 .priority-normal { color: #37679f; }
 .priority-high { color: #a06412; }
 .priority-urgent { color: #b6373e; }
-.status-pill { display: inline-flex; align-items: center; justify-content: center; width: fit-content; border-radius: 6px; padding: 6px 9px; font-size: 10px; font-weight: 650; white-space: nowrap; }
-.status-new { color: #855b14; background: #fff3d8; }
-.status-in_progress { color: #295aa4; background: #eaf1ff; }
-.status-resolved { color: #26734d; background: #e6f5ed; }
-.status-closed { color: #58677c; background: #edf0f4; }
+.status-pill { display: inline-flex; align-items: center; justify-content: center; width: fit-content; border-radius: 999px; padding: 4px 10px; font-size: 11.5px; font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
+.status-new { color: #087FA5; background: #E0F7FE; border-color: #A5E8FC; }
+.status-in_progress { color: #0875F5; background: #EBF4FF; border-color: #BFDBFE; }
+.status-resolved { color: #15803D; background: #DCFCE7; border-color: #BBF7D0; }
+.status-closed { color: #475569; background: #F1F5F9; border-color: #CBD5E1; }
 .ticket-row-date { font-size: 11px; color: #52647d; }
 .ticket-row-date small { display: block; font-size: 10px; color: #7c8899; margin-top: 5px; }
 .mobile-label { display: none; }

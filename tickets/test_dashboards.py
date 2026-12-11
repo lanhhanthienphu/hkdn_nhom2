@@ -293,5 +293,41 @@ class DashboardAndManagementTests(TestCase):
         resp = client.get(reverse('tickets:reports'))
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, 'Báo Cáo &amp; Thống Kê Sự Cố Mạng')
+        self.assertContains(resp, 'id="report-chart-data"')
         self.assertIn('tech_stats', resp.context)
+
+    def test_admin_dashboard_uses_json_script_for_charts(self):
+        client = Client()
+        client.force_login(self.admin_user)
+        resp = client.get(reverse('tickets:admin_dashboard'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'id="dashboard-chart-data"')
+
+    def test_management_view_permissions_and_real_db_data(self):
+        client = Client()
+        url = reverse('tickets:management')
+
+        # Regular user & tech bị chặn 403
+        for denied_user in (self.regular_user, self.tech_user_1):
+            client.force_login(denied_user)
+            self.assertEqual(client.get(url).status_code, 403)
+
+        # Admin xem được cả 3 tab với dữ liệu thực tế từ DB
+        client.force_login(self.admin_user)
+        resp_users = client.get(url + '?tab=users&q=tech_tuan')
+        self.assertEqual(resp_users.status_code, 200)
+        self.assertContains(resp_users, 'tech_tuan')
+        self.assertContains(resp_users, 'Đội Hạ Tầng Mạng')
+        self.assertEqual(resp_users.context['user_totals']['total'], 4)
+
+        resp_cats = client.get(url + '?tab=categories')
+        self.assertEqual(resp_cats.status_code, 200)
+        self.assertContains(resp_cats, 'Mạng LAN / Wi-Fi')
+        self.assertEqual(resp_cats.context['total_tickets_count'], 4)
+
+        resp_depts = client.get(url + '?tab=departments')
+        self.assertEqual(resp_depts.status_code, 200)
+        self.assertContains(resp_depts, 'Đội Hạ Tầng Mạng')
+        self.assertContains(resp_depts, 'Hỗ Trợ Máy Trạm')
+
 

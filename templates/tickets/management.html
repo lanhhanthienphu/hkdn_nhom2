@@ -1,0 +1,473 @@
+{% extends 'base.html' %}
+
+{% block title %}Cấu hình &amp; Quản lý · Helpdesk Nhóm 2{% endblock %}
+{% block page_title %}Cấu hình &amp; Quản lý{% endblock %}
+
+{% block extra_css %}
+<style>
+    .nav-tabs-saas {
+        border-bottom: 1px solid var(--border);
+        gap: 6px;
+    }
+    .nav-tabs-saas .nav-link {
+        border: 0;
+        border-bottom: 2px solid transparent;
+        border-radius: 8px 8px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 10px 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: color 0.15s ease, background 0.15s ease;
+    }
+    .nav-tabs-saas .nav-link:hover {
+        color: var(--text);
+        background: #f8fafc;
+    }
+    .nav-tabs-saas .nav-link.active {
+        color: var(--brand);
+        background: transparent;
+        border-bottom-color: var(--brand);
+    }
+    .filter-panel {
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 16px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column gap-4">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+            <p class="eyebrow text-primary mb-1">CẤU HÌNH &amp; QUẢN TRỊ</p>
+            <h1 class="h3 fw-bold text-dark mb-1">Quản Lý Người Dùng, Danh Mục &amp; Phòng Ban</h1>
+            <p class="text-muted small mb-0">Dữ liệu thực tế từ cơ sở dữ liệu hệ thống (tài khoản, vai trò, phòng ban và nhóm sự cố).</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="/admin/auth/user/add/" target="_blank" rel="noopener" class="btn btn-primary">
+                <i class="bi bi-person-plus me-1"></i> Thêm người dùng (Admin)
+            </a>
+            <a href="/admin/accounts/role/" target="_blank" rel="noopener" class="btn btn-outline-secondary">
+                <i class="bi bi-shield-check me-1"></i> Quản lý vai trò
+            </a>
+        </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="row g-3">
+        <div class="col-6 col-md-3">
+            <div class="kpi-card">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <span class="text-muted small fw-semibold">Tổng người dùng</span>
+                    <div class="kpi-icon bg-primary-subtle text-primary"><i class="bi bi-people"></i></div>
+                </div>
+                <div class="kpi-num text-dark">{{ user_totals.total }}</div>
+                <small class="text-muted mt-2">{{ user_totals.verified }} đã xác thực email</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="kpi-card">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <span class="text-muted small fw-semibold">Đang hoạt động</span>
+                    <div class="kpi-icon" style="background:#dcfce7;color:#15803d;"><i class="bi bi-person-check"></i></div>
+                </div>
+                <div class="kpi-num text-success">{{ user_totals.active }}</div>
+                <small class="text-muted mt-2">{{ user_totals.inactive }} tài khoản bị khóa</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="kpi-card">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <span class="text-muted small fw-semibold">Nhóm sự cố / Vai trò</span>
+                    <div class="kpi-icon" style="background:#dbeafe;color:#1d4ed8;"><i class="bi bi-tags"></i></div>
+                </div>
+                <div class="kpi-num text-primary">{{ category_rows|length }} / {{ roles|length }}</div>
+                <small class="text-muted mt-2">{{ total_tickets_count }} ticket đã ghi nhận</small>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="kpi-card">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <span class="text-muted small fw-semibold">Phòng ban / Vị trí</span>
+                    <div class="kpi-icon" style="background:#fef3c7;color:#b45309;"><i class="bi bi-building"></i></div>
+                </div>
+                <div class="kpi-num" style="color:#b45309;">{{ department_rows|length }}</div>
+                <small class="text-muted mt-2">{{ buildings_count }} tòa nhà · {{ room_rows|length }} phòng</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Tabbed Panel -->
+    <section class="saas-card p-4" aria-label="Quản lý cấu hình hệ thống">
+        <ul class="nav nav-tabs nav-tabs-saas mb-4" id="managementTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <a class="nav-link{% if active_tab == 'users' %} active{% endif %}" href="?tab=users" role="tab" aria-selected="{% if active_tab == 'users' %}true{% else %}false{% endif %}">
+                    <i class="bi bi-people"></i>
+                    <span>Người dùng</span>
+                    <span class="badge-pastel badge-status-closed">{{ user_totals.total }}</span>
+                </a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link{% if active_tab == 'categories' %} active{% endif %}" href="?tab=categories" role="tab" aria-selected="{% if active_tab == 'categories' %}true{% else %}false{% endif %}">
+                    <i class="bi bi-tags"></i>
+                    <span>Danh mục &amp; Vai trò</span>
+                    <span class="badge-pastel badge-status-closed">{{ category_rows|length }}</span>
+                </a>
+            </li>
+            <li class="nav-item" role="presentation">
+                <a class="nav-link{% if active_tab == 'departments' %} active{% endif %}" href="?tab=departments" role="tab" aria-selected="{% if active_tab == 'departments' %}true{% else %}false{% endif %}">
+                    <i class="bi bi-building"></i>
+                    <span>Phòng ban &amp; Vị trí</span>
+                    <span class="badge-pastel badge-status-closed">{{ department_rows|length }}</span>
+                </a>
+            </li>
+        </ul>
+
+        {% if active_tab == 'users' %}
+        <!-- TAB 1: NGƯỜI DÙNG -->
+        <div class="d-flex flex-column gap-3">
+            <form method="get" class="filter-panel" role="search" aria-label="Tìm và lọc người dùng">
+                <input type="hidden" name="tab" value="users">
+                <div class="row g-2 align-items-end">
+                    <div class="col-12 col-lg-4">
+                        <label for="user-query" class="form-label mb-1">Tìm kiếm</label>
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                            <input id="user-query" type="search" name="q" value="{{ query }}" class="form-control border-start-0" placeholder="Tên đăng nhập, họ tên, email, phòng ban, SĐT…">
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <label for="user-role" class="form-label mb-1">Vai trò</label>
+                        <select id="user-role" name="role" class="form-select form-select-sm">
+                            <option value="">Tất cả vai trò</option>
+                            <option value="superuser"{% if role_filter == 'superuser' %} selected{% endif %}>Superuser</option>
+                            {% for r in roles %}
+                                <option value="{{ r.id }}"{% if role_filter == r.id|stringformat:"s" %} selected{% endif %}>{{ r.name }}</option>
+                            {% endfor %}
+                            <option value="none"{% if role_filter == 'none' %} selected{% endif %}>Chưa gán vai trò</option>
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <label for="user-dept" class="form-label mb-1">Phòng ban</label>
+                        <select id="user-dept" name="department" class="form-select form-select-sm">
+                            <option value="">Tất cả phòng ban</option>
+                            {% for dept in department_names %}
+                                <option value="{{ dept }}"{% if department_filter == dept %} selected{% endif %}>{{ dept }}</option>
+                            {% endfor %}
+                            <option value="__empty__"{% if department_filter == '__empty__' %} selected{% endif %}>Chưa cập nhật</option>
+                        </select>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <label for="user-active" class="form-label mb-1">Trạng thái</label>
+                        <select id="user-active" name="active" class="form-select form-select-sm">
+                            <option value="">Tất cả</option>
+                            <option value="1"{% if active_filter == '1' %} selected{% endif %}>Hoạt động</option>
+                            <option value="0"{% if active_filter == '0' %} selected{% endif %}>Vô hiệu hóa</option>
+                        </select>
+                    </div>
+                    <div class="col-6 col-lg-1 d-flex gap-1">
+                        <button type="submit" class="btn btn-primary btn-sm w-100">Lọc</button>
+                        {% if has_user_filters %}
+                            <a href="?tab=users" class="btn btn-outline-secondary btn-sm" title="Xóa bộ lọc"><i class="bi bi-x-lg"></i></a>
+                        {% endif %}
+                    </div>
+                </div>
+            </form>
+
+            <div class="table-responsive border rounded-3">
+                <table class="table table-hover table-enterprise mb-0">
+                    <thead>
+                        <tr>
+                            <th>Tài khoản</th>
+                            <th>Email &amp; Xác thực</th>
+                            <th>Phòng ban</th>
+                            <th>Điện thoại</th>
+                            <th>Vai trò</th>
+                            <th class="text-center">Ticket</th>
+                            <th>Trạng thái</th>
+                            <th class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for u in users_page_obj %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="account-avatar" style="width:30px;height:30px;font-size:12px;">{{ u.username|first|upper }}</span>
+                                    <div>
+                                        <span class="fw-semibold text-dark d-block">{{ u.get_full_name|default:u.username }}</span>
+                                        <small class="text-muted font-monospace">@{{ u.username }}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="d-block text-dark">{{ u.email|default:"Chưa có email" }}</span>
+                                {% if u.profile %}
+                                    {% if u.profile.email_verified %}
+                                        <small class="text-success"><i class="bi bi-patch-check-fill me-1"></i>Đã xác thực</small>
+                                    {% else %}
+                                        <small class="text-warning-emphasis"><i class="bi bi-clock me-1"></i>Chờ xác thực</small>
+                                    {% endif %}
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if u.profile and u.profile.department %}
+                                    <span class="text-dark fw-medium">{{ u.profile.department }}</span>
+                                {% else %}
+                                    <span class="text-muted fst-italic">Chưa cập nhật</span>
+                                {% endif %}
+                            </td>
+                            <td class="font-monospace small text-secondary">
+                                {{ u.profile.phone|default:"—" }}
+                            </td>
+                            <td>
+                                {% if u.is_superuser or u.profile and u.profile.is_admin %}
+                                    <span class="badge-pastel badge-role-admin">
+                                        {{ u.profile.role.name|default:"Superuser" }}
+                                    </span>
+                                {% elif u.profile and u.profile.is_technician %}
+                                    <span class="badge-pastel badge-role-tech">
+                                        {{ u.profile.role.name }}
+                                    </span>
+                                {% elif u.profile and u.profile.role %}
+                                    <span class="badge-pastel badge-role-user">
+                                        {{ u.profile.role.name }}
+                                    </span>
+                                {% else %}
+                                    <span class="badge-pastel badge-status-new">Chưa gán vai trò</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center small text-nowrap">
+                                <span title="Ticket đã gửi">{{ u.created_ticket_count }} gửi</span>
+                                <span class="text-muted mx-1">/</span>
+                                <span class="text-primary fw-medium" title="Ticket được phân công">{{ u.assigned_ticket_count }} xử lý</span>
+                            </td>
+                            <td>
+                                {% if u.is_active %}
+                                    <span class="badge-pastel badge-active">Hoạt động</span>
+                                {% else %}
+                                    <span class="badge-pastel badge-inactive">Vô hiệu hóa</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end">
+                                <a href="/admin/auth/user/{{ u.id }}/change/" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary" title="Chỉnh sửa trong Django Admin">
+                                    <i class="bi bi-pencil-square me-1"></i>Sửa
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center py-5 text-muted">
+                                Không có tài khoản nào phù hợp với bộ lọc hiện tại.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% if users_page_obj.has_other_pages %}
+            <div class="d-flex justify-content-between align-items-center pt-2">
+                <span class="text-muted small">
+                    Hiển thị {{ users_page_obj.start_index }}–{{ users_page_obj.end_index }} / {{ users_page_obj.paginator.count }} tài khoản
+                </span>
+                <nav aria-label="Phân trang người dùng">
+                    <ul class="pagination pagination-sm mb-0">
+                        {% if users_page_obj.has_previous %}
+                            <li class="page-item"><a class="page-link" href="?tab=users{% if filter_query %}&amp;{{ filter_query }}{% endif %}&amp;page={{ users_page_obj.previous_page_number }}">Trước</a></li>
+                        {% endif %}
+                        <li class="page-item active"><span class="page-link">{{ users_page_obj.number }} / {{ users_page_obj.paginator.num_pages }}</span></li>
+                        {% if users_page_obj.has_next %}
+                            <li class="page-item"><a class="page-link" href="?tab=users{% if filter_query %}&amp;{{ filter_query }}{% endif %}&amp;page={{ users_page_obj.next_page_number }}">Sau</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            </div>
+            {% endif %}
+        </div>
+
+        {% elif active_tab == 'categories' %}
+        <!-- TAB 2: DANH MỤC SỰ CỐ & VAI TRÒ -->
+        <div class="row g-4">
+            <div class="col-12 col-lg-7">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h2 class="h6 fw-bold text-dark mb-0">Nhóm sự cố (Danh mục Ticket)</h2>
+                        <small class="text-muted">Định nghĩa từ <code>Ticket.CATEGORY_CHOICES</code>, thống kê trực tiếp từ bảng <code>tickets</code>.</small>
+                    </div>
+                </div>
+                <div class="table-responsive border rounded-3">
+                    <table class="table table-hover table-enterprise mb-0">
+                        <thead>
+                            <tr>
+                                <th>Mã nhóm</th>
+                                <th>Tên danh mục</th>
+                                <th class="text-center">Tổng ticket</th>
+                                <th class="text-center">Chờ tiếp nhận</th>
+                                <th class="text-center">Đang xử lý</th>
+                                <th class="text-center">Hoàn thành</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for cat in category_rows %}
+                            <tr>
+                                <td><code class="text-primary fw-semibold">{{ cat.key }}</code></td>
+                                <td class="fw-medium text-dark">{{ cat.label }}</td>
+                                <td class="text-center"><span class="badge-pastel badge-status-closed">{{ cat.total }}</span></td>
+                                <td class="text-center"><span class="badge-pastel badge-status-new">{{ cat.open_count }}</span></td>
+                                <td class="text-center"><span class="badge-pastel badge-status-in_progress">{{ cat.in_progress_count }}</span></td>
+                                <td class="text-center"><span class="badge-pastel badge-status-resolved">{{ cat.resolved_count }}</span></td>
+                            </tr>
+                            {% endfor %}
+                            {% if unclassified_category_count %}
+                            <tr>
+                                <td><code class="text-warning-emphasis">legacy</code></td>
+                                <td class="text-warning-emphasis fw-medium">Chưa xác định (dữ liệu cũ)</td>
+                                <td class="text-center"><span class="badge-pastel badge-status-new">{{ unclassified_category_count }}</span></td>
+                                <td colspan="3" class="text-muted small">Cần kiểm tra lại trường <code>category</code></td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h2 class="h6 fw-bold text-dark mb-0">Vai trò hệ thống</h2>
+                        <small class="text-muted">Dữ liệu thực tế từ bảng <code>roles</code>.</small>
+                    </div>
+                    <a href="/admin/accounts/role/" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary">Quản lý Role</a>
+                </div>
+                <div class="table-responsive border rounded-3">
+                    <table class="table table-hover table-enterprise mb-0">
+                        <thead>
+                            <tr>
+                                <th>Vai trò</th>
+                                <th>Mô tả</th>
+                                <th class="text-end">Số tài khoản</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for r in roles %}
+                            <tr>
+                                <td>
+                                    {% if r.name|lower == 'admin' %}
+                                        <span class="badge-pastel badge-role-admin">{{ r.name }}</span>
+                                    {% elif r.name|lower == 'technician' %}
+                                        <span class="badge-pastel badge-role-tech">{{ r.name }}</span>
+                                    {% else %}
+                                        <span class="badge-pastel badge-role-user">{{ r.name }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-secondary small">{{ r.description|default:"—" }}</td>
+                                <td class="text-end fw-semibold font-monospace">{{ r.user_count }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="3" class="text-center py-4 text-muted">Chưa có vai trò nào trong hệ thống.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% if no_role_users_count %}
+                    <p class="small text-muted mt-2 mb-0">
+                        <i class="bi bi-info-circle me-1"></i>Có <strong>{{ no_role_users_count }}</strong> tài khoản thường chưa được gán vai trò cụ thể.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+        {% elif active_tab == 'departments' %}
+        <!-- TAB 3: PHÒNG BAN & VỊ TRÍ -->
+        <div class="row g-4">
+            <div class="col-12 col-lg-6">
+                <div class="mb-3">
+                    <h2 class="h6 fw-bold text-dark mb-0">Danh sách Phòng ban</h2>
+                    <small class="text-muted">Tổng hợp trực tiếp từ trường <code>department</code> của hồ sơ người dùng (<code>UserProfile</code>).</small>
+                </div>
+                <div class="table-responsive border rounded-3">
+                    <table class="table table-hover table-enterprise mb-0">
+                        <thead>
+                            <tr>
+                                <th>Phòng ban</th>
+                                <th class="text-center">Nhân sự</th>
+                                <th class="text-center">Hoạt động</th>
+                                <th class="text-center">Kỹ thuật / Admin</th>
+                                <th class="text-end">Xem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for dept in department_rows %}
+                            <tr>
+                                <td class="fw-semibold text-dark">{{ dept.department }}</td>
+                                <td class="text-center"><span class="badge-pastel badge-status-closed">{{ dept.user_count }}</span></td>
+                                <td class="text-center"><span class="badge-pastel badge-active">{{ dept.active_count }}</span></td>
+                                <td class="text-center"><span class="badge-pastel badge-role-tech">{{ dept.staff_count }}</span></td>
+                                <td class="text-end">
+                                    <a href="?tab=users&amp;department={{ dept.department|urlencode }}" class="btn btn-sm btn-outline-primary">Nhân sự</a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-muted">
+                                    Chưa có người dùng nào khai báo phòng ban trong hồ sơ.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% if no_department_count %}
+                    <p class="small text-muted mt-2 mb-0">
+                        <i class="bi bi-info-circle me-1"></i>Có <strong>{{ no_department_count }}</strong> tài khoản chưa cập nhật phòng ban.
+                        <a href="?tab=users&amp;department=__empty__">Xem danh sách</a>
+                    </p>
+                {% endif %}
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div class="mb-3">
+                    <h2 class="h6 fw-bold text-dark mb-0">Danh mục Cơ sở, Tòa nhà &amp; Phòng học</h2>
+                    <small class="text-muted">Cấu hình vị trí từ <code>tickets/data/locations.json</code> ({{ campuses_count }} cơ sở · {{ buildings_count }} tòa nhà · {{ room_rows|length }} phòng).</small>
+                </div>
+                <div class="table-responsive border rounded-3" style="max-height: 440px;">
+                    <table class="table table-hover table-enterprise mb-0">
+                        <thead>
+                            <tr>
+                                <th>Cơ sở</th>
+                                <th>Tòa nhà</th>
+                                <th>Mã phòng</th>
+                                <th>Tên phòng</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for room in room_rows %}
+                            <tr>
+                                <td class="text-secondary small">{{ room.campus_name }}</td>
+                                <td class="fw-medium text-dark small">{{ room.building_name }}</td>
+                                <td><code class="text-primary">{{ room.code }}</code></td>
+                                <td class="small text-dark">{{ room.name }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center py-4 text-muted">Không có dữ liệu vị trí.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

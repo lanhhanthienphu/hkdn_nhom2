@@ -6,44 +6,15 @@
 
 {% block extra_css %}
 <style>
-    .kpi-card {
-        background: #ffffff;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 20px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
-        height: 100%;
-    }
-    .kpi-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-    }
-    .kpi-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 20px;
-    }
-    .kpi-num {
-        font-size: 28px;
-        font-weight: 700;
-        line-height: 1.2;
-        margin-top: 10px;
-    }
     .chart-box {
-        background: #ffffff;
+        background: var(--surface, #ffffff);
         border: 1px solid var(--border);
         border-radius: 12px;
-        padding: 22px;
+        padding: 20px 22px;
         height: 100%;
         display: flex;
         flex-direction: column;
+        box-shadow: var(--shadow-sm);
     }
     .chart-wrapper {
         position: relative;
@@ -51,158 +22,128 @@
         min-height: 250px;
         width: 100%;
     }
-    .badge-urgent { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
-    .badge-high { background: #ffedd5; color: #c2410c; border: 1px solid #fed7aa; }
-    .badge-normal { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
-    .badge-low { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
-
-    .badge-status-new { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-    .badge-status-in_progress { background: #dbeafe; color: #1e40af; border: 1px solid #bfdbfe; }
-    .badge-status-resolved { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
-    .badge-status-closed { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
-
     .filter-bar {
-        background: #ffffff;
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 16px 20px;
-    }
-    .table-ticket th {
-        font-size: 11px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        color: var(--muted);
         background: #f8fafc;
-        border-bottom: 1px solid var(--border);
-        padding: 12px 14px;
-    }
-    .table-ticket td {
-        padding: 14px;
-        vertical-align: middle;
-        border-bottom: 1px solid #f1f5f9;
-        font-size: 13px;
-    }
-    .table-ticket tr:hover td {
-        background-color: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 16px;
     }
 </style>
 {% endblock %}
 
 {% block content %}
 <div class="d-flex flex-column gap-4">
-    <!-- Header banner -->
-    <div class="welcome-panel d-flex align-items-center justify-content-between p-4">
+    <!-- Page Header -->
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
         <div>
-            <p class="eyebrow mb-1 text-light opacity-75">NOC &amp; IT HELPDESK MANAGEMENT</p>
-            <h1 class="h3 mb-2 text-white">Dashboard Quản Trị Hệ Thống</h1>
-            <p class="mb-0 text-light opacity-90 small">Theo dõi toàn diện các sự cố mạng, điều phối kỹ thuật viên và kiểm soát chất lượng cam kết SLA.</p>
+            <p class="eyebrow text-primary mb-1">QUẢN TRỊ HỆ THỐNG</p>
+            <h1 class="h3 fw-bold text-dark mb-1">Dashboard Quản Trị Hệ Thống</h1>
+            <p class="text-muted small mb-0">Theo dõi trạng thái tiếp nhận, mức độ ưu tiên, xu hướng phát sinh và điều phối kỹ thuật viên.</p>
         </div>
-        <div class="d-flex gap-2">
-            <a href="{% url 'tickets:create' %}" class="btn btn-light fw-semibold text-primary">
-                <i class="bi bi-plus-lg me-1"></i> Báo sự cố mới
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'tickets:management' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-sliders2 me-1"></i> Cấu hình &amp; Quản lý
             </a>
-            <a href="{% url 'tickets:reports' %}" class="btn btn-outline-light">
-                <i class="bi bi-file-earmark-bar-graph me-1"></i> Báo cáo SLA
+            <a href="{% url 'tickets:reports' %}" class="btn btn-outline-primary">
+                <i class="bi bi-file-earmark-bar-graph me-1"></i> Báo cáo thống kê
+            </a>
+            <a href="{% url 'tickets:create' %}" class="btn btn-primary">
+                <i class="bi bi-plus-lg me-1"></i> Tạo ticket
             </a>
         </div>
     </div>
 
-    <!-- 1. THẺ THỐNG KÊ TỔNG QUAN -->
+    <!-- 1. THẺ KPI TỔNG QUAN (Dữ liệu đếm trực tiếp từ Django QuerySet) -->
     <div class="row g-3">
-        <!-- Tổng ticket -->
         <div class="col-6 col-md-4 col-xl-2">
             <div class="kpi-card">
-                <div class="d-flex justify-content-between align-items-start">
-                    <span class="text-muted small fw-medium">Tổng Ticket</span>
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <span class="text-muted small fw-semibold">Tổng Ticket</span>
                     <div class="kpi-icon bg-primary-subtle text-primary">
-                        <i class="bi bi-receipt"></i>
+                        <i class="bi bi-ticket-detailed"></i>
                     </div>
                 </div>
                 <div class="kpi-num text-dark">{{ stats.total }}</div>
-                <small class="text-muted mt-2"><i class="bi bi-database me-1"></i>Toàn hệ thống</small>
+                <small class="text-muted mt-2">Toàn hệ thống</small>
             </div>
         </div>
 
-        <!-- Chờ tiếp nhận (Open) -->
         <div class="col-6 col-md-4 col-xl-2">
             <div class="kpi-card">
-                <div class="d-flex justify-content-between align-items-start">
-                    <span class="text-muted small fw-medium">Chờ tiếp nhận (Open)</span>
-                    <div class="kpi-icon bg-warning-subtle text-warning">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <span class="text-muted small fw-semibold">Chờ tiếp nhận</span>
+                    <div class="kpi-icon" style="background:#fef3c7;color:#b45309;">
                         <i class="bi bi-hourglass-split"></i>
                     </div>
                 </div>
-                <div class="kpi-num text-warning">{{ stats.open }}</div>
-                <small class="text-muted mt-2"><i class="bi bi-arrow-right-circle me-1"></i>Cần phân công</small>
+                <div class="kpi-num" style="color:#b45309;">{{ stats.open }}</div>
+                <small class="text-muted mt-2">Trạng thái mới</small>
             </div>
         </div>
 
-        <!-- Đang xử lý (In Progress) -->
         <div class="col-6 col-md-4 col-xl-2">
             <div class="kpi-card">
-                <div class="d-flex justify-content-between align-items-start">
-                    <span class="text-muted small fw-medium">Đang xử lý</span>
-                    <div class="kpi-icon bg-info-subtle text-info">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <span class="text-muted small fw-semibold">Đang xử lý</span>
+                    <div class="kpi-icon" style="background:#dbeafe;color:#1d4ed8;">
                         <i class="bi bi-gear-wide-connected"></i>
                     </div>
                 </div>
                 <div class="kpi-num text-primary">{{ stats.in_progress }}</div>
-                <small class="text-muted mt-2"><i class="bi bi-tools me-1"></i>KTV đang xử lý</small>
+                <small class="text-muted mt-2">Đang phụ trách</small>
             </div>
         </div>
 
-        <!-- Đã giải quyết (Resolved) -->
         <div class="col-6 col-md-4 col-xl-2">
             <div class="kpi-card">
-                <div class="d-flex justify-content-between align-items-start">
-                    <span class="text-muted small fw-medium">Đã giải quyết</span>
-                    <div class="kpi-icon bg-success-subtle text-success">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <span class="text-muted small fw-semibold">Đã xử lý</span>
+                    <div class="kpi-icon" style="background:#dcfce7;color:#15803d;">
                         <i class="bi bi-check2-circle"></i>
                     </div>
                 </div>
                 <div class="kpi-num text-success">{{ stats.resolved }}</div>
-                <small class="text-muted mt-2"><i class="bi bi-shield-check me-1"></i>Hoàn thành</small>
+                <small class="text-muted mt-2">Đã hoàn thành</small>
             </div>
         </div>
 
-        <!-- Đã đóng (Closed) -->
         <div class="col-6 col-md-4 col-xl-2">
             <div class="kpi-card">
-                <div class="d-flex justify-content-between align-items-start">
-                    <span class="text-muted small fw-medium">Đã đóng</span>
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <span class="text-muted small fw-semibold">Đã đóng</span>
                     <div class="kpi-icon bg-secondary-subtle text-secondary">
                         <i class="bi bi-archive"></i>
                     </div>
                 </div>
                 <div class="kpi-num text-secondary">{{ stats.closed }}</div>
-                <small class="text-muted mt-2"><i class="bi bi-lock me-1"></i>Lưu trữ</small>
+                <small class="text-muted mt-2">Đã lưu trữ</small>
             </div>
         </div>
 
-        <!-- Sự cố khẩn cấp (P1 Critical) -->
         <div class="col-6 col-md-4 col-xl-2">
-            <div class="kpi-card border-danger-subtle bg-danger-subtle bg-opacity-10">
-                <div class="d-flex justify-content-between align-items-start">
-                    <span class="text-danger small fw-bold">Khẩn cấp (P1)</span>
-                    <div class="kpi-icon bg-danger-subtle text-danger">
-                        <i class="bi bi-exclamation-triangle-fill"></i>
+            <div class="kpi-card">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <span class="text-danger small fw-semibold">Khẩn cấp</span>
+                    <div class="kpi-icon" style="background:#fee2e2;color:#b91c1c;">
+                        <i class="bi bi-exclamation-triangle"></i>
                     </div>
                 </div>
                 <div class="kpi-num text-danger">{{ priority_stats.urgent }}</div>
-                <small class="text-danger fw-semibold mt-2"><i class="bi bi-alarm me-1"></i>Ưu tiên cao nhất</small>
+                <small class="text-danger mt-2">Ưu tiên cao nhất</small>
             </div>
         </div>
     </div>
 
-    <!-- 2. HÀNG THỨ HAI: BIỂU ĐỒ TRẠNG THÁI TICKET VÀ MỨC ĐỘ ƯU TIÊN -->
+    <!-- 2. BIỂU ĐỒ TRẠNG THÁI & MỨC ĐỘ ƯU TIÊN -->
     <div class="row g-3">
-        <!-- Biểu đồ 1: Doughnut Chart - Trạng thái Ticket -->
         <div class="col-12 col-lg-6">
             <div class="chart-box">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h2 class="h6 mb-0 fw-bold"><i class="bi bi-pie-chart text-primary me-2"></i>Thống kê Ticket theo trạng thái</h2>
-                    <span class="badge bg-light text-muted border">Doughnut Chart</span>
+                    <div>
+                        <h2 class="h6 mb-0 fw-bold text-dark"><i class="bi bi-pie-chart text-primary me-2"></i>Thống kê Ticket theo trạng thái</h2>
+                        <small class="text-muted">Phân bổ thực tế theo 4 trạng thái trong hệ thống</small>
+                    </div>
+                    <span class="badge-pastel badge-status-in_progress">{{ stats.total }} ticket</span>
                 </div>
                 <div class="chart-wrapper">
                     {% if chart_data.has_data %}
@@ -214,16 +155,19 @@
                         </div>
                     {% endif %}
                 </div>
-                <div class="mt-3 text-center small text-muted">Phân bổ theo 4 trạng thái: Mới tiếp nhận, Đang xử lý, Đã giải quyết, Đã đóng</div>
             </div>
         </div>
 
-        <!-- Biểu đồ 2: Bar Chart - Mức độ ưu tiên -->
         <div class="col-12 col-lg-6">
             <div class="chart-box">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h2 class="h6 mb-0 fw-bold"><i class="bi bi-bar-chart text-danger me-2"></i>Thống kê sự cố theo mức độ ưu tiên</h2>
-                    <span class="badge bg-light text-muted border">Bar Chart</span>
+                    <div>
+                        <h2 class="h6 mb-0 fw-bold text-dark"><i class="bi bi-bar-chart text-danger me-2"></i>Thống kê sự cố theo mức độ ưu tiên</h2>
+                        <small class="text-muted">Thấp, Bình thường, Cao và Khẩn cấp</small>
+                    </div>
+                    {% if priority_stats.urgent %}
+                        <span class="badge-pastel badge-urgent">{{ priority_stats.urgent }} khẩn cấp</span>
+                    {% endif %}
                 </div>
                 <div class="chart-wrapper">
                     {% if chart_data.has_data %}
@@ -235,22 +179,23 @@
                         </div>
                     {% endif %}
                 </div>
-                <div class="mt-3 text-center small text-muted">Phân loại theo cấp độ: Thấp, Trung bình, Cao, Nghiêm trọng</div>
             </div>
         </div>
     </div>
 
-    <!-- 3. HÀNG THỨ BA: BIỂU ĐỒ SỰ CỐ THEO THỜI GIAN VÀ THEO LOẠI SỰ CỐ MẠNG -->
+    <!-- 3. BIỂU ĐỒ XU HƯỚNG THEO NGÀY & NHÓM SỰ CỐ -->
     <div class="row g-3">
-        <!-- Biểu đồ 3: Line Chart - Ticket theo thời gian -->
         <div class="col-12 col-lg-6">
             <div class="chart-box">
                 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-                    <h2 class="h6 mb-0 fw-bold"><i class="bi bi-graph-up text-info me-2"></i>Thống kê sự cố theo thời gian</h2>
+                    <div>
+                        <h2 class="h6 mb-0 fw-bold text-dark"><i class="bi bi-graph-up text-primary me-2"></i>Xu hướng ticket theo thời gian</h2>
+                        <small class="text-muted">Số lượng ticket phát sinh theo ngày / tháng</small>
+                    </div>
                     <div class="btn-group btn-group-sm" role="group" aria-label="Bộ lọc thời gian">
-                        <button type="button" class="btn btn-outline-primary btn-sm active" id="btn7d" onclick="switchTimeRange('days_7')">7 ngày gần nhất</button>
-                        <button type="button" class="btn btn-outline-primary btn-sm" id="btn30d" onclick="switchTimeRange('days_30')">30 ngày gần nhất</button>
-                        <button type="button" class="btn btn-outline-primary btn-sm" id="btnMonths" onclick="switchTimeRange('months')">Theo tháng</button>
+                        <button type="button" class="btn btn-outline-primary btn-sm active" id="btn7d" onclick="switchTimeRange('days_7')">7 ngày</button>
+                        <button type="button" class="btn btn-outline-primary btn-sm" id="btn30d" onclick="switchTimeRange('days_30')">30 ngày</button>
+                        <button type="button" class="btn btn-outline-primary btn-sm" id="btnMonths" onclick="switchTimeRange('months')">6 tháng</button>
                     </div>
                 </div>
                 <div class="chart-wrapper">
@@ -263,16 +208,16 @@
                         </div>
                     {% endif %}
                 </div>
-                <div class="mt-3 text-center small text-muted">Biến động số lượng sự cố mạng phát sinh qua các mốc thời gian</div>
             </div>
         </div>
 
-        <!-- Biểu đồ 4: Horizontal Bar Chart - Loại sự cố mạng -->
         <div class="col-12 col-lg-6">
             <div class="chart-box">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h2 class="h6 mb-0 fw-bold"><i class="bi bi-hdd-network text-success me-2"></i>Thống kê theo nhóm sự cố</h2>
-                    <span class="badge bg-light text-muted border">Horizontal Bar</span>
+                    <div>
+                        <h2 class="h6 mb-0 fw-bold text-dark"><i class="bi bi-hdd-network text-success me-2"></i>Thống kê theo nhóm sự cố</h2>
+                        <small class="text-muted">Theo nhóm sự cố đã lưu; mỗi ticket chỉ được tính một lần</small>
+                    </div>
                 </div>
                 <div class="chart-wrapper">
                     {% if chart_data.has_data %}
@@ -284,62 +229,61 @@
                         </div>
                     {% endif %}
                 </div>
-                <div class="mt-3 text-center small text-muted">Theo nhóm sự cố đã lưu; mỗi ticket chỉ được tính một lần.</div>
-                {% if chart_data.category.has_unclassified %}<p class="small text-warning-emphasis mt-2 mb-0">Chưa xác định: có ticket mang nhóm trống hoặc không còn hợp lệ; cần kiểm tra lại dữ liệu.</p>{% endif %}
+                {% if chart_data.category.has_unclassified %}
+                    <p class="small text-warning-emphasis mt-2 mb-0">Chưa xác định: có ticket mang nhóm trống hoặc không còn hợp lệ; cần kiểm tra lại dữ liệu.</p>
+                {% endif %}
             </div>
         </div>
     </div>
 
-    <!-- 3. DANH SÁCH TICKET & BỘ LỌC TÌM KIẾM -->
-    <div class="bg-white border rounded-3 p-4 shadow-sm">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <!-- 4. DANH SÁCH TICKET MỚI NHẤT & BỘ LỌC -->
+    <div class="saas-card p-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
             <div>
                 <h2 class="h5 mb-1 fw-bold text-dark">
-                    <i class="bi bi-list-task text-primary me-2"></i>Danh Sách Ticket Mới Nhất
+                    <i class="bi bi-list-task text-primary me-2"></i>Ticket mới nhất
                 </h2>
-                <p class="text-muted small mb-0">Xem toàn bộ ticket, tìm kiếm, lọc theo tiêu chí và điều phối kỹ thuật viên phụ trách.</p>
+                <p class="text-muted small mb-0">Danh sách ticket thực tế từ hệ thống, hỗ trợ tìm kiếm, lọc và điều phối nhanh.</p>
             </div>
-            <div class="text-muted small">
-                Hiển thị <strong>{{ page_obj.start_index|default:0 }}–{{ page_obj.end_index|default:0 }}</strong> trong tổng số <strong>{{ page_obj.paginator.count }}</strong> ticket
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-muted small">
+                    Hiển thị <strong>{{ page_obj.start_index|default:0 }}–{{ page_obj.end_index|default:0 }}</strong> / <strong>{{ page_obj.paginator.count }}</strong> ticket
+                </span>
+                <a href="{% url 'tickets:list' %}" class="btn btn-sm btn-outline-secondary">Xem tất cả</a>
             </div>
         </div>
 
-        <!-- Form bộ lọc -->
-        <form method="get" class="filter-bar mb-4 bg-light">
-            <div class="row g-2">
-                <!-- Search input -->
+        <form method="get" class="filter-bar mb-3">
+            <div class="row g-2 align-items-center">
                 <div class="col-12 col-lg-3">
-                    <div class="input-group">
+                    <div class="input-group input-group-sm">
                         <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
-                        <input type="search" name="q" value="{{ query }}" class="form-control border-start-0" placeholder="Mã HD-*, tiêu đề, người gửi…">
+                        <input type="search" name="q" value="{{ query }}" class="form-control border-start-0" placeholder="Mã HD-*, tiêu đề, vị trí, người gửi…">
                     </div>
                 </div>
 
-                <!-- Lọc trạng thái -->
                 <div class="col-6 col-md-3 col-lg-2">
-                    <select name="status" class="form-select">
-                        <option value="">-- Trạng thái --</option>
+                    <select name="status" class="form-select form-select-sm" aria-label="Lọc trạng thái">
+                        <option value="">Tất cả trạng thái</option>
                         {% for val, lbl in statuses %}
                             <option value="{{ val }}"{% if status == val %} selected{% endif %}>{{ lbl }}</option>
                         {% endfor %}
                     </select>
                 </div>
 
-                <!-- Lọc độ ưu tiên -->
                 <div class="col-6 col-md-3 col-lg-2">
-                    <select name="priority" class="form-select">
-                        <option value="">-- Mức ưu tiên --</option>
+                    <select name="priority" class="form-select form-select-sm" aria-label="Lọc độ ưu tiên">
+                        <option value="">Tất cả ưu tiên</option>
                         {% for val, lbl in priorities %}
                             <option value="{{ val }}"{% if priority == val %} selected{% endif %}>{{ lbl }}</option>
                         {% endfor %}
                     </select>
                 </div>
 
-                <!-- Lọc kỹ thuật viên phụ trách -->
                 <div class="col-6 col-md-3 col-lg-2">
-                    <select name="technician" class="form-select">
-                        <option value="">-- Kỹ thuật viên --</option>
-                        <option value="unassigned"{% if technician_id == 'unassigned' %} selected{% endif %}>[Chưa phân công]</option>
+                    <select name="technician" class="form-select form-select-sm" aria-label="Lọc kỹ thuật viên">
+                        <option value="">Tất cả kỹ thuật viên</option>
+                        <option value="unassigned"{% if technician_id == 'unassigned' %} selected{% endif %}>Chưa phân công</option>
                         {% for tech in technicians %}
                             <option value="{{ tech.id }}"{% if technician_id == tech.id|stringformat:"s" %} selected{% endif %}>
                                 {{ tech.get_full_name|default:tech.username }}
@@ -348,10 +292,9 @@
                     </select>
                 </div>
 
-                <!-- Lọc thời gian tạo -->
                 <div class="col-6 col-md-3 col-lg-2">
-                    <select name="date_range" class="form-select">
-                        <option value="">-- Thời gian tạo --</option>
+                    <select name="date_range" class="form-select form-select-sm" aria-label="Lọc thời gian tạo">
+                        <option value="">Mọi thời gian</option>
                         <option value="today"{% if date_filter == 'today' %} selected{% endif %}>Hôm nay</option>
                         <option value="7days"{% if date_filter == '7days' %} selected{% endif %}>7 ngày qua</option>
                         <option value="30days"{% if date_filter == '30days' %} selected{% endif %}>30 ngày qua</option>
@@ -359,13 +302,12 @@
                     </select>
                 </div>
 
-                <!-- Nút lọc & xóa -->
                 <div class="col-12 col-lg-1 d-flex gap-1">
-                    <button type="submit" class="btn btn-primary w-100" title="Áp dụng lọc">
-                        <i class="bi bi-funnel-fill"></i>
+                    <button type="submit" class="btn btn-primary btn-sm w-100" title="Áp dụng lọc">
+                        <i class="bi bi-funnel"></i>
                     </button>
                     {% if has_filters %}
-                        <a href="{% url 'tickets:admin_dashboard' %}" class="btn btn-outline-secondary" title="Xóa bộ lọc">
+                        <a href="{% url 'tickets:admin_dashboard' %}" class="btn btn-outline-secondary btn-sm" title="Xóa bộ lọc">
                             <i class="bi bi-x-lg"></i>
                         </a>
                     {% endif %}
@@ -373,27 +315,26 @@
             </div>
         </form>
 
-        <!-- Bảng danh sách Ticket -->
-        <div class="table-responsive">
-            <table class="table table-hover table-ticket mb-0">
+        <div class="table-responsive border rounded-3">
+            <table class="table table-hover table-enterprise mb-0">
                 <thead>
                     <tr>
-                        <th style="width: 110px;">Mã Ticket</th>
+                        <th style="width: 100px;">Mã</th>
                         <th>Tiêu đề sự cố</th>
                         <th>Người gửi</th>
-                        <th>Kỹ thuật viên</th>
-                        <th>Danh mục</th>
-                        <th>Mức ưu tiên</th>
+                        <th>Phụ trách</th>
+                        <th>Nhóm</th>
+                        <th>Ưu tiên</th>
                         <th>Trạng thái</th>
                         <th>Ngày tạo</th>
-                        <th class="text-end" style="width: 140px;">Thao tác</th>
+                        <th class="text-end" style="width: 130px;">Thao tác</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for ticket in page_obj %}
                     <tr>
                         <td>
-                            <strong class="text-primary font-monospace">{{ ticket.code }}</strong>
+                            <a href="{% url 'tickets:detail' ticket.id %}" class="ticket-code-pill">{{ ticket.code }}</a>
                         </td>
                         <td>
                             <a href="{% url 'tickets:detail' ticket.id %}" class="text-dark fw-semibold text-decoration-none d-block">
@@ -402,60 +343,45 @@
                             <small class="text-muted"><i class="bi bi-geo-alt me-1"></i>{{ ticket.location }}</small>
                         </td>
                         <td>
-                            <span class="d-block fw-medium">{{ ticket.created_by.get_full_name|default:ticket.created_by.username }}</span>
+                            <span class="d-block fw-medium text-dark">{{ ticket.reporter }}</span>
                             {% if ticket.created_by.email %}<small class="text-muted">{{ ticket.created_by.email }}</small>{% endif %}
                         </td>
                         <td>
                             {% if ticket.assigned_to %}
-                                <span class="badge bg-light text-dark border">
-                                    <i class="bi bi-person-check text-primary me-1"></i>{{ ticket.assignee_name }}
+                                <span class="badge-pastel badge-role-tech">
+                                    <i class="bi bi-person-check"></i>{{ ticket.assignee_name }}
                                 </span>
                             {% else %}
-                                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning">
-                                    Chưa phân công
-                                </span>
+                                <span class="badge-pastel badge-status-new">Chưa phân công</span>
                             {% endif %}
                         </td>
                         <td>
                             <span class="text-secondary">{{ ticket.category_label }}</span>
                         </td>
                         <td>
-                            {% if ticket.priority == 'urgent' %}
-                                <span class="badge badge-urgent"><i class="bi bi-exclamation-circle me-1"></i>Khẩn cấp</span>
-                            {% elif ticket.priority == 'high' %}
-                                <span class="badge badge-high">Cao</span>
-                            {% elif ticket.priority == 'normal' %}
-                                <span class="badge badge-normal">Bình thường</span>
-                            {% else %}
-                                <span class="badge badge-low">Thấp</span>
-                            {% endif %}
+                            <span class="badge-pastel badge-priority-{{ ticket.priority }}">
+                                {% if ticket.priority == 'urgent' %}<i class="bi bi-exclamation-circle"></i>{% endif %}
+                                {{ ticket.priority_label }}
+                            </span>
                         </td>
                         <td>
-                            {% if ticket.status == 'new' %}
-                                <span class="badge badge-status-new">Mới tiếp nhận</span>
-                            {% elif ticket.status == 'in_progress' %}
-                                <span class="badge badge-status-in_progress">Đang xử lý</span>
-                            {% elif ticket.status == 'resolved' %}
-                                <span class="badge badge-status-resolved">Đã giải quyết</span>
-                            {% else %}
-                                <span class="badge badge-status-closed">Đã đóng</span>
-                            {% endif %}
+                            <span class="badge-pastel badge-status-{{ ticket.status }}">{{ ticket.status_label }}</span>
                         </td>
-                        <td class="text-muted font-monospace small">
+                        <td class="text-muted font-monospace small text-nowrap">
                             {{ ticket.created_at|date:"d/m/Y H:i" }}
                         </td>
                         <td class="text-end">
                             <div class="btn-group btn-group-sm">
                                 <a href="{% url 'tickets:detail' ticket.id %}" class="btn btn-outline-primary" title="Xem chi tiết">
-                                    <i class="bi bi-eye"></i> Xem
+                                    Chi tiết
                                 </a>
                                 <button type="button" class="btn btn-outline-secondary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
                                     <span class="visually-hidden">Thao tác</span>
                                 </button>
                                 <ul class="dropdown-menu dropdown-menu-end shadow-sm">
-                                    <li><h6 class="dropdown-header">Điều phối ticket</h6></li>
+                                    <li><h6 class="dropdown-header">Điều phối</h6></li>
                                     <li>
-                                        <button class="dropdown-item" data-bs-toggle="modal" data-bs-target="#assignModal{{ ticket.id }}">
+                                        <button class="dropdown-item" type="button" data-bs-toggle="modal" data-bs-target="#assignModal{{ ticket.id }}">
                                             <i class="bi bi-person-plus text-primary me-2"></i>Giao kỹ thuật viên
                                         </button>
                                     </li>
@@ -474,9 +400,9 @@
                                         <form method="post" action="{% url 'tickets:change_status' ticket.id %}">
                                             {% csrf_token %}
                                             <input type="hidden" name="status" value="resolved">
-                                            <input type="hidden" name="note" value="Đánh dấu Đã giải quyết từ Dashboard">
+                                            <input type="hidden" name="note" value="Đánh dấu Đã xử lý từ Dashboard">
                                             <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                                            <button type="submit" class="dropdown-item text-success"><i class="bi bi-check-circle me-2"></i>Đã giải quyết</button>
+                                            <button type="submit" class="dropdown-item text-success"><i class="bi bi-check-circle me-2"></i>Đã xử lý</button>
                                         </form>
                                     </li>
                                     <li>
@@ -485,13 +411,13 @@
                                             <input type="hidden" name="status" value="closed">
                                             <input type="hidden" name="note" value="Đóng ticket từ Dashboard">
                                             <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                                            <button type="submit" class="dropdown-item text-secondary"><i class="bi bi-x-circle me-2"></i>Đóng ticket</button>
+                                            <button type="submit" class="dropdown-item text-secondary"><i class="bi bi-x-circle me-2"></i>Đã đóng</button>
                                         </form>
                                     </li>
                                 </ul>
                             </div>
 
-                            <!-- Modal Phân công kỹ thuật viên cho từng ticket -->
+                            <!-- Modal Phân công kỹ thuật viên -->
                             <div class="modal fade text-start" id="assignModal{{ ticket.id }}" tabindex="-1" aria-labelledby="assignModalLabel{{ ticket.id }}" aria-hidden="true">
                                 <div class="modal-dialog">
                                     <form method="post" action="{% url 'tickets:assign' ticket.id %}">
@@ -513,18 +439,18 @@
                                                         <option value="">-- Chọn kỹ thuật viên --</option>
                                                         {% for tech in technicians %}
                                                             <option value="{{ tech.id }}"{% if ticket.assigned_to_id == tech.id %} selected{% endif %}>
-                                                                {{ tech.get_full_name|default:tech.username }} {% if tech.profile.department %}({{ tech.profile.department }}){% endif %}
+                                                                {{ tech.get_full_name|default:tech.username }}{% if tech.profile.department %} ({{ tech.profile.department }}){% endif %}
                                                             </option>
                                                         {% endfor %}
                                                     </select>
                                                 </div>
                                                 <div class="mb-3">
                                                     <label class="form-label fw-semibold">Ghi chú phân công (tùy chọn):</label>
-                                                    <textarea name="note" class="form-control" rows="2" placeholder="Nêu chỉ đạo hoặc lưu ý điều phối…"></textarea>
+                                                    <textarea name="note" class="form-control" rows="2" placeholder="Nhập ghi chú điều phối…"></textarea>
                                                 </div>
                                             </div>
                                             <div class="modal-footer">
-                                                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Hủy</button>
+                                                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Hủy</button>
                                                 <button type="submit" class="btn btn-primary btn-sm">Lưu phân công</button>
                                             </div>
                                         </div>
@@ -545,9 +471,8 @@
             </table>
         </div>
 
-        <!-- Phân trang -->
         {% if page_obj.has_other_pages %}
-        <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
             <span class="text-muted small">
                 Trang {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
             </span>
@@ -555,10 +480,10 @@
                 <ul class="pagination pagination-sm mb-0">
                     {% if page_obj.has_previous %}
                         <li class="page-item">
-                            <a class="page-link" href="?{{ filter_query }}&amp;page=1">&laquo; Đầu</a>
+                            <a class="page-link" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page=1">&laquo; Đầu</a>
                         </li>
                         <li class="page-item">
-                            <a class="page-link" href="?{{ filter_query }}&amp;page={{ page_obj.previous_page_number }}">Trước</a>
+                            <a class="page-link" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Trước</a>
                         </li>
                     {% else %}
                         <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
@@ -570,10 +495,10 @@
 
                     {% if page_obj.has_next %}
                         <li class="page-item">
-                            <a class="page-link" href="?{{ filter_query }}&amp;page={{ page_obj.next_page_number }}">Sau</a>
+                            <a class="page-link" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Sau</a>
                         </li>
                         <li class="page-item">
-                            <a class="page-link" href="?{{ filter_query }}&amp;page={{ page_obj.paginator.num_pages }}">Cuối &raquo;</a>
+                            <a class="page-link" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.paginator.num_pages }}">Cuối &raquo;</a>
                         </li>
                     {% else %}
                         <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
@@ -587,20 +512,19 @@
 {% endblock %}
 
 {% block extra_js %}
-<!-- Tích hợp Chart.js từ CDN -->
+{{ chart_data|json_script:"dashboard-chart-data" }}
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<!-- Tách riêng module biểu đồ Dashboard theo yêu cầu kỹ thuật -->
-<script src="{% static 'js/dashboard-charts.js' %}"></script>
+<script src="{% static 'js/dashboard-charts.js' %}?v=saas-1"></script>
 <script>
-    // Nhận dữ liệu thực tế từ Django ORM (serialize an toàn)
-    try {
-        const chartData = JSON.parse('{{ chart_data_json|escapejs }}');
-        document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function() {
+        const el = document.getElementById('dashboard-chart-data');
+        if (!el) return;
+        try {
+            const chartData = JSON.parse(el.textContent);
             initDashboardCharts(chartData);
-        });
-    } catch (e) {
-        console.error('Không thể khởi tạo biểu đồ:', e);
-    }
+        } catch (e) {
+            console.error('Không thể khởi tạo biểu đồ:', e);
+        }
+    });
 </script>
 {% endblock %}
-

@@ -1,9 +1,9 @@
 {% extends 'accounts/auth_base.html' %}
 {% block title %}Đăng nhập · Helpdesk{% endblock %}
 {% block content %}
-<p class="eyebrow">CHÀO MỪNG TRỞ LẠI</p>
-<h1>Đăng nhập</h1>
-<p class="auth-subtitle">Vào không gian cá nhân để tiếp tục công việc của bạn.</p>
+<p class="eyebrow auth-stagger">CHÀO MỪNG TRỞ LẠI</p>
+<h1 class="auth-stagger">Đăng nhập</h1>
+<p class="auth-subtitle auth-stagger">Vào không gian làm việc để tiếp tục gửi và theo dõi yêu cầu hỗ trợ.</p>
 <form method="post" class="auth-form">
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ next }}">
@@ -15,11 +15,14 @@
     </div>
     {% endif %}
     {% for field in form %}{% include 'accounts/_auth_field.html' %}{% endfor %}
-    <div class="auth-meta-row">
+    <div class="auth-meta-row auth-stagger">
         <a href="{% url 'accounts:password_reset' %}">Quên mật khẩu?</a>
     </div>
-    <button class="btn btn-primary auth-submit" type="submit">Đăng nhập <span aria-hidden="true">→</span></button>
+    <button class="btn btn-primary auth-submit auth-stagger" type="submit">
+        <span>Đăng nhập</span>
+        <span aria-hidden="true">→</span>
+    </button>
 </form>
-<p class="auth-switch">Chưa có tài khoản? <a href="{% url 'accounts:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Đăng ký tài khoản</a></p>
-<p class="auth-switch auth-switch-subtle"><a href="{% url 'accounts:verify_email_resend' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Gửi lại email xác thực</a></p>
+<p class="auth-switch auth-stagger">Chưa có tài khoản? <a href="{% url 'accounts:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Đăng ký tài khoản</a></p>
+<p class="auth-switch auth-switch-subtle auth-stagger"><a href="{% url 'accounts:verify_email_resend' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Gửi lại email xác thực</a></p>
 {% endblock %}

@@ -4,34 +4,84 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Tài khoản · Helpdesk{% endblock %}</title>
+    <title>{% block title %}Tài khoản · Helpdesk IT{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'css/site.css' %}">
-    <link rel="stylesheet" href="{% static 'css/tickets.css' %}">
-    <link rel="stylesheet" href="{% static 'css/portal.css' %}">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=saas-1">
+    <link rel="stylesheet" href="{% static 'css/tickets.css' %}?v=saas-1">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}?v=2">
 </head>
 <body class="auth-page">
     <a class="skip-link" href="#auth-main">Đến nội dung chính</a>
     <div class="auth-shell">
-        <aside class="auth-intro" aria-label="Giới thiệu Helpdesk">
-            <a class="brand-link" href="{% url 'tickets:home' %}"><span class="brand-mark" aria-hidden="true">H</span><span><strong>Helpdesk</strong><small>Hỗ trợ sự cố mạng</small></span></a>
-            <div class="auth-intro-copy"><p class="eyebrow">CỔNG HỖ TRỢ NỘI BỘ</p><h2>Mọi yêu cầu.<br>Một nơi theo dõi.</h2><p>Báo sự cố và theo dõi tiến độ hỗ trợ trong không gian cá nhân của bạn.</p><ul><li>Gửi yêu cầu hỗ trợ rõ ràng</li><li>Theo dõi tiến độ và trao đổi</li><li>Tra cứu hướng dẫn xử lý sự cố</li></ul></div>
-            <p class="auth-intro-footer">Đồ án Helpdesk · Nhóm 2</p>
-        </aside>
-        <main id="auth-main" class="auth-main" tabindex="-1">
-            <div class="auth-form-wrap">
-                {% if messages %}
-                    <div class="auth-messages" aria-live="polite">
-                        {% for message in messages %}
-                            <div class="notice notice-{{ message.tags }}" role="status">{{ message }}</div>
-                        {% endfor %}
-                    </div>
-                {% endif %}
-                {% block content %}{% endblock %}
+        <aside class="auth-intro" aria-label="Giới thiệu Helpdesk IT">
+            <span class="auth-glow auth-glow-1" aria-hidden="true"></span>
+            <span class="auth-glow auth-glow-2" aria-hidden="true"></span>
+            <span class="auth-ring auth-ring-1" aria-hidden="true"></span>
+            <span class="auth-ring auth-ring-2" aria-hidden="true"></span>
+            <span class="auth-ring auth-ring-3" aria-hidden="true"></span>
+
+            <div class="auth-intro-top">
+                <a class="brand-link" href="{% url 'tickets:home' %}">
+                    <span class="brand-mark" aria-hidden="true">H</span>
+                    <span>
+                        <strong>Helpdesk IT</strong>
+                        <small>Cổng hỗ trợ kỹ thuật nội bộ</small>
+                    </span>
+                </a>
             </div>
-            <p class="auth-footer">Hệ thống tiếp nhận và xử lý sự cố mạng</p>
+
+            <div class="auth-intro-copy">
+                <p class="eyebrow">ENTERPRISE IT SERVICE DESK</p>
+                <h2>Tiếp nhận nhanh.<br>Xử lý minh bạch.</h2>
+                <p>Hệ thống quản lý yêu cầu hỗ trợ sự cố CNTT, kết nối mạng và thiết bị tập trung cho toàn đơn vị.</p>
+
+                <ul class="auth-feature-list">
+                    <li>
+                        <span class="auth-feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </span>
+                        <span>Báo sự cố nhanh chóng với thông tin vị trí chính xác</span>
+                    </li>
+                    <li>
+                        <span class="auth-feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </span>
+                        <span>Theo dõi trạng thái xử lý theo thời gian thực</span>
+                    </li>
+                    <li>
+                        <span class="auth-feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                        </span>
+                        <span>Tra cứu kho kiến thức &amp; kiểm tra kết nối mạng</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="auth-intro-footer">
+                <span>&copy; Helpdesk IT · Nhóm 2</span>
+                <span>Bảo mật &amp; Phân quyền nội bộ</span>
+            </div>
+        </aside>
+
+        <main id="auth-main" class="auth-main" tabindex="-1">
+            <div class="auth-card">
+                <div class="auth-form-wrap">
+                    {% if messages %}
+                        <div class="auth-messages" aria-live="polite">
+                            {% for message in messages %}
+                                <div class="notice notice-{{ message.tags }}" role="status">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                    {% block content %}{% endblock %}
+                </div>
+            </div>
+            <p class="auth-footer">Hệ thống tiếp nhận và xử lý sự cố CNTT · Helpdesk Nhóm 2</p>
         </main>
     </div>
-    <script src="{% static 'js/auth.js' %}" defer></script>
+    <script src="{% static 'js/auth.js' %}?v=1" defer></script>
 </body>
 </html>
