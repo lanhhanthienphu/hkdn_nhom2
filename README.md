@@ -110,7 +110,20 @@ HELPDESK_FROM_EMAIL=your-gmail@gmail.com
 HELPDESK_BASE_URL=http://127.0.0.1:8000
 ```
 
-## 6. Kiểm thử và bảo trì
+## 6. Kiểm tra tốc độ và giám sát mạng
+
+Trang `/network-test/` cung cấp phép đo mạng thực tế thông qua endpoint công khai `speed.cloudflare.com` của Cloudflare. Người dùng cần đăng nhập để truy cập. Một lượt đo gồm:
+
+- **Ping HTTP:** đo thời gian phản hồi đến Cloudflare qua nhiều mẫu và lấy trung vị. Đây không phải ICMP ping.
+- **Jitter:** tính trung bình độ chênh lệch tuyệt đối giữa các mẫu độ trễ liên tiếp.
+- **Download:** tải dữ liệu thử nghiệm từ Cloudflare, đo tốc độ truyền và lấy trung vị của ba mẫu.
+- **Upload:** gửi dữ liệu thử nghiệm lên Cloudflare, đo tốc độ truyền và lấy trung vị của ba mẫu.
+
+Đồng hồ tốc độ hiển thị tiến trình đo Download/Upload. Sau khi hoàn tất, hệ thống so sánh kết quả với các ngưỡng do người dùng cấu hình, đưa ra gợi ý khắc phục, lưu tối đa 10 kết quả trong phiên trình duyệt và có thể gửi kết quả sang chatbot để phân tích. Người dùng cũng có thể bật đo định kỳ và thông báo trình duyệt; tab phải được giữ mở để lịch đo tiếp tục chạy.
+
+Phép đo cần kết nối Internet và trình duyệt cho phép truy cập `https://speed.cloudflare.com`. Mỗi lượt truyền khoảng 18 MB dữ liệu thử nghiệm theo cấu hình hiện tại. Kết quả phụ thuộc tuyến mạng, máy chủ đo và tải của kết nối tại thời điểm kiểm tra; không nên xem là kết quả tuyệt đối tương đương Ookla Speedtest.
+
+## 7. Kiểm thử và bảo trì
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py check

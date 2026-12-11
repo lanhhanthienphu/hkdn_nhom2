@@ -1,44 +1,99 @@
 {% extends "base.html" %}
-{% block title %}Đo tốc độ mạng · Helpdesk{% endblock %}
-{% block page_title %}Đo tốc độ mạng{% endblock %}
 {% load static %}
+{% block title %}Speed Test · Helpdesk{% endblock %}
+{% block page_title %}Kiểm tra tốc độ mạng{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/network-test.css' %}">{% endblock %}
 {% block extra_js %}<script src="{% static 'js/network-test.js' %}" defer></script>{% endblock %}
 {% block content %}
+<div id="nt" class="speedtest-page">
+  <section class="speedtest-hero">
+    <div class="speedtest-topline">
+      <div>
+        <span class="eyebrow">HELPDESK NETWORK TOOLS</span>
+        <h2>Internet Speed Test</h2>
+        <p>Đo Ping, Download, Upload và Jitter theo thời gian thực qua máy chủ Cloudflare.</p>
+      </div>
+      <span class="server-pill"><span class="server-dot"></span> Cloudflare · Global network</span>
+    </div>
 
-<div id="nt">
-<section class="hero">
-<h2>Kiểm tra tốc độ Internet</h2>
-<div>Thiết bị này ↔ Cloudflare</div>
-<div class="ring"><div class="dial"><b id="speed">—</b><small>Mbps</small><button id="go">GO</button></div></div>
-<noscript>Bật JavaScript để đo mạng.</noscript><p id="phase" role="status">Nhấn GO để bắt đầu</p>
-<div class="grid">
-<div class="metric">↓ Tải xuống<strong id="down">—</strong>Mbps</div>
-<div class="metric">↑ Tải lên<strong id="up">—</strong>Mbps</div>
-<div class="metric">Độ trễ HTTP<strong id="lat">—</strong>ms</div>
-<div class="metric">Jitter<strong id="jit">—</strong>ms</div>
-</div></section>
-<section id="result">
-<div id="diagnosis" role="alert">Chẩn đoán sẽ xuất hiện sau khi đo.</div>
-<button type="button" id="askNetwork" data-chatbot-open hidden>Phân tích với trợ lý</button>
-<small id="review" hidden>Xem lại số đo trong khung chat rồi nhấn Gửi.</small>
-<a class="ms-2" href="{% url 'tickets:create' %}">Tạo ticket</a>
-</section>
-<section><h2>Giám sát và cảnh báo</h2>
-<p>Ngưỡng gợi ý cho học trực tuyến. Bạn có thể điều chỉnh theo nhu cầu.</p>
-<form id="limits" class="grid">
-<label>Tải xuống tối thiểu (Mbps)<input id="minD" type="number" min="0" step="any" required value="10"></label>
-<label>Tải lên tối thiểu (Mbps)<input id="minU" type="number" min="0" step="any" required value="3"></label>
-<label>Độ trễ tối đa (ms)<input id="maxL" type="number" min="0" step="any" required value="100"></label>
-<label>Jitter tối đa (ms)<input id="maxJ" type="number" min="0" step="any" required value="30"></label>
-</form>
-<p class="mt-3"><label><input type="checkbox" id="auto"> Tự đo khi bật và lặp lại sau, mỗi
-<select id="interval"><option>5</option><option selected>15</option><option>30</option><option>60</option></select> phút</label></p>
-<label><input type="checkbox" id="notify"> Hiện thông báo trên máy khi trình duyệt cho phép</label>
-<p id="notice" role="status"></p>
-<small>Mỗi lượt truyền tối đa khoảng 18 MB dữ liệu thử nghiệm đến và từ Cloudflare. Máy chủ đo nhận được IP kết nối. Giữ tab mở để tự đo. Trình duyệt có thể trì hoãn tab chạy nền. Cảnh báo trên trang xuất hiện ngay, thông báo hệ thống sau hai lượt bất thường liên tiếp và khi phục hồi.</small>
-</section>
-<section><h2>10 lần đo gần nhất trong phiên</h2><div style="overflow:auto"><table><thead><tr><th>Thời gian</th><th>↓ Mbps</th><th>↑ Mbps</th><th>Trễ (ms)</th><th>Jitter (ms)</th><th>Kết quả</th></tr></thead><tbody id="historyRows"></tbody></table></div>
-<small>Độ trễ là trung vị của 8 yêu cầu HTTP sau khi làm nóng kết nối. Jitter là trung bình chênh lệch tuyệt đối giữa hai lần liên tiếp. Tốc độ là trung vị của 3 lần truyền mỗi chiều. Mẫu ngắn có thể đánh giá thấp đường truyền nhanh.</small></section>
+    <div class="hero-main">
+      <div class="hero-gauge-col">
+        <div class="gauge-wrap" aria-live="polite">
+          <svg class="speed-gauge" viewBox="-28 0 416 215" role="img" aria-label="Đồng hồ tốc độ mạng">
+            <path class="gauge-track" d="M 35 185 A 145 145 0 0 1 325 185" pathLength="100" />
+            <path id="gaugeProgress" class="gauge-progress" d="M 35 185 A 145 145 0 0 1 325 185" pathLength="100" />
+            <g class="gauge-ticks" font-size="12">
+              <text x="14" y="189" text-anchor="end">0</text>
+              <text x="46" y="91" text-anchor="end">5</text>
+              <text x="129" y="29" text-anchor="middle">25</text>
+              <text x="231" y="29" text-anchor="middle">100</text>
+              <text x="314" y="91" text-anchor="start">350</text>
+              <text x="346" y="189" text-anchor="start">1000+</text>
+            </g>
+          </svg>
+          <div class="gauge-reading">
+            <strong id="speed">0.0</strong>
+            <span>Mbps</span>
+            <small id="speedType" hidden>SẴN SÀNG</small>
+          </div>
+        </div>
+
+        <button type="button" id="go" class="start-button"><span class="play-icon">▶</span> BẮT ĐẦU ĐO</button>
+        <p id="phase" class="phase-text" role="status">Nhấn nút để kiểm tra kết nối của bạn</p>
+      </div>
+
+      <div class="metric-grid">
+        <article class="metric-card">
+          <div class="metric-label"><span class="metric-symbol ping-symbol">◉</span> Ping</div>
+          <div class="metric-value"><strong id="lat">—</strong><span>ms</span></div>
+          <small>Độ trễ HTTP</small>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label"><span class="metric-symbol down-symbol">↓</span> Download</div>
+          <div class="metric-value"><strong id="down">—</strong><span>Mbps</span></div>
+          <small>Tốc độ tải xuống</small>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label"><span class="metric-symbol up-symbol">↑</span> Upload</div>
+          <div class="metric-value"><strong id="up">—</strong><span>Mbps</span></div>
+          <small>Tốc độ tải lên</small>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label"><span class="metric-symbol jitter-symbol">⌁</span> Jitter</div>
+          <div class="metric-value"><strong id="jit">—</strong><span>ms</span></div>
+          <small>Độ dao động độ trễ</small>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="result-panel">
+    <div id="diagnosis" role="alert"><h2>Kết quả chẩn đoán</h2><p>Kết quả đánh giá chất lượng mạng sẽ xuất hiện tại đây sau khi đo.</p></div>
+    <div class="result-actions"><button type="button" id="askNetwork" data-chatbot-open hidden>Phân tích với trợ lý AI</button><a href="{% url 'tickets:create' %}">Tạo ticket hỗ trợ <span>→</span></a></div>
+    <small id="review" hidden>Xem lại kết quả đo trong khung chat rồi nhấn Gửi.</small>
+  </section>
+
+  <section class="settings-panel">
+    <div class="section-heading"><div><span class="eyebrow">NETWORK MONITORING</span><h2>Giám sát và cảnh báo</h2><p>Thiết lập ngưỡng để hệ thống phát hiện kết nối mạng bất thường.</p></div><span class="settings-icon">⚙</span></div>
+    <form id="limits" class="threshold-grid">
+      <label>Tải xuống tối thiểu (Mbps)<input id="minD" type="number" min="0" step="any" required value="10"></label>
+      <label>Tải lên tối thiểu (Mbps)<input id="minU" type="number" min="0" step="any" required value="3"></label>
+      <label>Ping tối đa (ms)<input id="maxL" type="number" min="0" step="any" required value="100"></label>
+      <label>Jitter tối đa (ms)<input id="maxJ" type="number" min="0" step="any" required value="30"></label>
+    </form>
+    <div class="monitor-options">
+      <label class="check-option"><input type="checkbox" id="auto"> Tự động đo định kỳ</label>
+      <label class="interval-option">Mỗi <select id="interval"><option>5</option><option selected>15</option><option>30</option><option>60</option></select> phút</label>
+      <label class="check-option"><input type="checkbox" id="notify"> Thông báo trên máy khi có cảnh báo</label>
+    </div>
+    <p id="notice" class="notice-text" role="status"></p>
+    <p class="privacy-note">Phép đo sử dụng máy chủ kiểm tra tốc độ của Cloudflare. Mỗi lượt đo truyền tối đa khoảng 18 MB dữ liệu thử nghiệm. Máy chủ nhận được địa chỉ IP kết nối của bạn. Giữ tab trình duyệt mở để sử dụng chế độ tự động.</p>
+  </section>
+
+  <section class="history-panel">
+    <div class="section-heading"><div><span class="eyebrow">YOUR CONNECTION</span><h2>Lịch sử đo gần đây</h2><p>Tối đa 10 kết quả trong phiên sử dụng hiện tại.</p></div><span class="history-icon">◷</span></div>
+    <div class="table-scroll"><table><thead><tr><th>Thời gian</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Đánh giá</th></tr></thead><tbody id="historyRows"><tr class="empty-history"><td colspan="6">Chưa có dữ liệu. Hãy thực hiện phép đo đầu tiên.</td></tr></tbody></table></div>
+    <p class="privacy-note">Ping là độ trễ của yêu cầu HTTP đến Cloudflare, không phải phép đo ICMP truyền thống. Ping được tính bằng trung vị của 8 lần đo; jitter là trung bình chênh lệch tuyệt đối giữa các lần đo liên tiếp. Tốc độ tải lên và tải xuống là trung vị của 3 lần truyền.</p>
+  </section>
 </div>
 {% endblock %}

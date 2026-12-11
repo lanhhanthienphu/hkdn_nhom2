@@ -1,17 +1,81 @@
-#nt{max-width:960px;margin:auto;color:#15263c}
-#nt section{padding:clamp(16px,4vw,36px);border-radius:22px;background:#fff;margin-bottom:16px;border:1px solid #dce5ed}
-#nt .hero{background:#101e39;color:white;text-align:center}
-#nt .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:12px}
-#nt .metric{background:#203251;padding:14px;border-radius:14px;color:#cbd9ef}
-#nt strong{display:block;font-size:29px;color:#67f1da;font-variant-numeric:tabular-nums}
-#nt button{border:0;border-radius:24px;background:#60ead3;color:#10253a;font-weight:700;padding:12px 30px}
-#nt button:disabled{opacity:.6}
-#nt .ring{width:218px;height:218px;border-radius:50%;padding:9px;margin:22px auto;background:conic-gradient(#5cebd0 var(--fill,0%),#304465 0)}
-#nt .dial{background:#101e39;border-radius:50%;height:100%;display:grid;place-content:center}
-#nt #speed{font-size:42px;line-height:1.2}
-#nt h2{font-size:21px;margin-bottom:15px}
-#nt input[type=number]{width:100%;padding:7px;border:1px solid #bbc9da;border-radius:8px}
-#nt td,#nt th{padding:9px;border-bottom:1px solid #ddd;white-space:nowrap}
-#nt table{width:100%}
-#nt .bad{border-left:6px solid #d97706;background:#fff6e4}
-#nt .good{border-left:6px solid #059669;background:#ecfdf5}
+#nt.speedtest-page{--nt-ink:#15263c;--nt-muted:#718096;--nt-line:#e4ebf3;--nt-blue:#1688e8;--nt-cyan:#31d6c5;max-width:1120px;margin:0 auto;color:var(--nt-ink);display:grid;gap:20px}
+#nt *{box-sizing:border-box}
+#nt section{background:#fff;border:1px solid var(--nt-line);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:0 8px 28px rgba(23,49,80,.045)}
+#nt .speedtest-hero{background:linear-gradient(145deg,#0d1b32 0%,#142d4d 100%);color:#fff;border:0;padding:clamp(22px,3.5vw,34px);overflow:hidden}
+#nt .speedtest-topline{display:flex;justify-content:space-between;align-items:flex-start;text-align:left;gap:16px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.08)}
+#nt .eyebrow{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#8fb0d4}
+#nt .speedtest-topline h2,#nt .section-heading h2{font-size:22px;font-weight:750;margin:5px 0 4px;color:inherit}
+#nt .speedtest-topline p,#nt .section-heading p{margin:0;color:#b4c5da;font-size:13px}
+#nt .server-pill{white-space:nowrap;border:1px solid #34506f;background:#1b3554;color:#d2e0ef;border-radius:30px;padding:8px 13px;font-size:11px}
+#nt .server-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#35d5a0;margin-right:6px;box-shadow:0 0 0 4px #35d5a022}
+
+/* Bố cục 2 cột gọn gàng: Đồng hồ bên trái, 4 chỉ số bên phải */
+#nt .hero-main{display:grid;grid-template-columns:minmax(290px,1.05fr) minmax(0,1fr);align-items:center;gap:28px;margin-top:22px}
+#nt .hero-gauge-col{display:flex;flex-direction:column;align-items:center;text-align:center}
+#nt .gauge-wrap{position:relative;width:min(100%,416px);height:215px;margin:0 auto}
+#nt .speed-gauge{width:100%;height:100%;overflow:visible}
+#nt .gauge-track,#nt .gauge-progress{fill:none;stroke-width:14;stroke-linecap:round}
+#nt .gauge-track{stroke:#243e5d}
+#nt .gauge-progress{stroke:#35d5c2;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 8px #35d5c266)}
+#nt .gauge-ticks{fill:#cbd8e8;stroke:none;font-family:inherit;font-size:12px;font-weight:600;text-rendering:geometricPrecision}
+#nt .gauge-ticks text{stroke:none !important;text-shadow:none !important}
+#nt .gauge-reading{position:absolute;left:0;right:0;top:94px;display:flex;flex-direction:column;align-items:center}
+#nt #speed{font-size:50px;line-height:1;letter-spacing:-2px;font-weight:750;font-variant-numeric:tabular-nums;color:#fff}
+#nt .gauge-reading>span{font-size:13px;color:#9fb4cc;margin-top:6px;font-weight:600}
+
+#nt .start-button{cursor:pointer;background:#36d9c5;color:#09243b;border:0;border-radius:30px;padding:12px 28px;margin-top:6px;font-weight:800;letter-spacing:.5px;min-width:185px;box-shadow:0 7px 22px #22cbb533;transition:transform .2s,opacity .2s,background-color .2s}
+#nt .start-button:hover{transform:translateY(-2px);background:#64eadb}
+#nt .start-button:disabled{opacity:.55;cursor:wait;transform:none}
+#nt .start-button:focus-visible,#nt button#askNetwork:focus-visible{outline:3px solid #67c5ff;outline-offset:3px}
+#nt .play-icon{font-size:11px;margin-right:7px}
+#nt .phase-text{min-height:18px;color:#a8bbd0;font-size:12px;margin:12px 0 0}
+
+/* Lưới 2x2 chỉ số bên phải */
+#nt .metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
+#nt .metric-card{background:rgba(26,52,83,.78);border:1px solid #2b4a6b;border-radius:16px;padding:18px 20px;min-width:0}
+#nt .metric-label{display:flex;align-items:center;gap:8px;color:#cbd8e8;font-size:12px;font-weight:650}
+#nt .metric-symbol{font-size:16px;font-weight:800}.ping-symbol{color:#67c5ff}.down-symbol{color:#45dfb4}.up-symbol{color:#b5a0ff}.jitter-symbol{color:#ffc66d}
+#nt .metric-value{display:flex;align-items:baseline;gap:6px;margin:10px 0 4px}
+#nt .metric-value strong{font-size:28px;color:#fff;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+#nt .metric-value span{font-size:12px;color:#9fb4cc}
+#nt .metric-card small{font-size:11px;color:#93a9c2}
+
+#nt .result-panel{border-left:4px solid #a9bacd}
+#nt #diagnosis h2{font-size:17px;margin:0 0 8px}#nt #diagnosis p{font-size:13px;color:#475569;margin:6px 0}
+#nt .bad{border-left-color:#e49a35;background:#fffaf1}#nt .good{border-left-color:#17a879;background:#f3fcf8}
+#nt .result-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:14px}
+#nt button#askNetwork{cursor:pointer;border:0;border-radius:9px;padding:10px 15px;background:#176fc0;color:#fff;font-weight:700;transition:background-color .2s}
+#nt button#askNetwork:hover{background:#135da3}
+#nt .result-actions a{font-size:13px;color:#176fc0;text-decoration:none;font-weight:700}#nt .result-actions a span{margin-left:5px}
+#nt #review{display:block;color:#64748b;margin-top:8px}
+
+#nt .section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:20px}
+#nt .section-heading h2{color:#172b45;font-size:19px}#nt .section-heading p{color:#64748b}
+#nt .settings-icon,#nt .history-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#edf6ff;color:#1976c8;font-size:20px}
+#nt .threshold-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+#nt .threshold-grid label{font-size:11px;color:#475569;font-weight:650}
+#nt input[type=number],#nt select{display:block;width:100%;margin-top:7px;padding:10px 11px;border:1px solid #dbe4ee;border-radius:9px;background:#fbfdff;color:#1c2d42;outline:none}
+#nt input:focus,#nt select:focus{border-color:#3995e5;box-shadow:0 0 0 3px #3995e51a}
+#nt .monitor-options{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px;padding-top:17px;border-top:1px solid #edf1f6;font-size:12px;color:#475569}
+#nt .check-option{display:flex;align-items:center;gap:7px;cursor:pointer}#nt input[type=checkbox]{accent-color:#1688e8}
+#nt .interval-option{display:flex;align-items:center;gap:7px}#nt .interval-option select{width:auto;margin:0;padding:6px 25px 6px 9px}
+#nt .notice-text{font-size:11px;color:#16805f;min-height:0;margin:10px 0 0}
+#nt .privacy-note{font-size:10px;line-height:1.6;color:#64748b;margin:17px 0 0}
+#nt .table-scroll{overflow-x:auto}#nt table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}
+#nt th{text-align:left;color:#64748b;font-size:10px;text-transform:uppercase;letter-spacing:.5px;background:#f7f9fc}
+#nt td,#nt th{padding:12px 13px;border-bottom:1px solid #edf1f5}#nt td{color:#40536a}
+#nt .empty-history td{text-align:center;color:#64748b;padding:25px}
+
+@media(max-width:860px){
+  #nt .hero-main{grid-template-columns:1fr;gap:22px}
+  #nt .threshold-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #nt .speedtest-topline{flex-direction:column}
+  #nt .server-pill{white-space:normal}
+}
+@media(max-width:460px){
+  #nt .metric-card{padding:14px}
+  #nt .metric-value strong{font-size:23px}
+  #nt .gauge-wrap{height:185px}
+  #nt .gauge-reading{top:78px}
+  #nt #speed{font-size:42px}
+}
