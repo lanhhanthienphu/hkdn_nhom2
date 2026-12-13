@@ -1,20 +1,101 @@
 /**
  * dashboard-charts.js
  * Khởi tạo và tương tác 4 biểu đồ Chart.js trên Admin Dashboard
- * Dùng dữ liệu thực tế truyền an toàn qua Django json_script.
+ * Dùng dữ liệu thực tế truyền an toàn qua Django json_script, tự động đổi màu theo Dark/Light Mode.
  */
 
 let timeSeriesChartInstance = null;
 let currentChartData = null;
+const dashboardChartInstances = {
+    status: null,
+    priority: null,
+    timeSeries: null,
+    network: null,
+};
+
+function getDashboardChartTheme() {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    return {
+        isDark,
+        gridColor: isDark ? 'rgba(148, 163, 184, 0.14)' : '#f1f5f9',
+        tickColor: isDark ? '#94a8c2' : '#64748b',
+        labelColor: isDark ? '#cbd7e6' : '#334155',
+        surfaceBorder: isDark ? '#111c2e' : '#ffffff',
+        tooltipBg: isDark ? '#091322' : '#0f172a',
+        tooltipBorder: isDark ? '#2b405f' : 'transparent',
+        lineColor: isDark ? '#38bdf8' : '#2563eb',
+        lineFillTop: isDark ? 'rgba(56, 189, 248, 0.24)' : 'rgba(37, 99, 235, 0.18)',
+        lineFillBottom: isDark ? 'rgba(56, 189, 248, 0.0)' : 'rgba(37, 99, 235, 0.0)',
+    };
+}
+
+function applyDashboardChartsTheme() {
+    const palette = getDashboardChartTheme();
+
+    if (dashboardChartInstances.status) {
+        const c = dashboardChartInstances.status;
+        c.data.datasets[0].borderColor = palette.surfaceBorder;
+        c.options.plugins.legend.labels.color = palette.labelColor;
+        c.options.plugins.tooltip.backgroundColor = palette.tooltipBg;
+        c.options.plugins.tooltip.borderColor = palette.tooltipBorder;
+        c.update('none');
+    }
+
+    if (dashboardChartInstances.priority) {
+        const c = dashboardChartInstances.priority;
+        c.options.scales.y.ticks.color = palette.tickColor;
+        c.options.scales.y.grid.color = palette.gridColor;
+        c.options.scales.x.ticks.color = palette.tickColor;
+        c.options.plugins.tooltip.backgroundColor = palette.tooltipBg;
+        c.options.plugins.tooltip.borderColor = palette.tooltipBorder;
+        c.update('none');
+    }
+
+    if (dashboardChartInstances.timeSeries) {
+        const c = dashboardChartInstances.timeSeries;
+        const ctx = c.ctx;
+        const gradient = ctx.createLinearGradient(0, 0, 0, 260);
+        gradient.addColorStop(0, palette.lineFillTop);
+        gradient.addColorStop(1, palette.lineFillBottom);
+
+        const ds = c.data.datasets[0];
+        ds.borderColor = palette.lineColor;
+        ds.backgroundColor = gradient;
+        ds.pointBorderColor = palette.surfaceBorder;
+        ds.pointBackgroundColor = palette.lineColor;
+
+        c.options.scales.y.ticks.color = palette.tickColor;
+        c.options.scales.y.grid.color = palette.gridColor;
+        c.options.scales.x.ticks.color = palette.tickColor;
+        c.options.plugins.tooltip.backgroundColor = palette.tooltipBg;
+        c.options.plugins.tooltip.borderColor = palette.tooltipBorder;
+        c.update('none');
+    }
+
+    if (dashboardChartInstances.network) {
+        const c = dashboardChartInstances.network;
+        c.options.scales.x.ticks.color = palette.tickColor;
+        c.options.scales.x.grid.color = palette.gridColor;
+        c.options.scales.y.ticks.color = palette.labelColor;
+        c.options.plugins.tooltip.backgroundColor = palette.tooltipBg;
+        c.options.plugins.tooltip.borderColor = palette.tooltipBorder;
+        c.update('none');
+    }
+}
+
+document.addEventListener('helpdesk:themechange', applyDashboardChartsTheme);
 
 function initDashboardCharts(data) {
     if (!data || !data.has_data || typeof Chart === 'undefined') {
         return;
     }
     currentChartData = data;
+    const palette = getDashboardChartTheme();
 
     const baseTooltip = {
-        backgroundColor: '#0f172a',
+        backgroundColor: palette.tooltipBg,
+        borderColor: palette.tooltipBorder,
+        borderWidth: 1,
         titleColor: '#f8fafc',
         bodyColor: '#e2e8f0',
         padding: 10,
@@ -22,13 +103,10 @@ function initDashboardCharts(data) {
         displayColors: true,
     };
 
-    const gridColor = '#f1f5f9';
-    const tickColor = '#64748b';
-
     // 1. Doughnut Chart: Trạng thái Ticket
     const elStatus = document.getElementById('statusChart');
     if (elStatus && data.status) {
-        new Chart(elStatus.getContext('2d'), {
+        dashboardChartInstances.status = new Chart(elStatus.getContext('2d'), {
             type: 'doughnut',
             data: {
                 labels: data.status.labels,
@@ -36,7 +114,7 @@ function initDashboardCharts(data) {
                     data: data.status.data,
                     backgroundColor: data.status.colors,
                     borderWidth: 2,
-                    borderColor: '#ffffff',
+                    borderColor: palette.surfaceBorder,
                     hoverOffset: 4,
                 }]
             },
@@ -51,7 +129,7 @@ function initDashboardCharts(data) {
                             boxWidth: 10,
                             usePointStyle: true,
                             pointStyle: 'circle',
-                            color: '#334155',
+                            color: palette.labelColor,
                             font: { size: 11.5 },
                             padding: 14,
                         }
@@ -70,7 +148,7 @@ function initDashboardCharts(data) {
     // 2. Bar Chart: Mức độ ưu tiên
     const elPriority = document.getElementById('priorityChart');
     if (elPriority && data.priority) {
-        new Chart(elPriority.getContext('2d'), {
+        dashboardChartInstances.priority = new Chart(elPriority.getContext('2d'), {
             type: 'bar',
             data: {
                 labels: data.priority.labels,
@@ -98,12 +176,12 @@ function initDashboardCharts(data) {
                 scales: {
                     y: {
                         beginAtZero: true,
-                        ticks: { precision: 0, color: tickColor, font: { size: 11 } },
-                        grid: { color: gridColor, drawBorder: false },
+                        ticks: { precision: 0, color: palette.tickColor, font: { size: 11 } },
+                        grid: { color: palette.gridColor, drawBorder: false },
                         border: { display: false },
                     },
                     x: {
-                        ticks: { color: tickColor, font: { size: 11 } },
+                        ticks: { color: palette.tickColor, font: { size: 11 } },
                         grid: { display: false },
                         border: { display: false },
                     }
@@ -118,8 +196,8 @@ function initDashboardCharts(data) {
         const initialRange = data.time_series.days_7 || { labels: [], data: [] };
         const ctx = elTime.getContext('2d');
         const gradient = ctx.createLinearGradient(0, 0, 0, 260);
-        gradient.addColorStop(0, 'rgba(37, 99, 235, 0.18)');
-        gradient.addColorStop(1, 'rgba(37, 99, 235, 0.0)');
+        gradient.addColorStop(0, palette.lineFillTop);
+        gradient.addColorStop(1, palette.lineFillBottom);
 
         timeSeriesChartInstance = new Chart(ctx, {
             type: 'line',
@@ -128,16 +206,16 @@ function initDashboardCharts(data) {
                 datasets: [{
                     label: 'Ticket phát sinh',
                     data: initialRange.data,
-                    borderColor: '#2563eb',
+                    borderColor: palette.lineColor,
                     borderWidth: 2.25,
                     backgroundColor: gradient,
                     tension: 0.35,
                     fill: true,
                     pointRadius: 3.5,
                     pointHoverRadius: 6,
-                    pointBorderColor: '#ffffff',
+                    pointBorderColor: palette.surfaceBorder,
                     pointBorderWidth: 1.5,
-                    pointBackgroundColor: '#2563eb',
+                    pointBackgroundColor: palette.lineColor,
                 }]
             },
             options: {
@@ -156,24 +234,25 @@ function initDashboardCharts(data) {
                 scales: {
                     y: {
                         beginAtZero: true,
-                        ticks: { precision: 0, color: tickColor, font: { size: 11 } },
-                        grid: { color: gridColor },
+                        ticks: { precision: 0, color: palette.tickColor, font: { size: 11 } },
+                        grid: { color: palette.gridColor },
                         border: { display: false },
                     },
                     x: {
-                        ticks: { color: tickColor, font: { size: 11 } },
+                        ticks: { color: palette.tickColor, font: { size: 11 } },
                         grid: { display: false },
                         border: { display: false },
                     }
                 }
             }
         });
+        dashboardChartInstances.timeSeries = timeSeriesChartInstance;
     }
 
     // 4. Horizontal Bar Chart: Nhóm sự cố
     const elNetwork = document.getElementById('networkTypeChart');
     if (elNetwork && data.category) {
-        new Chart(elNetwork.getContext('2d'), {
+        dashboardChartInstances.network = new Chart(elNetwork.getContext('2d'), {
             type: 'bar',
             data: {
                 labels: data.category.labels,
@@ -204,12 +283,12 @@ function initDashboardCharts(data) {
                 scales: {
                     x: {
                         beginAtZero: true,
-                        ticks: { precision: 0, color: tickColor, font: { size: 11 } },
-                        grid: { color: gridColor },
+                        ticks: { precision: 0, color: palette.tickColor, font: { size: 11 } },
+                        grid: { color: palette.gridColor },
                         border: { display: false },
                     },
                     y: {
-                        ticks: { color: '#334155', font: { size: 11.5 } },
+                        ticks: { color: palette.labelColor, font: { size: 11.5 } },
                         grid: { display: false },
                         border: { display: false },
                     }

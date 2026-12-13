@@ -291,9 +291,56 @@
 <script>
     const reportDataEl = document.getElementById('report-chart-data');
     const reportData = reportDataEl ? JSON.parse(reportDataEl.textContent) : null;
+    const reportCharts = {};
+
+    function getReportChartPalette() {
+        const isDark = document.documentElement.dataset.theme === 'dark';
+        return {
+            gridColor: isDark ? 'rgba(148, 163, 184, 0.14)' : '#f1f5f9',
+            tickColor: isDark ? '#94a8c2' : '#64748b',
+            labelColor: isDark ? '#cbd7e6' : '#334155',
+            surfaceBorder: isDark ? '#111c2e' : '#ffffff',
+            lineColor: isDark ? '#38bdf8' : '#2563eb',
+            lineBg: isDark ? 'rgba(56, 189, 248, 0.18)' : 'rgba(37, 99, 235, 0.12)',
+        };
+    }
+
+    function applyReportChartsTheme() {
+        const p = getReportChartPalette();
+        if (reportCharts.status) {
+            reportCharts.status.data.datasets[0].borderColor = p.surfaceBorder;
+            reportCharts.status.options.plugins.legend.labels.color = p.labelColor;
+            reportCharts.status.update('none');
+        }
+        if (reportCharts.priority) {
+            reportCharts.priority.options.scales.y.ticks.color = p.tickColor;
+            reportCharts.priority.options.scales.y.grid.color = p.gridColor;
+            reportCharts.priority.options.scales.x.ticks.color = p.tickColor;
+            reportCharts.priority.update('none');
+        }
+        if (reportCharts.time) {
+            const ds = reportCharts.time.data.datasets[0];
+            ds.borderColor = p.lineColor;
+            ds.backgroundColor = p.lineBg;
+            ds.pointBackgroundColor = p.lineColor;
+            reportCharts.time.options.scales.y.ticks.color = p.tickColor;
+            reportCharts.time.options.scales.y.grid.color = p.gridColor;
+            reportCharts.time.options.scales.x.ticks.color = p.tickColor;
+            reportCharts.time.update('none');
+        }
+        if (reportCharts.category) {
+            reportCharts.category.data.datasets[0].borderColor = p.surfaceBorder;
+            reportCharts.category.options.plugins.legend.labels.color = p.labelColor;
+            reportCharts.category.update('none');
+        }
+    }
+
+    document.addEventListener('helpdesk:themechange', applyReportChartsTheme);
 
     if (reportData) {
-        new Chart(document.getElementById('reportStatusChart').getContext('2d'), {
+        const p = getReportChartPalette();
+
+        reportCharts.status = new Chart(document.getElementById('reportStatusChart').getContext('2d'), {
             type: 'doughnut',
             data: {
                 labels: reportData.status.labels,
@@ -301,18 +348,18 @@
                     data: reportData.status.data,
                     backgroundColor: reportData.status.colors,
                     borderWidth: 2,
-                    borderColor: '#ffffff',
+                    borderColor: p.surfaceBorder,
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true, pointStyle: 'circle', font: { size: 11 } } } },
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true, pointStyle: 'circle', color: p.labelColor, font: { size: 11 } } } },
                 cutout: '64%'
             }
         });
 
-        new Chart(document.getElementById('reportPriorityChart').getContext('2d'), {
+        reportCharts.priority = new Chart(document.getElementById('reportPriorityChart').getContext('2d'), {
             type: 'bar',
             data: {
                 labels: reportData.priority.labels,
@@ -328,25 +375,25 @@
                 maintainAspectRatio: false,
                 plugins: { legend: { display: false } },
                 scales: {
-                    y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } },
-                    x: { ticks: { font: { size: 11 } }, grid: { display: false } }
+                    y: { beginAtZero: true, ticks: { precision: 0, color: p.tickColor }, grid: { color: p.gridColor } },
+                    x: { ticks: { font: { size: 11 }, color: p.tickColor }, grid: { display: false } }
                 }
             }
         });
 
-        window.reportTimeChart = new Chart(document.getElementById('reportTimeChart').getContext('2d'), {
+        reportCharts.time = window.reportTimeChart = new Chart(document.getElementById('reportTimeChart').getContext('2d'), {
             type: 'line',
             data: {
                 labels: reportData.time_series.days_7.labels,
                 datasets: [{
                     label: 'Số ticket',
                     data: reportData.time_series.days_7.data,
-                    borderColor: '#2563eb',
-                    backgroundColor: 'rgba(37, 99, 235, 0.12)',
+                    borderColor: p.lineColor,
+                    backgroundColor: p.lineBg,
                     tension: 0.35,
                     fill: true,
                     pointRadius: 3.5,
-                    pointBackgroundColor: '#2563eb'
+                    pointBackgroundColor: p.lineColor
                 }]
             },
             options: {
@@ -354,13 +401,13 @@
                 maintainAspectRatio: false,
                 plugins: { legend: { display: false } },
                 scales: {
-                    y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#f1f5f9' } },
-                    x: { grid: { display: false } }
+                    y: { beginAtZero: true, ticks: { precision: 0, color: p.tickColor }, grid: { color: p.gridColor } },
+                    x: { ticks: { color: p.tickColor }, grid: { display: false } }
                 }
             }
         });
 
-        new Chart(document.getElementById('reportCategoryChart').getContext('2d'), {
+        reportCharts.category = new Chart(document.getElementById('reportCategoryChart').getContext('2d'), {
             type: 'doughnut',
             data: {
                 labels: reportData.category.labels,
@@ -368,13 +415,13 @@
                     data: reportData.category.data,
                     backgroundColor: reportData.category.colors,
                     borderWidth: 2,
-                    borderColor: '#ffffff',
+                    borderColor: p.surfaceBorder,
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true, pointStyle: 'circle', font: { size: 11 } } } },
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true, pointStyle: 'circle', color: p.labelColor, font: { size: 11 } } } },
                 cutout: '58%'
             }
         });
