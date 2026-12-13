@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from django.test import SimpleTestCase
 
-from .env import load_dotenv, parse_dotenv
+from .env import env_bool, env_list, load_dotenv, parse_dotenv
 
 
 class DotEnvLoaderTests(SimpleTestCase):
@@ -56,3 +56,21 @@ class DotEnvLoaderTests(SimpleTestCase):
                 applied_override = load_dotenv(env_file, override=True)
                 self.assertEqual(applied_override["DOTENV_TEST_EXISTING"], "from_file")
                 self.assertEqual(os.environ["DOTENV_TEST_EXISTING"], "from_file")
+
+    def test_env_bool_and_env_list_helpers(self):
+        with patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("TEST_BOOL_FLAG", None)
+            os.environ.pop("TEST_LIST_VAL", None)
+            self.assertTrue(env_bool("TEST_BOOL_FLAG", default=True))
+            self.assertFalse(env_bool("TEST_BOOL_FLAG", default=False))
+            self.assertEqual(env_list("TEST_LIST_VAL"), [])
+
+        with patch.dict(os.environ, {
+            "TEST_BOOL_FLAG": "false",
+            "TEST_LIST_VAL": " helpdesk-n2.cv , www.helpdesk-n2.cv , ",
+        }):
+            self.assertFalse(env_bool("TEST_BOOL_FLAG", default=True))
+            self.assertEqual(env_list("TEST_LIST_VAL"), ["helpdesk-n2.cv", "www.helpdesk-n2.cv"])
+
+        with patch.dict(os.environ, {"TEST_BOOL_FLAG": "True"}):
+            self.assertTrue(env_bool("TEST_BOOL_FLAG", default=False))
