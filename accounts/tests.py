@@ -104,3 +104,29 @@ class FrontendAccountIntegrationTests(TestCase):
                     self.client.get(reverse(route_name), {'next': '//evil.invalid'}),
                     reverse('tickets:home'),
                 )
+
+    def test_dark_mode_assets_and_toggle_rendered_across_shells(self):
+        # Auth shell (anonymous)
+        login_res = self.client.get(reverse('accounts:login'))
+        self.assertEqual(login_res.status_code, 200)
+        self.assertContains(login_res, "helpdesk.theme")
+        self.assertContains(login_res, '/static/css/dark-mode.css')
+        self.assertContains(login_res, '/static/js/theme.js')
+        self.assertContains(login_res, 'data-theme-toggle')
+        self.assertNotContains(login_res, 'cdn.jsdelivr.net')
+
+        # Error shell (CSRF 403)
+        csrf_client = Client(enforce_csrf_checks=True)
+        err_res = csrf_client.post(reverse('accounts:login'), {'username': self.user.username, 'password': self.password})
+        self.assertEqual(err_res.status_code, 403)
+        self.assertContains(err_res, "helpdesk.theme", status_code=403)
+        self.assertContains(err_res, '/static/css/dark-mode.css', status_code=403)
+
+        # Main app shell (authenticated)
+        self.client.force_login(self.user)
+        home_res = self.client.get(reverse('tickets:home'))
+        self.assertEqual(home_res.status_code, 200)
+        self.assertContains(home_res, "helpdesk.theme")
+        self.assertContains(home_res, '/static/css/dark-mode.css')
+        self.assertContains(home_res, '/static/js/theme.js')
+        self.assertContains(home_res, 'data-theme-toggle')
