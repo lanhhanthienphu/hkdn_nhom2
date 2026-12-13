@@ -141,4 +141,4 @@ Các bài kiểm thử chatbot mô phỏng API. Để kiểm tra thực tế, d�
 | templates/network_test.html, static/js/network-test.js, static/css/network-test.css | Đo mạng, chẩn đoán và cảnh báo |
 | helpdesk_system | Cấu hình Django và định tuyến |
 
-Bản này cấu hình cho môi trường phát triển. Trước khi công khai, đặt DJANGO_SECRET_KEY riêng, chỉnh DEBUG và ALLOWED_HOSTS trong settings.py, cấu hình HTTPS, phục vụ static và chạy `manage.py check --deploy`.
+Bản này cấu hình mặc định cho môi trường phát triển. Khi triển khai lên VPS thật bằng domain riêng, xem hướng dẫn chi tiết từng bước tại [deploy/DEPLOY_VPS.md](deploy/DEPLOY_VPS.md) (hỗ trợ `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`, `DJANGO_SECURE_SSL` qua `.env`, cùng `requirements-prod.txt` và file mẫu Nginx / systemd) rồi kiểm tra bằng `manage.py check --deploy`.

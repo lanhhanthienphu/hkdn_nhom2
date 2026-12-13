@@ -64,3 +64,16 @@ def load_dotenv(env_path: str | Path, *, override: bool = False) -> dict[str, st
             os.environ[key] = value
             applied[key] = value
     return applied
+
+
+def env_bool(name: str, default: bool = False) -> bool:
+    raw = os.environ.get(name)
+    if raw is None or not raw.strip():
+        return default
+    return raw.strip().lower() in ("1", "true", "yes", "on")
+
+
+def env_list(name: str) -> list[str]:
+    raw = os.environ.get(name, "")
+    return [item.strip() for item in raw.split(",") if item.strip()]
+
