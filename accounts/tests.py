@@ -90,3 +90,17 @@ class FrontendAccountIntegrationTests(TestCase):
         self.assertContains(response, '/static/vendor/bootstrap/bootstrap.min.css')
         self.assertContains(response, 'autocomplete="current-password"')
         self.assertNotContains(response, 'cdn.jsdelivr.net')
+
+    def test_authenticated_user_is_redirected_from_login_and_register(self):
+        self.client.force_login(self.user)
+        for route_name in ('accounts:login', 'accounts:register'):
+            with self.subTest(route=route_name):
+                self.assertRedirects(self.client.get(reverse(route_name)), reverse('tickets:home'))
+                self.assertRedirects(
+                    self.client.get(reverse(route_name), {'next': '/tickets/'}),
+                    reverse('tickets:list'),
+                )
+                self.assertRedirects(
+                    self.client.get(reverse(route_name), {'next': '//evil.invalid'}),
+                    reverse('tickets:home'),
+                )
