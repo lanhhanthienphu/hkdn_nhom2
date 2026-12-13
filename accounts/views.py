@@ -59,6 +59,7 @@ def _url_with_next(route_name, next_url=''):
 class HelpdeskLoginView(LoginView):
     template_name = 'accounts/login.html'
     authentication_form = LoginForm
+    redirect_authenticated_user = True
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -77,6 +78,8 @@ class HelpdeskLoginView(LoginView):
 @require_http_methods(['GET', 'POST'])
 def register_view(request):
     next_url = _safe_next_url(request)
+    if request.user.is_authenticated:
+        return redirect(next_url or 'tickets:home')
     if request.method == 'POST':
         form = RegisterForm(request.POST)
         if form.is_valid():
