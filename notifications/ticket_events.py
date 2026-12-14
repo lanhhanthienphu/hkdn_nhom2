@@ -13,7 +13,7 @@ from .services import EVENTS, notify_ticket_after_commit
 logger = logging.getLogger(__name__)
 
 
-def _ticket_url(ticket):
+def _ticket_url(ticket, view='tickets:detail'):
     # Use a configured origin, never the request Host or a submitted URL.
     origin = settings.HELPDESK_BASE_URL
     if not isinstance(origin, str):
@@ -26,7 +26,38 @@ def _ticket_url(ticket):
             raise ValidationError('HELPDESK_BASE_URL chỉ gồm giao thức, tên miền và cổng nếu có.')
     except ValueError as error:
         raise ValidationError('HELPDESK_BASE_URL không hợp lệ.') from error
-    return origin + reverse('tickets:detail', args=[ticket.pk])
+    return origin + reverse(view, args=[ticket.pk])
+
+
+def notify_incident_progress(ticket, recipient):
+    """Send only shared progress, never a reporter's description or files."""
+    if not recipient.is_active or not recipient.email.strip():
+        return False
+    try:
+        notify_ticket_after_commit(
+            database=ticket._state.db or 'default', event='progress',
+            ticket_code=ticket.code, title=f'{ticket.category_label} — {ticket.location}',
+            to_email=recipient.email, ticket_url=_ticket_url(ticket, 'tickets:progress'),
+            recipient_name=recipient.get_full_name() or recipient.get_username(),
+            assignee_name=ticket.assignee_name, status_label=ticket.status_label,
+        )
+    except ValidationError:
+        logger.warning('Skipped incident progress notification for ticket %s: invalid email/configuration.', ticket.pk)
+        return False
+    return True
+
+
+def notify_incident_followers(ticket):
+    from tickets.models import IncidentSubscription
+    followers = IncidentSubscription.objects.using(ticket._state.db or 'default').filter(
+        group__representative_id=ticket.pk,
+    ).select_related('user')
+    # Existing resolved notifications already reach the representative's owner.
+    # Other transitions also reach that owner through the shared progress flow.
+    if ticket.status == 'resolved' or not ticket.has_other_reporters:
+        followers = followers.exclude(user_id=ticket.created_by_id)
+    for follower in followers:
+        notify_incident_progress(ticket, follower.user)
 
 
 def notify_ticket_event(ticket, event):

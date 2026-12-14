@@ -18,6 +18,14 @@
                 {% include 'tickets/_field.html' with field=form.priority %}
             </div>
             {% include 'tickets/_location_fields.html' %}
+            {% if not ticket_demo_enabled %}
+            <div class="alert alert-info" role="status" aria-live="polite" data-incident-warning
+                 data-check-url="{% url 'tickets:incident_check' %}" hidden>
+                <strong data-incident-message></strong>
+                <p class="mb-2">Theo dõi phiếu đại diện để nhận tiến trình xử lý. Hệ thống không tạo thêm phiếu cho cùng sự cố.</p>
+                <button type="submit" class="btn btn-primary btn-sm" formaction="{% url 'tickets:incident_follow' %}" formnovalidate>Theo dõi tiến trình xử lý</button>
+            </div>
+            {% endif %}
             <div>
                 {% include 'tickets/_field.html' with field=form.description %}
                 <p class="character-count" data-count-output hidden>0 / 5.000 ký tự</p>
@@ -47,6 +55,7 @@
 {% block extra_js %}
 <script src="{% static 'js/tickets.js' %}" defer></script>
 <script src="{% static 'js/locations.js' %}?v=1" defer></script>
+<script src="{% static 'js/incident-duplicates.js' %}?v=1" defer></script>
 {% endblock %}
 
 {% block extra_css %}

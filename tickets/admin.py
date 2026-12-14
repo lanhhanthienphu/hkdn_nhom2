@@ -54,6 +54,15 @@ class TicketAdminForm(forms.ModelForm):
             Ticket.validate_technician(technician)
         return technician
 
+    def clean(self):
+        cleaned = super().clean()
+        if not self.instance.pk and all(cleaned.get(key) for key in ('category', 'location')):
+            from .incidents import find_active_incident
+            existing = find_active_incident(cleaned['category'], cleaned['location'])
+            if cleaned.get('status') in ('new', 'in_progress') and existing:
+                raise forms.ValidationError(f'Sự cố này đã có phiếu đại diện {existing.code}. Hãy cập nhật phiếu đó.')
+        return cleaned
+
 
 @admin.register(Ticket)
 class TicketAdmin(admin.ModelAdmin):
@@ -78,7 +87,7 @@ class TicketAdmin(admin.ModelAdmin):
         # real transitions here; plain saves elsewhere intentionally send no mail.
         database = router.db_for_write(Ticket, instance=obj)
         with transaction.atomic(using=database):
-            before = Ticket.objects.using(database).select_for_update().get(pk=obj.pk) if change else None
+            before = obj.locked_current(database) if change else None
             assigned_changed = obj.assigned_to_id != (before.assigned_to_id if before else None)
             if assigned_changed and obj.assigned_to_id and obj.status == 'new' and 'status' not in form.changed_data:
                 obj.status = 'in_progress'

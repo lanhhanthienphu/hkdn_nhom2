@@ -79,6 +79,9 @@
 </div>
 
 {% include 'tickets/_demo_banner.html' %}
+{% if incident_reporter_count > 1 %}
+<div class="alert alert-info">Đây là phiếu đại diện cho {{ incident_reporter_count }} người ghi nhận/theo dõi cùng sự cố. Cập nhật trạng thái tại đây sẽ thông báo tiến trình cho những người theo dõi. <a href="{% url 'tickets:progress' ticket.id %}">Xem tiến trình chung</a></div>
+{% endif %}
 
 <!-- Thanh tiến độ 4 bước -->
 <section class="surface progress-panel mb-4" aria-labelledby="progress-heading">
