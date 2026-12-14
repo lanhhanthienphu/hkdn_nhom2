@@ -15,17 +15,19 @@ const dashboardChartInstances = {
 
 function getDashboardChartTheme() {
     const isDark = document.documentElement.dataset.theme === 'dark';
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     return {
         isDark,
-        gridColor: isDark ? 'rgba(148, 163, 184, 0.14)' : '#f1f5f9',
-        tickColor: isDark ? '#94a8c2' : '#64748b',
-        labelColor: isDark ? '#cbd7e6' : '#334155',
-        surfaceBorder: isDark ? '#111c2e' : '#ffffff',
-        tooltipBg: isDark ? '#091322' : '#0f172a',
-        tooltipBorder: isDark ? '#2b405f' : 'transparent',
-        lineColor: isDark ? '#38bdf8' : '#2563eb',
-        lineFillTop: isDark ? 'rgba(56, 189, 248, 0.24)' : 'rgba(37, 99, 235, 0.18)',
-        lineFillBottom: isDark ? 'rgba(56, 189, 248, 0.0)' : 'rgba(37, 99, 235, 0.0)',
+        animationDuration: reduceMotion ? 0 : 650,
+        gridColor: isDark ? 'rgba(143, 170, 176, 0.14)' : '#EDF3F3',
+        tickColor: isDark ? '#8FAAB0' : '#556E74',
+        labelColor: isDark ? '#E6F0F0' : '#263B40',
+        surfaceBorder: isDark ? '#102226' : '#FFFFFF',
+        tooltipBg: isDark ? '#053E48' : '#086070',
+        tooltipBorder: isDark ? '#213D42' : '#007888',
+        lineColor: isDark ? '#36C2D2' : '#007888',
+        lineFillTop: isDark ? 'rgba(54, 194, 210, 0.24)' : 'rgba(0, 120, 136, 0.20)',
+        lineFillBottom: isDark ? 'rgba(54, 194, 210, 0.0)' : 'rgba(0, 120, 136, 0.0)',
     };
 }
 
@@ -121,6 +123,7 @@ function initDashboardCharts(data) {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                animation: { duration: palette.animationDuration },
                 cutout: '68%',
                 plugins: {
                     legend: {
@@ -164,6 +167,7 @@ function initDashboardCharts(data) {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                animation: { duration: palette.animationDuration },
                 plugins: {
                     legend: { display: false },
                     tooltip: {
@@ -221,6 +225,7 @@ function initDashboardCharts(data) {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                animation: { duration: palette.animationDuration },
                 interaction: { mode: 'index', intersect: false },
                 plugins: {
                     legend: { display: false },
@@ -260,7 +265,7 @@ function initDashboardCharts(data) {
                     label: 'Số ticket',
                     data: data.category.data,
                     backgroundColor: data.category.colors || [
-                        '#2563eb', '#8b5cf6', '#0d9488', '#ea580c', '#64748b'
+                        '#007888', '#086070', '#F8B828', '#3399A6', '#6D8A90'
                     ],
                     borderRadius: 6,
                     borderSkipped: false,
@@ -271,6 +276,7 @@ function initDashboardCharts(data) {
                 indexAxis: 'y',
                 responsive: true,
                 maintainAspectRatio: false,
+                animation: { duration: palette.animationDuration },
                 plugins: {
                     legend: { display: false },
                     tooltip: {

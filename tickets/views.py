@@ -27,7 +27,7 @@ from .attachment_services import create_ticket_with_attachment
 from .forms import IncidentLookupForm, ReplyForm, TicketEditForm, TicketForm
 from .incidents import find_active_incident, follow_existing_incident, incident_message
 from .locations import load_locations
-from .models import Attachment, Comment, IncidentSubscription, Ticket
+from .models import Attachment, Comment, IncidentSubscription, Ticket, TicketHistory
 from .reporting import ReportFilterForm, report_csv_rows, report_technician_stats, report_time_series
 from .resolution_metrics import first_resolution_row, first_resolution_summary, with_first_resolution
 
@@ -124,7 +124,7 @@ def get_network_incident_types_stats(base_qs=None):
 
 def get_category_chart_data(base_qs=None):
     labels, data = get_category_stats(base_qs)
-    palette = ['#2563eb', '#8b5cf6', '#0d9488', '#ea580c', '#64748b']
+    palette = ['#007888', '#086070', '#F8B828', '#3399A6', '#6D8A90']
     return {
         'labels': labels,
         'data': data,
@@ -982,12 +982,12 @@ def admin_dashboard(request):
         'status': {
             'labels': ['Open – Mới tiếp nhận', 'In Progress – Đang xử lý', 'Resolved – Đã giải quyết', 'Closed – Đã đóng'],
             'data': [stats['open'], stats['in_progress'], stats['resolved'], stats['closed']],
-            'colors': ['#3b82f6', '#f59e0b', '#10b981', '#6b7280'],
+            'colors': ['#007888', '#F8B828', '#086070', '#8DA5A9'],
         },
         'priority': {
             'labels': ['Low – Thấp', 'Medium – Trung bình', 'High – Cao', 'Critical – Nghiêm trọng'],
             'data': [priority_stats['low'], priority_stats['normal'], priority_stats['high'], priority_stats['urgent']],
-            'colors': ['#6b7280', '#3b82f6', '#f97316', '#ef4444'],
+            'colors': ['#8DA5A9', '#007888', '#F8B828', '#005C68'],
         },
         'category': category_chart,
         'time_series': time_series,
@@ -1087,6 +1087,11 @@ def admin_dashboard(request):
     params.pop('page', None)
 
     technicians = get_technicians_queryset()
+    recent_activities = list(
+        TicketHistory.objects.filter(ticket__duplicate_of__isnull=True)
+        .select_related('ticket', 'changed_by', 'assigned_to')
+        .order_by('-created_at', '-pk')[:6]
+    )
 
     return render(request, 'tickets/admin_dashboard.html', {
         'page_obj': page,
@@ -1094,6 +1099,7 @@ def admin_dashboard(request):
         'priority_stats': priority_stats,
         'chart_data_json': json.dumps(chart_data),
         'chart_data': chart_data,
+        'recent_activities': recent_activities,
         'query': query,
         'status': status,
         'priority': priority,
@@ -1241,12 +1247,12 @@ def _report_context(form, base_qs, technicians, resolution_page=None):
         'status': {
             'labels': ['Chờ xử lý (Open)', 'Đang xử lý (In Progress)', 'Đã giải quyết (Resolved)', 'Đã đóng (Closed)'],
             'data': [stats['open'], stats['in_progress'], stats['resolved'], stats['closed']],
-            'colors': ['#f59e0b', '#2563eb', '#10b981', '#64748b'],
+            'colors': ['#007888', '#F8B828', '#086070', '#8DA5A9'],
         },
         'priority': {
             'labels': ['Thấp (Low)', 'Bình thường (Normal)', 'Cao (High)', 'Khẩn cấp (Critical)'],
             'data': [priority_stats['low'], priority_stats['normal'], priority_stats['high'], priority_stats['urgent']],
-            'colors': ['#10b981', '#0284c7', '#f97316', '#ef4444'],
+            'colors': ['#8DA5A9', '#007888', '#F8B828', '#005C68'],
         },
         'category': category_chart,
         'time_series': time_series,
