@@ -3,7 +3,7 @@
 {% block content %}
 <p class="eyebrow auth-stagger">BẮT ĐẦU SỬ DỤNG</p>
 <h1 class="auth-stagger">Tạo tài khoản</h1>
-<p class="auth-subtitle auth-stagger">Đăng ký tài khoản mới để gửi yêu cầu hỗ trợ và theo dõi tiến độ xử lý.</p>
+<p class="auth-subtitle auth-stagger">Đăng ký bằng email <strong>@ut.edu.vn</strong> để gửi yêu cầu hỗ trợ và theo dõi tiến độ xử lý.</p>
 <form method="post" class="auth-form">
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ next }}">

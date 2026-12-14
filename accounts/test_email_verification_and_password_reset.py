@@ -26,7 +26,7 @@ class EmailVerificationTests(TestCase):
         self.password = 'SecurePass!2026'
         self.existing_user = User.objects.create_user(
             username='existing-user',
-            email='existing@example.test',
+            email='existing@ut.edu.vn',
             password=self.password,
         )
 
@@ -53,7 +53,7 @@ class EmailVerificationTests(TestCase):
         with self.captureOnCommitCallbacks(execute=True):
             response = self.client.post(reverse('accounts:register'), {
                 'username': 'student01',
-                'email': 'Student01@Example.Test',
+                'email': 'Student01@UT.EDU.VN',
                 'password1': self.password,
                 'password2': self.password,
                 'next': target,
@@ -62,14 +62,14 @@ class EmailVerificationTests(TestCase):
         self.assertNotIn('_auth_user_id', self.client.session)
 
         user = User.objects.get(username='student01')
-        self.assertEqual(user.email, 'student01@example.test')
+        self.assertEqual(user.email, 'student01@ut.edu.vn')
         self.assertFalse(user.profile.email_verified)
         self.assertIsNone(user.profile.email_verified_at)
 
         # Verification email sent after commit with HTML alternative and trusted origin.
         self.assertEqual(len(mail.outbox), 1)
         sent = mail.outbox[0]
-        self.assertEqual(sent.to, ['student01@example.test'])
+        self.assertEqual(sent.to, ['student01@ut.edu.vn'])
         self.assertIn('Xác thực địa chỉ email', sent.subject)
         self.assertEqual(len(sent.alternatives), 1)
         self.assertEqual(sent.alternatives[0][1], 'text/html')
@@ -111,7 +111,7 @@ class EmailVerificationTests(TestCase):
         with self.captureOnCommitCallbacks(execute=True):
             response = self.client.post(reverse('accounts:register'), {
                 'username': 'dup-user',
-                'email': 'EXISTING@example.test',
+                'email': 'EXISTING@ut.edu.vn',
                 'password1': self.password,
                 'password2': self.password,
             })
@@ -119,6 +119,32 @@ class EmailVerificationTests(TestCase):
         self.assertIn('email', response.context['form'].errors)
         self.assertFalse(User.objects.filter(username='dup-user').exists())
         self.assertEqual(mail.outbox, [])
+
+    def test_registration_rejects_external_or_spoofed_email_domains(self):
+        disallowed_emails = (
+            'outsider@gmail.com',
+            'outsider@yahoo.com',
+            'student@ut.vn',
+            'student@fakeut.edu.vn',
+            'student@sub.ut.edu.vn',
+            'student@ut.edu.vn.evil.com',
+        )
+        for index, bad_email in enumerate(disallowed_emails):
+            username = f'blocked-user-{index}'
+            with self.subTest(email=bad_email):
+                mail.outbox.clear()
+                with self.captureOnCommitCallbacks(execute=True):
+                    response = self.client.post(reverse('accounts:register'), {
+                        'username': username,
+                        'email': bad_email,
+                        'password1': self.password,
+                        'password2': self.password,
+                    })
+                self.assertEqual(response.status_code, 200)
+                self.assertIn('email', response.context['form'].errors)
+                self.assertContains(response, '@ut.edu.vn')
+                self.assertFalse(User.objects.filter(username=username).exists())
+                self.assertEqual(mail.outbox, [])
 
     def test_invalid_or_cross_purpose_verification_token_rejected(self):
         user = User.objects.create_user(
