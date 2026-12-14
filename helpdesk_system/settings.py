@@ -186,6 +186,10 @@ HELPDESK_BASE_URL = (
 EMAIL_VERIFICATION_RESEND_COOLDOWN = int(
     os.environ.get("EMAIL_VERIFICATION_RESEND_COOLDOWN", "").strip() or "60"
 )
+ALLOWED_REGISTRATION_EMAIL_DOMAINS = [
+    domain.lstrip("@").lower()
+    for domain in env_list("HELPDESK_ALLOWED_EMAIL_DOMAINS")
+] or ["ut.edu.vn"]
 
 # Ticket files are served only by the permission-checked download view.
 PRIVATE_ATTACHMENT_ROOT = BASE_DIR / 'private_uploads'

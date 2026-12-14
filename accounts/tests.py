@@ -38,7 +38,7 @@ class FrontendAccountIntegrationTests(TestCase):
     def test_register_returns_to_safe_next_and_cannot_set_staff_flags(self):
         target = '/tickets/new/?location=B.302&category=printer'
         response = self.client.post(reverse('accounts:register'), {
-            'username': 'new-frontend-user', 'email': 'frontend@example.test',
+            'username': 'new-frontend-user', 'email': 'frontend@ut.edu.vn',
             'password1': self.password, 'password2': self.password, 'next': target,
             'is_staff': 'true', 'is_superuser': 'true',
         })
@@ -53,7 +53,7 @@ class FrontendAccountIntegrationTests(TestCase):
 
     def test_registration_rejects_unsafe_next_and_invalid_fields(self):
         response = self.client.post(reverse('accounts:register'), {
-            'username': 'valid-new-user', 'email': 'new@example.test',
+            'username': 'valid-new-user', 'email': 'new@ut.edu.vn',
             'password1': self.password, 'password2': self.password, 'next': '//external.invalid',
         })
         self.assertRedirects(response, reverse('accounts:verify_email_sent'))
