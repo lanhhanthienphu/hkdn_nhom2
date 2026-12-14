@@ -102,6 +102,11 @@ class LocationFormMixin:
 
         return cleaned
 
+class IncidentLookupForm(LocationFormMixin, forms.Form):
+    category = forms.ChoiceField(choices=Ticket.CATEGORY_CHOICES)
+    location = forms.CharField(max_length=100)
+
+
 class TicketForm(LocationFormMixin, forms.Form):
     title = forms.CharField(
         label='Tiêu đề sự cố', min_length=5, max_length=150,

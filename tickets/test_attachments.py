@@ -53,10 +53,10 @@ class TicketAttachmentTests(TestCase):
     def upload(self, name='network.LOG', content=b'connection timed out\n'):
         return SimpleUploadedFile(name, content, content_type='text/plain')
 
-    def create(self, *, upload=None, author=None):
+    def create(self, *, upload=None, author=None, **changes):
         return create_ticket_with_attachment(
             author=author or self.owner,
-            data={**self.data, 'attachment': upload if upload is not None else self.upload()},
+            data={**self.data, **changes, 'attachment': upload if upload is not None else self.upload()},
         )
 
     def url(self, attachment, *, ticket_id=None):
@@ -150,7 +150,7 @@ class TicketAttachmentTests(TestCase):
 
     def test_same_filenames_do_not_overwrite_existing_content(self):
         first = self.create(upload=self.upload('same.log', b'first log')).attachments.get()
-        second = self.create(upload=self.upload('same.log', b'second log')).attachments.get()
+        second = self.create(upload=self.upload('same.log', b'second log'), location='B.202').attachments.get()
         self.assertNotEqual(first.file.name, second.file.name)
         self.assertEqual(self.downloaded_bytes(self.client.get(self.url(first))), b'first log')
         self.assertEqual(self.downloaded_bytes(self.client.get(self.url(second))), b'second log')
@@ -203,7 +203,7 @@ class TicketAttachmentTests(TestCase):
 
     def test_download_id_must_belong_to_the_ticket_in_the_url(self):
         attachment = self.create().attachments.get()
-        another = self.create()
+        another = self.create(location='B.202')
         self.assertEqual(self.client.get(self.url(attachment, ticket_id=another.pk)).status_code, 404)
         missing = reverse('tickets:attachment_download', args=[attachment.ticket_id, attachment.pk + 9999])
         self.assertEqual(self.client.get(missing).status_code, 404)

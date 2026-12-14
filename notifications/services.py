@@ -11,6 +11,7 @@ EVENTS = {
     "created": "Đã tiếp nhận yêu cầu",
     "assigned": "Được phân công xử lý",
     "resolved": "Yêu cầu đã được giải quyết",
+    "progress": "Tiến trình xử lý sự cố bạn theo dõi",
 }
 
 

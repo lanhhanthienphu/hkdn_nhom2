@@ -9,6 +9,7 @@ from notifications.ticket_events import notify_ticket_event
 
 from .attachment_validators import validate_attachment
 from .models import Attachment, Ticket, TicketHistory
+from .incidents import lock_incident_group, subscribe
 
 logger = logging.getLogger(__name__)
 
@@ -39,11 +40,20 @@ def create_ticket_with_attachment(*, author, data):
     stored_file = None
     try:
         with transaction.atomic(durable=True):
+            group = lock_incident_group(data['category'], data['location'])
+            if group.representative_id:
+                subscribe(group, author)
+                ticket = group.representative
+                ticket.incident_duplicate = True
+                return ticket
             ticket = Ticket.objects.create(
                 **{key: data[key] for key in ('title', 'category', 'priority', 'location', 'description')},
                 created_by=author,
                 status='new',
             )
+            group.representative = ticket
+            group.save(update_fields=['representative'])
+            subscribe(group, author)
             if upload:
                 attachment = Attachment(ticket=ticket, uploaded_by=author, original_name=original_name)
                 upload.seek(0)

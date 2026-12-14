@@ -241,9 +241,12 @@ class TicketEmailTests(EmailFixture, TestCase):
         self.assertEqual(mail.outbox, [])
 
     def test_invalid_origin_is_logged_but_does_not_break_creation(self):
-        for origin in ('', '/tickets/', 'javascript:alert(1)', 'https://user:pass@example.test',
-                       SITE + '?next=evil', SITE + '/extra', SITE + '#fragment', SITE + '?', SITE + '#'):
+        for index, origin in enumerate(('', '/tickets/', 'javascript:alert(1)', 'https://user:pass@example.test',
+                       SITE + '?next=evil', SITE + '/extra', SITE + '#fragment', SITE + '?', SITE + '#')):
             with self.subTest(origin=origin), override_settings(HELPDESK_BASE_URL=origin):
+                # Each origin exercises a new incident, rather than reusing
+                # the representative from the previous loop iteration.
+                self.data['location'] = f'Phòng kiểm tra email {index}'
                 with self.assertLogs('notifications.ticket_events', level='WARNING'):
                     with self.captureOnCommitCallbacks(execute=True):
                         ticket = self.create()

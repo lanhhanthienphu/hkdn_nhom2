@@ -1,0 +1,13 @@
+HELPDESK · NHÓM 2
+{{ heading }}
+
+Xin chào {{ recipient_name }},
+
+Sự cố: {{ title }}
+Phiếu đại diện: {{ ticket_code }}
+Trạng thái: {{ status_label }}
+Kỹ thuật viên: {{ assignee_name }}
+
+Theo dõi tiến trình: {{ ticket_url }}
+
+Bạn cần đăng nhập bằng tài khoản đã đăng ký theo dõi.

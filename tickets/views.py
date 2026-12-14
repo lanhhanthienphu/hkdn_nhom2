@@ -11,7 +11,7 @@ from django.core.paginator import Paginator
 from django.db import DatabaseError, transaction
 from django.db.models import Case, Count, IntegerField, Q, Value, When
 from django.db.models.functions import Concat
-from django.http import FileResponse, Http404, HttpResponseForbidden, StreamingHttpResponse
+from django.http import FileResponse, Http404, HttpResponseForbidden, JsonResponse, StreamingHttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -24,9 +24,10 @@ from kb.models import Article
 
 from . import demo_store
 from .attachment_services import create_ticket_with_attachment
-from .forms import ReplyForm, TicketEditForm, TicketForm
+from .forms import IncidentLookupForm, ReplyForm, TicketEditForm, TicketForm
+from .incidents import find_active_incident, follow_existing_incident, incident_message
 from .locations import load_locations
-from .models import Attachment, Comment, Ticket
+from .models import Attachment, Comment, IncidentSubscription, Ticket
 from .reporting import ReportFilterForm, report_csv_rows, report_technician_stats, report_time_series
 from .resolution_metrics import first_resolution_row, first_resolution_summary, with_first_resolution
 
@@ -346,6 +347,9 @@ def ticket_list(request):
         'priorities': Ticket.PRIORITY_CHOICES,
         'has_filters': bool(query or status or category or priority),
         'ticket_demo_enabled': False,
+        'followed_incidents': IncidentSubscription.objects.filter(user=user)
+            .exclude(group__representative__created_by=user)
+            .select_related('group__representative').order_by('-created_at'),
     })
 
 
@@ -404,11 +408,82 @@ def ticket_create(request):
             logger.exception('Could not create ticket for user %s', request.user.pk)
             form.add_error(None, 'Chưa lưu được ticket. Vui lòng thử lại; nếu có tệp đính kèm, hãy chọn lại tệp.')
         else:
+            if getattr(ticket, 'incident_duplicate', False):
+                messages.info(request, incident_message(ticket) + ' Bạn đang theo dõi phiếu đại diện; không tạo thêm phiếu trùng.')
+                return redirect('tickets:progress', ticket_id=ticket.id)
             messages.success(request, 'Đã tạo yêu cầu hỗ trợ thành công. Kỹ thuật viên sẽ tiếp nhận và xử lý.')
             return redirect('tickets:detail', ticket_id=ticket.id)
 
     kb_query = {'network': 'Wi-Fi', 'vpn': 'VPN', 'printer': 'máy in'}.get(form['category'].value(), '')
     return render(request, 'tickets/create.html', {'form': form, 'kb_query': kb_query, 'ticket_demo_enabled': False})
+
+
+@login_required
+@require_GET
+@never_cache
+def incident_check(request):
+    if getattr(settings, 'FRONTEND_DEMO_ENABLED', None) is not None:
+        return JsonResponse({'duplicate': False})
+    form = IncidentLookupForm(request.GET)
+    if not form.is_valid():
+        return JsonResponse({'duplicate': False}, status=400)
+    ticket = find_active_incident(form.cleaned_data['category'], form.cleaned_data['location'])
+    if not ticket:
+        return JsonResponse({'duplicate': False})
+    return JsonResponse({'duplicate': True, 'message': incident_message(ticket), 'code': ticket.code})
+
+
+@transaction.non_atomic_requests
+@login_required
+@require_POST
+@never_cache
+def incident_follow(request):
+    if getattr(settings, 'FRONTEND_DEMO_ENABLED', None) is not None:
+        raise Http404
+    form = IncidentLookupForm(request.POST)
+    if not form.is_valid():
+        messages.error(request, 'Hãy chọn nhóm sự cố và vị trí hợp lệ để theo dõi.')
+        return redirect('tickets:create')
+    try:
+        ticket = follow_existing_incident(
+            user=request.user, category=form.cleaned_data['category'], location=form.cleaned_data['location'],
+        )
+    except DatabaseError:
+        logger.exception('Could not follow incident for user %s', request.user.pk)
+        messages.error(request, 'Chưa đăng ký được tiến trình. Vui lòng thử lại.')
+        return redirect('tickets:create')
+    if ticket is None:
+        messages.info(request, 'Sự cố trước đã kết thúc. Bạn có thể tạo phiếu cho sự cố mới.')
+        return redirect('tickets:create')
+    messages.info(request, incident_message(ticket) + ' Bạn đã đăng ký theo dõi tiến trình xử lý.')
+    return redirect('tickets:progress', ticket_id=ticket.pk)
+
+
+@login_required
+@require_GET
+@never_cache
+def incident_progress(request, ticket_id):
+    original = get_object_or_404(Ticket.all_objects, pk=ticket_id)
+    ticket = original.duplicate_of if original.duplicate_of_id else original
+    follows = IncidentSubscription.objects.filter(group__representative=ticket, user=request.user).exists()
+    if not (ticket.can_view(request.user) or original.can_view(request.user) or follows):
+        raise Http404
+    if original.duplicate_of_id:
+        return redirect('tickets:progress', ticket_id=ticket.pk)
+    # Deliberately pass a projection, not a Ticket, to this shared page.
+    timeline = [{'status': 'Chờ tiếp nhận', 'at': ticket.created_at}]
+    status_labels = dict(Ticket.STATUS_CHOICES)
+    for entry in ticket.histories.order_by('created_at', 'pk'):
+        if entry.old_status and entry.old_status != entry.new_status:
+            timeline.append({'status': status_labels.get(entry.new_status, entry.new_status), 'at': entry.created_at})
+    return render(request, 'tickets/incident_progress.html', {
+        'incident': {'id': ticket.pk, 'code': ticket.code, 'category': ticket.category_label,
+                     'location': ticket.location, 'status': ticket.status,
+                     'status_label': ticket.status_label, 'assignee': ticket.assignee_name,
+                     'updated_at': ticket.updated_at, 'steps': ticket.steps},
+        'timeline': timeline, 'can_open_ticket': ticket.can_view(request.user),
+        'reporter_count': IncidentSubscription.objects.filter(group__representative=ticket).count(),
+    })
 
 
 @require_http_methods(['GET', 'POST'])
@@ -439,7 +514,12 @@ def ticket_detail(request, ticket_id):
                 return redirect(reverse('tickets:detail', args=[ticket_id]) + '#conversation')
         return render(request, 'tickets/detail.html', {'ticket': demo_store.present(ticket), 'form': form, 'ticket_demo_enabled': True})
 
-    ticket = Ticket.objects.select_related('created_by', 'created_by__profile', 'assigned_to', 'assigned_to__profile').filter(id=ticket_id).first()
+    ticket = Ticket.all_objects.select_related('created_by', 'created_by__profile', 'assigned_to', 'assigned_to__profile', 'duplicate_of').filter(id=ticket_id).first()
+    if ticket:
+        representative = ticket.duplicate_of if ticket.duplicate_of_id else ticket
+        follows = IncidentSubscription.objects.filter(group__representative=representative, user=request.user).exists()
+        if (ticket.duplicate_of_id and (ticket.can_view(request.user) or follows)) or (follows and not ticket.can_view(request.user)):
+            return redirect('tickets:progress', ticket_id=representative.pk)
     if ticket is None or not ticket.can_view(request.user):
         return render(request, '404.html', {
             'error_message': 'Ticket này không tồn tại hoặc bạn không có quyền xem.',
@@ -484,10 +564,11 @@ def ticket_detail(request, ticket_id):
         'can_assign': user_admin and ticket.status != 'closed',
         'can_unassign': user_admin and ticket.assigned_to_id is not None and ticket.status != 'closed',
         'can_claim': (user_tech and not user_admin and ticket.assigned_to_id != request.user.id and ticket.status != 'closed'),
-        'can_change_status': user_admin or user_tech or (ticket.created_by_id == request.user.id and ticket.status != 'closed'),
+        'can_change_status': user_admin or user_tech or (ticket.created_by_id == request.user.id and ticket.status != 'closed' and not ticket.has_other_reporters),
         'can_edit': ticket.can_edit(request.user),
         'can_delete': ticket.can_delete(request.user),
         'statuses': Ticket.STATUS_CHOICES,
+        'incident_reporter_count': IncidentSubscription.objects.filter(group__representative=ticket).count(),
     })
 
 
@@ -515,12 +596,16 @@ def ticket_edit(request, ticket_id):
     }
     form = TicketEditForm(request.POST if request.method == 'POST' else None, initial=initial)
     if request.method == 'POST' and form.is_valid():
-        changed = ticket.update_details(data=form.cleaned_data, by=request.user)
-        if changed:
-            messages.success(request, f'Đã cập nhật thông tin ticket {ticket.code}.')
+        try:
+            changed = ticket.update_details(data=form.cleaned_data, by=request.user)
+        except ValidationError as error:
+            form.add_error(None, error)
         else:
-            messages.info(request, 'Không có thông tin nào thay đổi.')
-        return redirect('tickets:detail', ticket_id=ticket.id)
+            if changed:
+                messages.success(request, f'Đã cập nhật thông tin ticket {ticket.code}.')
+            else:
+                messages.info(request, 'Không có thông tin nào thay đổi.')
+            return redirect('tickets:detail', ticket_id=ticket.id)
 
     return render(request, 'tickets/edit.html', {
         'ticket': ticket,
@@ -547,6 +632,9 @@ def ticket_delete(request, ticket_id):
 
     code = ticket.code
     with transaction.atomic():
+        ticket = ticket.locked_current()
+        if not ticket.can_delete(request.user):
+            return HttpResponseForbidden('Phiếu đại diện đang được nhiều người theo dõi, không thể xóa.')
         ticket.delete()
     messages.success(request, f'Đã xóa ticket {code} thành công.')
 
@@ -826,14 +914,19 @@ def ticket_change_status(request, ticket_id):
     if new_status not in dict(Ticket.STATUS_CHOICES):
         return HttpResponseForbidden("Trạng thái không hợp lệ.")
 
-    if not (is_admin or is_tech or (is_creator and new_status == 'closed')):
+    if not (is_admin or is_tech or (is_creator and new_status == 'closed' and not ticket.has_other_reporters)):
         return HttpResponseForbidden("Bạn không có quyền thay đổi trạng thái ticket này.")
 
     note = request.POST.get('note', '').strip()
-    if ticket.change_status(new_status, by=user, note=note):
-        messages.success(request, f"Đã cập nhật trạng thái thành {ticket.status_label}.")
+    try:
+        changed = ticket.change_status(new_status, by=user, note=note)
+    except ValidationError as error:
+        messages.error(request, ' '.join(error.messages))
     else:
-        messages.info(request, 'Trạng thái ticket không thay đổi.')
+        if changed:
+            messages.success(request, f"Đã cập nhật trạng thái thành {ticket.status_label}.")
+        else:
+            messages.info(request, 'Trạng thái ticket không thay đổi.')
 
     next_url = _safe_next_url(request)
     if next_url:

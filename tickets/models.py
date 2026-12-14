@@ -1,13 +1,27 @@
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.db import models, transaction
+from django.db import IntegrityError, models, transaction
 
 from notifications.ticket_events import notify_ticket_event
 
 from .attachment_storage import PrivateAttachmentStorage, attachment_upload_path
+from .incident_keys import ACTIVE_STATUSES, incident_key
+
+
+class RepresentativeTicketManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(duplicate_of__isnull=True)
 
 
 class Ticket(models.Model):
+    objects = RepresentativeTicketManager()
+    all_objects = models.Manager()
+
+    duplicate_of = models.ForeignKey(
+        'self', on_delete=models.CASCADE, null=True, blank=True,
+        related_name='merged_tickets', editable=False,
+        verbose_name='Phiếu đại diện',
+    )
     CATEGORY_CHOICES = [
         ('network', 'Mạng LAN / Wi-Fi'),
         ('vpn', 'Kết nối VPN'),
@@ -70,6 +84,7 @@ class Ticket(models.Model):
     attachment_size = models.PositiveIntegerField(null=True, blank=True, verbose_name="Dung lượng file (bytes)")
 
     class Meta:
+        base_manager_name = 'all_objects'
         db_table = "tickets"
         ordering = ['-created_at']
         verbose_name = "Phiếu hỗ trợ (Ticket)"
@@ -84,6 +99,47 @@ class Ticket(models.Model):
 
     def __str__(self):
         return f"{self.get_code()} - {self.title}"
+
+    def save(self, *args, **kwargs):
+        database = kwargs.get('using') or self._state.db or 'default'
+        with transaction.atomic(using=database):
+            group = (IncidentGroup.objects.using(database).select_for_update()
+                     .filter(representative_id=self.pk).first()) if self.pk else None
+            previous = (Ticket.all_objects.using(database).filter(pk=self.pk)
+                        .values('status').first()) if group else None
+            super().save(*args, **kwargs)
+            if group:
+                # Read persisted values: save(update_fields=...) may omit fields
+                # that happen to have been changed on the Python instance.
+                current = Ticket.all_objects.using(database).get(pk=self.pk)
+                key = incident_key(current.category, current.location) if current.status in ACTIVE_STATUSES else None
+                if key != group.active_key:
+                    try:
+                        with transaction.atomic(using=database):
+                            IncidentGroup.objects.using(database).filter(pk=group.pk).update(active_key=key)
+                    except IntegrityError as error:
+                        raise ValidationError('Đã có phiếu đại diện đang mở cho nhóm sự cố và vị trí này.') from error
+                if previous and previous['status'] != current.status:
+                    from notifications.ticket_events import notify_incident_followers
+                    notify_incident_followers(current)
+
+    def clean(self):
+        super().clean()
+        if self.pk and self.status in ACTIVE_STATUSES and IncidentGroup.objects.filter(representative_id=self.pk).exists():
+            if IncidentGroup.objects.filter(active_key=incident_key(self.category, self.location)).exclude(representative_id=self.pk).exists():
+                raise ValidationError('Đã có phiếu đại diện đang mở cho nhóm sự cố và vị trí này.')
+
+    @property
+    def has_other_reporters(self):
+        return IncidentSubscription.objects.filter(
+            group__representative_id=self.pk,
+        ).exclude(user_id=self.created_by_id).exists()
+
+    def locked_current(self, database='default'):
+        # Always lock the group before its ticket, just like report creation.
+        # This keeps following, closing, editing and deleting in one lock order.
+        IncidentGroup.objects.using(database).select_for_update().filter(representative_id=self.pk).first()
+        return Ticket.objects.using(database).select_for_update().get(pk=self.pk)
 
     def get_code(self) -> str:
         return f"HD-{self.id}"
@@ -182,18 +238,24 @@ class Ticket(models.Model):
     def can_edit(self, user) -> bool:
         if not user or not user.is_authenticated:
             return False
+        if self.duplicate_of_id:
+            return False
         if user.is_superuser or (hasattr(user, 'profile') and user.profile.is_admin()):
             return True
         if hasattr(user, 'profile') and user.profile.is_technician():
             return self.status != 'closed'
-        return self.created_by_id == user.id and self.status == 'new' and self.assigned_to_id is None
+        return (self.created_by_id == user.id and self.status == 'new'
+                and self.assigned_to_id is None and not self.has_other_reporters)
 
     def can_delete(self, user) -> bool:
         if not user or not user.is_authenticated:
             return False
+        if self.duplicate_of_id:
+            return False
         if user.is_superuser or (hasattr(user, 'profile') and user.profile.is_admin()):
             return True
-        return self.created_by_id == user.id and self.status == 'new' and self.assigned_to_id is None
+        return (self.created_by_id == user.id and self.status == 'new'
+                and self.assigned_to_id is None and not self.has_other_reporters)
 
     @staticmethod
     def validate_technician(tech):
@@ -205,7 +267,7 @@ class Ticket(models.Model):
         self.validate_technician(tech)
         database = self._state.db or 'default'
         with transaction.atomic(using=database):
-            current = Ticket.objects.using(database).select_for_update().get(pk=self.pk)
+            current = self.locked_current(database)
             if current.status == 'closed':
                 raise ValidationError('Không thể phân công kỹ thuật viên cho ticket đã đóng.')
             if current.assigned_to_id == tech.pk:
@@ -228,7 +290,7 @@ class Ticket(models.Model):
     def unassign_technician(self, by, note: str = "") -> bool:
         database = self._state.db or 'default'
         with transaction.atomic(using=database):
-            current = Ticket.objects.using(database).select_for_update().get(pk=self.pk)
+            current = self.locked_current(database)
             if current.status == 'closed':
                 raise ValidationError('Không thể bỏ phân công cho ticket đã đóng.')
             if current.assigned_to_id is None:
@@ -255,8 +317,10 @@ class Ticket(models.Model):
         ]
         database = self._state.db or 'default'
         with transaction.atomic(using=database):
-            current = Ticket.objects.using(database).select_for_update().get(pk=self.pk)
+            current = self.locked_current(database)
             changed_fields = []
+            if current.has_other_reporters and not current.can_edit(by):
+                raise ValidationError('Phiếu đại diện đang được nhiều người theo dõi; hãy để bộ phận kỹ thuật cập nhật.')
             changed_labels = []
             for field_name, label in editable_fields:
                 if field_name in data and getattr(current, field_name) != data[field_name]:
@@ -283,10 +347,13 @@ class Ticket(models.Model):
             raise ValidationError('Trạng thái không hợp lệ.')
         database = self._state.db or 'default'
         with transaction.atomic(using=database):
-            current = Ticket.objects.using(database).select_for_update().get(pk=self.pk)
+            current = self.locked_current(database)
             if current.status == new_status:
                 self.refresh_from_db(using=database)
                 return False
+            staff = by.is_superuser or (hasattr(by, 'profile') and by.profile.is_technician())
+            if current.has_other_reporters and not staff:
+                raise ValidationError('Chỉ bộ phận kỹ thuật được cập nhật trạng thái phiếu đại diện có nhiều người theo dõi.')
             old_status = current.status
             current.status = new_status
             current.save(using=database, update_fields=['status', 'updated_at'])
@@ -299,6 +366,32 @@ class Ticket(models.Model):
                 notify_ticket_event(current, 'resolved')
             self.refresh_from_db(using=database)
         return True
+
+
+class IncidentGroup(models.Model):
+    representative = models.OneToOneField(
+        Ticket, on_delete=models.CASCADE, related_name='incident_group',
+        null=True, blank=True, verbose_name='Phiếu đại diện',
+    )
+    # NULL releases the slot after resolution; old followers keep their history.
+    active_key = models.CharField(max_length=64, unique=True, null=True, blank=True, editable=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'Nhóm sự cố cùng vị trí'
+        verbose_name_plural = 'Nhóm sự cố cùng vị trí'
+
+    def __str__(self):
+        return f'Nhóm {self.representative.code}' if self.representative_id else 'Nhóm đang khởi tạo'
+
+
+class IncidentSubscription(models.Model):
+    group = models.ForeignKey(IncidentGroup, on_delete=models.CASCADE, related_name='subscriptions')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='incident_subscriptions')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['group', 'user'], name='unique_incident_follower')]
 
 
 class Attachment(models.Model):
