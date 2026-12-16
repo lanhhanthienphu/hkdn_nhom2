@@ -594,15 +594,15 @@
     border: 1px solid rgba(56, 189, 248, 0.2);
 }
 
-[data-theme="dark"] .welcome-panel .guide-button,
-[data-theme="dark"] .welcome-panel .btn-light {
+.welcome-panel .guide-button,
+.welcome-panel .btn-light {
     background: #ffffff;
     color: #102D49;
     border-color: #ffffff;
 }
 
-[data-theme="dark"] .welcome-panel .guide-button:hover,
-[data-theme="dark"] .welcome-panel .btn-light:hover {
+.welcome-panel .guide-button:hover,
+.welcome-panel .btn-light:hover {
     background: #e6f2ff;
     color: #0b2239;
 }
@@ -1292,7 +1292,7 @@
 [data-theme="dark"] .home-heading > div > p:not(.eyebrow) {
     color: #C2D6D8 !important;
 }
-[data-theme="dark"] .welcome-panel .welcome-copy h2 {
+.welcome-panel .welcome-copy h2 {
     color: #FFFFFF !important;
 }
 [data-theme="dark"] .nav-tabs-saas .nav-link.active {
