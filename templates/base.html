@@ -4,21 +4,22 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Cổng hỗ trợ và quản lý sự cố IT Helpdesk.">
-    <title>{% block title %}Helpdesk · Nhóm 2{% endblock %}</title>
+    <meta name="description" content="Hệ thống Hỗ trợ Kỹ thuật UTH (UTH IT Helpdesk) — Tiếp nhận và xử lý sự cố kỹ thuật tập trung.">
+    <title>{% block title %}HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH{% endblock %}</title>
     <script>(function(){try{var t=localStorage.getItem('helpdesk.theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;document.documentElement.dataset.bsTheme=t;document.documentElement.style.colorScheme=t;}catch(e){}})();</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
     <link href="{% static 'vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=navy-1">
-    <link rel="stylesheet" href="{% static 'css/tickets.css' %}?v=navy-1">
-    <link rel="stylesheet" href="{% static 'css/portal.css' %}?v=navy-1">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=uth-1">
+    <link rel="stylesheet" href="{% static 'css/tickets.css' %}?v=uth-1">
+    <link rel="stylesheet" href="{% static 'css/portal.css' %}?v=uth-1">
+    <link rel="stylesheet" href="{% static 'css/uth-theme.css' %}?v=uth-2">
     <noscript><style>.menu-toggle, .sidebar-collapse-btn, [data-theme-toggle], [data-chatbot-open], .chatbot { display: none !important; }</style></noscript>
-    <link rel="stylesheet" href="{% static 'css/chatbot.css' %}?v=assistant-2">
+    <link rel="stylesheet" href="{% static 'css/chatbot.css' %}?v=uth-1">
     {% block extra_css %}{% endblock %}
-    <link rel="stylesheet" href="{% static 'css/dark-mode.css' %}?v=dark-1">
+    <link rel="stylesheet" href="{% static 'css/dark-mode.css' %}?v=uth-1">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Đến nội dung chính</a>
@@ -26,8 +27,13 @@
     <aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="sidebar" aria-labelledby="sidebar-title">
         <div class="sidebar-brand">
             <a class="brand-link" href="{% url 'tickets:home' %}">
-                <span class="brand-mark" aria-hidden="true">H</span>
-                <span class="brand-text"><strong id="sidebar-title">Helpdesk</strong><small>IT Service Desk</small></span>
+                <span class="uth-logo-badge uth-logo-badge-md" aria-hidden="true">
+                    <img src="{% static 'images/uth-logo.png' %}" alt="Logo UTH" class="uth-logo-img">
+                </span>
+                <span class="brand-text">
+                    <strong id="sidebar-title">UTH Helpdesk</strong>
+                    <small>HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH</small>
+                </span>
             </a>
             <button class="sidebar-collapse-btn d-none d-lg-inline-flex" type="button" data-sidebar-toggle aria-pressed="false" title="Thu gọn thanh bên" aria-label="Thu gọn hoặc mở rộng thanh bên">
                 <i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i>
@@ -162,7 +168,7 @@
 
             <div class="sidebar-footer">
                 <span class="group-dot" aria-hidden="true"></span>
-                <span class="sidebar-footer-text">Helpdesk IT · Nhóm 2</span>
+                <span class="sidebar-footer-text">HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH</span>
             </div>
         </div>
     </aside>
@@ -174,8 +180,10 @@
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
                 <a class="topbar-brand-pill d-lg-none" href="{% url 'tickets:home' %}">
-                    <span class="topbar-brand-dot" aria-hidden="true">H</span>
-                    <span>Helpdesk</span>
+                    <span class="uth-logo-badge uth-logo-badge-sm" aria-hidden="true">
+                        <img src="{% static 'images/uth-logo.png' %}" alt="" class="uth-logo-img">
+                    </span>
+                    <span>UTH Helpdesk</span>
                 </a>
                 <div class="topbar-title-wrap">
                     <span class="topbar-title d-block text-truncate">{% block page_title %}Trang chủ{% endblock %}</span>
@@ -243,8 +251,8 @@
             {% block content %}{% endblock %}
         </main>
         <footer class="page-footer">
-            <span>Helpdesk Nhóm 2 · Hệ thống quản lý sự cố CNTT</span>
-            <span>{{ role_name|default:"Cổng hỗ trợ" }}</span>
+            <span>HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH · UTH IT Helpdesk</span>
+            <span>{{ role_name|default:"Cổng hỗ trợ kỹ thuật" }}</span>
         </footer>
     </div>
 

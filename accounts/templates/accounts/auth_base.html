@@ -4,22 +4,23 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Tài khoản · Helpdesk IT{% endblock %}</title>
+    <title>{% block title %}Tài khoản · HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH{% endblock %}</title>
     <script>(function(){try{var t=localStorage.getItem('helpdesk.theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;document.documentElement.dataset.bsTheme=t;document.documentElement.style.colorScheme=t;}catch(e){}})();</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=saas-1">
-    <link rel="stylesheet" href="{% static 'css/tickets.css' %}?v=saas-1">
-    <link rel="stylesheet" href="{% static 'css/auth.css' %}?v=2">
-    <link rel="stylesheet" href="{% static 'css/dark-mode.css' %}?v=dark-1">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=uth-1">
+    <link rel="stylesheet" href="{% static 'css/tickets.css' %}?v=uth-1">
+    <link rel="stylesheet" href="{% static 'css/uth-theme.css' %}?v=uth-2">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}?v=uth-2">
+    <link rel="stylesheet" href="{% static 'css/dark-mode.css' %}?v=uth-1">
     <noscript><style>[data-theme-toggle] { display: none !important; }</style></noscript>
 </head>
 <body class="auth-page">
     <a class="skip-link" href="#auth-main">Đến nội dung chính</a>
     <div class="auth-shell">
-        <aside class="auth-intro" aria-label="Giới thiệu Helpdesk IT">
+        <aside class="auth-intro" aria-label="Giới thiệu HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH">
             <span class="auth-glow auth-glow-1" aria-hidden="true"></span>
             <span class="auth-glow auth-glow-2" aria-hidden="true"></span>
             <span class="auth-ring auth-ring-1" aria-hidden="true"></span>
@@ -28,18 +29,20 @@
 
             <div class="auth-intro-top">
                 <a class="brand-link" href="{% url 'tickets:home' %}">
-                    <span class="brand-mark" aria-hidden="true">H</span>
+                    <span class="uth-logo-badge uth-logo-badge-lg" aria-hidden="true">
+                        <img src="{% static 'images/uth-logo.png' %}" alt="Logo UTH" class="uth-logo-img">
+                    </span>
                     <span>
-                        <strong>Helpdesk IT</strong>
-                        <small>Cổng hỗ trợ kỹ thuật nội bộ</small>
+                        <strong>HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH</strong>
+                        <small>Cổng tiếp nhận &amp; điều phối sự cố CNTT</small>
                     </span>
                 </a>
             </div>
 
             <div class="auth-intro-copy">
-                <p class="eyebrow">ENTERPRISE IT SERVICE DESK</p>
+                <p class="eyebrow">UTH ENTERPRISE IT SERVICE DESK</p>
                 <h2>Tiếp nhận nhanh.<br>Xử lý minh bạch.</h2>
-                <p>Hệ thống quản lý yêu cầu hỗ trợ sự cố CNTT, kết nối mạng và thiết bị tập trung cho toàn đơn vị.</p>
+                <p>Hệ thống quản lý yêu cầu hỗ trợ kỹ thuật, kết nối mạng và thiết bị tập trung cho giảng viên, sinh viên và cán bộ UTH.</p>
 
                 <ul class="auth-feature-list">
                     <li>
@@ -64,7 +67,7 @@
             </div>
 
             <div class="auth-intro-footer">
-                <span>&copy; Helpdesk IT · Nhóm 2</span>
+                <span>&copy; HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH</span>
                 <span>Bảo mật &amp; Phân quyền nội bộ</span>
             </div>
         </aside>
@@ -76,6 +79,14 @@
                 <span class="theme-toggle-label" data-theme-label>Tối</span>
             </button>
             <div class="auth-card">
+                <div class="d-flex d-lg-none flex-column align-items-center text-center gap-2 pb-3 mb-3 border-bottom auth-mobile-brand">
+                    <span class="uth-logo-badge uth-logo-badge-lg" aria-hidden="true">
+                        <img src="{% static 'images/uth-logo.png' %}" alt="Logo UTH" class="uth-logo-img">
+                    </span>
+                    <span class="fw-bold text-uppercase" style="font-size: 12px; letter-spacing: 0.07em; color: var(--uth-dark, #086070);">
+                        HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH
+                    </span>
+                </div>
                 <div class="auth-form-wrap">
                     {% if messages %}
                         <div class="auth-messages" aria-live="polite">
@@ -87,7 +98,7 @@
                     {% block content %}{% endblock %}
                 </div>
             </div>
-            <p class="auth-footer">Hệ thống tiếp nhận và xử lý sự cố CNTT · Helpdesk Nhóm 2</p>
+            <p class="auth-footer">HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH · UTH IT Helpdesk</p>
         </main>
     </div>
     <script src="{% static 'js/theme.js' %}?v=dark-1" defer></script>

@@ -1,0 +1,421 @@
+/* ==========================================================================
+   UTH Design System — HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH
+   Enterprise Corporate Professional Theme (Teal & Gold Brand Identity)
+   ========================================================================== */
+
+:root {
+    /* Core UTH Brand Tokens */
+    --uth-primary: #007888;
+    --uth-dark: #086070;
+    --uth-deep: #005C68;
+    --uth-gold: #F8B828;
+    --uth-white: #FFFFFF;
+    --uth-bg: #F4F7F7;
+    --uth-text: #263B40;
+    --uth-border: #E2EAEA;
+
+    /* Derived Tints & Semantic Tokens (Strictly within UTH Teal/Gold/Neutral system) */
+    --uth-primary-soft: rgba(0, 120, 136, 0.10);
+    --uth-primary-soft-strong: rgba(0, 120, 136, 0.16);
+    --uth-gold-soft: rgba(248, 184, 40, 0.16);
+    --uth-text-muted: #556E74;
+    --uth-surface-muted: #EEF4F4;
+    --uth-border-subtle: #EDF3F3;
+    --uth-gradient: linear-gradient(135deg, var(--uth-dark) 0%, var(--uth-primary) 58%, var(--uth-deep) 100%);
+    --uth-gradient-sidebar: linear-gradient(180deg, var(--uth-dark) 0%, var(--uth-deep) 100%);
+
+    /* Map Legacy/App Tokens to UTH Tokens */
+    --sidebar-width: 268px;
+    --sidebar-collapsed-width: 78px;
+    --white: var(--uth-white);
+    --bg-light: var(--uth-bg);
+    --bg-app: var(--uth-bg);
+    --surface: var(--uth-white);
+    --brand: var(--uth-primary);
+    --brand-hover: var(--uth-deep);
+    --brand-soft: var(--uth-primary-soft);
+    --text: var(--uth-text);
+    --text-secondary: #3A5359;
+    --muted: var(--uth-text-muted);
+    --border: var(--uth-border);
+    --border-subtle: var(--uth-border-subtle);
+    --brand-gradient: var(--uth-gradient);
+
+    /* Shadows & Radii */
+    --shadow-sm: 0 2px 8px rgba(8, 96, 112, 0.05), 0 1px 2px rgba(38, 59, 64, 0.04);
+    --shadow-md: 0 12px 28px rgba(8, 96, 112, 0.10), 0 3px 10px rgba(38, 59, 64, 0.05);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    /* Bootstrap 5 Semantic Overrides */
+    --bs-primary: #007888;
+    --bs-primary-rgb: 0, 120, 136;
+    --bs-secondary-color: #556E74;
+    --bs-body-bg: #F4F7F7;
+    --bs-body-color: #263B40;
+    --bs-border-color: #E2EAEA;
+    --bs-link-color: #007888;
+    --bs-link-hover-color: #005C68;
+    --bs-link-color-rgb: 0, 120, 136;
+    --bs-link-hover-color-rgb: 0, 92, 104;
+    --bs-primary-bg-subtle: rgba(0, 120, 136, 0.12);
+    --bs-primary-border-subtle: rgba(0, 120, 136, 0.28);
+    --bs-primary-text-emphasis: #086070;
+    --bs-focus-ring-color: rgba(0, 120, 136, 0.22);
+}
+
+/* ── GLOBAL TYPOGRAPHY & BASE ── */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--uth-bg);
+    color: var(--uth-text);
+    font-family: "Be Vietnam Pro", "Inter", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-weight: 700;
+    color: var(--uth-text);
+    letter-spacing: -0.02em;
+}
+
+.text-primary { color: var(--uth-primary) !important; }
+.bg-primary { background-color: var(--uth-primary) !important; }
+.bg-primary-subtle { background-color: var(--uth-primary-soft) !important; }
+.text-dark { color: var(--uth-text) !important; }
+.text-muted, .text-secondary { color: var(--uth-text-muted) !important; }
+.border { border-color: var(--uth-border) !important; }
+
+/* ── UTH LOGO BADGE (Tight framing so shield fills badge cleanly) ── */
+.uth-logo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--uth-white);
+    border: 1px solid rgba(248, 184, 40, 0.42);
+    border-radius: 10px;
+    padding: 0;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(0, 40, 48, 0.16);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.uth-logo-badge-sm {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+}
+
+.uth-logo-badge-md {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+}
+
+.uth-logo-badge-lg {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+}
+
+.uth-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transform: scale(1.22);
+    transform-origin: center;
+}
+
+/* ── BUTTON SYSTEM ── */
+.btn {
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.15s ease;
+}
+
+.btn-primary {
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-bg: var(--uth-primary);
+    --bs-btn-border-color: var(--uth-primary);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--uth-deep);
+    --bs-btn-hover-border-color: var(--uth-deep);
+    --bs-btn-focus-shadow-rgb: 0, 120, 136;
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: var(--uth-dark);
+    --bs-btn-active-border-color: var(--uth-dark);
+    box-shadow: 0 2px 6px rgba(0, 120, 136, 0.18);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(0, 92, 104, 0.24);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--uth-primary);
+    --bs-btn-border-color: var(--uth-primary);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--uth-primary);
+    --bs-btn-hover-border-color: var(--uth-primary);
+    --bs-btn-active-color: #FFFFFF;
+    --bs-btn-active-bg: var(--uth-deep);
+    --bs-btn-active-border-color: var(--uth-deep);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--uth-text);
+    --bs-btn-border-color: #C9D8D8;
+    --bs-btn-hover-color: var(--uth-dark);
+    --bs-btn-hover-bg: var(--uth-surface-muted);
+    --bs-btn-hover-border-color: var(--uth-primary);
+}
+
+.btn-uth-gold {
+    background-color: var(--uth-gold);
+    border-color: var(--uth-gold);
+    color: #1F2E32;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(248, 184, 40, 0.28);
+}
+
+.btn-uth-gold:hover {
+    background-color: #E7A718;
+    border-color: #E7A718;
+    color: #162326;
+    transform: translateY(-1px);
+}
+
+/* ── FORMS & INPUT FOCUS ── */
+.form-control,
+.form-select {
+    border-color: #CFE0E0;
+    color: var(--uth-text);
+    border-radius: 8px;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--uth-primary);
+    box-shadow: 0 0 0 3px rgba(0, 120, 136, 0.16);
+}
+
+/* ── PAGINATION ── */
+.pagination .page-link {
+    color: var(--uth-primary);
+    border-color: var(--uth-border);
+}
+
+.pagination .page-link:hover {
+    background-color: var(--uth-primary-soft);
+    border-color: var(--uth-primary);
+    color: var(--uth-deep);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--uth-primary);
+    border-color: var(--uth-primary);
+    color: var(--uth-white);
+}
+
+/* ── SIDEBAR & TOPBAR OVERRIDES (Dark Teal #086070 + Gold #F8B828) ── */
+.sidebar {
+    background: var(--uth-gradient-sidebar) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 4px 0 20px rgba(0, 52, 60, 0.14);
+}
+
+.sidebar-brand {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+.sidebar-link.is-active {
+    background: rgba(0, 120, 136, 0.65) !important;
+    color: var(--uth-white) !important;
+    font-weight: 600 !important;
+    box-shadow: inset 0 0 0 1px rgba(248, 184, 40, 0.45) !important;
+}
+
+.sidebar-link.is-active::before {
+    background: var(--uth-gold) !important;
+    width: 3.5px !important;
+}
+
+.sidebar-link.is-active i {
+    color: var(--uth-gold) !important;
+}
+
+.sidebar-collapse-btn:hover {
+    background: rgba(248, 184, 40, 0.20) !important;
+    border-color: rgba(248, 184, 40, 0.55) !important;
+    color: var(--uth-gold) !important;
+}
+
+.group-dot {
+    background: var(--uth-gold) !important;
+    box-shadow: 0 0 8px rgba(248, 184, 40, 0.7) !important;
+}
+
+.topbar {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-bottom: 1px solid var(--uth-border) !important;
+    box-shadow: 0 2px 10px rgba(8, 96, 112, 0.04);
+}
+
+.topbar-brand-pill {
+    background: var(--uth-surface-muted) !important;
+    border: 1px solid var(--uth-border) !important;
+    color: var(--uth-dark) !important;
+}
+
+.topbar-title {
+    color: var(--uth-text) !important;
+}
+
+.account-avatar {
+    background: var(--uth-gradient) !important;
+    border: 1.5px solid rgba(248, 184, 40, 0.55) !important;
+    color: var(--uth-white) !important;
+}
+
+/* ── ENTERPRISE TABLE ── */
+.table-enterprise th {
+    background: #E8F3F4 !important;
+    color: var(--uth-dark) !important;
+    border-bottom: 1.5px solid #C8DFDF !important;
+}
+
+.table-enterprise tbody tr:hover td {
+    background-color: #F2F9F9 !important;
+}
+
+.ticket-code-pill {
+    background: var(--uth-primary-soft) !important;
+    color: var(--uth-dark) !important;
+    border: 1px solid rgba(0, 120, 136, 0.26) !important;
+}
+
+.ticket-code-pill:hover {
+    background: var(--uth-primary-soft-strong) !important;
+    color: var(--uth-deep) !important;
+}
+
+/* ── UTH KPI & STAT CARDS ── */
+.kpi-card,
+.stat-card {
+    background: var(--uth-white);
+    border: 1px solid var(--uth-border);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.kpi-card::after {
+    background: linear-gradient(90deg, var(--uth-primary), var(--uth-gold)) !important;
+    opacity: 0.9;
+}
+
+.kpi-card:hover,
+a.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(0, 120, 136, 0.35) !important;
+    background: var(--uth-white) !important;
+}
+
+.uth-kpi-icon-teal {
+    background: var(--uth-primary-soft) !important;
+    color: var(--uth-primary) !important;
+}
+
+.uth-kpi-icon-gold {
+    background: var(--uth-gold-soft) !important;
+    color: #9A6B04 !important;
+}
+
+.uth-kpi-icon-dark {
+    background: rgba(8, 96, 112, 0.12) !important;
+    color: var(--uth-dark) !important;
+}
+
+/* ── UTH WELCOME HERO BANNER ── */
+.uth-welcome-banner {
+    position: relative;
+    overflow: hidden;
+    background: var(--uth-gradient);
+    border-radius: var(--radius-lg);
+    padding: 24px 28px;
+    color: var(--uth-white);
+    box-shadow: 0 12px 28px rgba(8, 96, 112, 0.18);
+    border: 1px solid rgba(248, 184, 40, 0.28);
+}
+
+.uth-welcome-banner::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -60px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(248, 184, 40, 0.22), transparent 70%);
+    pointer-events: none;
+}
+
+.uth-welcome-banner h1,
+.uth-welcome-banner h2 {
+    color: var(--uth-white) !important;
+}
+
+.uth-welcome-eyebrow {
+    color: var(--uth-gold) !important;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* ── ANIMATIONS & STAGGER ── */
+@keyframes uthFadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.uth-animate-in {
+    animation: uthFadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── REDUCED MOTION ── */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

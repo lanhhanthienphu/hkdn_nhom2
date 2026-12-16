@@ -1,129 +1,163 @@
-# Helpdesk Nhóm 2
+<div align="center">
+  <img src="static/images/uth-logo.png" alt="Logo Hệ thống Hỗ trợ Kỹ thuật UTH" width="120" />
+  <h1>HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH (UTH IT Helpdesk)</h1>
+  <p>Nền tảng web tiếp nhận, phân công và xử lý sự cố CNTT tập trung cho giảng viên, sinh viên và cán bộ UTH.</p>
 
-Ứng dụng Django tiếp nhận và xử lý sự cố mạng. Người dùng đo kết nối ngay trong trình duyệt, xem cảnh báo, trao đổi với trợ lý và gửi ticket cho kỹ thuật viên. Dự án dùng SQLite và gọi Cloudflare Workers AI từ Django.
+  <p>
+    <img src="https://img.shields.io/badge/Python-3.12%20%7C%203.13-007888?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12 | 3.13" />
+    <img src="https://img.shields.io/badge/Django-6.1.2-086070?style=for-the-badge&logo=django&logoColor=white" alt="Django 6.1.2" />
+    <img src="https://img.shields.io/badge/Bootstrap-5-005C68?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap 5" />
+    <img src="https://img.shields.io/badge/Database-SQLite%20(m%E1%BA%B7c%20%C4%91%E1%BB%8Bnh)-F8B828?style=for-the-badge&logo=sqlite&logoColor=263B40" alt="Database SQLite" />
+    <img src="https://img.shields.io/badge/Charts-Chart.js-007888?style=for-the-badge&logo=chartdotjs&logoColor=white" alt="Chart.js" />
+  </p>
+</div>
 
-## 1. Chạy trên Windows
+---
 
-Giải nén vào thư mục riêng. Mở thư mục chứa `manage.py` bằng VS Code và chọn Terminal → PowerShell. Nếu đang nâng cấp, sao lưu `db.sqlite3`, `private_uploads` và `media` nếu có. Khi máy chủ đã dừng, chép dữ liệu cần giữ sang thư mục mới trước khi chạy migrate. Tạo môi trường Python riêng cho bản mới.
+## Tổng quan
 
-Dùng Python 3.13 như cấu hình kiểm thử của nhóm. Kiểm tra các phiên bản bằng `py -0p`. Nếu đã có Python 3.12 phù hợp, có thể thay `-3.13` bằng `-3.12`.
+**UTH IT Helpdesk** là ứng dụng web xây dựng bằng **Django** giúp chuẩn hóa quy trình hỗ trợ kỹ thuật nội bộ: từ gửi yêu cầu kèm vị trí phòng học và tệp đính kèm, phát hiện & gom nhóm sự cố trùng lặp, điều phối kỹ thuật viên, theo dõi tiến độ theo thời gian thực, đến thống kê báo cáo (xuất CSV), tra cứu kho kiến thức (KB), trợ lý chatbot và đo tốc độ mạng trực tiếp trong trình duyệt.
+
+> **Lưu ý về cơ sở dữ liệu:** Trong mã nguồn hiện tại ([`helpdesk_system/settings.py`](helpdesk_system/settings.py)), dự án cấu hình mặc định sử dụng **SQLite** (`db.sqlite3`, chế độ WAL, có thể đổi đường dẫn qua biến môi trường `DJANGO_DB_PATH`). Chưa cài sẵn driver MySQL trong `requirements.txt`. Nếu cần chuyển sang MySQL/PostgreSQL ở môi trường production, hãy cài thêm driver tương ứng và cập nhật `DATABASES` trong `settings.py`.
+
+---
+
+## Tính năng chính
+
+### 📊 Dashboard & Thống kê thực tế
+- **Admin Dashboard (`/dashboard/admin/`):** Tổng hợp KPI trực tiếp từ cơ sở dữ liệu (`Tổng Ticket`, `Chờ tiếp nhận`, `Đang xử lý`, `Đã xử lý`, `Đã đóng`, `Khẩn cấp`) và 4 biểu đồ Chart.js truyền an toàn qua `json_script` (Trạng thái, Mức độ ưu tiên, Xu hướng 7 ngày / 30 ngày / 6 tháng, Nhóm sự cố).
+- **Technician Dashboard (`/dashboard/technician/`):** Không gian làm việc riêng chỉ hiển thị các ticket được phân công cho kỹ thuật viên đang đăng nhập, hỗ trợ lọc nhanh và cập nhật tiến độ trực tiếp qua modal.
+- **Báo cáo & SLA (`/dashboard/reports/`):** Lọc theo khoảng ngày, nhóm sự cố, trạng thái, độ ưu tiên và người phụ trách; đo thời gian giải quyết lần đầu (first resolution time), bảng năng suất kỹ thuật viên và **xuất CSV** UTF-8 BOM (`/dashboard/reports/export.csv`).
+
+### 🎫 Quản lý & Phân công Ticket
+- Tạo ticket với chọn vị trí **Tòa nhà → Phòng học** động (từ `tickets/data/locations.json`), kiểm tra và đính kèm tệp an toàn (`JPG`, `PNG`, `PDF`, `TXT`, `LOG`, tối đa `10 MB`, lưu riêng tại `private_uploads/` và tải xuống có kiểm tra quyền).
+- **Phát hiện & theo dõi sự cố trùng lặp:** Cảnh báo khi đã có phiếu đại diện đang mở cùng nhóm sự cố và vị trí; cho phép người dùng đăng ký theo dõi chung tiến trình (`/tickets/<id>/progress/`).
+- **Điều phối & Audit Log:** Quản trị viên phân công / bỏ phân công kỹ thuật viên; kỹ thuật viên tự nhận xử lý ticket; mọi thao tác thay đổi trạng thái và phân công đều ghi vào `TicketHistory` và gửi thông báo email (console hoặc SMTP).
+
+### 👥 Quản lý người dùng & Phân quyền
+- Ba vai trò mặc định (`admin`, `technician`, `user`) được khởi tạo qua migration `accounts/migrations/0002_create_default_roles.py`.
+- Xác thực tài khoản đầy đủ: Đăng nhập, Đăng ký (kèm **xác thực email**), Quên/Đặt lại mật khẩu, gửi lại email xác thực có thời gian chờ (`EMAIL_VERIFICATION_RESEND_COOLDOWN`).
+- Trang **Cấu hình & Quản lý (`/dashboard/management/`):** Xem danh sách tài khoản, lọc theo vai trò/phòng ban/trạng thái hoạt động, thống kê nhóm sự cố, vai trò và cơ sở/tòa nhà/phòng học.
+
+### 🎨 Giao diện chuẩn nhận diện UTH & Tiện ích
+- **UTH Design System ([`static/css/uth-theme.css`](static/css/uth-theme.css)):** Đồng bộ bảng màu Teal & Gold (`#007888`, `#086070`, `#005C68`, `#F8B828`, `#FFFFFF`, `#F4F7F7`, `#263B40`, `#E2EAEA`), font **Be Vietnam Pro**, logo khiên UTH chuẩn tỷ lệ (`object-fit: contain`), hiệu ứng mượt mà có hỗ trợ `prefers-reduced-motion`.
+- **Responsive & Dark Mode:** Sidebar Dark Teal thu gọn được trên Desktop, Drawer/Offcanvas trên Mobile, chuyển đổi chế độ Sáng/Tối lưu bằng `localStorage`.
+- **Kho kiến thức (`/kb/`), Chatbot AI (`/api/kb/`) & Đo tốc độ mạng (`/network-test/`):** Tra cứu hướng dẫn tự khắc phục, hỏi trợ lý tích hợp tùy chọn Cloudflare Workers AI, và đo Ping HTTP / Jitter / Download / Upload qua Cloudflare.
+
+---
+
+## Công nghệ sử dụng
+
+| Lớp | Công nghệ | Vai trò |
+| :--- | :--- | :--- |
+| **Backend** | Python 3.12 / 3.13, Django 6.1.2 | Web framework, ORM, phân quyền, CSRF, xác thực email, CSV streaming |
+| **Frontend** | HTML5, CSS3, Vanilla JS, Bootstrap 5 (local), Bootstrap Icons | Giao diện responsive, UTH Design System, Dark/Light mode |
+| **Biểu đồ** | Chart.js | Biểu đồ thống kê động từ dữ liệu thật qua `json_script` |
+| **Typography** | Google Fonts — Be Vietnam Pro | Hiển thị tiếng Việt rõ nét, phân cấp heading & số liệu KPI |
+| **Database** | SQLite (`db.sqlite3`, chế độ WAL) | Cơ sở dữ liệu mặc định trong `settings.py` (tùy biến qua `DJANGO_DB_PATH`) |
+| **Xử lý tệp & AI** | Pillow 13.0.0, pypdf 6.21.4, Cloudflare Workers AI (tùy chọn) | Kiểm tra/xử lý tệp đính kèm và trợ lý chatbot KB |
+
+---
+
+## Cấu trúc thư mục
+
+```text
+hkdn_nhom2/
+├── accounts/                 # Đăng nhập, đăng ký, xác thực email, đặt lại mật khẩu, Role & UserProfile
+│   ├── migrations/
+│   └── templates/accounts/   # auth_base.html, login.html, register.html, verify_email_*, password_reset_*
+├── deploy/                   # Cấu hình triển khai VPS (DEPLOY_VPS.md, Nginx, systemd)
+├── docs/                     # Tài liệu kỹ thuật (DUPLICATE_INCIDENTS.md)
+├── helpdesk_system/          # Cấu hình Django (settings.py, urls.py, env.py, wsgi.py, asgi.py)
+├── kb/                       # Kho kiến thức (Knowledge Base) & API chatbot (/kb/, /api/kb/)
+│   ├── management/commands/  # seed_kb_demo.py
+│   └── templates/kb/
+├── notifications/            # Dịch vụ gửi thông báo email cho sự kiện ticket
+│   ├── management/commands/  # preview_ticket_email.py
+│   └── templates/notifications/
+├── static/
+│   ├── css/                  # uth-theme.css, site.css, tickets.css, portal.css, auth.css, dark-mode.css, chatbot.css, network-test.css
+│   ├── images/               # uth-logo.png
+│   ├── js/                   # site.js, theme.js, auth.js, tickets.js, dashboard-charts.js, locations.js, chatbot.js, network-test.js
+│   └── vendor/bootstrap/     # Bootstrap 5 CSS/JS cục bộ
+├── templates/
+│   ├── base.html             # Layout chính (Sidebar, Header, Footer)
+│   ├── network_test.html     # Trang đo tốc độ mạng
+│   ├── errors/               # Template lỗi 400 / 403 / 404 / 500
+│   ├── includes/             # Widget chatbot
+│   └── tickets/              # home, admin_dashboard, technician_dashboard, list, create, detail, edit, reports, management
+├── tickets/                  # Nghiệp vụ Ticket, tệp đính kèm riêng tư, nhóm sự cố trùng, báo cáo CSV
+│   ├── data/locations.json   # Danh mục cơ sở / tòa nhà / phòng học
+│   ├── management/commands/  # group_open_incidents.py
+│   └── migrations/
+├── .env.example              # Mẫu biến môi trường
+├── manage.py
+├── requirements.txt          # Thư viện môi trường phát triển
+└── requirements-prod.txt     # Thư viện bổ sung cho production (Gunicorn)
+```
+
+---
+
+## Hướng dẫn cài đặt & chạy dự án
+
+Các lệnh dưới đây dùng cho **Windows (PowerShell)** tại thư mục chứa `manage.py`:
+
+### 1. Clone repository & tạo môi trường ảo
 
 ```powershell
+git clone https://github.com/lanhhanthienphu/hkdn_nhom2.git
+cd hkdn_nhom2
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe manage.py check
-.\.venv\Scripts\python.exe manage.py migrate
 ```
 
-Với cơ sở dữ liệu mới, tạo quản trị viên và xuất bản các bài hướng dẫn mẫu nếu cần.
+*(Nếu dùng Python 3.12, thay `-3.13` bằng `-3.12`. Trên Linux/macOS dùng `python3 -m venv .venv` và `.venv/bin/python`.)*
+
+### 2. Cài đặt thư viện
 
 ```powershell
-.\.venv\Scripts\python.exe manage.py createsuperuser
-.\.venv\Scripts\python.exe manage.py seed_kb_demo --publish
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Lệnh tạo bài mẫu bỏ qua tiêu đề đã tồn tại. Quản trị viên có thể xuất bản bản nháp trong Django Admin.
+### 3. Cấu hình biến môi trường (`.env`)
 
-## 2. Cấu hình biến môi trường (`.env`) và Cloudflare Workers AI
-
-Dự án tự động đọc file `.env` (nằm cùng cấp với `manage.py`) nếu tồn tại, đồng thời vẫn ưu tiên biến đặt trực tiếp trong Terminal (`$env:...`).
-
-Tạo file `.env` từ file mẫu `.env.example` (chỉ cần làm 1 lần, file `.env` đã bị chặn trong `.gitignore`):
+Sao chép file mẫu `.env.example` thành `.env` (file `.env` đã được đưa vào `.gitignore`):
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Mở `.env` và điền các biến cần thiết:
+Các biến chính trong `.env`:
 
-- **Cloudflare Workers AI (tùy chọn)**: Người quản lý tài khoản nhóm vào Workers AI → Use REST API, lấy Account ID và tạo Workers AI API Token cho đúng tài khoản. Chọn Workers Free nếu muốn giới hạn sử dụng trong hạn mức miễn phí. Xem [hướng dẫn REST](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) và [hạn mức](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+| Biến | Mặc định | Mô tả |
+| :--- | :--- | :--- |
+| `DJANGO_SECRET_KEY` | Khóa dev mặc định | Chuỗi bí mật Django (bắt buộc đổi khi deploy) |
+| `DJANGO_DEBUG` | `True` | Đặt `False` khi chạy production |
+| `DJANGO_DB_PATH` | `db.sqlite3` | *(Tùy chọn)* Đường dẫn tệp SQLite tùy chỉnh trong `settings.py` |
+| `HELPDESK_BASE_URL` | `http://127.0.0.1:8000` | URL gốc dùng tạo liên kết trong email |
+| `HELPDESK_EMAIL_MODE` | `console` | `console` (in link ra Terminal) hoặc `smtp` (gửi qua Gmail SMTP) |
+| `HELPDESK_SMTP_USER` / `HELPDESK_SMTP_PASSWORD` | — | Tài khoản Gmail và App Password khi `HELPDESK_EMAIL_MODE=smtp` |
+| `CF_ACCOUNT_ID` / `CF_AI_TOKEN` / `CF_AI_MODEL` | — | *(Tùy chọn)* Cấu hình Cloudflare Workers AI cho chatbot |
 
-```env
-CF_ACCOUNT_ID=<Account ID Cloudflare>
-CF_AI_TOKEN=<Workers AI API Token>
-CF_AI_MODEL=@cf/google/gemma-4-26b-a4b-it
-```
-
-Nếu không muốn dùng file `.env`, vẫn có thể đặt trực tiếp biến trong phiên PowerShell hiện tại:
-
-```powershell
-$env:CF_ACCOUNT_ID = (Read-Host "Cloudflare Account ID").Trim()
-$env:CF_AI_TOKEN = (Get-Credential -UserName cloudflare -Message "Workers AI API Token").GetNetworkCredential().Password
-$env:CF_AI_MODEL = "@cf/google/gemma-4-26b-a4b-it"
-```
-
-Giữ token ngoài Git, JavaScript và ảnh chụp màn hình.
-
-Mô hình mặc định là `@cf/google/gemma-4-26b-a4b-it`. Có thể đổi bằng biến `CF_AI_MODEL` và khởi động lại Django.
-
-Khởi động ứng dụng trong chính terminal vừa cấu hình.
+### 4. Khởi tạo cơ sở dữ liệu, tài khoản quản trị & chạy server
 
 ```powershell
+.\.venv\Scripts\python.exe manage.py check
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py createsuperuser
+.\.venv\Scripts\python.exe manage.py seed_kb_demo --publish
 .\.venv\Scripts\python.exe manage.py runserver
 ```
 
-Mở [Helpdesk](http://127.0.0.1:8000/) và đăng nhập. Có thể chạy ngay lệnh trên nếu chỉ muốn dùng các hướng dẫn có sẵn. Khi thay biến, dừng máy chủ bằng Ctrl+C rồi chạy lại.
+Truy cập ứng dụng tại:
+- Cổng hỗ trợ: `http://127.0.0.1:8000/`
+- Đăng nhập: `http://127.0.0.1:8000/accounts/login/`
+- Dashboard quản trị: `http://127.0.0.1:8000/dashboard/`
+- Báo cáo thống kê: `http://127.0.0.1:8000/dashboard/reports/`
+- Cấu hình & quản lý: `http://127.0.0.1:8000/dashboard/management/`
+- Đo tốc độ mạng: `http://127.0.0.1:8000/network-test/`
+- Django Admin: `http://127.0.0.1:8000/admin/`
 
-### Kiểm tra AI
-
-Hỏi “Độ trễ thấp nhưng jitter cao thì cuộc gọi có bị giật không?”. Nhãn **Cloudflare AI** xác nhận có phản hồi từ mô hình Gemma 4. Nhãn **Helpdesk · Hướng dẫn có sẵn** cho biết hệ thống dùng kịch bản hoặc bài hướng dẫn. Lời chào và thao tác ticket thường đi thẳng đến kịch bản.
-
-Khi cần AI, Django gửi câu hỏi, một phần hội thoại gần đây và trích đoạn bài đã xuất bản đến Cloudflare. Chỉ dùng nội dung phù hợp để chia sẻ. Khi thiếu cấu hình, hết hạn mức, quá thời gian hoặc API lỗi, hệ thống dùng nội dung dự phòng. Nếu luôn gặp phản hồi dự phòng, kiểm tra ID, quyền Workers AI, hạn mức và terminal đang chạy Django.
-
-## 3. Đo mạng và cảnh báo
-
-Đăng nhập → **Đo tốc độ mạng** → **GO**. Trình duyệt đo kết nối từ thiết bị đang mở trang đến Cloudflare. Mỗi lượt hoàn chỉnh truyền khoảng 18 MB, tương đương khoảng 72 MB mỗi giờ nếu đo bốn lần. Máy chủ đo nhận IP kết nối.
-
-| Chỉ số | Cách tính | Cảnh báo mặc định |
-|---|---|---|
-| Tải xuống | Trung vị tốc độ của 3 mẫu 4 MB | Dưới 10 Mbps |
-| Tải lên | Trung vị tốc độ của 3 mẫu 2 MB | Dưới 3 Mbps |
-| Độ trễ HTTP | Trung vị 8 lần phản hồi sau lần làm nóng | Trên 100 ms |
-| Jitter | Trung bình chênh lệch tuyệt đối giữa các lần phản hồi liên tiếp | Trên 30 ms |
-
-Đây là ngưỡng gợi ý có thể sửa trước lượt đo. Mẫu ngắn có thể đánh giá thấp đường truyền nhanh. Phép đo HTTP phụ thuộc trình duyệt và điểm đo. Lỗi máy chủ đo hoặc tiện ích chặn truy cập cũng có thể khiến phép đo thất bại. Tính năng hiện chưa đo mất gói ICMP.
-
-- **Phân tích với trợ lý** điền số đo và ngưỡng vào khung chat sau một lượt đo đầy đủ. Xem lại rồi nhấn Gửi. Chọn **Tạo ticket** nếu cần kỹ thuật viên và ghi kết quả vào mô tả.
-- **Tự đo** chạy ngay khi bật, sau đó đợi 5, 15, 30 hoặc 60 phút kể từ cuối lượt trước. Giữ tab mở. Trình duyệt có thể trì hoãn tab nền.
-- Trang cảnh báo ngay khi có bất thường. Nếu được cấp quyền trên localhost hoặc HTTPS, trình duyệt thông báo sau hai lần bất thường liên tiếp, tránh lặp và báo khi phục hồi. Thông báo đến thiết bị đang đo. Lịch sử 10 lượt và ngưỡng tùy chỉnh mất khi tải lại trang.
-- **Demo** bật thông báo, đặt ngưỡng tải xuống cao hơn tốc độ thực, đo hai lần. Điều chỉnh các ngưỡng phù hợp rồi đo lại để kiểm tra phục hồi.
-
-## 4. Nghiệp vụ và phân quyền
-
-| Vai trò | Công việc |
-|---|---|
-| Người dùng | Đăng ký, tạo ticket, gửi tệp, theo dõi và phản hồi yêu cầu của mình |
-| Kỹ thuật viên | Theo dõi yêu cầu được giao, cập nhật trạng thái và trao đổi cách xử lý |
-| Quản trị viên | Quản lý người dùng, phân công, quản lý bài hướng dẫn, xem thống kê và xuất CSV |
-
-Quản lý tài khoản và hồ sơ vai trò tại [Django Admin](http://127.0.0.1:8000/admin/). Các đường dẫn thường dùng gồm `/accounts/login/`, `/tickets/`, `/tickets/new/`, `/dashboard/`, `/dashboard/reports/` và `/network-test/`. Quyền truy cập tùy tài khoản. Tệp ticket được tải qua xử lý kiểm tra quyền.
-
-## 5. Email tùy chọn (Xác thực email, Quên mật khẩu & Thông báo Ticket)
-
-Mặc định `HELPDESK_EMAIL_MODE=console` sẽ in email (bao gồm đường dẫn xác thực email và đặt lại mật khẩu) trực tiếp trong Terminal để dễ demo. Nếu nhóm dùng Gmail SMTP, chỉ cần cập nhật trong `.env` (hoặc đặt biến PowerShell trước khi khởi động Django) bằng mật khẩu ứng dụng (App Password) của tài khoản gửi:
-
-```env
-HELPDESK_EMAIL_MODE=smtp
-HELPDESK_SMTP_USER=your-gmail@gmail.com
-HELPDESK_SMTP_PASSWORD=your-app-password
-HELPDESK_FROM_EMAIL=your-gmail@gmail.com
-HELPDESK_BASE_URL=http://127.0.0.1:8000
-```
-
-## 6. Kiểm tra tốc độ và giám sát mạng
-
-Trang `/network-test/` cung cấp phép đo mạng thực tế thông qua endpoint công khai `speed.cloudflare.com` của Cloudflare. Người dùng cần đăng nhập để truy cập. Một lượt đo gồm:
-
-- **Ping HTTP:** đo thời gian phản hồi đến Cloudflare qua nhiều mẫu và lấy trung vị. Đây không phải ICMP ping.
-- **Jitter:** tính trung bình độ chênh lệch tuyệt đối giữa các mẫu độ trễ liên tiếp.
-- **Download:** tải dữ liệu thử nghiệm từ Cloudflare, đo tốc độ truyền và lấy trung vị của ba mẫu.
-- **Upload:** gửi dữ liệu thử nghiệm lên Cloudflare, đo tốc độ truyền và lấy trung vị của ba mẫu.
-
-Đồng hồ tốc độ hiển thị tiến trình đo Download/Upload. Sau khi hoàn tất, hệ thống so sánh kết quả với các ngưỡng do người dùng cấu hình, đưa ra gợi ý khắc phục, lưu tối đa 10 kết quả trong phiên trình duyệt và có thể gửi kết quả sang chatbot để phân tích. Người dùng cũng có thể bật đo định kỳ và thông báo trình duyệt; tab phải được giữ mở để lịch đo tiếp tục chạy.
-
-Phép đo cần kết nối Internet và trình duyệt cho phép truy cập `https://speed.cloudflare.com`. Mỗi lượt truyền khoảng 18 MB dữ liệu thử nghiệm theo cấu hình hiện tại. Kết quả phụ thuộc tuyến mạng, máy chủ đo và tải của kết nối tại thời điểm kiểm tra; không nên xem là kết quả tuyệt đối tương đương Ookla Speedtest.
-
-## 7. Kiểm thử và bảo trì
+### Kiểm thử hệ thống
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py check
@@ -131,14 +165,19 @@ Phép đo cần kết nối Internet và trình duyệt cho phép truy cập `ht
 .\.venv\Scripts\python.exe manage.py test
 ```
 
-Các bài kiểm thử chatbot mô phỏng API. Để kiểm tra thực tế, dùng câu hỏi kỹ thuật và quan sát nhãn phản hồi. Nếu menu hoặc JavaScript cũ còn hiển thị, nhấn Ctrl+F5. Lỗi thiếu bảng thường cần chạy migrate. Nếu PowerShell chặn Activate.ps1, dùng trực tiếp python.exe như trên.
+*(Khi triển khai lên VPS Ubuntu với Nginx & systemd, xem chi tiết tại [`deploy/DEPLOY_VPS.md`](deploy/DEPLOY_VPS.md).)*
 
-| Vị trí | Nội dung |
-|---|---|
-| accounts, tickets, notifications | Tài khoản, nghiệp vụ ticket và thông báo |
-| kb/chatbot.py, kb/api.py | Kịch bản, truy xuất bài hướng dẫn và kết nối AI |
-| templates/includes/chatbot.html, static/js/chatbot.js | Bong bóng trợ lý |
-| templates/network_test.html, static/js/network-test.js, static/css/network-test.css | Đo mạng, chẩn đoán và cảnh báo |
-| helpdesk_system | Cấu hình Django và định tuyến |
+---
 
-Bản này cấu hình mặc định cho môi trường phát triển. Khi triển khai lên VPS thật bằng domain riêng, xem hướng dẫn chi tiết từng bước tại [deploy/DEPLOY_VPS.md](deploy/DEPLOY_VPS.md) (hỗ trợ `DJANGO_DEBUG`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`, `DJANGO_SECURE_SSL` qua `.env`, cùng `requirements-prod.txt` và file mẫu Nginx / systemd) rồi kiểm tra bằng `manage.py check --deploy`.
+## Ảnh chụp màn hình (Screenshots)
+
+> Đặt ảnh chụp giao diện vào thư mục `docs/screenshots/` theo đúng tên tệp bên dưới để hiển thị trực tiếp trên GitHub.
+
+| Trang | Ảnh xem trước |
+| :--- | :---: |
+| **Đăng nhập & Đăng ký** | `![Login](docs/screenshots/login.png)` |
+| **Dashboard Quản trị** | `![Admin Dashboard](docs/screenshots/admin-dashboard.png)` |
+| **Danh sách & Chi tiết Ticket** | `![Ticket List](docs/screenshots/ticket-list.png)` |
+| **Báo cáo & Thống kê (SLA)** | `![Reports](docs/screenshots/reports.png)` |
+| **Quản lý người dùng & Cấu hình** | `![Management](docs/screenshots/management.png)` |
+| **Chế độ Tối (Dark Mode)** | `![Dark Mode](docs/screenshots/dark-mode.png)` |
