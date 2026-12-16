@@ -1283,3 +1283,24 @@
         transition: none !important;
     }
 }
+<<<<<<< Updated upstream
+=======
+[data-theme="dark"] .home-heading h1 {
+    color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .home-heading > div > p:not(.eyebrow) {
+    color: #C2D6D8 !important;
+}
+[data-theme="dark"] .welcome-panel .welcome-copy h2 {
+    color: #FFFFFF !important;
+}
+[data-theme="dark"] .nav-tabs-saas .nav-link.active {
+    color: #38bdf8;
+    border-bottom-color: #38bdf8;
+}
+
+[data-theme="dark"] h1 {
+    color: #ffffff;
+}
+>>>>>>> Stashed changes
