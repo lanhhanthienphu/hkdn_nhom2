@@ -1,9 +1,10 @@
 from django.contrib import admin
+from accounts.admin import AccountAdminPermissionMixin
 from .models import Article
 
 
 @admin.register(Article)
-class ArticleAdmin(admin.ModelAdmin):
+class ArticleAdmin(AccountAdminPermissionMixin, admin.ModelAdmin):
     list_display = (
         "title",
         "is_published",

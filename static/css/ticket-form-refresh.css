@@ -185,3 +185,81 @@
 @media (prefers-reduced-motion: reduce) {
     .ticket-ui-refresh *, .ticket-ui-refresh *::before, .ticket-ui-refresh *::after { transition: none !important; }
 }
+
+/* Show either the remaining creation fields or the incident follow action. */
+.ticket-ui-refresh .incident-create-fields {
+    display: grid;
+    gap: inherit;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.ticket-ui-refresh .incident-create-fields[hidden],
+.ticket-ui-refresh .incident-checking[hidden],
+.ticket-ui-refresh .incident-duplicate-notice[hidden],
+.topbar [data-ticket-create-shortcut][hidden] {
+    display: none !important;
+}
+.ticket-ui-refresh .incident-checking {
+    margin: 0;
+    padding: 16px 18px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+.ticket-ui-refresh .incident-duplicate-notice {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    gap: 18px;
+    min-height: 240px;
+    min-width: 0;
+    padding: clamp(24px, 4vw, 36px);
+    border: 1px solid #A1D0D5;
+    border-left: 5px solid #007888;
+    border-radius: 15px;
+    background: #EAF7F8;
+    color: #19464D;
+    overflow-wrap: anywhere;
+}
+.ticket-ui-refresh .incident-duplicate-title {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 750;
+    line-height: 1.4;
+}
+.ticket-ui-refresh .incident-duplicate-notice p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.75;
+}
+.ticket-ui-refresh .incident-duplicate-notice .btn {
+    min-height: 48px;
+    max-width: 100%;
+    padding: 12px 20px;
+    font-size: 15px;
+    line-height: 1.5;
+    border-radius: 10px;
+    white-space: normal;
+}
+.ticket-ui-refresh .incident-duplicate-notice .btn span {
+    margin-left: 6px;
+}
+[data-theme="dark"] .ticket-ui-refresh .incident-duplicate-notice {
+    background: #13343B;
+    border-color: #35636A;
+    border-left-color: #36C2D2;
+    color: #DDF3F5;
+}
+@media (max-width: 767.98px) {
+    .ticket-ui-refresh .incident-duplicate-notice {
+        min-height: 220px;
+        padding: 22px 18px;
+        gap: 14px;
+    }
+    .ticket-ui-refresh .incident-duplicate-notice .btn {
+        width: 100%;
+    }
+}

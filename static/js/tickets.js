@@ -83,8 +83,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const button = form.querySelector("[data-submit-button]");
         if (!button) return;
         const label = button.innerHTML;
-        form.addEventListener("submit", () => {
-            if (!form.checkValidity()) return;
+        form.addEventListener("submit", (event) => {
+            if (event.defaultPrevented || (event.submitter && event.submitter !== button) || !form.checkValidity()) return;
             button.disabled = true;
             button.textContent = "Đang xử lý…";
         });
