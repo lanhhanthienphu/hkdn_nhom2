@@ -1,4 +1,4 @@
-HELPDESK · NHÓM 2
+UTH HELPDESK 
 {{ heading }}
 
 Xin chào {{ recipient_name }},

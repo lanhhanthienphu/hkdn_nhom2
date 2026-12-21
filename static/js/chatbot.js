@@ -344,3 +344,140 @@
     });
     updateComposer();
 })();
+//* ===== Bong bóng Trợ lý kéo thả — Tự nhảy bám mép khi Sidebar thu gọn/mở rộng ===== */
+(() => {
+    const btn = document.querySelector('[data-chatbot-open].chatbot-fab, .chatbot-toggle, .chatbot-launcher, .chatbot-fab');
+    if (!btn) return;
+
+    const STORAGE_KEY = 'helpdesk.chatbot.pos';
+    let isDragging = false;
+    let moved = false;
+    let startX = 0, startY = 0;
+    let originLeft = 0, originTop = 0;
+    let currentSide = 'right'; // Lưu trạng thái bám 'left' hay 'right'
+
+    function clamp(val, min, max) {
+        return Math.min(Math.max(val, min), max);
+    }
+
+    function getBounds() {
+        const margin = 16;
+        const sidebar = document.getElementById('sidebar');
+        let minLeft = margin;
+
+        if (window.innerWidth >= 992 && sidebar) {
+            const sRect = sidebar.getBoundingClientRect();
+            if (sRect.width > 0 && sRect.right > 0) {
+                minLeft = sRect.right + margin;
+            }
+        }
+
+        const maxLeft = window.innerWidth - btn.offsetWidth - margin;
+        const minTop = 76;
+        const maxTop = window.innerHeight - btn.offsetHeight - margin;
+
+        return {
+            minLeft,
+            maxLeft: Math.max(minLeft, maxLeft),
+            minTop,
+            maxTop: Math.max(minTop, maxTop)
+        };
+    }
+
+    function applyPos(left, top, animate = false) {
+        const b = getBounds();
+        const safeLeft = clamp(left, b.minLeft, b.maxLeft);
+        const safeTop = clamp(top, b.minTop, b.maxTop);
+
+        if (animate) {
+            btn.style.transition = 'left 0.22s ease, top 0.22s ease';
+            setTimeout(() => { btn.style.transition = ''; }, 240);
+        }
+
+        btn.style.setProperty('position', 'fixed', 'important');
+        btn.style.setProperty('left', safeLeft + 'px', 'important');
+        btn.style.setProperty('top', safeTop + 'px', 'important');
+        btn.style.setProperty('right', 'auto', 'important');
+        btn.style.setProperty('bottom', 'auto', 'important');
+        return { left: safeLeft, top: safeTop, side: currentSide };
+    }
+
+    // Tự nhảy về đúng mép trái (sát sidebar) hoặc mép phải
+    function snapToCurrentSide(animate = true) {
+        const b = getBounds();
+        const rect = btn.getBoundingClientRect();
+        const targetLeft = (currentSide === 'left') ? b.minLeft : b.maxLeft;
+        const pos = applyPos(targetLeft, rect.top, animate);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(pos)); } catch {}
+    }
+
+    // Khôi phục vị trí đã lưu
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && Number.isFinite(saved.top)) {
+            currentSide = saved.side === 'left' ? 'left' : 'right';
+            requestAnimationFrame(() => snapToCurrentSide(false));
+        }
+    } catch {}
+
+    btn.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        const rect = btn.getBoundingClientRect();
+        isDragging = true;
+        moved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        originLeft = rect.left;
+        originTop = rect.top;
+        btn.classList.add('is-dragging');
+        btn.setPointerCapture(e.pointerId);
+    });
+
+    btn.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+        if (!moved) return;
+
+        applyPos(originLeft + dx, originTop + dy, false);
+    });
+
+    function endDrag(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        btn.classList.remove('is-dragging');
+        try { btn.releasePointerCapture(e.pointerId); } catch {}
+
+        if (moved) {
+            const rect = btn.getBoundingClientRect();
+            const b = getBounds();
+            const centerLine = (b.minLeft + b.maxLeft) / 2;
+            currentSide = (rect.left < centerLine) ? 'left' : 'right';
+            snapToCurrentSide(true);
+        }
+    }
+
+    btn.addEventListener('pointerup', endDrag);
+    btn.addEventListener('pointercancel', endDrag);
+
+    btn.addEventListener('click', (e) => {
+        if (moved) {
+            e.preventDefault();
+            e.stopPropagation();
+            moved = false;
+        }
+    }, true);
+
+    // Theo dõi liên tục kích thước Sidebar để tự nhảy bám mép mượt ngay khi thu gọn/mở rộng
+    const sidebar = document.getElementById('sidebar');
+    if (sidebar && window.ResizeObserver) {
+        new ResizeObserver(() => {
+            if (!isDragging) snapToCurrentSide(true);
+        }).observe(sidebar);
+    }
+
+    window.addEventListener('resize', () => {
+        if (!isDragging) snapToCurrentSide(false);
+    });
+})();

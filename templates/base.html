@@ -3,7 +3,7 @@
 <html lang="vi">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Hệ thống Hỗ trợ Kỹ thuật UTH (UTH IT Helpdesk) — Tiếp nhận và xử lý sự cố kỹ thuật tập trung.">
     <title>{% block title %}HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH{% endblock %}</title>
     <script>(function(){try{var t=localStorage.getItem('helpdesk.theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;document.documentElement.dataset.bsTheme=t;document.documentElement.style.colorScheme=t;}catch(e){}})();</script>
@@ -21,7 +21,9 @@
     {% block extra_css %}{% endblock %}
     <link rel="stylesheet" href="{% static 'css/dark-mode.css' %}?v=uth-1">
     <link rel="stylesheet" href="{% static 'css/navigation-large.css' %}?v=large4-d6e7e31250">
+    <link rel="stylesheet" href="{% static 'css/mobile-responsive.css' %}?v=6">
 </head>
+
 <body>
     <a class="skip-link" href="#main-content">Đến nội dung chính</a>
 
@@ -243,7 +245,7 @@
     <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
     <script src="{% static 'js/theme.js' %}?v=dark-1" defer></script>
     <script src="{% static 'js/site.js' %}?v=saas-1" defer></script>
-    <script src="{% static 'js/chatbot.js' %}?v=ai-1" defer></script>
+    <script src="{% static 'js/chatbot.js' %}?v=ai-4" defer></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

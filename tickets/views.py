@@ -30,6 +30,7 @@ from .locations import load_locations
 from .models import Attachment, Comment, IncidentSubscription, Ticket, TicketHistory
 from .reporting import ReportFilterForm, report_csv_rows, report_technician_stats, report_time_series
 from .resolution_metrics import first_resolution_row, first_resolution_summary, with_first_resolution
+from .routing import auto_triage_ticket, detect_priority
 
 User = get_user_model()
 logger = logging.getLogger(__name__)
@@ -100,7 +101,6 @@ def get_category_stats(base_qs=None):
 
     counts = dict.fromkeys(dict(Ticket.CATEGORY_CHOICES), 0)
     unclassified = 0
-    # Clear ordering before grouping and deduplicate possible joins to history/files.
     db_counts = base_qs.order_by().values('category').annotate(count=Count('pk', distinct=True))
     for item in db_counts:
         cat = item['category']
@@ -131,7 +131,6 @@ def get_category_chart_data(base_qs=None):
         'colors': [palette[index % len(palette)] for index in range(len(labels))],
         'has_unclassified': len(labels) > len(Ticket.CATEGORY_CHOICES),
     }
-
 
 
 def get_ticket_time_series():
@@ -305,7 +304,6 @@ def ticket_list(request):
             Q(reporter_full_name__icontains=query)
         )
         raw_id = query[3:] if query.upper().startswith('HD-') else query
-        # isdigit() also accepts characters such as ², which int() cannot parse.
         if raw_id.isascii() and raw_id.isdecimal():
             ticket_id = int(raw_id)
             if 0 < ticket_id <= 9223372036854775807:
@@ -374,9 +372,11 @@ def ticket_create(request):
                 data = form.cleaned_data
                 attachment = data.get('attachment')
                 now = timezone.now().isoformat()
+                auto_priority = detect_priority(data['title'], data['description'])
                 ticket = {
                     'id': max((t['id'] for t in tickets), default=1000) + 1,
-                    **{key: data[key] for key in ('title', 'description', 'category', 'priority', 'location')},
+                    **{key: data[key] for key in ('title', 'description', 'category', 'location')},
+                    'priority': auto_priority,
                     'status': 'new', 'created_at': now, 'replies': [],
                     'reporter': request.user.get_full_name() or request.user.get_username(),
                     'attachment': {'name': attachment.name, 'size': attachment.size} if attachment else None,
@@ -386,7 +386,7 @@ def ticket_create(request):
                 demo_store.save_tickets(request, tickets)
                 messages.success(request, 'Đã tạo ticket xem thử. Yêu cầu này chưa được gửi đến bộ phận kỹ thuật.')
                 return redirect('tickets:detail', ticket_id=ticket['id'])
-        kb_query = {'network': 'Wi-Fi', 'vpn': 'VPN', 'printer': 'máy in'}.get(form['category'].value(), '')
+        kb_query = {'network': 'Wi-Fi', 'vpn': 'VPN', 'printer': 'máy in', 'classroom_equipment': 'máy chiếu'}.get(form['category'].value(), '')
         return render(request, 'tickets/create.html', {'form': form, 'kb_query': kb_query, 'ticket_demo_enabled': True})
 
     initial = {'location': request.GET.get('location', '')[:100]}
@@ -409,12 +409,15 @@ def ticket_create(request):
             form.add_error(None, 'Chưa lưu được ticket. Vui lòng thử lại; nếu có tệp đính kèm, hãy chọn lại tệp.')
         else:
             if getattr(ticket, 'incident_duplicate', False):
+                auto_triage_ticket(ticket, get_technicians_queryset(), save=True)
                 messages.info(request, incident_message(ticket) + ' Bạn đang theo dõi phiếu đại diện; không tạo thêm phiếu trùng.')
                 return redirect('tickets:progress', ticket_id=ticket.id)
-            messages.success(request, 'Đã tạo yêu cầu hỗ trợ thành công. Kỹ thuật viên sẽ tiếp nhận và xử lý.')
+
+            auto_triage_ticket(ticket, get_technicians_queryset(), save=True)
+            messages.success(request, 'Đã tạo yêu cầu hỗ trợ thành công. Hệ thống đã tự động phân loại và chuyển đến kỹ thuật viên.')
             return redirect('tickets:detail', ticket_id=ticket.id)
 
-    kb_query = {'network': 'Wi-Fi', 'vpn': 'VPN', 'printer': 'máy in'}.get(form['category'].value(), '')
+    kb_query = {'network': 'Wi-Fi', 'vpn': 'VPN', 'printer': 'máy in', 'classroom_equipment': 'máy chiếu'}.get(form['category'].value(), '')
     return render(request, 'tickets/create.html', {'form': form, 'kb_query': kb_query, 'ticket_demo_enabled': False})
 
 
@@ -470,7 +473,6 @@ def incident_progress(request, ticket_id):
         raise Http404
     if original.duplicate_of_id:
         return redirect('tickets:progress', ticket_id=ticket.pk)
-    # Deliberately pass a projection, not a Ticket, to this shared page.
     timeline = [{'status': 'Chờ tiếp nhận', 'at': ticket.created_at}]
     status_labels = dict(Ticket.STATUS_CHOICES)
     for entry in ticket.histories.order_by('created_at', 'pk'):
@@ -590,7 +592,6 @@ def ticket_edit(request, ticket_id):
     initial = {
         'title': ticket.title,
         'category': ticket.category,
-        'priority': ticket.priority,
         'location': ticket.location,
         'description': ticket.description,
     }
@@ -668,163 +669,6 @@ def attachment_download(request, ticket_id, attachment_id):
     return response
 
 
-@login_required
-@never_cache
-@require_safe
-def management_view(request):
-    if not is_admin_user(request.user):
-        return HttpResponseForbidden('Bạn không có quyền truy cập trang cấu hình và quản lý.')
-
-    tab = request.GET.get('tab', 'users').strip()
-    if tab not in ('users', 'categories', 'departments'):
-        tab = 'users'
-
-    query = request.GET.get('q', '').strip()[:150]
-    role_filter = request.GET.get('role', '').strip()
-    active_filter = request.GET.get('active', '').strip()
-    department_filter = request.GET.get('department', '').strip()
-
-    all_users_qs = User.objects.select_related('profile', 'profile__role').all()
-    user_totals = all_users_qs.aggregate(
-        total=Count('pk', distinct=True),
-        active=Count('pk', filter=Q(is_active=True), distinct=True),
-        inactive=Count('pk', filter=Q(is_active=False), distinct=True),
-        verified=Count('pk', filter=Q(profile__email_verified=True), distinct=True),
-    )
-
-    users_qs = all_users_qs.annotate(
-        created_ticket_count=Count('created_tickets', distinct=True),
-        assigned_ticket_count=Count('assigned_tickets', distinct=True),
-    ).order_by('-is_active', 'username')
-
-    if query:
-        users_qs = users_qs.alias(full_name=Concat('first_name', Value(' '), 'last_name')).filter(
-            Q(username__icontains=query)
-            | Q(first_name__icontains=query)
-            | Q(last_name__icontains=query)
-            | Q(full_name__icontains=query)
-            | Q(email__icontains=query)
-            | Q(profile__department__icontains=query)
-            | Q(profile__phone__icontains=query)
-        )
-
-    if role_filter == 'none':
-        users_qs = users_qs.filter(Q(profile__isnull=True) | Q(profile__role__isnull=True), is_superuser=False)
-    elif role_filter == 'superuser':
-        users_qs = users_qs.filter(is_superuser=True)
-    elif role_filter:
-        try:
-            users_qs = users_qs.filter(profile__role_id=int(role_filter))
-        except (TypeError, ValueError):
-            role_filter = ''
-
-    if active_filter == '1':
-        users_qs = users_qs.filter(is_active=True)
-    elif active_filter == '0':
-        users_qs = users_qs.filter(is_active=False)
-    else:
-        active_filter = ''
-
-    if department_filter == '__empty__':
-        users_qs = users_qs.filter(Q(profile__isnull=True) | Q(profile__department=''))
-    elif department_filter:
-        users_qs = users_qs.filter(profile__department=department_filter)
-
-    users_page_obj = Paginator(users_qs, 15).get_page(request.GET.get('page'))
-    params = request.GET.copy()
-    params.pop('page', None)
-    params.pop('tab', None)
-
-    roles = list(Role.objects.annotate(user_count=Count('user_profiles', distinct=True)).order_by('id'))
-    no_role_users_count = User.objects.filter(
-        Q(profile__isnull=True) | Q(profile__role__isnull=True),
-        is_superuser=False,
-    ).count()
-
-    # Category aggregation from real Ticket records
-    category_counts = {
-        row['category']: row
-        for row in Ticket.objects.order_by().values('category').annotate(
-            total=Count('pk', distinct=True),
-            open_count=Count('pk', filter=Q(status='new'), distinct=True),
-            in_progress_count=Count('pk', filter=Q(status='in_progress'), distinct=True),
-            resolved_count=Count('pk', filter=Q(status__in=['resolved', 'closed']), distinct=True),
-        )
-    }
-    category_rows = []
-    known_categories = dict(Ticket.CATEGORY_CHOICES)
-    for key, label in Ticket.CATEGORY_CHOICES:
-        row = category_counts.get(key, {})
-        category_rows.append({
-            'key': key,
-            'label': label,
-            'total': row.get('total', 0),
-            'open_count': row.get('open_count', 0),
-            'in_progress_count': row.get('in_progress_count', 0),
-            'resolved_count': row.get('resolved_count', 0),
-        })
-
-    unclassified_category_count = sum(
-        row['total'] for cat, row in category_counts.items() if cat not in known_categories
-    )
-
-    # Department aggregation from real UserProfile records
-    department_rows = list(
-        UserProfile.objects.exclude(department='').values('department').annotate(
-            user_count=Count('pk', distinct=True),
-            active_count=Count('pk', filter=Q(user__is_active=True), distinct=True),
-            staff_count=Count(
-                'pk',
-                filter=Q(user__is_superuser=True)
-                | Q(role__name__iexact='admin')
-                | Q(role__name__iexact='technician')
-                | Q(role__name__iexact='it support')
-                | Q(role__name__iexact='support'),
-                distinct=True,
-            ),
-        ).order_by('-user_count', 'department')
-    )
-    department_names = [row['department'] for row in department_rows]
-    no_department_count = User.objects.filter(Q(profile__isnull=True) | Q(profile__department='')).count()
-
-    locations_data = load_locations()
-    campuses_map = {item['id']: item for item in locations_data.get('campuses', [])}
-    buildings_map = {item['id']: item for item in locations_data.get('buildings', [])}
-    room_rows = []
-    for room in locations_data.get('rooms', []):
-        building = buildings_map.get(room.get('building_id'), {})
-        campus = campuses_map.get(building.get('campus_id'), {})
-        room_rows.append({
-            'campus_name': campus.get('name', ''),
-            'building_name': building.get('name', ''),
-            'code': room.get('code', ''),
-            'name': room.get('name', ''),
-        })
-
-    return render(request, 'tickets/management.html', {
-        'active_tab': tab,
-        'query': query,
-        'role_filter': role_filter,
-        'active_filter': active_filter,
-        'department_filter': department_filter,
-        'has_user_filters': bool(query or role_filter or active_filter or department_filter),
-        'filter_query': params.urlencode(),
-        'user_totals': user_totals,
-        'users_page_obj': users_page_obj,
-        'roles': roles,
-        'no_role_users_count': no_role_users_count,
-        'category_rows': category_rows,
-        'unclassified_category_count': unclassified_category_count,
-        'total_tickets_count': Ticket.objects.count(),
-        'department_rows': department_rows,
-        'department_names': department_names,
-        'no_department_count': no_department_count,
-        'room_rows': room_rows,
-        'campuses_count': len(locations_data.get('campuses', [])),
-        'buildings_count': len(locations_data.get('buildings', [])),
-    })
-
-
 @require_POST
 @never_cache
 def ticket_assign(request, ticket_id):
@@ -850,7 +694,6 @@ def ticket_assign(request, ticket_id):
 
     tech = get_object_or_404(User, id=tech_id)
 
-    # Requirement 2.2: Không cho phép kỹ thuật viên tự ý phân công Ticket cho người khác nếu không có quyền Admin.
     if is_tech and not is_admin and tech.id != user.id:
         return HttpResponseForbidden("Kỹ thuật viên không có quyền phân công ticket cho người khác.")
     try:
@@ -954,7 +797,6 @@ def admin_dashboard(request):
 
     base_qs = Ticket.objects.select_related('created_by', 'assigned_to').all()
 
-    # 1. Thống kê tổng quan thẻ cards
     stats = {
         'total': base_qs.count(),
         'open': base_qs.filter(status='new').count(),
@@ -963,7 +805,6 @@ def admin_dashboard(request):
         'closed': base_qs.filter(status='closed').count(),
     }
 
-    # Thống kê theo mức độ ưu tiên
     priority_stats = {
         'urgent': base_qs.filter(priority='urgent').count(),
         'high': base_qs.filter(priority='high').count(),
@@ -971,13 +812,9 @@ def admin_dashboard(request):
         'low': base_qs.filter(priority='low').count(),
     }
 
-    # Count stored groups once per ticket, consistently with the report page.
     category_chart = get_category_chart_data(base_qs)
-
-    # Time series cho biểu đồ xu hướng (Biểu đồ 3)
     time_series = get_ticket_time_series()
 
-    # Dữ liệu chuẩn bị cho 4 Chart.js
     chart_data = {
         'status': {
             'labels': ['Open – Mới tiếp nhận', 'In Progress – Đang xử lý', 'Resolved – Đã giải quyết', 'Closed – Đã đóng'],
@@ -994,7 +831,6 @@ def admin_dashboard(request):
         'has_data': stats['total'] > 0,
     }
 
-    # 2. Bộ lọc và danh sách Ticket mới nhất
     qs = base_qs
     query = request.GET.get('q', '').strip()[:150]
     status = request.GET.get('status', '').strip()
@@ -1022,7 +858,6 @@ def admin_dashboard(request):
         except (ValueError, TypeError):
             pass
 
-    # Lọc theo ngày tạo
     today = timezone.localdate()
     if date_filter == 'today':
         qs = qs.filter(created_at__date=today)
@@ -1210,7 +1045,6 @@ def technician_dashboard(request):
 
 
 def _report_scope(request):
-    # Include historical assignees, even if their account is now inactive.
     technicians = list(User.objects.filter(
         Q(pk__in=get_technicians_queryset().values('pk')) | Q(assigned_tickets__isnull=False)
     ).distinct().select_related('profile').order_by('first_name', 'username'))
@@ -1382,7 +1216,6 @@ def management_view(request):
         is_superuser=False,
     ).count()
 
-    # Category aggregation from real Ticket records
     category_counts = {
         row['category']: row
         for row in Ticket.objects.order_by().values('category').annotate(
@@ -1409,7 +1242,6 @@ def management_view(request):
         row['total'] for cat, row in category_counts.items() if cat not in known_categories
     )
 
-    # Department aggregation from real UserProfile records
     department_rows = list(
         UserProfile.objects.exclude(department='').values('department').annotate(
             user_count=Count('pk', distinct=True),

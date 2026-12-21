@@ -13,10 +13,7 @@
             {% csrf_token %}
             {% include 'tickets/_errors.html' %}
             {% include 'tickets/_field.html' with field=form.title %}
-            <div class="form-grid">
-                {% include 'tickets/_field.html' with field=form.category %}
-                {% include 'tickets/_field.html' with field=form.priority %}
-            </div>
+            {% include 'tickets/_field.html' with field=form.category %}
             {% include 'tickets/_location_fields.html' %}
             <fieldset class="incident-create-fields" data-incident-create-fields>
                 <legend class="visually-hidden">Nội dung yêu cầu mới</legend>
@@ -52,7 +49,7 @@
             <button class="text-link border-0 bg-transparent p-0" type="button" data-chatbot-open>Mở trợ lý Helpdesk →</button>
         </section>
         <section class="surface aside-card"><span class="aside-icon" aria-hidden="true">i</span><h2>Mô tả rõ, hỗ trợ nhanh</h2><ul class="help-list"><li>Ghi đúng phòng hoặc vị trí xảy ra sự cố.</li><li>Cho biết lỗi bắt đầu lúc nào và ảnh hưởng đến bao nhiêu người.</li><li>Liệt kê cách bạn đã thử: khởi động lại, đổi dây mạng, kết nối lại Wi-Fi…</li><li>Đính kèm ảnh thông báo lỗi nếu có. Tránh đưa mật khẩu vào ảnh.</li></ul><a href="{% url 'tickets:home' %}#report-guide" class="text-link">Xem hướng dẫn báo sự cố →</a></section>
-        <section class="priority-guide"><h2>Chọn độ ưu tiên</h2><p><strong>Bình thường:</strong> vấn đề ảnh hưởng riêng bạn nhưng vẫn có thể tiếp tục công việc.</p><p><strong>Cao / Khẩn cấp:</strong> gián đoạn tiết học hoặc nhiều người cùng mất kết nối.</p></section>
+        <section class="priority-guide"><h2>Phân luồng tự động</h2><p>Hệ thống sẽ <strong>tự động xác định độ ưu tiên</strong> dựa trên mô tả sự cố và số lượng người cùng báo tại một khu vực, sau đó chuyển trực tiếp cho kỹ thuật viên phù hợp nhất.</p></section>
     </aside>
 </div>
 {% endblock %}

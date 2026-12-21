@@ -29,7 +29,10 @@
             {% include 'tickets/_field.html' with field=form.title %}
             <div class="form-grid">
                 {% include 'tickets/_field.html' with field=form.category %}
-                {% include 'tickets/_field.html' with field=form.priority %}
+                <div class="mb-3">
+                    <label class="form-label">Độ ưu tiên (tự động)</label>
+                    <input type="text" class="form-control" value="{{ ticket.get_priority_display }}" readonly disabled>
+                </div>
             </div>
             {% include 'tickets/_location_fields.html' %}
             <div>
@@ -51,7 +54,7 @@
             <ul class="help-list">
                 <li>Mọi thay đổi thông tin ticket sẽ được tự động ghi nhận vào lịch sử hoạt động.</li>
                 <li>Người gửi chỉ có thể chỉnh sửa khi ticket đang ở trạng thái <strong>Chờ tiếp nhận</strong> và chưa có kỹ thuật viên phụ trách.</li>
-                <li>Trạng thái và tệp đính kèm hiện có của ticket sẽ được giữ nguyên.</li>
+                <li>Độ ưu tiên do hệ thống tự động phân loại. Trạng thái và tệp đính kèm hiện có của ticket sẽ được giữ nguyên.</li>
             </ul>
         </section>
     </aside>

@@ -102,6 +102,7 @@ class LocationFormMixin:
 
         return cleaned
 
+
 class IncidentLookupForm(LocationFormMixin, forms.Form):
     category = forms.ChoiceField(choices=Ticket.CATEGORY_CHOICES)
     location = forms.CharField(max_length=100)
@@ -114,10 +115,6 @@ class TicketForm(LocationFormMixin, forms.Form):
         widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Ví dụ: Không kết nối được Wi-Fi tại phòng A.201'}))
     category = forms.ChoiceField(
         label='Nhóm sự cố', choices=[('', 'Chọn nhóm sự cố')] + Ticket.CATEGORY_CHOICES,
-        widget=forms.Select(attrs={'class': 'form-select'}))
-    priority = forms.ChoiceField(
-        label='Độ ưu tiên', choices=Ticket.PRIORITY_CHOICES, initial='normal',
-        help_text='Chọn Khẩn cấp khi sự cố làm gián đoạn hoạt động của nhiều người.',
         widget=forms.Select(attrs={'class': 'form-select'}))
     location = forms.CharField(
         label='Phòng / vị trí xảy ra sự cố', max_length=100,
@@ -160,10 +157,6 @@ class TicketEditForm(LocationFormMixin, forms.Form):
         widget=forms.TextInput(attrs={'class': 'form-control'}))
     category = forms.ChoiceField(
         label='Nhóm sự cố', choices=Ticket.CATEGORY_CHOICES,
-        widget=forms.Select(attrs={'class': 'form-select'}))
-    priority = forms.ChoiceField(
-        label='Độ ưu tiên', choices=Ticket.PRIORITY_CHOICES,
-        help_text='Chọn Khẩn cấp khi sự cố làm gián đoạn hoạt động của nhiều người.',
         widget=forms.Select(attrs={'class': 'form-select'}))
     location = forms.CharField(
         label='Phòng / vị trí xảy ra sự cố', max_length=100,

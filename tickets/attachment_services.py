@@ -47,7 +47,8 @@ def create_ticket_with_attachment(*, author, data):
                 ticket.incident_duplicate = True
                 return ticket
             ticket = Ticket.objects.create(
-                **{key: data[key] for key in ('title', 'category', 'priority', 'location', 'description')},
+                **{key: data[key] for key in ('title', 'category', 'location', 'description')},
+                priority=data.get('priority', 'normal'),
                 created_by=author,
                 status='new',
             )

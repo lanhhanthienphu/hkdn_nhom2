@@ -1,8 +1,14 @@
 (() => {
     const el = id => document.getElementById(id);
     const keys = ['down', 'up', 'lat', 'jit'];
-    const limits = ['minD', 'minU', 'maxL', 'maxJ'];
     const SPEED_STOPS = [0, 5, 25, 100, 350, 1000];
+    const DEFAULT_LIMITS = { minD: 10, minU: 3, maxL: 100, maxJ: 30 };
+
+    const PING_WARMUP = 2;
+    const PING_SAMPLES = 10;
+    const PARALLEL_STREAMS = 3;
+    const DOWNLOAD_SIZE_PER_STREAM = 5000000; // 5 MB x 3 = 15 MB
+    const UPLOAD_SIZE_PER_STREAM = 2500000;   // 2.5 MB x 3 = 7.5 MB
 
     let currentSpeed = 0;
     let targetSpeed = 0;
@@ -75,19 +81,36 @@
         return notes;
     }
 
-    let busy = false,
-        failures = 0,
-        alarm = false,
-        timer;
+    let busy = false;
 
-    async function transfer(size, body) {
-        const url = 'https://speed.cloudflare.com/' + (body ? '__up' : '__down?bytes=' + size);
+    async function pingOnce() {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 10000);
+        try {
+            const start = performance.now();
+            const res = await fetch('https://speed.cloudflare.com/__down?bytes=0&_=' + Math.random(), {
+                method: 'GET',
+                cache: 'no-store',
+                credentials: 'omit',
+                signal: controller.signal
+            });
+            if (!res.ok) throw Error('HTTP ' + res.status);
+            await res.arrayBuffer();
+            return Math.max(performance.now() - start, 0.01);
+        } finally {
+            clearTimeout(timeout);
+        }
+    }
+
+    async function singleTransfer(key, size, body) {
+        const url = key === 'up'
+            ? 'https://speed.cloudflare.com/__up?_=' + Math.random()
+            : 'https://speed.cloudflare.com/__down?bytes=' + size + '&_=' + Math.random();
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 25000);
         try {
-            const start = performance.now();
             const res = await fetch(url, {
-                method: body ? 'POST' : 'GET',
+                method: key === 'up' ? 'POST' : 'GET',
                 body,
                 cache: 'no-store',
                 credentials: 'omit',
@@ -95,87 +118,96 @@
             });
             if (!res.ok) throw Error('HTTP ' + res.status);
             const bytes = (await res.arrayBuffer()).byteLength;
-            if (!body && bytes !== size) throw Error('Kích thước mẫu tải xuống không hợp lệ');
-            return Math.max(performance.now() - start, 0.01);
+            if (key === 'down' && bytes !== size) throw Error('Kích thước mẫu tải xuống không hợp lệ');
+            return size;
         } finally {
             clearTimeout(timeout);
         }
     }
 
-    async function throughput(key, size) {
-        const body = key === 'up' ? new Uint8Array(size) : undefined;
-        if (body)
-            for (let i = 0; i < size; i += 65536) crypto.getRandomValues(body.subarray(i, i + 65536));
-        const samples = [];
-        for (let i = 1; i <= 3; i++) {
-            el('speedType').textContent = body ? 'UPLOAD' : 'DOWNLOAD';
-            el('phase').textContent = (body ? 'Đang tải lên ' : 'Đang tải xuống ') + i + '/3';
-            const elapsed = await transfer(size, body);
-            const rate = (size * 8) / (1000 * elapsed);
-            samples.push(rate);
-            if (Number.isFinite(rate) && rate >= 0) showSpeed(rate);
-        }
-        const value = median(samples);
-        if (Number.isFinite(value) && value >= 0) showSpeed(value);
-        el(key).textContent = value.toFixed(2);
-        return value;
-    }
+    async function parallelThroughput(key, sizePerStream) {
+        el('speedType').textContent = key === 'up' ? 'UPLOAD' : 'DOWNLOAD';
+        el('phase').textContent = (key === 'up' ? 'Đang tải lên đa luồng (' : 'Đang tải xuống đa luồng (') + PARALLEL_STREAMS + ' luồng)';
 
-    function inform(title, message) {
-        if (el('notify').checked && window.Notification && Notification.permission === 'granted') {
-            try {
-                new Notification(title, {
-                    body: message,
-                    tag: 'helpdesk-network'
-                });
-            } catch {
-                el('notice').textContent = 'Thiết bị chỉ hỗ trợ cảnh báo trên trang này.';
+        let body;
+        if (key === 'up') {
+            body = new Uint8Array(sizePerStream);
+            for (let i = 0; i < sizePerStream; i += 65536) {
+                crypto.getRandomValues(body.subarray(i, i + 65536));
             }
         }
-    }
 
-    function schedule() {
-        clearTimeout(timer);
-        if (el('auto').checked) timer = setTimeout(run, Number(el('interval').value) * 60000);
+        const start = performance.now();
+        let completedBytes = 0;
+
+        const tasks = Array.from({ length: PARALLEL_STREAMS }, () =>
+            singleTransfer(key, sizePerStream, body).then(bytes => {
+                completedBytes += bytes;
+                const elapsed = Math.max(performance.now() - start, 1);
+                const liveRate = (completedBytes * 8) / (1000 * elapsed);
+                if (Number.isFinite(liveRate) && liveRate >= 0) showSpeed(liveRate);
+                return bytes;
+            })
+        );
+
+        await Promise.all(tasks);
+        const totalElapsed = Math.max(performance.now() - start, 1);
+        const finalRate = (completedBytes * 8) / (1000 * totalElapsed);
+
+        if (Number.isFinite(finalRate) && finalRate >= 0) showSpeed(finalRate);
+        el(key).textContent = finalRate.toFixed(2);
+        return finalRate;
     }
 
     async function run() {
         if (busy) return;
-        if (!el('limits').reportValidity()) {
-            el('auto').checked = false;
-            return;
-        }
         busy = true;
         el('askNetwork').hidden = true;
         el('review').hidden = true;
-        clearTimeout(timer);
         el('go').disabled = true;
-        const t = Object.fromEntries(limits.map(k => [k, Number(el(k).value)]));
         keys.forEach(k => el(k).textContent = '—');
         el('speedType').textContent = 'ĐANG KHỞI ĐỘNG';
         showSpeed(0, true);
-        el('phase').textContent = 'Đang kiểm tra độ trễ';
+        el('phase').textContent = 'Đang khởi tạo kết nối (warm-up)...';
+
         const v = {};
         let notes = [],
             error = '';
         try {
-            await transfer(0);
+            // Warm-up để mở sẵn kết nối HTTP/2 Keep-Alive
+            for (let i = 0; i < PING_WARMUP; i++) {
+                await pingOnce();
+            }
+
+            el('phase').textContent = 'Đang kiểm tra độ trễ (10 mẫu)';
             const times = [];
-            for (let i = 0; i < 8; i++) times.push(await transfer(0));
-            v.lat = median(times);
-            v.jit = times.slice(1).reduce((s, x, i) => s + Math.abs(x - times[i]), 0) / 7;
+            for (let i = 0; i < PING_SAMPLES; i++) {
+                times.push(await pingOnce());
+            }
+
+            // Lấy giá trị nhỏ nhất để loại bỏ độ trễ spike từ trình duyệt
+            v.lat = Math.min(...times);
+
+            // Tính Jitter bằng trung vị chênh lệch tuyệt đối liên tiếp để chống nhiễu
+            const diffs = [];
+            for (let i = 1; i < times.length; i++) {
+                diffs.push(Math.abs(times[i] - times[i - 1]));
+            }
+            v.jit = median(diffs);
+
             for (const k of ['lat', 'jit']) el(k).textContent = v[k].toFixed(2);
-            v.down = await throughput('down', 4000000);
-            v.up = await throughput('up', 2000000);
+
+            v.down = await parallelThroughput('down', DOWNLOAD_SIZE_PER_STREAM);
+            v.up = await parallelThroughput('up', UPLOAD_SIZE_PER_STREAM);
         } catch (e) {
             error = navigator.onLine
                 ? 'Không hoàn tất phép đo. Kiểm tra kết nối, khả năng truy cập Cloudflare hoặc tiện ích chặn yêu cầu rồi thử lại. ' + e.message
                 : 'Thiết bị đang ngoại tuyến. Kiểm tra Wi-Fi hoặc dây mạng.';
         }
-        notes = diagnose(v, t);
-        if (error) notes.unshift(error);
+
+        notes = error ? [error] : diagnose(v, DEFAULT_LIMITS);
         const bad = notes.length > 0;
-        const title = error ? 'Đo chưa đầy đủ' : bad ? 'Cảnh báo chất lượng mạng' : alarm ? 'Kết nối đã phục hồi' : 'Đạt các ngưỡng đã chọn';
+        const title = error ? 'Đo chưa đầy đủ' : bad ? 'Chất lượng mạng cần lưu ý' : 'Kết nối ổn định';
         const box = el('diagnosis');
         el('result').className = bad ? 'bad' : 'good';
         const heading = document.createElement('h2');
@@ -186,52 +218,35 @@
             p.textContent = note;
             box.append(p);
         }
+
         if (!error) {
             el('askNetwork').dataset.chatbotPrompt = [
                 'Hãy phân tích kết quả SpeedTest, giải thích tác động và đề xuất cách kiểm tra.',
-                'Tải xuống ' + v.down.toFixed(2) + ' Mbps (tối thiểu ' + t.minD + ').',
-                'Tải lên ' + v.up.toFixed(2) + ' Mbps (tối thiểu ' + t.minU + ').',
-                'Độ trễ HTTP ' + v.lat.toFixed(2) + ' ms (tối đa ' + t.maxL + ').',
-                'Jitter ' + v.jit.toFixed(2) + ' ms (tối đa ' + t.maxJ + ').'
+                'Tải xuống ' + v.down.toFixed(2) + ' Mbps.',
+                'Tải lên ' + v.up.toFixed(2) + ' Mbps.',
+                'Độ trễ HTTP ' + v.lat.toFixed(2) + ' ms.',
+                'Jitter ' + v.jit.toFixed(2) + ' ms.'
             ].join(' ');
             el('askNetwork').hidden = false;
             el('review').hidden = false;
         }
-        failures = bad ? failures + 1 : 0;
-        if (failures >= 2 && !alarm) {
-            alarm = true;
-            inform(title, notes.join(' '));
-        }
-        if (!bad && alarm) {
-            alarm = false;
-            inform(title, 'Các chỉ số đã trở về ngưỡng đã chọn.');
-        }
+
         const rows = el('historyRows');
         const emptyRow = rows.querySelector('.empty-history');
         if (emptyRow) emptyRow.remove();
         const row = rows.insertRow(0);
-        for (const val of [new Date().toLocaleTimeString('vi-VN'), ...keys.map(k => v[k]?.toFixed(2) ?? '—'), title]) row.insertCell().textContent = val;
+        for (const val of [new Date().toLocaleTimeString('vi-VN'), ...keys.map(k => v[k]?.toFixed(2) ?? '—'), title]) {
+            row.insertCell().textContent = val;
+        }
         if (rows.rows.length > 10) rows.deleteRow(10);
+
         el('speedType').textContent = error ? 'ĐO THẤT BẠI' : 'HOÀN TẤT';
         if (error) showSpeed(0, true);
         else showSpeed(v.up);
         el('phase').textContent = error ? 'Phép đo bị gián đoạn' : 'Đã đo xong · Kết quả được cập nhật ở các chỉ số bên dưới';
         el('go').disabled = false;
         busy = false;
-        schedule();
     }
 
     el('go').onclick = run;
-    el('auto').onchange = () => el('auto').checked ? run() : schedule();
-    el('interval').onchange = schedule;
-    el('notify').onchange = async () => {
-        if (!el('notify').checked) return;
-        try {
-            if (!window.Notification || await Notification.requestPermission() !== 'granted') throw Error();
-            el('notice').textContent = 'Đã bật thông báo trên máy.';
-        } catch {
-            el('notify').checked = false;
-            el('notice').textContent = 'Hãy dùng HTTPS hoặc localhost và cấp quyền thông báo. Cảnh báo trên trang vẫn hoạt động.';
-        }
-    };
 })();

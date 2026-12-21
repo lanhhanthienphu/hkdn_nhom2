@@ -3,7 +3,7 @@
 {% block title %}Speed Test · Helpdesk{% endblock %}
 {% block page_title %}Kiểm tra tốc độ mạng{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/network-test.css' %}">{% endblock %}
-{% block extra_js %}<script src="{% static 'js/network-test.js' %}" defer></script>{% endblock %}
+{% block extra_js %}<script src="{% static 'js/network-test.js' %}?v=3" defer></script>{% endblock %}
 {% block content %}
 <div id="nt" class="speedtest-page">
   <section class="speedtest-hero">
@@ -11,9 +11,7 @@
       <div>
         <span class="eyebrow">HELPDESK NETWORK TOOLS</span>
         <h2>Internet Speed Test</h2>
-        <p>Đo Ping, Download, Upload và Jitter theo thời gian thực qua máy chủ Cloudflare.</p>
-      </div>
-      <span class="server-pill"><span class="server-dot"></span> Cloudflare · Global network</span>
+            </div>
     </div>
 
     <div class="hero-main">
@@ -73,27 +71,10 @@
     <small id="review" hidden>Xem lại kết quả đo trong khung chat rồi nhấn Gửi.</small>
   </section>
 
-  <section class="settings-panel">
-    <div class="section-heading"><div><span class="eyebrow">NETWORK MONITORING</span><h2>Giám sát và cảnh báo</h2><p>Thiết lập ngưỡng để hệ thống phát hiện kết nối mạng bất thường.</p></div><span class="settings-icon">⚙</span></div>
-    <form id="limits" class="threshold-grid">
-      <label>Tải xuống tối thiểu (Mbps)<input id="minD" type="number" min="0" step="any" required value="10"></label>
-      <label>Tải lên tối thiểu (Mbps)<input id="minU" type="number" min="0" step="any" required value="3"></label>
-      <label>Ping tối đa (ms)<input id="maxL" type="number" min="0" step="any" required value="100"></label>
-      <label>Jitter tối đa (ms)<input id="maxJ" type="number" min="0" step="any" required value="30"></label>
-    </form>
-    <div class="monitor-options">
-      <label class="check-option"><input type="checkbox" id="auto"> Tự động đo định kỳ</label>
-      <label class="interval-option">Mỗi <select id="interval"><option>5</option><option selected>15</option><option>30</option><option>60</option></select> phút</label>
-      <label class="check-option"><input type="checkbox" id="notify"> Thông báo trên máy khi có cảnh báo</label>
-    </div>
-    <p id="notice" class="notice-text" role="status"></p>
-    <p class="privacy-note">Phép đo sử dụng máy chủ kiểm tra tốc độ của Cloudflare. Mỗi lượt đo truyền tối đa khoảng 18 MB dữ liệu thử nghiệm. Máy chủ nhận được địa chỉ IP kết nối của bạn. Giữ tab trình duyệt mở để sử dụng chế độ tự động.</p>
-  </section>
-
   <section class="history-panel">
     <div class="section-heading"><div><span class="eyebrow">YOUR CONNECTION</span><h2>Lịch sử đo gần đây</h2><p>Tối đa 10 kết quả trong phiên sử dụng hiện tại.</p></div><span class="history-icon">◷</span></div>
     <div class="table-scroll"><table><thead><tr><th>Thời gian</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Đánh giá</th></tr></thead><tbody id="historyRows"><tr class="empty-history"><td colspan="6">Chưa có dữ liệu. Hãy thực hiện phép đo đầu tiên.</td></tr></tbody></table></div>
-    <p class="privacy-note">Ping là độ trễ của yêu cầu HTTP đến Cloudflare, không phải phép đo ICMP truyền thống. Ping được tính bằng trung vị của 8 lần đo; jitter là trung bình chênh lệch tuyệt đối giữa các lần đo liên tiếp. Tốc độ tải lên và tải xuống là trung vị của 3 lần truyền.</p>
+    <p class="privacy-note">Phép đo sử dụng máy chủ kiểm tra tốc độ của Cloudflare. Mỗi lượt đo truyền tối đa khoảng 18 MB dữ liệu thử nghiệm. Máy chủ nhận được địa chỉ IP kết nối của bạn. Ping là độ trễ của yêu cầu HTTP đến Cloudflare, không phải phép đo ICMP truyền thống. Ping được tính bằng trung vị của 8 lần đo; jitter là trung bình chênh lệch tuyệt đối giữa các lần đo liên tiếp. Tốc độ tải lên và tải xuống là trung vị của 3 lần truyền.</p>
   </section>
 </div>
 {% endblock %}
