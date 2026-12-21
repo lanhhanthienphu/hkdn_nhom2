@@ -95,15 +95,24 @@ def _published_articles(text, limit=3):
         return []
 
     scored = []
-    queryset = Article.objects.filter(is_published=True).only("title", "content")
+    queryset = Article.objects.filter(is_published=True).only("title", "content", "keywords")
     for article in queryset.iterator():
         title = _normalize(article.title)
+        content = _normalize(article.content)
+        keywords = _normalize(article.keywords or "")
+
         title_matches = terms.intersection(title.split())
-        content_matches = terms.intersection(_normalize(article.content).split())
-        score = 5 * len(title_matches) + len(content_matches)
-        if score:
-            if _mentions(title, (text,)):
-                score += 3
+        content_matches = terms.intersection(content.split())
+        keyword_matches = terms.intersection(keywords.split())
+
+        score = (
+            5 * len(title_matches)
+            + len(content_matches)
+            + 7 * len(keyword_matches)
+        )
+        if score > 0:
+            if _mentions(title, (text,)) or (keywords and _mentions(keywords, (text,))):
+                score += 4
             scored.append((score, article))
     scored.sort(key=lambda item: (-item[0], -item[1].pk))
     return [article for _, article in scored[:limit]]
@@ -187,7 +196,7 @@ def _cloud_answer(question, history, articles):
     try:
         headers = {"Content-Type": "application/json", "Authorization": f"Bearer {key}"}
         request = Request(endpoint, data=payload, headers=headers)
-        with urlopen(request, timeout=15) as response:
+        with urlopen(request, timeout=30) as response:
             data = json.loads(response.read(65536))
     except HTTPError as exc:
         code = None
@@ -265,18 +274,25 @@ def answer_question(question, history=None):
 
     articles = _published_articles(text)
     cloud_answer = _cloud_answer(question, turns, articles)
-    answer = cloud_answer or prepared_answer
-    if answer:
-        result = _result(answer, articles=articles, follow_up="Vẫn chưa được")
-        result["cloud"] = bool(cloud_answer)
+
+    if cloud_answer:
+        result = _result(cloud_answer, articles=articles, follow_up="Vẫn chưa được")
+        result["cloud"] = True
         return result
 
     if articles:
         article = articles[0]
         excerpt = Truncator(strip_tags(article.content).strip()).chars(600)
         return _result(
-            f"{article.title}\n\n{excerpt}", articles=articles, follow_up="Vẫn chưa được",
+            f"{article.title}\n\n{excerpt}",
+            articles=articles,
+            follow_up="Vẫn chưa được",
         )
+
+    if prepared_answer:
+        result = _result(prepared_answer, articles=articles, follow_up="Vẫn chưa được")
+        result["cloud"] = False
+        return result
 
     return _result(
         "Bạn đang dùng Wi-Fi, mạng dây, VPN hay máy in? Cho mình biết vị trí và lỗi đang hiện. "

@@ -133,3 +133,14 @@ class HelpdeskChatbotTests(TestCase):
         with self.assertLogs("kb.chatbot") as logs:
             self.assertFalse(self.ask("WiFi la gi?").json().get("cloud"))
         self.assertIn("HTTP 410, code 5028, model @cf/example/custom", " ".join(logs.output))
+    def test_keyword_match_takes_priority_when_cloud_ai_fails(self):
+        article = Article.objects.create(
+            title="Xử lý sự cố màn hình xanh chết chóc",
+            content="1. Chụp lại mã lỗi Stop code.\n2. Khởi động lại máy tính.",
+            keywords="bsod, blue screen, man hinh xanh, dump",
+            is_published=True,
+        )
+        result = self.ask("Máy tính bị bsod thì làm sao?").json()
+        self.assertEqual(result["sources"], [article.title])
+        self.assertIn(article.title, result["answer"])
+        self.assertEqual(result["follow_up"], "Vẫn chưa được")
