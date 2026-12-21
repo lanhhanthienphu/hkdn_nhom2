@@ -6,11 +6,18 @@
 
 {% block content %}
 <section aria-labelledby="kb-heading">
-    <div class="mb-4">
-        <h1 id="kb-heading" class="h3 fw-bold">Kho kiến thức</h1>
-        <p class="text-secondary">
-            Hướng dẫn tự xử lý các sự cố mạng thường gặp.
-        </p>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+        <div>
+            <h1 id="kb-heading" class="h3 fw-bold">Kho kiến thức</h1>
+            <p class="text-secondary mb-0">
+                Hướng dẫn tự xử lý các sự cố mạng thường gặp.
+            </p>
+        </div>
+        {% if can_manage_articles %}
+        <a class="btn btn-primary" href="{% url 'kb:article_create' %}" data-kb-create-action>
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Tạo bài hướng dẫn
+        </a>
+        {% endif %}
     </div>
 
         <form
@@ -58,7 +65,16 @@
         <div class="col-12 col-md-6 col-xl-4">
             <article class="card h-100 border-0 shadow-sm">
                 <div class="card-body p-4">
-                    <h2 class="h5">
+                    {% if can_manage_articles %}
+                    <div class="mb-2">
+                        {% if article.is_published %}
+                        <span class="badge text-bg-success">Đã xuất bản</span>
+                        {% else %}
+                        <span class="badge text-bg-secondary">Bản nháp</span>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    <h2 class="h5 text-break">
                         <a
                             class="text-decoration-none"
                             href="{% url 'kb:article_detail' article.pk %}"
@@ -67,16 +83,18 @@
                         </a>
                     </h2>
 
-                    <p class="text-secondary">
+                    <p class="text-secondary text-break">
                         {{ article.content|truncatewords:30 }}
                     </p>
 
-                    <a
-                        class="btn btn-outline-primary btn-sm"
-                        href="{% url 'kb:article_detail' article.pk %}"
-                    >
-                        Đọc hướng dẫn
-                    </a>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="btn btn-outline-primary btn-sm" href="{% url 'kb:article_detail' article.pk %}">
+                            {% if article.is_published %}Đọc hướng dẫn{% else %}Xem bản nháp{% endif %}
+                        </a>
+                        {% if can_manage_articles %}
+                        <a class="btn btn-outline-secondary btn-sm" href="{% url 'kb:article_edit' article.pk %}">Chỉnh sửa</a>
+                        {% endif %}
+                    </div>
                 </div>
             </article>
         </div>
@@ -87,7 +105,7 @@
                     Không tìm thấy bài hướng dẫn phù hợp với “{{ query }}”.
                     Hãy thử từ khóa khác.
                 {% else %}
-                    Chưa có bài hướng dẫn được xuất bản.
+                    {% if can_manage_articles %}Chưa có bài hướng dẫn. Hãy tạo bài viết đầu tiên.{% else %}Chưa có bài hướng dẫn được xuất bản.{% endif %}
                 {% endif %}
             </div>
         </div>

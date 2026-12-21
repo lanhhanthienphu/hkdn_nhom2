@@ -14,7 +14,22 @@
 
 <article class="card border-0 shadow-sm">
     <div class="card-body p-4 p-md-5">
-        <h1 class="h3 fw-bold">{{ article.title }}</h1>
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <h1 class="h3 fw-bold text-break">{{ article.title }}</h1>
+            {% if can_manage_articles %}
+            <a class="btn btn-outline-primary" href="{% url 'kb:article_edit' article.pk %}">Chỉnh sửa bài hướng dẫn</a>
+            {% endif %}
+        </div>
+        {% if can_manage_articles %}
+        <div class="mb-2">
+            {% if article.is_published %}
+            <span class="badge text-bg-success">Đã xuất bản</span>
+            {% else %}
+            <span class="badge text-bg-secondary">Bản nháp</span>
+            <span class="text-secondary small ms-2">Chỉ quản trị viên xem được.</span>
+            {% endif %}
+        </div>
+        {% endif %}
 
         <p class="text-secondary small mb-4">
             Cập nhật: {{ article.updated_at|date:"d/m/Y H:i" }}
@@ -23,6 +38,11 @@
         <div class="text-break">
             {{ article.content|linebreaks }}
         </div>
+        {% if can_manage_articles and article.keywords %}
+        <div class="border-top pt-3 mt-4 text-break small">
+            <strong>Từ khóa liên quan:</strong> {{ article.keywords }}
+        </div>
+        {% endif %}
     </div>
 </article>
 {% endblock %}

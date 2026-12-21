@@ -18,26 +18,30 @@
                 {% include 'tickets/_field.html' with field=form.priority %}
             </div>
             {% include 'tickets/_location_fields.html' %}
+            <fieldset class="incident-create-fields" data-incident-create-fields>
+                <legend class="visually-hidden">Nội dung yêu cầu mới</legend>
+                <div>
+                    {% include 'tickets/_field.html' with field=form.description %}
+                    <p class="character-count" data-count-output hidden>0 / 5.000 ký tự</p>
+                </div>
+                <div class="attachment-box">
+                    {% include 'tickets/_field.html' with field=form.attachment %}
+                    {% if form.is_bound and form.errors %}<p class="form-text">Nếu đã chọn file trước đó, hãy chọn lại file trước khi gửi.</p>{% endif %}
+                    <p class="selected-file" data-file-feedback data-file-hint="{% if ticket_demo_enabled %}Nội dung file chưa được lưu trong bản xem thử.{% else %}File sẽ được lưu khi ticket được tạo thành công.{% endif %}" aria-live="polite"></p>
+                    <div class="file-preview" data-file-preview hidden><img alt="Ảnh đính kèm bạn vừa chọn" data-preview-image></div>
+                    <button class="remove-file-button" type="button" data-remove-file hidden>Bỏ file đã chọn</button>
+                </div>
+                <div class="form-actions"><a class="btn btn-outline-secondary" href="{% url 'tickets:list' %}">Hủy</a><button class="btn btn-primary" type="submit" data-submit-button>{% if ticket_demo_enabled %}Tạo ticket xem thử{% else %}Tạo ticket{% endif %} <span aria-hidden="true">→</span></button></div>
+            </fieldset>
             {% if not ticket_demo_enabled %}
-            <div class="alert alert-info" role="status" aria-live="polite" data-incident-warning
+            <p class="incident-checking" data-incident-checking role="status" hidden>Đang kiểm tra sự cố tại vị trí đã chọn…</p>
+            <div class="incident-duplicate-notice" data-incident-warning
                  data-check-url="{% url 'tickets:incident_check' %}" hidden>
-                <strong data-incident-message></strong>
-                <p class="mb-2">Theo dõi phiếu đại diện để nhận tiến trình xử lý. Hệ thống không tạo thêm phiếu cho cùng sự cố.</p>
-                <button type="submit" class="btn btn-primary btn-sm" formaction="{% url 'tickets:incident_follow' %}" formnovalidate>Theo dõi tiến trình xử lý</button>
+                <h3 class="incident-duplicate-title" data-incident-message role="status" aria-live="polite"></h3>
+                <p>Bạn không cần tạo thêm ticket cho sự cố này. Hãy theo dõi phiếu đại diện để nhận tiến trình xử lý.</p>
+                <button type="submit" class="btn btn-primary" data-incident-follow formaction="{% url 'tickets:incident_follow' %}" formnovalidate disabled>Theo dõi tiến trình xử lý <span aria-hidden="true">→</span></button>
             </div>
             {% endif %}
-            <div>
-                {% include 'tickets/_field.html' with field=form.description %}
-                <p class="character-count" data-count-output hidden>0 / 5.000 ký tự</p>
-            </div>
-            <div class="attachment-box">
-                {% include 'tickets/_field.html' with field=form.attachment %}
-                {% if form.is_bound and form.errors %}<p class="form-text">Nếu đã chọn file trước đó, hãy chọn lại file trước khi gửi.</p>{% endif %}
-                <p class="selected-file" data-file-feedback data-file-hint="{% if ticket_demo_enabled %}Nội dung file chưa được lưu trong bản xem thử.{% else %}File sẽ được lưu khi ticket được tạo thành công.{% endif %}" aria-live="polite"></p>
-                <div class="file-preview" data-file-preview hidden><img alt="Ảnh đính kèm bạn vừa chọn" data-preview-image></div>
-                <button class="remove-file-button" type="button" data-remove-file hidden>Bỏ file đã chọn</button>
-            </div>
-            <div class="form-actions"><a class="btn btn-outline-secondary" href="{% url 'tickets:list' %}">Hủy</a><button class="btn btn-primary" type="submit" data-submit-button>{% if ticket_demo_enabled %}Tạo ticket xem thử{% else %}Tạo ticket{% endif %} <span aria-hidden="true">→</span></button></div>
         </form>
     </section>
     <aside class="ticket-aside" aria-label="Hướng dẫn báo sự cố">
@@ -53,11 +57,11 @@
 </div>
 {% endblock %}
 {% block extra_js %}
-<script src="{% static 'js/tickets.js' %}" defer></script>
+<script src="{% static 'js/tickets.js' %}?v=2" defer></script>
 <script src="{% static 'js/locations.js' %}?v=1" defer></script>
-<script src="{% static 'js/incident-duplicates.js' %}?v=1" defer></script>
+<script src="{% static 'js/incident-duplicates.js' %}?v=2" defer></script>
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'css/ticket-form-refresh.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'css/ticket-form-refresh.css' %}?v=2">
 {% endblock %}

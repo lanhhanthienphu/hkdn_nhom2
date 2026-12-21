@@ -146,6 +146,30 @@ class IncidentGroupingTests(TestCase):
         response = self.client.get(reverse('tickets:incident_check'), self.data)
         self.assertIn('đang được xử lý', response.json()['message'])
 
+    def test_create_form_has_separate_create_and_follow_controls(self):
+        self.client.force_login(self.follower)
+        response = self.client.get(reverse('tickets:create'))
+        self.assertContains(response, 'data-incident-create-fields')
+        self.assertContains(response, 'data-incident-checking role="status" hidden')
+        self.assertContains(response, 'data-incident-follow formaction="' + reverse('tickets:incident_follow') + '" formnovalidate disabled')
+
+        html = response.content.decode()
+        create_fields = html.split('data-incident-create-fields>', 1)[1].split('</fieldset>', 1)[0]
+        for control in ('name="description"', 'name="attachment"', 'data-submit-button'):
+            self.assertIn(control, create_fields)
+        # The ordinary submit button must precede the initially disabled follow
+        # button, so pressing Enter in a normal form still submits a ticket.
+        self.assertLess(html.index('data-submit-button'), html.index('data-incident-follow'))
+
+    def test_lookup_stops_blocking_after_representative_is_resolved(self):
+        ticket = self.create()
+        self.client.force_login(self.follower)
+        response = self.client.get(reverse('tickets:incident_check'), self.data)
+        self.assertTrue(response.json()['duplicate'])
+        ticket.change_status('resolved', by=self.admin)
+        response = self.client.get(reverse('tickets:incident_check'), self.data)
+        self.assertEqual(response.json(), {'duplicate': False})
+
     def test_follow_button_does_not_require_title_description_or_attachment(self):
         ticket = self.create()
         self.client.force_login(self.follower)

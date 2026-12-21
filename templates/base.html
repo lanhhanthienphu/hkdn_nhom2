@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="{% static 'css/site.css' %}?v=uth-1">
     <link rel="stylesheet" href="{% static 'css/tickets.css' %}?v=uth-1">
-    <link rel="stylesheet" href="{% static 'css/portal.css' %}?v=uth-1">
+    <link rel="stylesheet" href="{% static 'css/portal.css' %}?v=uth-2">
     <link rel="stylesheet" href="{% static 'css/uth-theme.css' %}?v=uth-2">
     <noscript><style>.menu-toggle, .sidebar-collapse-btn, [data-theme-toggle], [data-chatbot-open], .chatbot { display: none !important; }</style></noscript>
     <link rel="stylesheet" href="{% static 'css/chatbot.css' %}?v=uth-1">
@@ -146,7 +146,7 @@
                 <button class="btn menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Mở menu">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
-                <a class="topbar-brand-pill d-lg-none" href="{% url 'tickets:home' %}">
+                <a class="topbar-brand-pill d-lg-none" aria-label="UTH Helpdesk" href="{% url 'tickets:home' %}">
                     <span class="uth-logo-badge uth-logo-badge-sm" aria-hidden="true">
                         <img src="{% static 'images/uth-logo.png' %}" alt="" class="uth-logo-img">
                     </span>
@@ -163,10 +163,17 @@
                         <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
                         <span class="theme-toggle-label" data-theme-label>Tối</span>
                     </button>
-                    <a href="{% url 'tickets:create' %}" class="btn btn-primary btn-sm d-none d-md-inline-flex align-items-center gap-1">
+                    {% if is_admin %}
+                    <a href="{% url 'kb:article_create' %}" class="btn btn-primary btn-sm d-none d-md-inline-flex align-items-center gap-1 text-nowrap" data-kb-create-shortcut>
+                        <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                        <span>Tạo bài hướng dẫn</span>
+                    </a>
+                    {% else %}
+                    <a href="{% url 'tickets:create' %}" class="btn btn-primary btn-sm d-none d-md-inline-flex align-items-center gap-1" data-ticket-create-shortcut>
                         <i class="bi bi-plus-lg" aria-hidden="true"></i>
                         <span>Tạo ticket</span>
                     </a>
+                    {% endif %}
                     <div class="account-menu">
                         <span class="account-avatar" aria-hidden="true">{{ request.user.get_username|first|upper }}</span>
                         <div class="account-name text-end">
@@ -203,8 +210,13 @@
         <noscript>
             <nav class="noscript-nav d-lg-none" aria-label="Điều hướng khi tắt JavaScript">
                 <a href="{% url 'tickets:home' %}">Trang chủ</a>
+                {% if is_admin %}
+                <a href="{% url 'kb:article_create' %}">Tạo bài hướng dẫn</a>
+                <a href="{% url 'tickets:list' %}">Quản lý Ticket</a>
+                {% else %}
                 <a href="{% url 'tickets:create' %}">Tạo ticket</a>
                 <a href="{% url 'tickets:list' %}">Ticket của tôi</a>
+                {% endif %}
                 <a href="{% url 'kb:article_list' %}">Bài hướng dẫn</a>
             </nav>
         </noscript>
@@ -230,7 +242,7 @@
     <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
     <script src="{% static 'js/theme.js' %}?v=dark-1" defer></script>
     <script src="{% static 'js/site.js' %}?v=saas-1" defer></script>
-    <script src="{% static 'js/chatbot.js' %}?v=cloud-1" defer></script>
+    <script src="{% static 'js/chatbot.js' %}?v=cloud-2" defer></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

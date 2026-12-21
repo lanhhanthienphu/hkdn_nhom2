@@ -44,6 +44,8 @@
         for (const entry of entries.slice(0, limit)) {
             const url = internalUrl(entry?.url);
             const label = entry?.[key];
+            // An administrator manages requests rather than reporting them.
+            if (root.dataset.adminTicketCreateUrl && url.split("?")[0] === root.dataset.adminTicketCreateUrl) continue;
             if (url && typeof label === "string" && label.trim()) {
                 links.push({ [key]: label.trim().slice(0, 200), url });
             }

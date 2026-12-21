@@ -68,7 +68,7 @@ def article_list(request):
 
     if query:
         articles = articles.filter(
-            Q(title__icontains=query) | Q(content__icontains=query)
+            Q(title__icontains=query) | Q(content__icontains=query) | Q(keywords__icontains=query)
         )
 
     paginator = Paginator(articles, PAGE_SIZE)
