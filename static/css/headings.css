@@ -1,0 +1,355 @@
+/* Shared responsive heading scale. Loaded after page-specific and theme CSS
+   so Bootstrap heading classes and older fixed font sizes cannot shrink titles.
+   rem-based minimums and maximums also respect the user's browser font size. */
+:root {
+    --uth-heading-page: clamp(1.875rem, 1.55rem + 1vw, 2.5rem);
+    --uth-heading-hero: clamp(1.875rem, 1.5rem + 1.4vw, 2.75rem);
+    --uth-heading-section: clamp(1.3125rem, 1.2rem + 0.4vw, 1.5rem);
+    --uth-heading-panel: clamp(1.125rem, 1.03rem + 0.3vw, 1.3125rem);
+    --uth-heading-card: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem);
+}
+
+/* Page titles, including dashboard/KB titles with Bootstrap .h2/.h3. */
+.main-content h1,
+.auth-form-wrap h1,
+.error-card h1,
+#nt .speedtest-topline h2 {
+    font-size: var(--uth-heading-page);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.welcome-panel .welcome-copy h2,
+.auth-intro-copy h2 {
+    font-size: var(--uth-heading-hero);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+/* Main sections and smaller panel/card titles retain a clear hierarchy. */
+.main-content h2,
+#nt .section-heading h2 {
+    font-size: var(--uth-heading-section);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.main-content .surface h2,
+.main-content h2:is(.h5, .h6),
+.ticket-ui-refresh .surface-heading h2,
+#nt #diagnosis h2,
+.modal-title {
+    font-size: var(--uth-heading-panel);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.main-content h3:not(.small),
+.ticket-ui-refresh .location-panel-heading h3 {
+    font-size: var(--uth-heading-card);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.chatbot .chatbot-header h2 {
+    font-size: var(--uth-heading-panel);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.chatbot .chatbot-welcome h3 {
+    font-size: clamp(1.5rem, 1.4rem + 0.3vw, 1.625rem);
+    line-height: 1.3;
+}
+
+/* Incident titles in the existing horizontally scrollable ticket tables. */
+.ticket-table-title {
+    font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* Keep the sticky navigation prominent but below the main page title. */
+.topbar-title {
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    line-height: 1.35;
+}
+.topbar > .min-w-0,
+.section-heading > div {
+    min-width: 0;
+}
+
+@media (max-width: 575.98px) {
+    .section-heading {
+        flex-wrap: wrap;
+        gap: 8px 16px;
+    }
+    /* Keep both the logo and header title visible on narrow phones. */
+    .topbar-brand-pill {
+        padding: 4px;
+    }
+    .topbar-brand-pill > span:last-child {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+    .topbar-title {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
+
+/* V3: readability of the shared navigation, home and technician dashboard. */
+:root {
+    --uth-reading-text: clamp(1rem, 0.94rem + 0.22vw, 1.125rem);
+    --uth-reading-small: clamp(0.875rem, 0.82rem + 0.2vw, 1rem);
+}
+
+/* "Trang chủ", "Dashboard Kỹ thuật viên" and other topbar titles. */
+.topbar-title {
+    font-weight: 700;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.topbar-title-wrap {
+    flex: 1 1 auto;
+}
+
+/* Sidebar: role caption, navigation items and icons, on desktop/offcanvas. */
+.sidebar .nav-caption {
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.sidebar-link {
+    font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+    line-height: 1.4;
+    font-weight: 600;
+    padding-block: 12px;
+    min-height: 48px;
+    white-space: normal;
+}
+
+.sidebar-link-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.sidebar-link i {
+    font-size: 1.25rem;
+    width: 24px;
+}
+
+.sidebar .brand-link strong {
+    font-size: 1.0625rem;
+}
+
+.sidebar .brand-link small,
+.sidebar-footer {
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.sidebar .brand-link small {
+    white-space: normal;
+    overflow: visible;
+}
+
+.topbar .account-name {
+    font-size: 1rem;
+}
+
+.topbar .account-name .badge-pastel {
+    font-size: 0.875rem;
+    flex-shrink: 0;
+}
+
+.topbar .account-name small {
+    font-size: 0.8125rem !important; /* Replaces the inline 11px declaration. */
+}
+
+/* Homepage labels, descriptive text and controls. */
+.main-content .eyebrow,
+.main-content .section-heading .eyebrow,
+.main-content .page-heading .eyebrow {
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+}
+
+.home-heading p:last-child,
+.welcome-panel .welcome-description,
+.welcome-panel .welcome-note,
+.incident-card p,
+.guide-item p,
+.assistant-home-card p:not(.eyebrow),
+.home-empty p,
+.home-article p,
+.home-kb-empty p {
+    font-size: var(--uth-reading-text);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.welcome-panel .welcome-description {
+    max-width: 640px;
+}
+
+.main-content .welcome-actions .btn,
+.main-content .assistant-home-button {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.content-section .text-link,
+.section-heading > .text-link,
+.recent-ticket p {
+    font-size: var(--uth-reading-small);
+    line-height: 1.5;
+}
+
+/* Homepage and ticket-list statistics. Values remain larger than labels. */
+.personal-stats .stat-card > span {
+    font-size: var(--uth-reading-text);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.personal-stats .status-dot {
+    flex-shrink: 0;
+}
+
+.personal-stats .stat-card strong,
+.kpi-card .kpi-num {
+    font-size: clamp(2rem, 1.8rem + 0.7vw, 2.375rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.personal-stats .stat-card small,
+.kpi-card small {
+    font-size: var(--uth-reading-small);
+    line-height: 1.5;
+}
+
+/* Staff dashboards: labels, list headings, descriptions and filter text. */
+.kpi-card > .d-flex:first-child > .small {
+    min-width: 0;
+    font-size: var(--uth-reading-text);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.main-content h1 + p.small,
+.main-content h2 + p.small {
+    font-size: var(--uth-reading-text);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.main-content .saas-card .table-enterprise th {
+    font-size: 0.8125rem;
+}
+
+.main-content .saas-card .table-enterprise td {
+    font-size: 0.9375rem;
+}
+
+.main-content .saas-card .table-enterprise .badge-pastel,
+.main-content .saas-card .table-enterprise small {
+    font-size: 0.8125rem;
+}
+
+.main-content .filter-bar :is(.form-control, .form-select, .input-group-text, .btn) {
+    font-size: 0.9375rem;
+}
+
+/* With larger text, five columns need sufficient room beside the sidebar. */
+@media (min-width: 768px) and (max-width: 1399.98px) {
+    .personal-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .topbar .account-name {
+        max-width: 180px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    /* Put the large page title on its own row rather than truncating it
+       between the mobile menu, logo and account controls. */
+    .topbar {
+        display: grid;
+        grid-template-columns: auto auto minmax(0, 1fr);
+        gap: 6px 8px;
+        align-items: center;
+    }
+
+    .topbar > .min-w-0 {
+        display: contents !important;
+    }
+
+    .topbar .menu-toggle {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .topbar .topbar-brand-pill {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: start;
+    }
+
+    .topbar > .d-flex:last-child {
+        grid-column: 3;
+        grid-row: 1;
+        min-width: 0;
+        justify-content: flex-end;
+    }
+
+    .topbar-title-wrap {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        min-width: 0;
+    }
+
+    .topbar-title {
+        line-height: 1.25;
+    }
+
+    .topbar .account-name {
+        display: none;
+    }
+
+    .personal-stats .stat-card {
+        padding: 14px 12px;
+    }
+
+    .kpi-card {
+        padding: 14px;
+    }
+
+    .kpi-card > .d-flex:first-child {
+        flex-direction: column-reverse;
+        align-items: flex-start !important;
+    }
+
+    .kpi-card .kpi-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 1rem;
+    }
+
+    .main-content .welcome-actions .btn {
+        flex: 1 1 auto;
+    }
+}

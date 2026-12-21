@@ -67,7 +67,7 @@
 
   <section id="result" class="result-panel">
     <div id="diagnosis" role="alert"><h2>Kết quả chẩn đoán</h2><p>Kết quả đánh giá chất lượng mạng sẽ xuất hiện tại đây sau khi đo.</p></div>
-    <div class="result-actions"><button type="button" id="askNetwork" data-chatbot-open hidden>Phân tích với trợ lý AI</button><a href="{% url 'tickets:create' %}">Tạo ticket hỗ trợ <span>→</span></a></div>
+    <div class="result-actions"><button type="button" id="askNetwork" data-chatbot-open hidden>Phân tích với trợ lý AI</button>{% if not is_admin %}<a href="{% url 'tickets:create' %}">Tạo ticket hỗ trợ <span>→</span></a>{% endif %}</div>
     <small id="review" hidden>Xem lại kết quả đo trong khung chat rồi nhấn Gửi.</small>
   </section>
 

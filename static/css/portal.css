@@ -114,6 +114,10 @@ a.stat-card:hover { border-color: rgba(0, 120, 136, 0.38); background: #FFFFFF; 
     .error-card { padding: 30px 22px; }
     .error-card h1 { font-size: 22px; }
 }
+@media (max-width: 991.98px) {
+    .topbar > .d-flex:first-child { min-width: 0; }
+    .topbar-brand-pill > span:last-child { display: none; }
+}
 @media (max-width: 479.98px) {
     .ticket-filters { grid-template-columns: minmax(0, 1fr); }
     .account-name { display: none; }

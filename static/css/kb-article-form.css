@@ -1,0 +1,71 @@
+/* Article editor uses the existing Helpdesk surface and theme. */
+.kb-editor {
+    max-width: 960px;
+    margin-inline: auto;
+}
+.kb-editor .surface {
+    border-radius: 16px;
+    overflow: hidden;
+}
+.kb-editor .surface-heading {
+    padding: 20px 26px;
+    background: var(--uth-surface-muted);
+}
+.kb-editor .kb-article-form {
+    gap: 22px;
+    padding: 26px;
+}
+.kb-article-form :where(.form-control) {
+    min-height: 46px;
+    padding: 12px 14px;
+    font-size: 14px;
+    line-height: 1.7;
+    border-radius: 9px;
+}
+.kb-article-form textarea {
+    resize: vertical;
+}
+.kb-article-form #id_content {
+    min-height: 290px;
+}
+.kb-article-form #id_keywords {
+    min-height: 90px;
+}
+.kb-publish-panel {
+    padding: 18px 20px;
+    background: var(--uth-surface-muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+.kb-publish-panel .form-check-input {
+    cursor: pointer;
+}
+.kb-publish-panel .form-check-input:checked {
+    background-color: var(--uth-primary);
+    border-color: var(--uth-primary);
+}
+.kb-publish-panel .form-text {
+    margin: 5px 0 0;
+}
+.kb-article-form .form-actions .btn {
+    min-height: 44px;
+    padding: 11px 18px;
+}
+[data-theme="dark"] .kb-editor .surface-heading,
+[data-theme="dark"] .kb-publish-panel {
+    background: var(--surface-elevated);
+    color: var(--text);
+}
+@media (max-width: 767.98px) {
+    .kb-editor .surface-heading {
+        padding: 18px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+    .kb-editor .kb-article-form {
+        padding: 18px;
+    }
+    .kb-article-form .form-actions .btn {
+        flex: 1 1 auto;
+    }
+}

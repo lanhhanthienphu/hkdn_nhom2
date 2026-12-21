@@ -22,9 +22,11 @@
             <h1 class="h3 fw-bold text-dark mb-1">{% if is_admin or is_technician %}Quản lý tất cả Ticket{% else %}Ticket của tôi{% endif %}</h1>
             <p class="text-muted small mb-0">{% if is_admin or is_technician %}Tìm kiếm, lọc và theo dõi toàn bộ phiếu hỗ trợ trong hệ thống.{% else %}Xem trạng thái và tiếp tục trao đổi về các sự cố đã báo.{% endif %}</p>
         </div>
+        {% if not is_admin %}
         <a class="btn btn-primary" href="{% url 'tickets:create' %}">
             <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Tạo ticket
         </a>
+        {% endif %}
     </div>
 
     {% include 'tickets/_demo_banner.html' %}
@@ -200,6 +202,9 @@
                     <h3>Không tìm thấy ticket phù hợp</h3>
                     <p>Thử từ khóa khác hoặc bỏ bớt điều kiện lọc.</p>
                     <a class="btn btn-outline-primary" href="{% url 'tickets:list' %}">Xóa bộ lọc</a>
+                {% elif is_admin %}
+                    <h3>Chưa có ticket nào trong hệ thống</h3>
+                    <p>Các yêu cầu hỗ trợ của người dùng sẽ xuất hiện tại đây.</p>
                 {% else %}
                     <h3>Bạn chưa có ticket nào</h3>
                     <p>Tạo ticket đầu tiên khi cần hỗ trợ sự cố mạng.</p>
