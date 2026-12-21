@@ -26,6 +26,7 @@ class Ticket(models.Model):
         ('network', 'Mạng LAN / Wi-Fi'),
         ('vpn', 'Kết nối VPN'),
         ('printer', 'Máy in'),
+        ('tv_projector', 'TV / Máy chiếu'),
         ('other', 'Sự cố khác'),
     ]
 
