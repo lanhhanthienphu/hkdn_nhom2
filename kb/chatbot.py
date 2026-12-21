@@ -1,4 +1,4 @@
-"""Helpdesk answers backed by published guides and an optional Cloudflare Workers AI model."""
+"""Helpdesk answers backed by published guides and an optional Deploy DeepSeek model."""
 
 import json
 import logging
@@ -161,18 +161,50 @@ def _result(answer, *, articles=(), action=None, follow_up=""):
     }
 
 
+DEFAULT_AI_BASE_URL = "https://api-cdn.deploy.com/api/v1"
+DEFAULT_AI_MODEL = "deepseek-ai/deepseek-v4.1-flash-1214"
+VALID_REASONING_EFFORTS = frozenset({"none", "low", "high", "max"})
+
+
+def _resolve_chat_endpoint(base_url):
+    url = (base_url or "").strip().rstrip("/") or DEFAULT_AI_BASE_URL
+    if not url.startswith("https://"):
+        return None
+    if url.endswith("/chat/completions"):
+        return url
+    return f"{url}/chat/completions"
+
+
+def _resolve_reasoning_effort(raw_value):
+    value = (raw_value or "").strip().lower()
+    if not value:
+        return "none"
+    if value in VALID_REASONING_EFFORTS:
+        return value
+    if value.isdigit():
+        level = int(value)
+        if 1 <= level <= 100:
+            return level
+    logger.warning("Deploy AI: invalid DEPLOY_REASONING_EFFORT, falling back to 'none'")
+    return "none"
+
+
 def _cloud_answer(question, history, articles):
-    key = os.environ.get("CF_AI_TOKEN", "").strip()
-    account = os.environ.get("CF_ACCOUNT_ID", "").strip()
-    if not key or len(account) != 32 or any(c not in "0123456789abcdefABCDEF" for c in account):
-        logger.warning("Cloudflare AI: check CF_ACCOUNT_ID and CF_AI_TOKEN")
+    key = os.environ.get("DEPLOY_API_KEY", "").strip()
+    if not key:
         return None
 
-    model = os.getenv("CF_AI_MODEL", "").strip() or "@cf/google/gemma-4-26b-a4b-it"
-    if not re.fullmatch(r"@cf/[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+", model):
-        logger.warning("Cloudflare AI: invalid CF_AI_MODEL")
+    endpoint = _resolve_chat_endpoint(os.environ.get("DEPLOY_AI_BASE_URL", ""))
+    if not endpoint:
+        logger.warning("Deploy AI: invalid DEPLOY_AI_BASE_URL (must start with https://)")
         return None
-    endpoint = f"https://api.cloudflare.com/client/v4/accounts/{account}/ai/run/{model}"
+
+    model = os.environ.get("DEPLOY_AI_MODEL", "").strip() or DEFAULT_AI_MODEL
+    if not re.fullmatch(r"[a-zA-Z0-9_.-]+(/[a-zA-Z0-9_.-]+)?", model):
+        logger.warning("Deploy AI: invalid DEPLOY_AI_MODEL")
+        return None
+
+    reasoning_effort = _resolve_reasoning_effort(os.environ.get("DEPLOY_REASONING_EFFORT", ""))
     context = "\n\n".join(
         f"Bài hướng dẫn: {article.title}\n{Truncator(article.content).chars(1500)}"
         for article in articles
@@ -183,8 +215,10 @@ def _cloud_answer(question, history, articles):
             "content": (
                 "Bạn là trợ lý tiếng Việt của Helpdesk. Trả lời ngắn bằng văn bản thuần, "
                 "dùng danh sách đánh số khi hướng dẫn. Dựa vào bài hướng dẫn và cách kiểm tra "
-                "mạng cơ bản. Khi có số đo, nêu chỉ số bất thường, tác động và cách kiểm tra lại. Đừng khẳng định nguyên nhân khi thiếu bằng chứng. Nếu thiếu dữ kiện, hỏi thêm hoặc đề nghị tạo ticket. Giữ riêng "
-                "mật khẩu và OTP. Chuyển các thao tác quản trị router/switch cho kỹ thuật viên.\n\n"
+                "mạng cơ bản. Khi có số đo, nêu chỉ số bất thường, tác động và cách kiểm tra lại. "
+                "Đừng khẳng định nguyên nhân khi thiếu bằng chứng. Nếu thiếu dữ kiện, hỏi thêm hoặc "
+                "đề nghị tạo ticket. Giữ riêng mật khẩu và OTP. Chuyển các thao tác quản trị "
+                "router/switch cho kỹ thuật viên.\n\n"
                 f"Kho kiến thức:\n{context}"
             ),
         },
@@ -192,42 +226,51 @@ def _cloud_answer(question, history, articles):
         {"role": "user", "content": question},
     ]
 
-    payload = json.dumps({"messages": messages, "max_tokens": 450}).encode()
+    payload = json.dumps({
+        "model": model,
+        "messages": messages,
+        "max_completion_tokens": 600,
+        "reasoning_effort": reasoning_effort,
+    }).encode()
     try:
-        headers = {"Content-Type": "application/json", "Authorization": f"Bearer {key}"}
+        headers = {
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {key}",
+            "User-Agent": "Helpdesk-UTH/1.0",
+        }
         request = Request(endpoint, data=payload, headers=headers)
-        with urlopen(request, timeout=30) as response:
+        with urlopen(request, timeout=20) as response:
             data = json.loads(response.read(65536))
     except HTTPError as exc:
         code = None
         try:
             with exc:
-                errors = json.loads(exc.read(65536)).get("errors", [])
-            code = errors[0].get("code")
-        except (OSError, ValueError, AttributeError, IndexError, KeyError, TypeError):
+                err_body = json.loads(exc.read(65536))
+            error_obj = err_body.get("error") if isinstance(err_body, dict) else None
+            if isinstance(error_obj, dict):
+                code = error_obj.get("code") or error_obj.get("type")
+        except (OSError, ValueError, AttributeError, TypeError):
             pass
-        logger.warning("Cloudflare AI HTTP %s, code %s, model %s", exc.code,
-                       code if isinstance(code, int) else "unknown", model)
-        if exc.code == 410:
-            logger.warning("Choose an active CF_AI_MODEL and restart Django.")
+        safe_code = code if isinstance(code, (int, str)) and re.fullmatch(r"[a-zA-Z0-9_.-]{1,64}", str(code)) else "unknown"
+        logger.warning("Deploy AI HTTP %s, code %s, model %s", exc.code, safe_code, model)
+        if exc.code in (404, 410):
+            logger.warning("Choose an active DEPLOY_AI_MODEL and restart Django.")
         return None
     except (OSError, ValueError) as exc:
-        logger.warning("Cloudflare AI request failed (%s)", type(exc).__name__)
+        logger.warning("Deploy AI request failed (%s)", type(exc).__name__)
         return None
 
-    if not isinstance(data, dict) or data.get("success") is False:
-        logger.warning("Cloudflare AI returned an unsuccessful response")
+    if not isinstance(data, dict) or data.get("error"):
+        logger.warning("Deploy AI returned an unsuccessful response")
         return None
-    result = data.get("result", data)
-    answer = result.get("response") if isinstance(result, dict) else None
-    if not answer and isinstance(result, dict):
-        choices = result.get("choices")
-        if isinstance(choices, list) and choices and isinstance(choices[0], dict):
-            message = choices[0].get("message")
-            if isinstance(message, dict):
-                answer = message.get("content")
+    choices = data.get("choices")
+    answer = None
+    if isinstance(choices, list) and choices and isinstance(choices[0], dict):
+        message = choices[0].get("message")
+        if isinstance(message, dict):
+            answer = message.get("content")
     if not isinstance(answer, str) or not answer.strip():
-        logger.warning("Cloudflare AI returned no text for %s", model)
+        logger.warning("Deploy AI returned no text for %s", model)
         return None
     return Truncator(answer.strip()).chars(MAX_ANSWER_LENGTH)
 
