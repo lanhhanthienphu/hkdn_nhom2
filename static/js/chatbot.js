@@ -165,7 +165,7 @@
         turn.className = reply ? "chatbot-turn" : "chatbot-turn chatbot-turn-user";
         const author = document.createElement("span");
         author.className = "chatbot-turn-author";
-        author.textContent = reply ? (reply.cloud ? "Cloudflare AI" : "Helpdesk · Hướng dẫn có sẵn") : "Bạn";
+        author.textContent = reply ? (reply.cloud ? "Trợ lý AI" : "Helpdesk · Hướng dẫn có sẵn") : "Bạn";
         const bubble = document.createElement("div");
         bubble.className = "chatbot-message";
         turn.append(author, bubble);

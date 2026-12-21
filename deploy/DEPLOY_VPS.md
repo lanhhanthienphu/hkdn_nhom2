@@ -40,7 +40,7 @@ DJANGO_SECURE_SSL=False
 HELPDESK_BASE_URL=https://helpdesk-n2.cv
 ```
 
-*(Điền thêm `HELPDESK_EMAIL_MODE=smtp` + Gmail App Password và `CF_ACCOUNT_ID` / `CF_AI_TOKEN` nếu cần.)*
+*(Điền thêm `HELPDESK_EMAIL_MODE=smtp` + Gmail App Password và `DEPLOY_API_KEY` nếu cần bật chatbot DeepSeek AI.)*
 
 ## 4. Khởi tạo Database, Static & quyền thư mục
 

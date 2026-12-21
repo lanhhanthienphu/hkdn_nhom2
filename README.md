@@ -42,7 +42,7 @@
 ### 🎨 Giao diện chuẩn nhận diện UTH & Tiện ích
 - **UTH Design System ([`static/css/uth-theme.css`](static/css/uth-theme.css)):** Đồng bộ bảng màu Teal & Gold (`#007888`, `#086070`, `#005C68`, `#F8B828`, `#FFFFFF`, `#F4F7F7`, `#263B40`, `#E2EAEA`), font **Be Vietnam Pro**, logo khiên UTH chuẩn tỷ lệ (`object-fit: contain`), hiệu ứng mượt mà có hỗ trợ `prefers-reduced-motion`.
 - **Responsive & Dark Mode:** Sidebar Dark Teal thu gọn được trên Desktop, Drawer/Offcanvas trên Mobile, chuyển đổi chế độ Sáng/Tối lưu bằng `localStorage`.
-- **Kho kiến thức (`/kb/`), Chatbot AI (`/api/kb/`) & Đo tốc độ mạng (`/network-test/`):** Tra cứu hướng dẫn tự khắc phục, hỏi trợ lý tích hợp tùy chọn Cloudflare Workers AI, và đo Ping HTTP / Jitter / Download / Upload qua Cloudflare.
+- **Kho kiến thức (`/kb/`), Chatbot AI (`/api/kb/`) & Đo tốc độ mạng (`/network-test/`):** Tra cứu hướng dẫn tự khắc phục, hỏi trợ lý tích hợp tùy chọn DeepSeek V4.1 Flash (qua Deploy API), và đo Ping HTTP / Jitter / Download / Upload qua Cloudflare.
 
 ---
 
@@ -55,7 +55,7 @@
 | **Biểu đồ** | Chart.js | Biểu đồ thống kê động từ dữ liệu thật qua `json_script` |
 | **Typography** | Google Fonts — Be Vietnam Pro | Hiển thị tiếng Việt rõ nét, phân cấp heading & số liệu KPI |
 | **Database** | SQLite (`db.sqlite3`, chế độ WAL) | Cơ sở dữ liệu mặc định trong `settings.py` (tùy biến qua `DJANGO_DB_PATH`) |
-| **Xử lý tệp & AI** | Pillow 13.0.0, pypdf 6.21.4, Cloudflare Workers AI (tùy chọn) | Kiểm tra/xử lý tệp đính kèm và trợ lý chatbot KB |
+| **Xử lý tệp & AI** | Pillow 13.0.0, pypdf 6.21.4, Deploy API — DeepSeek V4.1 Flash (tùy chọn) | Kiểm tra/xử lý tệp đính kèm và trợ lý chatbot KB |
 
 ---
 
@@ -136,7 +136,7 @@ Các biến chính trong `.env`:
 | `HELPDESK_BASE_URL` | `http://127.0.0.1:8000` | URL gốc dùng tạo liên kết trong email |
 | `HELPDESK_EMAIL_MODE` | `console` | `console` (in link ra Terminal) hoặc `smtp` (gửi qua Gmail SMTP) |
 | `HELPDESK_SMTP_USER` / `HELPDESK_SMTP_PASSWORD` | — | Tài khoản Gmail và App Password khi `HELPDESK_EMAIL_MODE=smtp` |
-| `CF_ACCOUNT_ID` / `CF_AI_TOKEN` / `CF_AI_MODEL` | — | *(Tùy chọn)* Cấu hình Cloudflare Workers AI cho chatbot |
+| `DEPLOY_API_KEY` / `DEPLOY_AI_MODEL` / `DEPLOY_AI_BASE_URL` / `DEPLOY_REASONING_EFFORT` | `deepseek-ai/deepseek-v4.1-flash-1214` / `none` | *(Tùy chọn)* Cấu hình Deploy DeepSeek API cho chatbot |
 
 ### 4. Khởi tạo cơ sở dữ liệu, tài khoản quản trị & chạy server
 
