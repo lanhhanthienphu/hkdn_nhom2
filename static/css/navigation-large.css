@@ -11,23 +11,22 @@
 }
 
 #sidebar .nav-caption {
-    font-size: 1.125rem !important;
+    font-size: 0.75rem !important;      
     line-height: 1.4;
     letter-spacing: 0.035em;
     font-weight: 750;
     color: rgba(255, 255, 255, 0.92);
-    margin-bottom: 12px;
+    margin-bottom: 8px;                 
 }
 
 #sidebar .sidebar-link {
-    font-size: 1.25rem !important;
+    font-size: 0.9375rem !important;    
     line-height: 1.4;
-    min-height: 52px;
-    padding-block: 12px;
+    min-height: 40px;                   
+    padding-block: 8px;                 
     font-weight: 600;
     white-space: normal;
 }
-
 #sidebar .sidebar-link-label {
     font-size: inherit !important;
     min-width: 0;
@@ -35,12 +34,12 @@
 }
 
 #sidebar .sidebar-link i {
-    font-size: 1.375rem;
+    font-size: 1.125rem;                
     width: 24px;
 }
 
 #sidebar .sidebar-brand .brand-link strong {
-    font-size: 1.25rem !important;
+    font-size: 1.0625rem !important;    
     line-height: 1.25;
     overflow-wrap: anywhere;
 }
@@ -102,11 +101,11 @@ header.topbar .account-name .badge-pastel {
    the navigation menu and account controls. */
 @media (max-width: 575.98px) {
     #sidebar .nav-caption {
-        font-size: 1.0625rem !important;
+        font-size: 0.75 rem !important;
     }
 
     #sidebar .sidebar-link {
-        font-size: 1.1875rem !important;
+        font-size: 0.9375rem !important;
     }
 
     header.topbar {
