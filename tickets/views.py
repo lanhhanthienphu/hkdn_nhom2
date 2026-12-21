@@ -30,6 +30,7 @@ from .locations import load_locations
 from .models import Attachment, Comment, IncidentSubscription, Ticket, TicketHistory
 from .reporting import ReportFilterForm, report_csv_rows, report_technician_stats, report_time_series
 from .resolution_metrics import first_resolution_row, first_resolution_summary, with_first_resolution
+from .triage import apply_triage_ordering, classify_ticket_priority
 
 User = get_user_model()
 logger = logging.getLogger(__name__)
@@ -226,7 +227,7 @@ def ticket_list(request):
         status = request.GET.get('status', '')
         category = request.GET.get('category', '')
         priority = request.GET.get('priority', '')
-        sort = request.GET.get('sort', 'newest')
+        sort = request.GET.get('sort', 'priority')
         if status not in dict(demo_store.STATUSES):
             status = ''
         if category not in dict(demo_store.CATEGORIES):
@@ -274,7 +275,7 @@ def ticket_list(request):
     status = request.GET.get('status', '')
     category = request.GET.get('category', '')
     priority = request.GET.get('priority', '')
-    sort = request.GET.get('sort', 'newest')
+    sort = request.GET.get('sort', 'priority')
 
     qs = base_qs
     if status in dict(Ticket.STATUS_CHOICES):
@@ -314,20 +315,11 @@ def ticket_list(request):
 
     if sort == 'oldest':
         qs = qs.order_by('created_at', 'pk')
-    elif sort == 'priority':
-        qs = qs.annotate(
-            priority_rank=Case(
-                When(priority='urgent', then=Value(4)),
-                When(priority='high', then=Value(3)),
-                When(priority='normal', then=Value(2)),
-                When(priority='low', then=Value(1)),
-                default=Value(0),
-                output_field=IntegerField(),
-            )
-        ).order_by('-priority_rank', '-created_at', '-pk')
-    else:
-        sort = 'newest'
+    elif sort == 'newest':
         qs = qs.order_by('-created_at', '-pk')
+    else:
+        sort = 'priority'
+        qs = apply_triage_ordering(qs)
 
     page = Paginator(qs, 5).get_page(request.GET.get('page'))
     params = request.GET.copy()
@@ -376,7 +368,12 @@ def ticket_create(request):
                 now = timezone.now().isoformat()
                 ticket = {
                     'id': max((t['id'] for t in tickets), default=1000) + 1,
-                    **{key: data[key] for key in ('title', 'description', 'category', 'priority', 'location')},
+                    **{key: data[key] for key in ('title', 'description', 'category', 'location')},
+                    'priority': classify_ticket_priority(
+                        title=data.get('title', ''),
+                        description=data.get('description', ''),
+                        category=data.get('category', ''),
+                    ),
                     'status': 'new', 'created_at': now, 'replies': [],
                     'reporter': request.user.get_full_name() or request.user.get_username(),
                     'attachment': {'name': attachment.name, 'size': attachment.size} if attachment else None,
@@ -401,7 +398,13 @@ def ticket_create(request):
 
     if request.method == 'POST' and form.is_valid():
         try:
-            ticket = create_ticket_with_attachment(author=request.user, data=form.cleaned_data)
+            ticket_data = dict(form.cleaned_data)
+            ticket_data['priority'] = classify_ticket_priority(
+                title=ticket_data.get('title', ''),
+                description=ticket_data.get('description', ''),
+                category=ticket_data.get('category', ''),
+            )
+            ticket = create_ticket_with_attachment(author=request.user, data=ticket_data)
         except ValidationError as exc:
             form.add_error('attachment', exc)
         except (OSError, DatabaseError):
@@ -1003,7 +1006,7 @@ def admin_dashboard(request):
     date_filter = request.GET.get('date_range', '').strip()
     date_from = request.GET.get('date_from', '').strip()
     date_to = request.GET.get('date_to', '').strip()
-    sort = request.GET.get('sort', 'newest')
+    sort = request.GET.get('sort', 'priority')
 
     if status in dict(Ticket.STATUS_CHOICES):
         qs = qs.filter(status=status)
@@ -1138,7 +1141,7 @@ def technician_dashboard(request):
     status = request.GET.get('status', '').strip()
     priority = request.GET.get('priority', '').strip()
     date_filter = request.GET.get('date_range', '').strip()
-    sort = request.GET.get('sort', 'newest')
+    sort = request.GET.get('sort', 'priority')
 
     if status in dict(Ticket.STATUS_CHOICES):
         qs = qs.filter(status=status)

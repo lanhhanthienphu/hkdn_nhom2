@@ -11,9 +11,7 @@
       <div>
         <span class="eyebrow">HELPDESK NETWORK TOOLS</span>
         <h2>Internet Speed Test</h2>
-        <p>Đo Ping, Download, Upload và Jitter theo thời gian thực qua máy chủ Cloudflare.</p>
       </div>
-      <span class="server-pill"><span class="server-dot"></span> Cloudflare · Global network</span>
     </div>
 
     <div class="hero-main">
@@ -73,22 +71,17 @@
     <small id="review" hidden>Xem lại kết quả đo trong khung chat rồi nhấn Gửi.</small>
   </section>
 
-  <section class="settings-panel">
-    <div class="section-heading"><div><span class="eyebrow">NETWORK MONITORING</span><h2>Giám sát và cảnh báo</h2><p>Thiết lập ngưỡng để hệ thống phát hiện kết nối mạng bất thường.</p></div><span class="settings-icon">⚙</span></div>
-    <form id="limits" class="threshold-grid">
-      <label>Tải xuống tối thiểu (Mbps)<input id="minD" type="number" min="0" step="any" required value="10"></label>
-      <label>Tải lên tối thiểu (Mbps)<input id="minU" type="number" min="0" step="any" required value="3"></label>
-      <label>Ping tối đa (ms)<input id="maxL" type="number" min="0" step="any" required value="100"></label>
-      <label>Jitter tối đa (ms)<input id="maxJ" type="number" min="0" step="any" required value="30"></label>
-    </form>
-    <div class="monitor-options">
-      <label class="check-option"><input type="checkbox" id="auto"> Tự động đo định kỳ</label>
-      <label class="interval-option">Mỗi <select id="interval"><option>5</option><option selected>15</option><option>30</option><option>60</option></select> phút</label>
-      <label class="check-option"><input type="checkbox" id="notify"> Thông báo trên máy khi có cảnh báo</label>
-    </div>
-    <p id="notice" class="notice-text" role="status"></p>
-    <p class="privacy-note">Phép đo sử dụng máy chủ kiểm tra tốc độ của Cloudflare. Mỗi lượt đo truyền tối đa khoảng 18 MB dữ liệu thử nghiệm. Máy chủ nhận được địa chỉ IP kết nối của bạn. Giữ tab trình duyệt mở để sử dụng chế độ tự động.</p>
-  </section>
+  <!-- Giữ ẩn các input mặc định để network-test.js không bị lỗi null -->
+  <form id="limits" hidden>
+    <input id="minD" type="number" value="10">
+    <input id="minU" type="number" value="3">
+    <input id="maxL" type="number" value="100">
+    <input id="maxJ" type="number" value="30">
+    <input type="checkbox" id="auto">
+    <select id="interval"><option selected>15</option></select>
+    <input type="checkbox" id="notify">
+  </form>
+  <p id="notice" hidden></p>
 
   <section class="history-panel">
     <div class="section-heading"><div><span class="eyebrow">YOUR CONNECTION</span><h2>Lịch sử đo gần đây</h2><p>Tối đa 10 kết quả trong phiên sử dụng hiện tại.</p></div><span class="history-icon">◷</span></div>

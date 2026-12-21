@@ -146,7 +146,7 @@ class FrontendDatabaseIntegrationTests(TestCase):
                     response = self.client.get(reverse('tickets:list'), {**filters, 'sort': sort, 'page': page})
                     self.assertEqual(response.context['page_obj'].paginator.count, 7)
                     actual.extend(ticket.pk for ticket in response.context['page_obj'])
-                self.assertEqual(actual, sorted(ids, reverse=sort != 'oldest'))
+                self.assertEqual(actual, sorted(ids, reverse=sort == 'newest'))
 
     def test_reply_save_failure_preserves_the_entered_content(self):
         ticket = self.ticket()
