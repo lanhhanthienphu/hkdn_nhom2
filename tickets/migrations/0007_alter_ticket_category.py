@@ -4,7 +4,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('tickets', '0006_alter_ticket_category'),
+        ('tickets', '0005_alter_ticket_options_alter_ticket_managers_and_more'),
     ]
 
     operations = [
