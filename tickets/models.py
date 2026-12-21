@@ -26,15 +26,15 @@ class Ticket(models.Model):
         ('network', 'Mạng LAN / Wi-Fi'),
         ('vpn', 'Kết nối VPN'),
         ('printer', 'Máy in'),
+        ('tv_projector', 'Thiết bị phòng học'),
         ('other', 'Sự cố khác'),
     ]
 
-    CATEGORY_CHOICES = [
-    ('network', 'Mạng LAN / Wi-Fi'),
-    ('vpn', 'Kết nối VPN'),
-    ('printer', 'Máy in'),
-    ('tv_projector', 'TV / Máy chiếu'),
-    ('other', 'Sự cố khác'),
+    PRIORITY_CHOICES = [
+        ('low', 'Thấp'),
+        ('normal', 'Bình thường'),
+        ('high', 'Cao'),
+        ('urgent', 'Khẩn cấp'),
     ]
 
     STATUS_CHOICES = [
