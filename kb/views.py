@@ -4,6 +4,7 @@ from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_safe
 
@@ -71,9 +72,9 @@ def _article_form(request, article=None):
     if request.method == "POST" and form.is_valid():
         saved = form.save()
         if saved.is_published:
-            messages.success(request, "Đã lưu và xuất bản bài hướng dẫn.")
+            messages.success(request, _("Đã lưu và xuất bản bài hướng dẫn."))
         else:
-            messages.success(request, "Đã lưu bài hướng dẫn dưới dạng bản nháp.")
+            messages.success(request, _("Đã lưu bài hướng dẫn dưới dạng bản nháp."))
         return redirect("kb:article_detail", pk=saved.pk)
 
     return render(

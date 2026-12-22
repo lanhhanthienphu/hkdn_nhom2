@@ -16,16 +16,21 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import include, path
+from django.views.i18n import JavaScriptCatalog
 
 from django.contrib.auth.decorators import login_required
 from django.views.generic import TemplateView
 
+from .settings_views import set_language_view, settings_view
+
 urlpatterns = [
     path("network-test/", login_required(TemplateView.as_view(template_name="network_test.html")), name="network_test"),
+    path("settings/", settings_view, name="settings"),
+    path("i18n/setlang/", set_language_view, name="set_language"),
+    path("jsi18n/", JavaScriptCatalog.as_view(), name="javascript-catalog"),
     path("admin/", admin.site.urls),
     path("api/kb/", include("kb.api_urls")),
     path("kb/", include("kb.urls")),
     path("accounts/", include("accounts.urls")),
     path("", include("tickets.urls")),
-   
 ]

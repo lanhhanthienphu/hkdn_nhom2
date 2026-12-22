@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const _ = window.gettext || ((s) => s);
     const EYE_OPEN_SVG =
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
         '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>' +
@@ -27,8 +28,8 @@ document.addEventListener("DOMContentLoaded", () => {
             input.type = reveal ? "text" : "password";
             button.innerHTML = reveal ? EYE_CLOSED_SVG : EYE_OPEN_SVG;
             button.setAttribute("aria-pressed", String(reveal));
-            button.setAttribute("aria-label", `${reveal ? "Ẩn" : "Hiện"} ${baseLabel}`);
-            button.setAttribute("title", reveal ? "Ẩn mật khẩu" : "Hiện mật khẩu");
+            button.setAttribute("aria-label", reveal ? _("Ẩn mật khẩu") : _("Hiện mật khẩu"));
+            button.setAttribute("title", reveal ? _("Ẩn mật khẩu") : _("Hiện mật khẩu"));
         });
     });
 
@@ -50,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
             submitBtn.classList.add("is-loading");
             submitBtn.innerHTML =
                 '<span class="auth-spinner" aria-hidden="true"></span>' +
-                "<span>Đang xử lý...</span>";
+                `<span>${_("Đang xử lý...")}</span>`;
         });
 
         window.addEventListener("pageshow", () => {

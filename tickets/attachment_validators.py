@@ -6,6 +6,7 @@ import re
 import warnings
 
 from django.core.exceptions import ValidationError
+from django.utils.translation import gettext as _
 from PIL import Image
 from pypdf import PdfReader
 
@@ -25,12 +26,12 @@ def _validate_image(data, extension):
             with Image.open(BytesIO(data), formats=['JPEG', 'PNG']) as image:
                 if image.format != expected_format:
                     raise ValidationError(
-                        'Nội dung ảnh không khớp với đuôi file. Hãy xuất lại ảnh đúng định dạng.',
+                        _('Nội dung ảnh không khớp với đuôi file. Hãy xuất lại ảnh đúng định dạng.'),
                         code='attachment_image_format',
                     )
                 if image.width * image.height > MAX_ATTACHMENT_IMAGE_PIXELS:
                     raise ValidationError(
-                        'Ảnh vượt quá 20 triệu điểm ảnh. Vui lòng giảm kích thước ảnh.',
+                        _('Ảnh vượt quá 20 triệu điểm ảnh. Vui lòng giảm kích thước ảnh.'),
                         code='attachment_image_pixels',
                     )
                 image.verify()
@@ -42,7 +43,7 @@ def _validate_image(data, extension):
     except Exception as exc:
         # Malformed input can trigger different exceptions in image decoders.
         raise ValidationError(
-            'File ảnh bị lỗi hoặc không phải ảnh JPG/PNG hợp lệ.',
+            _('File ảnh bị lỗi hoặc không phải ảnh JPG/PNG hợp lệ.'),
             code='attachment_image',
         ) from exc
 
@@ -51,21 +52,21 @@ def _validate_pdf(data):
     reader = None
     try:
         if not data.startswith(b'%PDF-'):
-            raise ValidationError('File không phải PDF hợp lệ.', code='attachment_pdf')
+            raise ValidationError(_('File không phải PDF hợp lệ.'), code='attachment_pdf')
         reader = PdfReader(BytesIO(data), strict=True)
         if reader.is_encrypted:
             raise ValidationError(
-                'Chưa hỗ trợ PDF có mật khẩu hoặc mã hóa. Vui lòng chọn bản không khóa.',
+                _('Chưa hỗ trợ PDF có mật khẩu hoặc mã hóa. Vui lòng chọn bản không khóa.'),
                 code='attachment_pdf_encrypted',
             )
         if len(reader.pages) == 0:
-            raise ValidationError('PDF cần có ít nhất một trang.', code='attachment_pdf_empty')
+            raise ValidationError(_('PDF cần có ít nhất một trang.'), code='attachment_pdf_empty')
     except ValidationError:
         raise
     except Exception as exc:
         # Keep parser failures attached to the form field instead of returning 500.
         raise ValidationError(
-            'File PDF bị lỗi hoặc có cấu trúc không được hỗ trợ. Hãy xuất lại file.',
+            _('File PDF bị lỗi hoặc có cấu trúc không được hỗ trợ. Hãy xuất lại file.'),
             code='attachment_pdf',
         ) from exc
     finally:
@@ -79,12 +80,12 @@ def _validate_text(data):
         text = data.decode(encoding)
     except UnicodeError as exc:
         raise ValidationError(
-            'File TXT/LOG cần dùng UTF-8 hoặc UTF-16 có BOM. Hãy lưu lại file với mã hóa này.',
+            _('File TXT/LOG cần dùng UTF-8 hoặc UTF-16 có BOM. Hãy lưu lại file với mã hóa này.'),
             code='attachment_text',
         ) from exc
     if not text or TEXT_CONTROL_CHARACTERS.search(text):
         raise ValidationError(
-            'File TXT/LOG rỗng hoặc chứa dữ liệu nhị phân không hợp lệ.',
+            _('File TXT/LOG rỗng hoặc chứa dữ liệu nhị phân không hợp lệ.'),
             code='attachment_text',
         )
 
@@ -99,13 +100,13 @@ def validate_attachment(attachment):
     extension = Path(attachment.name).suffix.lower()
     if extension not in ATTACHMENT_EXTENSIONS:
         raise ValidationError(
-            'Chỉ chấp nhận file JPG, JPEG, PNG, PDF, TXT hoặc LOG.',
+            _('Chỉ chấp nhận file JPG, JPEG, PNG, PDF, TXT hoặc LOG.'),
             code='attachment_extension',
         )
     if attachment.size > MAX_ATTACHMENT_BYTES:
-        raise ValidationError('File vượt quá 10 MB.', code='attachment_too_large')
+        raise ValidationError(_('File vượt quá 10 MB.'), code='attachment_too_large')
     if attachment.size <= 0:
-        raise ValidationError('Không chấp nhận file rỗng.', code='attachment_empty')
+        raise ValidationError(_('Không chấp nhận file rỗng.'), code='attachment_empty')
 
     position = attachment.tell()
     try:
@@ -113,9 +114,9 @@ def validate_attachment(attachment):
         # Read a bounded number of bytes, including when size metadata is wrong.
         data = attachment.read(MAX_ATTACHMENT_BYTES + 1)
         if len(data) > MAX_ATTACHMENT_BYTES:
-            raise ValidationError('File vượt quá 10 MB.', code='attachment_too_large')
+            raise ValidationError(_('File vượt quá 10 MB.'), code='attachment_too_large')
         if not data:
-            raise ValidationError('Không chấp nhận file rỗng.', code='attachment_empty')
+            raise ValidationError(_('Không chấp nhận file rỗng.'), code='attachment_empty')
         if extension in IMAGE_FORMATS:
             _validate_image(data, extension)
         elif extension == '.pdf':

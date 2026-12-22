@@ -1,27 +1,27 @@
 {% extends 'base.html' %}
-{% load static %}
-{% block title %}Chỉnh sửa {{ ticket.code }} · Helpdesk Nhóm 2{% endblock %}
-{% block page_title %}Chỉnh sửa {{ ticket.code }}{% endblock %}
+{% load static i18n %}
+{% block title %}{% trans "Chỉnh sửa" %} {{ ticket.code }} · Helpdesk{% endblock %}
+{% block page_title %}{% trans "Chỉnh sửa" %} {{ ticket.code }}{% endblock %}
 {% block content %}
-<nav class="ticket-breadcrumb" aria-label="Đường dẫn">
-    <a href="{% url 'tickets:list' %}">Quản lý Ticket</a>
+<nav class="ticket-breadcrumb" aria-label="{% trans 'Đường dẫn' %}">
+    <a href="{% url 'tickets:list' %}">{% trans "Quản lý Ticket" %}</a>
     <span aria-hidden="true">/</span>
     <a href="{% url 'tickets:detail' ticket.id %}">{{ ticket.code }}</a>
     <span aria-hidden="true">/</span>
-    <span aria-current="page">Chỉnh sửa</span>
+    <span aria-current="page">{% trans "Chỉnh sửa" %}</span>
 </nav>
 <div class="page-heading">
     <div>
-        <p class="eyebrow">CẬP NHẬT THÔNG TIN · {{ ticket.code }}</p>
-        <h1>Chỉnh sửa ticket</h1>
-        <p>Cập nhật thông tin sự cố để đội ngũ kỹ thuật hỗ trợ chính xác và nhanh hơn.</p>
+        <p class="eyebrow">{% trans "CẬP NHẬT THÔNG TIN" %} · {{ ticket.code }}</p>
+        <h1>{% trans "Chỉnh sửa ticket" %}</h1>
+        <p>{% trans "Cập nhật thông tin sự cố để đội ngũ kỹ thuật hỗ trợ chính xác và nhanh hơn." %}</p>
     </div>
 </div>
 <div class="ticket-layout ticket-ui-refresh">
     <section class="surface" aria-labelledby="edit-form-heading">
         <div class="surface-heading">
-            <h2 id="edit-form-heading">Thông tin sự cố</h2>
-            <p>Các trường có dấu <span class="required-mark">*</span> là bắt buộc.</p>
+            <h2 id="edit-form-heading">{% trans "Thông tin sự cố" %}</h2>
+            <p>{% blocktrans %}Các trường có dấu <span class="required-mark">*</span> là bắt buộc.{% endblocktrans %}</p>
         </div>
         <form method="post" class="ticket-form" data-ticket-form>
             {% csrf_token %}
@@ -30,31 +30,31 @@
             <div class="form-grid">
                 {% include 'tickets/_field.html' with field=form.category %}
                 <div class="mb-3">
-                    <label class="form-label">Độ ưu tiên (tự động)</label>
+                    <label class="form-label">{% trans "Độ ưu tiên (tự động)" %}</label>
                     <input type="text" class="form-control" value="{{ ticket.get_priority_display }}" readonly disabled>
                 </div>
             </div>
             {% include 'tickets/_location_fields.html' %}
             <div>
                 {% include 'tickets/_field.html' with field=form.description %}
-                <p class="character-count" data-count-output hidden>0 / 5.000 ký tự</p>
+                <p class="character-count" data-count-output hidden>{% trans "0 / 5.000 ký tự" %}</p>
             </div>
             <div class="form-actions">
-                <a class="btn btn-outline-secondary" href="{% url 'tickets:detail' ticket.id %}">Hủy</a>
+                <a class="btn btn-outline-secondary" href="{% url 'tickets:detail' ticket.id %}">{% trans "Hủy" %}</a>
                 <button class="btn btn-primary" type="submit" data-submit-button>
-                    Lưu thay đổi <span aria-hidden="true">→</span>
+                    {% trans "Lưu thay đổi" %} <span aria-hidden="true">→</span>
                 </button>
             </div>
         </form>
     </section>
-    <aside class="ticket-aside" aria-label="Lưu ý khi chỉnh sửa">
+    <aside class="ticket-aside" aria-label="{% trans 'Lưu ý khi chỉnh sửa' %}">
         <section class="surface aside-card">
             <span class="aside-icon" aria-hidden="true">i</span>
-            <h2>Lưu ý</h2>
+            <h2>{% trans "Lưu ý" %}</h2>
             <ul class="help-list">
-                <li>Mọi thay đổi thông tin ticket sẽ được tự động ghi nhận vào lịch sử hoạt động.</li>
-                <li>Người gửi chỉ có thể chỉnh sửa khi ticket đang ở trạng thái <strong>Chờ tiếp nhận</strong> và chưa có kỹ thuật viên phụ trách.</li>
-                <li>Độ ưu tiên do hệ thống tự động phân loại. Trạng thái và tệp đính kèm hiện có của ticket sẽ được giữ nguyên.</li>
+                <li>{% trans "Mọi thay đổi thông tin ticket sẽ được tự động ghi nhận vào lịch sử hoạt động." %}</li>
+                <li>{% blocktrans %}Người gửi chỉ có thể chỉnh sửa khi ticket đang ở trạng thái <strong>Chờ tiếp nhận</strong> và chưa có kỹ thuật viên phụ trách.{% endblocktrans %}</li>
+                <li>{% trans "Độ ưu tiên do hệ thống tự động phân loại. Trạng thái và tệp đính kèm hiện có của ticket sẽ được giữ nguyên." %}</li>
             </ul>
         </section>
     </aside>

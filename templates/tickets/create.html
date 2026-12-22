@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
-{% load static %}
-{% block title %}Tạo ticket · Helpdesk Nhóm 2{% endblock %}
-{% block page_title %}Tạo ticket{% endblock %}
+{% load static i18n %}
+{% block title %}{% trans "Tạo ticket" %} · Helpdesk{% endblock %}
+{% block page_title %}{% trans "Tạo ticket" %}{% endblock %}
 {% block content %}
-<nav class="ticket-breadcrumb" aria-label="Đường dẫn"><a href="{% url 'tickets:home' %}">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Tạo ticket</span></nav>
-<div class="page-heading"><div><p class="eyebrow">GỬI YÊU CẦU HỖ TRỢ</p><h1>Tạo ticket mới</h1><p>Một vài thông tin cụ thể sẽ giúp việc hỗ trợ thuận lợi hơn.</p></div></div>
+<nav class="ticket-breadcrumb" aria-label="{% trans 'Đường dẫn' %}"><a href="{% url 'tickets:home' %}">{% trans "Trang chủ" %}</a><span aria-hidden="true">/</span><span aria-current="page">{% trans "Tạo ticket" %}</span></nav>
+<div class="page-heading"><div><p class="eyebrow">{% trans "GỬI YÊU CẦU HỖ TRỢ" %}</p><h1>{% trans "Tạo ticket mới" %}</h1><p>{% trans "Một vài thông tin cụ thể sẽ giúp việc hỗ trợ thuận lợi hơn." %}</p></div></div>
 {% include 'tickets/_demo_banner.html' %}
 <div class="ticket-layout ticket-ui-refresh">
     <section class="surface" aria-labelledby="form-heading">
-        <div class="surface-heading"><h2 id="form-heading">Thông tin sự cố</h2><p>Các trường có dấu <span class="required-mark">*</span> là bắt buộc.</p></div>
+        <div class="surface-heading"><h2 id="form-heading">{% trans "Thông tin sự cố" %}</h2><p>{% blocktrans %}Các trường có dấu <span class="required-mark">*</span> là bắt buộc.{% endblocktrans %}</p></div>
         <form method="post" enctype="multipart/form-data" class="ticket-form" data-ticket-form>
             {% csrf_token %}
             {% include 'tickets/_errors.html' %}
@@ -16,40 +16,41 @@
             {% include 'tickets/_field.html' with field=form.category %}
             {% include 'tickets/_location_fields.html' %}
             <fieldset class="incident-create-fields" data-incident-create-fields>
-                <legend class="visually-hidden">Nội dung yêu cầu mới</legend>
+                <legend class="visually-hidden">{% trans "Nội dung yêu cầu mới" %}</legend>
                 <div>
                     {% include 'tickets/_field.html' with field=form.description %}
-                    <p class="character-count" data-count-output hidden>0 / 5.000 ký tự</p>
+                    <p class="character-count" data-count-output hidden>{% trans "0 / 5.000 ký tự" %}</p>
                 </div>
                 <div class="attachment-box">
                     {% include 'tickets/_field.html' with field=form.attachment %}
-                    {% if form.is_bound and form.errors %}<p class="form-text">Nếu đã chọn file trước đó, hãy chọn lại file trước khi gửi.</p>{% endif %}
-                    <p class="selected-file" data-file-feedback data-file-hint="{% if ticket_demo_enabled %}Nội dung file chưa được lưu trong bản xem thử.{% else %}File sẽ được lưu khi ticket được tạo thành công.{% endif %}" aria-live="polite"></p>
-                    <div class="file-preview" data-file-preview hidden><img alt="Ảnh đính kèm bạn vừa chọn" data-preview-image></div>
-                    <button class="remove-file-button" type="button" data-remove-file hidden>Bỏ file đã chọn</button>
+                    {% if form.is_bound and form.errors %}<p class="form-text">{% trans "Nếu đã chọn file trước đó, hãy chọn lại file trước khi gửi." %}</p>{% endif %}
+                    <p class="selected-file" data-file-feedback data-file-hint="{% if ticket_demo_enabled %}{% trans 'Nội dung file chưa được lưu trong bản xem thử.' %}{% else %}{% trans 'File sẽ được lưu khi ticket được tạo thành công.' %}{% endif %}" aria-live="polite"></p>
+                    <div class="file-preview" data-file-preview hidden><img alt="{% trans 'Ảnh đính kèm bạn vừa chọn' %}" data-preview-image></div>
+                    <button class="remove-file-button" type="button" data-remove-file hidden>{% trans "Bỏ file đã chọn" %}</button>
                 </div>
-                <div class="form-actions"><a class="btn btn-outline-secondary" href="{% url 'tickets:list' %}">Hủy</a><button class="btn btn-primary" type="submit" data-submit-button>{% if ticket_demo_enabled %}Tạo ticket xem thử{% else %}Tạo ticket{% endif %} <span aria-hidden="true">→</span></button></div>
+                <div class="form-actions"><a class="btn btn-outline-secondary" href="{% url 'tickets:list' %}">{% trans "Hủy" %}</a><button class="btn btn-primary" type="submit" data-submit-button>{% if ticket_demo_enabled %}{% trans "Tạo ticket xem thử" %}{% else %}{% trans "Tạo ticket" %}{% endif %} <span aria-hidden="true">→</span></button></div>
             </fieldset>
             {% if not ticket_demo_enabled %}
-            <p class="incident-checking" data-incident-checking role="status" hidden>Đang kiểm tra sự cố tại vị trí đã chọn…</p>
+            <p class="incident-checking" data-incident-checking role="status" hidden>{% trans "Đang kiểm tra sự cố tại vị trí đã chọn…" %}</p>
             <div class="incident-duplicate-notice" data-incident-warning
                  data-check-url="{% url 'tickets:incident_check' %}" hidden>
                 <h3 class="incident-duplicate-title" data-incident-message role="status" aria-live="polite"></h3>
-                <p>Bạn không cần tạo thêm ticket cho sự cố này. Hãy theo dõi phiếu đại diện để nhận tiến trình xử lý.</p>
-                <button type="submit" class="btn btn-primary" data-incident-follow formaction="{% url 'tickets:incident_follow' %}" formnovalidate disabled>Theo dõi tiến trình xử lý <span aria-hidden="true">→</span></button>
+                <p>{% trans "Bạn không cần tạo thêm ticket cho sự cố này. Hãy theo dõi phiếu đại diện để nhận tiến trình xử lý." %}</p>
+                <button type="submit" class="btn btn-primary" data-incident-follow formaction="{% url 'tickets:incident_follow' %}" formnovalidate disabled>{% trans "Theo dõi tiến trình xử lý" %} <span aria-hidden="true">→</span></button>
             </div>
             {% endif %}
         </form>
     </section>
-    <aside class="ticket-aside" aria-label="Hướng dẫn báo sự cố">
+    <aside class="ticket-aside" aria-label="{% trans 'Hướng dẫn báo sự cố' %}">
         <section class="surface aside-card kb-suggestion">
             <span class="aside-icon" aria-hidden="true">?</span>
-            <h2>Thử kiểm tra nhanh</h2>
-            <p>Hỏi trợ lý hoặc <a href="{% url 'kb:article_list' %}{% if kb_query %}?q={{ kb_query|urlencode }}{% endif %}" data-kb-suggestion data-kb-url="{% url 'kb:article_list' %}">đọc hướng dẫn theo nhóm sự cố</a> trước khi gửi ticket.</p>
-            <button class="text-link border-0 bg-transparent p-0" type="button" data-chatbot-open>Mở trợ lý Helpdesk →</button>
+            <h2>{% trans "Thử kiểm tra nhanh" %}</h2>
+            {% url 'kb:article_list' as kb_list_url %}
+            <p>{% if kb_query %}{% blocktrans with kb_url=kb_list_url kb_q=kb_query|urlencode %}Hỏi trợ lý hoặc <a href="{{ kb_url }}?q={{ kb_q }}" data-kb-suggestion data-kb-url="{{ kb_url }}">đọc hướng dẫn theo nhóm sự cố</a> trước khi gửi ticket.{% endblocktrans %}{% else %}{% blocktrans with kb_url=kb_list_url %}Hỏi trợ lý hoặc <a href="{{ kb_url }}" data-kb-suggestion data-kb-url="{{ kb_url }}">đọc hướng dẫn theo nhóm sự cố</a> trước khi gửi ticket.{% endblocktrans %}{% endif %}</p>
+            <button class="text-link border-0 bg-transparent p-0" type="button" data-chatbot-open>{% trans "Mở trợ lý Helpdesk" %} →</button>
         </section>
-        <section class="surface aside-card"><span class="aside-icon" aria-hidden="true">i</span><h2>Mô tả rõ, hỗ trợ nhanh</h2><ul class="help-list"><li>Ghi đúng phòng hoặc vị trí xảy ra sự cố.</li><li>Cho biết lỗi bắt đầu lúc nào và ảnh hưởng đến bao nhiêu người.</li><li>Liệt kê cách bạn đã thử: khởi động lại, đổi dây mạng, kết nối lại Wi-Fi…</li><li>Đính kèm ảnh thông báo lỗi nếu có. Tránh đưa mật khẩu vào ảnh.</li></ul><a href="{% url 'tickets:home' %}#report-guide" class="text-link">Xem hướng dẫn báo sự cố →</a></section>
-        <section class="priority-guide"><h2>Phân luồng tự động</h2><p>Hệ thống sẽ <strong>tự động xác định độ ưu tiên</strong> dựa trên mô tả sự cố và số lượng người cùng báo tại một khu vực, sau đó chuyển trực tiếp cho kỹ thuật viên phù hợp nhất.</p></section>
+        <section class="surface aside-card"><span class="aside-icon" aria-hidden="true">i</span><h2>{% trans "Mô tả rõ, hỗ trợ nhanh" %}</h2><ul class="help-list"><li>{% trans "Ghi đúng phòng hoặc vị trí xảy ra sự cố." %}</li><li>{% trans "Cho biết lỗi bắt đầu lúc nào và ảnh hưởng đến bao nhiêu người." %}</li><li>{% trans "Liệt kê cách bạn đã thử: khởi động lại, đổi dây mạng, kết nối lại Wi-Fi…" %}</li><li>{% trans "Đính kèm ảnh thông báo lỗi nếu có. Tránh đưa mật khẩu vào ảnh." %}</li></ul><a href="{% url 'tickets:home' %}#report-guide" class="text-link">{% trans "Xem hướng dẫn báo sự cố" %} →</a></section>
+        <section class="priority-guide"><h2>{% trans "Phân luồng tự động" %}</h2><p>{% blocktrans %}Hệ thống sẽ <strong>tự động xác định độ ưu tiên</strong> dựa trên mô tả sự cố và số lượng người cùng báo tại một khu vực, sau đó chuyển trực tiếp cho kỹ thuật viên phù hợp nhất.{% endblocktrans %}</p></section>
     </aside>
 </div>
 {% endblock %}

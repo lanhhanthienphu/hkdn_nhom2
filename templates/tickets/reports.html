@@ -1,8 +1,8 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}Báo Cáo &amp; Thống Kê Sự Cố Mạng · Helpdesk Nhóm 2{% endblock %}
-{% block page_title %}Báo Cáo &amp; Thống Kê Sự Cố{% endblock %}
+{% block title %}{% trans "Báo Cáo & Thống Kê Sự Cố Mạng" as report_page_title %}{{ report_page_title|force_escape }} · Helpdesk{% endblock %}
+{% block page_title %}{% trans "Báo Cáo & Thống Kê Sự Cố" %}{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -30,34 +30,34 @@
     <!-- Header -->
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
         <div>
-            <p class="eyebrow text-primary mb-1">THỐNG KÊ &amp; SLA</p>
-            <h1 class="h3 fw-bold text-dark mb-1">Báo Cáo &amp; Thống Kê Sự Cố Mạng</h1>
+            <p class="eyebrow text-primary mb-1">{% trans "THỐNG KÊ & SLA" %}</p>
+            <h1 class="h3 fw-bold text-dark mb-1">{% trans "Báo Cáo & Thống Kê Sự Cố Mạng" as report_heading %}{{ report_heading|force_escape }}</h1>
             <p class="text-muted small mb-0">
-                Tổng hợp số liệu thực tế về sự cố, thời gian giải quyết lần đầu và hiệu suất xử lý theo kỹ thuật viên.
+                {% trans "Tổng hợp số liệu thực tế về sự cố, thời gian giải quyết lần đầu và hiệu suất xử lý theo kỹ thuật viên." %}
             </p>
         </div>
         <div class="d-flex flex-wrap gap-2">
             {% if report_filters_valid %}
             <a href="{% url 'tickets:reports_export_csv' %}{% if report_filter_query %}?{{ report_filter_query }}{% endif %}" class="btn btn-primary" data-report-export>
-                <i class="bi bi-download me-1"></i> Xuất CSV
+                <i class="bi bi-download me-1"></i> {% trans "Xuất CSV" %}
             </a>
             {% endif %}
             <button type="button" class="btn btn-outline-secondary" onclick="window.print()">
-                <i class="bi bi-printer me-1"></i> In báo cáo
+                <i class="bi bi-printer me-1"></i> {% trans "In báo cáo" %}
             </button>
             <a href="{% url 'tickets:dashboard' %}" class="btn btn-outline-secondary">
-                <i class="bi bi-grid-1x2 me-1"></i> Về Dashboard
+                <i class="bi bi-grid-1x2 me-1"></i> {% trans "Về Dashboard" %}
             </a>
         </div>
     </div>
 
     <section class="saas-card p-4" aria-labelledby="report-filter-heading">
-        <h2 id="report-filter-heading" class="h6 fw-bold text-dark mb-1">Bộ lọc báo cáo</h2>
-        <p class="text-muted small mb-3">Lọc theo ngày tạo ticket (múi giờ {{ report_timezone }}). Các biểu đồ, bảng kỹ thuật viên và file CSV dùng cùng bộ lọc.</p>
+        <h2 id="report-filter-heading" class="h6 fw-bold text-dark mb-1">{% trans "Bộ lọc báo cáo" %}</h2>
+        <p class="text-muted small mb-3">{% blocktrans with tz=report_timezone %}Lọc theo ngày tạo ticket (múi giờ {{ tz }}). Các biểu đồ, bảng kỹ thuật viên và file CSV dùng cùng bộ lọc.{% endblocktrans %}</p>
         <form method="get" action="{% url 'tickets:reports' %}">
             {% if report_form.errors %}
             <div class="alert alert-danger" role="alert">
-                Vui lòng sửa bộ lọc trước khi xem hoặc xuất báo cáo.
+                {% trans "Vui lòng sửa bộ lọc trước khi xem hoặc xuất báo cáo." %}
                 {{ report_form.non_field_errors }}
             </div>
             {% endif %}
@@ -71,8 +71,8 @@
                 {% endfor %}
             </div>
             <div class="d-flex flex-wrap gap-2 mt-3">
-                <button type="submit" class="btn btn-primary">Áp dụng bộ lọc</button>
-                <a href="{% url 'tickets:reports' %}" class="btn btn-outline-secondary">Xóa bộ lọc</a>
+                <button type="submit" class="btn btn-primary">{% trans "Áp dụng bộ lọc" %}</button>
+                <a href="{% url 'tickets:reports' %}" class="btn btn-outline-secondary">{% trans "Xóa bộ lọc" %}</a>
             </div>
         </form>
     </section>
@@ -81,29 +81,29 @@
     <div class="alert alert-info mb-0 d-flex align-items-center gap-2" role="status">
         <i class="bi bi-info-circle-fill"></i>
         <div>
-            Có <strong>{{ stats.total }} ticket</strong> phù hợp, trong đó <strong>{{ stats.unassigned }}</strong> ticket chưa phân công.
-            {% if not stats.total %}Không có ticket phù hợp với bộ lọc. File CSV vẫn có hàng tiêu đề.{% endif %}
+            {% blocktrans with total=stats.total unassigned=stats.unassigned %}Có <strong>{{ total }} ticket</strong> phù hợp, trong đó <strong>{{ unassigned }}</strong> ticket chưa phân công.{% endblocktrans %}
+            {% if not stats.total %}{% trans "Không có ticket phù hợp với bộ lọc. File CSV vẫn có hàng tiêu đề." %}{% endif %}
         </div>
     </div>
 
     <section aria-labelledby="resolution-summary-heading">
-        <h2 id="resolution-summary-heading" class="h5 fw-bold text-dark mb-1">Thời gian giải quyết lần đầu</h2>
-        <p class="small text-muted mb-3">Tính từ lúc tạo ticket đến lần đầu chuyển sang Đã xử lý, bao gồm thời gian chờ. Ticket thiếu lịch sử không được tính trung bình.</p>
+        <h2 id="resolution-summary-heading" class="h5 fw-bold text-dark mb-1">{% trans "Thời gian giải quyết lần đầu" %}</h2>
+        <p class="small text-muted mb-3">{% trans "Tính từ lúc tạo ticket đến lần đầu chuyển sang Đã xử lý, bao gồm thời gian chờ. Ticket thiếu lịch sử không được tính trung bình." %}</p>
         <div class="row g-3">
             <div class="col-12 col-md-6 col-xl-3"><div class="kpi-card">
-                <span class="text-muted small fw-semibold">Thời gian trung bình</span>
+                <span class="text-muted small fw-semibold">{% trans "Thời gian trung bình" %}</span>
                 <div class="kpi-num fs-4 text-primary" data-resolution-average>{{ resolution_stats.average_label }}</div>
             </div></div>
             <div class="col-12 col-md-6 col-xl-3"><div class="kpi-card">
-                <span class="text-muted small fw-semibold">Ticket đủ dữ liệu</span>
+                <span class="text-muted small fw-semibold">{% trans "Ticket đủ dữ liệu" %}</span>
                 <div class="kpi-num text-dark">{{ resolution_stats.measured }}</div>
             </div></div>
             <div class="col-12 col-md-6 col-xl-3"><div class="kpi-card">
-                <span class="text-muted small fw-semibold">Chưa giải quyết</span>
+                <span class="text-muted small fw-semibold">{% trans "Chưa giải quyết" %}</span>
                 <div class="kpi-num text-warning">{{ resolution_stats.pending }}</div>
             </div></div>
             <div class="col-12 col-md-6 col-xl-3"><div class="kpi-card">
-                <span class="text-muted small fw-semibold">Chưa đủ dữ liệu</span>
+                <span class="text-muted small fw-semibold">{% trans "Chưa đủ dữ liệu" %}</span>
                 <div class="kpi-num text-secondary">{{ resolution_stats.missing }}</div>
             </div></div>
         </div>
@@ -114,14 +114,14 @@
         <div class="col-12 col-md-6 col-xl-3">
             <div class="report-card">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h2 class="h6 mb-0 fw-bold"><i class="bi bi-pie-chart text-warning me-2"></i>Trạng Thái Ticket</h2>
+                    <h2 class="h6 mb-0 fw-bold"><i class="bi bi-pie-chart text-warning me-2"></i>{% trans "Trạng Thái Ticket" %}</h2>
                     <span class="badge-pastel badge-status-in_progress">{{ stats.total }} ticket</span>
                 </div>
                 <div class="chart-container">
                     <canvas id="reportStatusChart"></canvas>
                 </div>
                 <div class="mt-3 pt-2 border-top small text-muted text-center">
-                    Đã xử lý hoặc đã đóng: <strong>{% widthratio stats.completed stats.total 100 %}%</strong>
+                    {% trans "Đã xử lý hoặc đã đóng:" %} <strong>{% widthratio stats.completed stats.total 100 %}%</strong>
                 </div>
             </div>
         </div>
@@ -129,14 +129,14 @@
         <div class="col-12 col-md-6 col-xl-3">
             <div class="report-card">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h2 class="h6 mb-0 fw-bold"><i class="bi bi-bar-chart text-danger me-2"></i>Mức Độ Ưu Tiên</h2>
-                    <span class="badge-pastel badge-urgent">{{ priority_stats.urgent }} khẩn cấp</span>
+                    <h2 class="h6 mb-0 fw-bold"><i class="bi bi-bar-chart text-danger me-2"></i>{% trans "Mức Độ Ưu Tiên" %}</h2>
+                    <span class="badge-pastel badge-urgent">{{ priority_stats.urgent }} {% trans "khẩn cấp" %}</span>
                 </div>
                 <div class="chart-container">
                     <canvas id="reportPriorityChart"></canvas>
                 </div>
                 <div class="mt-3 pt-2 border-top small text-muted text-center">
-                    Phân bổ mức độ nghiêm trọng
+                    {% trans "Phân bổ mức độ nghiêm trọng" %}
                 </div>
             </div>
         </div>
@@ -144,18 +144,18 @@
         <div class="col-12 col-md-6 col-xl-3">
             <div class="report-card">
                 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-                    <h2 class="h6 mb-0 fw-bold"><i class="bi bi-graph-up text-primary me-2"></i>Xu Hướng Phát Sinh</h2>
+                    <h2 class="h6 mb-0 fw-bold"><i class="bi bi-graph-up text-primary me-2"></i>{% trans "Xu Hướng Phát Sinh" %}</h2>
                     <div class="btn-group btn-group-sm">
-                        <button type="button" class="btn btn-outline-primary btn-sm active" id="repBtn7d" onclick="switchReportTimeRange('days_7')">7 ngày</button>
-                        <button type="button" class="btn btn-outline-primary btn-sm" id="repBtn30d" onclick="switchReportTimeRange('days_30')">30 ngày</button>
-                        <button type="button" class="btn btn-outline-primary btn-sm" id="repBtnMonths" onclick="switchReportTimeRange('months')">Tháng</button>
+                        <button type="button" class="btn btn-outline-primary btn-sm active" id="repBtn7d" onclick="switchReportTimeRange('days_7')">{% trans "7 ngày" %}</button>
+                        <button type="button" class="btn btn-outline-primary btn-sm" id="repBtn30d" onclick="switchReportTimeRange('days_30')">{% trans "30 ngày" %}</button>
+                        <button type="button" class="btn btn-outline-primary btn-sm" id="repBtnMonths" onclick="switchReportTimeRange('months')">{% trans "Tháng" %}</button>
                     </div>
                 </div>
                 <div class="chart-container">
                     <canvas id="reportTimeChart"></canvas>
                 </div>
                 <div class="mt-3 pt-2 border-top small text-muted text-center">
-                    Kết thúc tại {{ report_anchor|date:'d/m/Y' }}, trong phạm vi bộ lọc.
+                    {% blocktrans with anchor=report_anchor|date:'d/m/Y' %}Kết thúc tại {{ anchor }}, trong phạm vi bộ lọc.{% endblocktrans %}
                 </div>
             </div>
         </div>
@@ -163,27 +163,27 @@
         <div class="col-12 col-md-6 col-xl-3">
             <div class="report-card">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h2 class="h6 mb-0 fw-bold"><i class="bi bi-hdd-network text-success me-2"></i>Cơ Cấu Nhóm Sự Cố</h2>
+                    <h2 class="h6 mb-0 fw-bold"><i class="bi bi-hdd-network text-success me-2"></i>{% trans "Cơ Cấu Nhóm Sự Cố" %}</h2>
                 </div>
                 <div class="chart-container">
                     <canvas id="reportCategoryChart"></canvas>
                 </div>
                 <div class="mt-3 pt-2 border-top small text-muted text-center">
-                    Theo nhóm sự cố đã lưu; mỗi ticket chỉ được tính một lần.
+                    {% trans "Theo nhóm sự cố đã lưu; mỗi ticket chỉ được tính một lần." %}
                 </div>
-                {% if chart_data.category.has_unclassified %}<p class="small text-warning-emphasis mt-2 mb-0">Chưa xác định: có ticket mang nhóm trống hoặc không còn hợp lệ; cần kiểm tra lại dữ liệu.</p>{% endif %}
+                {% if chart_data.category.has_unclassified %}<p class="small text-warning-emphasis mt-2 mb-0">{% trans "Chưa xác định: có ticket mang nhóm trống hoặc không còn hợp lệ; cần kiểm tra lại dữ liệu." %}</p>{% endif %}
             </div>
         </div>
     </div>
 
     <section id="resolution-times" class="saas-card p-4" aria-labelledby="resolution-table-heading">
-        <h2 id="resolution-table-heading" class="h5 fw-bold text-dark mb-1">Chi tiết thời gian giải quyết lần đầu</h2>
-        <p class="text-muted small mb-3">Ngày, giờ theo múi giờ {{ report_timezone }}. CSV xuất toàn bộ ticket theo bộ lọc, kèm thời gian giải quyết tính bằng phút.</p>
+        <h2 id="resolution-table-heading" class="h5 fw-bold text-dark mb-1">{% trans "Chi tiết thời gian giải quyết lần đầu" %}</h2>
+        <p class="text-muted small mb-3">{% blocktrans with tz=report_timezone %}Ngày, giờ theo múi giờ {{ tz }}. CSV xuất toàn bộ ticket theo bộ lọc, kèm thời gian giải quyết tính bằng phút.{% endblocktrans %}</p>
         <div class="table-responsive border rounded-3">
             <table class="table table-hover table-enterprise align-middle mb-0">
                 <thead><tr>
-                    <th>Mã ticket / Tiêu đề</th><th>Người phụ trách hiện tại</th>
-                    <th>Ngày tạo</th><th>Giải quyết lần đầu</th><th>Thời gian giải quyết</th>
+                    <th>{% trans "Mã ticket / Tiêu đề" %}</th><th>{% trans "Người phụ trách hiện tại" %}</th>
+                    <th>{% trans "Ngày tạo" %}</th><th>{% trans "Giải quyết lần đầu" %}</th><th>{% trans "Thời gian giải quyết" %}</th>
                 </tr></thead>
                 <tbody>
                 {% for row in resolution_rows %}
@@ -197,16 +197,16 @@
                     <td class="font-monospace small text-muted">{% if row.resolved_at %}<time datetime="{{ row.resolved_at|date:'c' }}">{{ row.resolved_at|date:'H:i:s, d/m/Y' }}</time>{% else %}—{% endif %}</td>
                     <td>{% if row.state == 'measured' %}<span class="fw-semibold text-dark">{{ row.duration_label }}</span>{% else %}<span class="text-muted">{{ row.state_label }}</span>{% endif %}</td>
                 </tr>
-                {% empty %}<tr><td colspan="5" class="text-center text-muted py-4">Không có ticket phù hợp để hiển thị thời gian giải quyết.</td></tr>{% endfor %}
+                {% empty %}<tr><td colspan="5" class="text-center text-muted py-4">{% trans "Không có ticket phù hợp để hiển thị thời gian giải quyết." %}</td></tr>{% endfor %}
                 </tbody>
             </table>
         </div>
         {% if resolution_page_obj.has_other_pages %}
-        <nav class="mt-3" aria-label="Phân trang thời gian giải quyết">
+        <nav class="mt-3" aria-label="{% trans 'Phân trang thời gian giải quyết' %}">
             <ul class="pagination pagination-sm justify-content-center flex-wrap mb-0">
-                {% if resolution_page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?{% if report_filter_query %}{{ report_filter_query }}&amp;{% endif %}resolution_page={{ resolution_page_obj.previous_page_number }}#resolution-times">Trang trước</a></li>{% endif %}
-                <li class="page-item active"><span class="page-link" aria-current="page">Trang {{ resolution_page_obj.number }} / {{ resolution_page_obj.paginator.num_pages }}</span></li>
-                {% if resolution_page_obj.has_next %}<li class="page-item"><a class="page-link" href="?{% if report_filter_query %}{{ report_filter_query }}&amp;{% endif %}resolution_page={{ resolution_page_obj.next_page_number }}#resolution-times">Trang sau</a></li>{% endif %}
+                {% if resolution_page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?{% if report_filter_query %}{{ report_filter_query }}&amp;{% endif %}resolution_page={{ resolution_page_obj.previous_page_number }}#resolution-times">{% trans "Trang trước" %}</a></li>{% endif %}
+                <li class="page-item active"><span class="page-link" aria-current="page">{% blocktrans with current=resolution_page_obj.number total=resolution_page_obj.paginator.num_pages %}Trang {{ current }} / {{ total }}{% endblocktrans %}</span></li>
+                {% if resolution_page_obj.has_next %}<li class="page-item"><a class="page-link" href="?{% if report_filter_query %}{{ report_filter_query }}&amp;{% endif %}resolution_page={{ resolution_page_obj.next_page_number }}#resolution-times">{% trans "Trang sau" %}</a></li>{% endif %}
             </ul>
         </nav>
         {% endif %}
@@ -217,9 +217,9 @@
         <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
                 <h2 class="h5 mb-1 fw-bold text-dark">
-                    <i class="bi bi-person-workspace text-primary me-2"></i>Tổng Hợp Năng Suất Kỹ Thuật Viên
+                    <i class="bi bi-person-workspace text-primary me-2"></i>{% trans "Tổng Hợp Năng Suất Kỹ Thuật Viên" %}
                 </h2>
-                <p class="text-muted small mb-0">Khối lượng công việc được giao và tỷ lệ giải quyết sự cố theo dữ liệu thực tế.</p>
+                <p class="text-muted small mb-0">{% trans "Khối lượng công việc được giao và tỷ lệ giải quyết sự cố theo dữ liệu thực tế." %}</p>
             </div>
         </div>
 
@@ -228,12 +228,12 @@
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>Kỹ thuật viên</th>
-                        <th>Phòng ban</th>
-                        <th class="text-center">Tổng được giao</th>
-                        <th class="text-center">Đang xử lý</th>
-                        <th class="text-center">Đã giải quyết</th>
-                        <th class="text-end">Tiến độ hoàn thành</th>
+                        <th>{% trans "Kỹ thuật viên" %}</th>
+                        <th>{% trans "Phòng ban" %}</th>
+                        <th class="text-center">{% trans "Tổng được giao" %}</th>
+                        <th class="text-center">{% trans "Đang xử lý" %}</th>
+                        <th class="text-center">{% trans "Đã giải quyết" %}</th>
+                        <th class="text-end">{% trans "Tiến độ hoàn thành" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -245,7 +245,7 @@
                             {% if item.tech.email %}<small class="text-muted">{{ item.tech.email }}</small>{% endif %}
                         </td>
                         <td>
-                            <span class="text-secondary small">{{ item.tech.profile.department|default:"Chưa cập nhật" }}</span>
+                            <span class="text-secondary small">{{ item.tech.profile.department|default:_("Chưa cập nhật") }}</span>
                         </td>
                         <td class="text-center">
                             <span class="badge-pastel badge-status-closed">{{ item.total }}</span>
@@ -265,14 +265,14 @@
                                     <span class="small font-monospace fw-bold text-success">{% widthratio item.resolved item.total 100 %}%</span>
                                 </div>
                             {% else %}
-                                <span class="text-muted small">Chưa có ticket</span>
+                                <span class="text-muted small">{% trans "Chưa có ticket" %}</span>
                             {% endif %}
                         </td>
                     </tr>
                     {% empty %}
                     <tr>
                         <td colspan="7" class="text-center py-4 text-muted">
-                            Chưa có dữ liệu phân công kỹ thuật viên trong hệ thống.
+                            {% trans "Chưa có dữ liệu phân công kỹ thuật viên trong hệ thống." %}
                         </td>
                     </tr>
                     {% endfor %}
@@ -364,7 +364,7 @@
             data: {
                 labels: reportData.priority.labels,
                 datasets: [{
-                    label: 'Số sự cố',
+                    label: '{% trans "Số sự cố" %}',
                     data: reportData.priority.data,
                     backgroundColor: reportData.priority.colors,
                     borderRadius: 6
@@ -386,7 +386,7 @@
             data: {
                 labels: reportData.time_series.days_7.labels,
                 datasets: [{
-                    label: 'Số ticket',
+                    label: '{% trans "Số ticket" %}',
                     data: reportData.time_series.days_7.data,
                     borderColor: p.lineColor,
                     backgroundColor: p.lineBg,

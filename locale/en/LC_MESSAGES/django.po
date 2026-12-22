@@ -1,0 +1,2213 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: UTH Helpdesk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid " (đã vô hiệu hóa)"
+msgstr " (inactive)"
+
+msgid "%(count)s người đã ghi nhận/theo dõi cùng sự cố. Bộ phận kỹ thuật cập nhật chung trên phiếu %(code)s."
+msgstr "%(count)s people have reported/followed this incident. Technicians post shared updates on ticket %(code)s."
+
+msgid "0 / 5.000 ký tự"
+msgstr "0 / 5,000 characters"
+
+msgid "0 giây"
+msgstr "0 seconds"
+
+msgid "04 nhóm sự cố"
+msgstr "04 incident categories"
+
+msgid "1. Chọn chủ đề giao diện"
+msgstr "1. Choose Theme"
+
+msgid "1. Chọn chủ đề theo mùa"
+msgstr "1. Choose Seasonal Theme"
+
+msgid "2. Chế độ Sáng / Tối"
+msgstr "2. Light / Dark Mode"
+
+msgid "30 ngày"
+msgstr "30 days"
+
+msgid "30 ngày qua"
+msgstr "Last 30 days"
+
+msgid "6 tháng"
+msgstr "6 months"
+
+msgid "7 ngày"
+msgstr "7 days"
+
+msgid "7 ngày qua"
+msgstr "Last 7 days"
+
+msgid "BÁO SỰ CỐ ĐẦY ĐỦ"
+msgstr "COMPLETE INCIDENT REPORT"
+
+msgid "Bài hướng dẫn"
+msgstr "Guide Article"
+
+msgid "Báo Cáo & Thống Kê Sự Cố"
+msgstr "Incident Reports & Statistics"
+
+msgid "Báo Cáo & Thống Kê Sự Cố Mạng"
+msgstr "Network Incident Reports & Statistics"
+
+msgid "Báo cáo thống kê"
+msgstr "Reports & Statistics"
+
+msgid "Báo sự cố VPN"
+msgstr "Report VPN issue"
+
+msgid "Báo sự cố khác"
+msgstr "Report other issue"
+
+msgid "Báo sự cố máy in"
+msgstr "Report printer issue"
+
+msgid "Báo sự cố mạng"
+msgstr "Report network issue"
+
+msgid "Báo sự cố mới"
+msgstr "Report new incident"
+
+msgid "Báo sự cố nhanh chóng với thông tin vị trí chính xác"
+msgstr "Report incidents quickly with accurate location details"
+
+msgid "Bình thường"
+msgstr "Normal"
+
+msgid "Bình thường (Normal)"
+msgstr "Normal"
+
+msgid "Bạn chưa có ticket nào"
+msgstr "You don't have any tickets yet."
+
+msgid "Bạn có chắc chắn muốn xóa ticket %(code)s? Hành động này không thể hoàn tác."
+msgstr "Are you sure you want to delete ticket %(code)s? This action cannot be undone."
+
+msgid "Bạn cần hỗ trợ"
+msgstr "Need help"
+
+msgid "Bạn cần hỗ trợ gì?"
+msgstr "How can we help you?"
+
+msgid "Bạn không cần tạo thêm ticket cho sự cố này. Hãy theo dõi phiếu đại diện để nhận tiến trình xử lý."
+msgstr "You do not need to create another ticket for this incident. Follow the representative ticket for progress updates."
+
+msgid "Bạn vừa yêu cầu gửi email xác thực. Vui lòng đợi khoảng %(seconds)s giây rồi thử lại."
+msgstr "You recently requested a verification email. Please wait %(seconds)s seconds and try again."
+
+msgid "Bạn đang gặp sự cố gì?"
+msgstr "What issue are you experiencing?"
+
+msgid "Bạn đang theo dõi phiếu đại diện; không tạo thêm phiếu trùng."
+msgstr "You are following the representative ticket; no duplicate ticket was created."
+
+msgid "Bạn đã đăng ký theo dõi tiến trình xử lý."
+msgstr "You are now following the resolution progress."
+
+msgid "Bản nháp"
+msgstr "Draft"
+
+msgid "Bản xem thử chỉ ghi nhận tên và dung lượng, chưa lưu nội dung file."
+msgstr "Preview mode only records the file name and size, not file contents."
+
+msgid "Bảo mật & Phân quyền nội bộ"
+msgstr "Internal Security & Access Control"
+
+msgid "Bật hiệu ứng chuyển động theo mùa (Animations)"
+msgstr "Enable Seasonal Animations"
+
+msgid "BẮT ĐẦU SỬ DỤNG"
+msgstr "GET STARTED"
+
+msgid "BẮT ĐẦU ĐO"
+msgstr "START TEST"
+
+msgid "Bắt đầu cuộc trò chuyện mới"
+msgstr "Start a new conversation"
+
+msgid "Bỏ file đã chọn"
+msgstr "Remove selected file"
+
+msgid "Bỏ phân công"
+msgstr "Unassign"
+
+msgid "Bỏ phân công kỹ thuật viên hiện tại cho ticket %(code)s?"
+msgstr "Unassign the current technician from ticket %(code)s?"
+
+msgid "Bổ sung thông tin hoặc trao đổi về sự cố…"
+msgstr "Add details or discuss the incident…"
+
+msgid "Bộ lọc báo cáo"
+msgstr "Report Filters"
+
+msgid "Bộ lọc thời gian"
+msgstr "Time range filter"
+
+msgid "Bộ sưu tập Theme"
+msgstr "Theme Gallery"
+
+msgid "Bộ sưu tập giao diện (5 Chủ đề × Sáng/Tối)"
+msgstr "Theme Gallery (5 Themes × Light/Dark)"
+
+msgid "CHÀO MỪNG TRỞ LẠI"
+msgstr "WELCOME BACK"
+
+msgid "Cao"
+msgstr "High"
+
+msgid "Cao (High)"
+msgstr "High"
+
+msgid "Chi tiết"
+msgstr "Details"
+
+msgid "Chi tiết Audit Log"
+msgstr "Audit Log Details"
+
+msgid "Chi tiết sự cố"
+msgstr "Incident Details"
+
+msgid "Chi tiết thời gian giải quyết lần đầu"
+msgstr "First-Resolution Time Details"
+
+msgid "Chia sẻ các bước xử lý sự cố để người dùng và trợ lý Helpdesk có thể tra cứu."
+msgstr "Share troubleshooting steps so users and the Helpdesk assistant can look them up."
+
+msgid "Cho biết lỗi bắt đầu lúc nào và ảnh hưởng đến bao nhiêu người."
+msgstr "Specify when the issue started and how many people are affected."
+
+msgid "Cho biết sự cố ảnh hưởng một người hay nhiều người, và công việc có bị gián đoạn không."
+msgstr "Indicate whether the issue affects one or multiple people, and whether work is interrupted."
+
+msgid "Chuyển sang chế độ tối"
+msgstr "Switch to dark mode"
+
+msgid "Chuyển sang Đang xử lý từ Dashboard"
+msgstr "Changed to In Progress from Dashboard"
+
+msgid "Chuyển trạng thái"
+msgstr "Change status"
+
+msgid "Chuyển trạng thái: %(status)s"
+msgstr "Status changed: %(status)s"
+
+msgid "Chuẩn bị hình ảnh hoặc file log giúp kỹ thuật viên xác định nguyên nhân."
+msgstr "Prepare screenshots or log files to help technicians identify the root cause."
+
+msgid "Chuẩn thương hiệu UTH: Teal, xanh biển và Gold cân bằng."
+msgstr "UTH signature: balanced Teal, ocean blue, and Gold accents."
+
+msgid "Chưa có bài hướng dẫn được xuất bản."
+msgstr "No published guide articles yet."
+
+msgid "Chưa có bài hướng dẫn. Hãy tạo bài viết đầu tiên."
+msgstr "No guide articles yet. Create the first article."
+
+msgid "Chưa có dữ liệu"
+msgstr "No data available"
+
+msgid "Chưa có dữ liệu phân công kỹ thuật viên trong hệ thống."
+msgstr "No technician assignment data in the system yet."
+
+msgid "Chưa có dữ liệu. Hãy thực hiện phép đo đầu tiên."
+msgstr "No data yet. Run your first speed test."
+
+msgid "Chưa có email"
+msgstr "No email"
+
+msgid "Chưa có người dùng nào khai báo phòng ban trong hồ sơ."
+msgstr "No users have specified a department in their profile yet."
+
+msgid "Chưa có phản hồi nào. Bạn có thể gửi thông tin hoặc hướng dẫn bên dưới."
+msgstr "No replies yet. You can send information or instructions below."
+
+msgid "Chưa có ticket"
+msgstr "No tickets"
+
+msgid "Chưa có ticket nào trong hệ thống"
+msgstr "No tickets in the system yet"
+
+msgid "Chưa có tài khoản?"
+msgstr "Don't have an account?"
+
+msgid "Chưa có vai trò nào trong hệ thống."
+msgstr "No roles in the system yet."
+
+msgid "Chưa cập nhật"
+msgstr "Not updated"
+
+msgid "Chưa cập nhật email"
+msgstr "Email not updated"
+
+msgid "Chưa giải quyết"
+msgstr "Unresolved"
+
+msgid "Chưa gán vai trò"
+msgstr "No role assigned"
+
+msgid "Chưa hỗ trợ PDF có mật khẩu hoặc mã hóa. Vui lòng chọn bản không khóa."
+msgstr "Password-protected or encrypted PDFs are not supported. Please upload an unlocked PDF."
+
+msgid "Chưa nhận được email xác thực?"
+msgstr "Haven't received the verification email?"
+
+msgid "Chưa phân công"
+msgstr "Unassigned"
+
+msgid "Chưa xác định"
+msgstr "Unclassified"
+
+msgid "Chưa xác định (dữ liệu cũ)"
+msgstr "Unclassified (legacy data)"
+
+msgid "Chưa xác định: có ticket mang nhóm trống hoặc không còn hợp lệ; cần kiểm tra lại dữ liệu."
+msgstr "Unclassified: some tickets have an empty or invalid category; please review the data."
+
+msgid "Chưa đăng ký được tiến trình. Vui lòng thử lại."
+msgstr "Could not subscribe to progress updates. Please try again."
+
+msgid "Chưa đủ dữ liệu"
+msgstr "Insufficient data"
+
+msgid "Chế độ hiển thị"
+msgstr "Display Mode"
+
+msgid "Chế độ sáng (Light)"
+msgstr "Light Mode"
+
+msgid "Chế độ tối (Dark)"
+msgstr "Dark Mode"
+
+msgid "Chỉ chấp nhận email có đuôi %(domains)s."
+msgstr "Only %(domains)s email addresses are accepted."
+
+msgid "Chỉ chấp nhận email có đuôi @ut.edu.vn."
+msgstr "Only @ut.edu.vn email addresses are accepted."
+
+msgid "Chỉ chấp nhận file JPG, JPEG, PNG, PDF, TXT hoặc LOG."
+msgstr "Only JPG, JPEG, PNG, PDF, TXT, or LOG files are accepted."
+
+msgid "Chỉ chấp nhận địa chỉ email có đuôi %(domains)s."
+msgstr "Only email addresses ending with %(domains)s are accepted."
+
+msgid "Chỉ ghi nhận thông tin file; chưa có nội dung để tải."
+msgstr "File metadata only; no file content available to download."
+
+msgid "Chỉ hiển thị các ticket được phân công cho tài khoản của bạn."
+msgstr "Only tickets assigned to your account are shown."
+
+msgid "Chỉ quản trị viên xem được."
+msgstr "Visible to administrators only."
+
+msgid "Chỉ được nhập tối đa %(limit_value)s ký tự."
+msgstr "Maximum %(limit_value)s characters allowed."
+
+msgid "Chỉnh sửa"
+msgstr "Edit"
+
+msgid "Chỉnh sửa bài hướng dẫn"
+msgstr "Edit Guide Article"
+
+msgid "Chỉnh sửa ticket"
+msgstr "Edit Ticket"
+
+msgid "Chỉnh sửa trong Django Admin"
+msgstr "Edit in Django Admin"
+
+msgid "Chọn 1 file JPG, PNG, PDF, TXT hoặc LOG; tối đa 10 MB."
+msgstr "Choose 1 JPG, PNG, PDF, TXT, or LOG file; max 10 MB."
+
+msgid "Chọn Kỹ thuật viên phụ trách:"
+msgstr "Select Assigned Technician:"
+
+msgid "Chọn bảng màu theo mùa, chế độ Sáng/Tối và hiệu ứng chuyển động."
+msgstr "Select seasonal color palette, Light/Dark mode, and motion effects."
+
+msgid "Chọn chế độ Sáng, Tối hoặc tự động đồng bộ theo thiết lập hệ điều hành."
+msgstr "Choose Light, Dark, or automatically sync with your operating system."
+
+msgid "Chọn chế độ giao diện"
+msgstr "Select theme mode"
+
+msgid "Chọn chủ đề 4 mùa hoặc Giao diện Cổ điển, kết hợp chế độ Sáng/Tối và hiệu ứng chuyển động."
+msgstr "Choose a 4-season theme or Classic style, paired with Light/Dark mode and motion effects."
+
+msgid "Chọn chủ đề theo mùa"
+msgstr "Choose seasonal theme"
+
+msgid "Chọn kỹ thuật viên"
+msgstr "Select technician"
+
+msgid "Chọn nhóm sự cố"
+msgstr "Select category"
+
+msgid "Chọn phòng học"
+msgstr "Select room"
+
+msgid "Chọn trạng thái mới:"
+msgstr "Select new status:"
+
+msgid "Chờ tiếp nhận"
+msgstr "Pending"
+
+msgid "Chờ xác thực"
+msgstr "Pending verification"
+
+msgid "Chờ xử lý (Open)"
+msgstr "Pending (Open)"
+
+msgid "Chủ đề 4 mùa & Chế độ hiển thị"
+msgstr "4-Season Themes & Display Mode"
+
+msgid "Closed – Đã đóng"
+msgstr "Closed"
+
+msgid "Critical – Nghiêm trọng"
+msgstr "Critical"
+
+msgid "Cuối"
+msgstr "Last"
+
+msgid "Cuộc trò chuyện mới"
+msgstr "New conversation"
+
+msgid "Cài đặt"
+msgstr "Settings"
+
+msgid "Cài đặt giao diện & Hệ thống"
+msgstr "Appearance & System Settings"
+
+msgid "Cài đặt hệ thống"
+msgstr "System Settings"
+
+msgid "Cá nhân hóa giao diện theo 4 mùa hoặc phong cách Cổ điển, chế độ Sáng/Tối, hiệu ứng chuyển động và ngôn ngữ hiển thị trên UTH Helpdesk."
+msgstr "Personalize 4-season themes or Classic style, Light/Dark mode, animations, and display language on UTH Helpdesk."
+
+msgid "Cá nhân hóa giao diện theo 4 mùa, chế độ Sáng/Tối, hiệu ứng chuyển động và ngôn ngữ hiển thị trên UTH Helpdesk."
+msgstr "Personalize 4-season themes, Light/Dark mode, animations, and display language on UTH Helpdesk."
+
+msgid "Cá nhân hóa giao diện, màu sắc và trải nghiệm Helpdesk UTH."
+msgstr "Personalize your theme, colors, and UTH Helpdesk experience."
+
+msgid "Các báo cáo trùng được theo dõi trên một phiếu đại diện."
+msgstr "Duplicate reports are tracked on a single representative ticket."
+
+msgid "Các trang ticket hiện dùng dữ liệu mẫu để xem thử giao diện."
+msgstr "Ticket pages currently use sample data for preview."
+
+msgid "Các trường có dấu <span class=\"required-mark\">*</span> là bắt buộc."
+msgstr "Fields marked with <span class=\"required-mark\">*</span> are required."
+
+msgid "Các vấn đề mạng hoặc thiết bị chưa thuộc những nhóm trên."
+msgstr "Network or equipment issues not covered by the categories above."
+
+msgid "Các yêu cầu hỗ trợ của người dùng sẽ xuất hiện tại đây."
+msgstr "User support requests will appear here."
+
+msgid "Cánh hoa"
+msgstr "Petals"
+
+msgid "Câu hỏi, hội thoại gần đây và trích đoạn hướng dẫn có thể được gửi đến Trợ lý AI."
+msgstr "Questions, recent messages, and guide excerpts may be sent to the AI Assistant."
+
+msgid "Có <strong>%(count)s</strong> tài khoản chưa cập nhật phòng ban."
+msgstr "There are <strong>%(count)s</strong> accounts without a department."
+
+msgid "Có <strong>%(count)s</strong> tài khoản thường chưa được gán vai trò cụ thể."
+msgstr "There are <strong>%(count)s</strong> standard accounts without a specific role."
+
+msgid "Có <strong>%(total)s ticket</strong> phù hợp, trong đó <strong>%(unassigned)s</strong> ticket chưa phân công."
+msgstr "Found <strong>%(total)s matching tickets</strong>, including <strong>%(unassigned)s</strong> unassigned."
+
+msgid "Cũ nhất"
+msgstr "Oldest"
+
+msgid "Cơ Cấu Nhóm Sự Cố"
+msgstr "Category Breakdown"
+
+msgid "Cơ sở"
+msgstr "Campus"
+
+msgid "CẤU HÌNH & QUẢN TRỊ"
+msgstr "CONFIGURATION & ADMINISTRATION"
+
+msgid "Cấu hình & Quản lý"
+msgstr "Configuration & Management"
+
+msgid "Cấu hình vị trí từ <code>tickets/data/locations.json</code> (%(c)s cơ sở · %(b)s tòa nhà · %(r)s phòng)."
+msgstr "Location configuration from <code>tickets/data/locations.json</code> (%(c)s campuses · %(b)s buildings · %(r)s rooms)."
+
+msgid "Cần bắt đầu xử lý"
+msgstr "Needs attention"
+
+msgid "Cần hướng dẫn nhanh?"
+msgstr "Need quick guidance?"
+
+msgid "Cần kiểm tra lại trường <code>category</code>"
+msgstr "Review the <code>category</code> field"
+
+msgid "CẬP NHẬT THÔNG TIN"
+msgstr "UPDATE INFORMATION"
+
+msgid "Cập nhật"
+msgstr "Update"
+
+msgid "Cập nhật lần cuối"
+msgstr "Last Updated"
+
+msgid "Cập nhật thông tin sự cố để đội ngũ kỹ thuật hỗ trợ chính xác và nhanh hơn."
+msgstr "Update incident details so the technical team can assist faster and more accurately."
+
+msgid "Cập nhật tiến độ"
+msgstr "Update progress"
+
+msgid "Cập nhật tiến độ:"
+msgstr "Update progress:"
+
+msgid "Cập nhật trạng thái:"
+msgstr "Update status:"
+
+msgid "Cập nhật tức thì"
+msgstr "Instant preview"
+
+msgid "Cập nhật:"
+msgstr "Updated:"
+
+msgid "Cổ điển (Classic)"
+msgstr "Classic"
+
+msgid "Cổng hỗ trợ kỹ thuật"
+msgstr "Technical Support Portal"
+
+msgid "Cổng tiếp nhận & điều phối sự cố CNTT"
+msgstr "IT Incident Intake & Dispatch Portal"
+
+msgid "Danh mục & Vai trò"
+msgstr "Categories & Roles"
+
+msgid "Danh mục Cơ sở, Tòa nhà & Phòng học"
+msgstr "Campuses, Buildings & Rooms"
+
+msgid "Danh sách Phòng ban"
+msgstr "Departments"
+
+msgid "Danh sách Ticket"
+msgstr "Ticket List"
+
+msgid "Danh sách công việc được giao"
+msgstr "Assigned Tasks"
+
+msgid "Danh sách ticket"
+msgstr "Ticket List"
+
+msgid "Danh sách ticket thực tế từ hệ thống, hỗ trợ tìm kiếm, lọc và điều phối nhanh."
+msgstr "Live ticket list from the system with search, filtering, and quick dispatch."
+
+msgid "Dark – Tối"
+msgstr "Dark Mode"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Dashboard Kỹ Thuật Viên"
+msgstr "Technician Dashboard"
+
+msgid "Dashboard Quản Trị"
+msgstr "Admin Dashboard"
+
+msgid "Dashboard Quản Trị Hệ Thống"
+msgstr "System Admin Dashboard"
+
+msgid "Dịu mắt ban đêm."
+msgstr "Easy on the eyes."
+
+msgid "Dữ liệu thực tế từ bảng <code>roles</code>."
+msgstr "Live data from the <code>roles</code> table."
+
+msgid "Dữ liệu thực tế từ cơ sở dữ liệu hệ thống (tài khoản, vai trò, phòng ban và nhóm sự cố)."
+msgstr "Live data from the system database (accounts, roles, departments, and categories)."
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Email & Xác thực"
+msgstr "Email & Verification"
+
+msgid "Email người gửi"
+msgstr "Reporter Email"
+
+msgid "File PDF bị lỗi hoặc có cấu trúc không được hỗ trợ. Hãy xuất lại file."
+msgstr "PDF file is corrupted or has an unsupported structure."
+
+msgid "File TXT/LOG cần dùng UTF-8 hoặc UTF-16 có BOM. Hãy lưu lại file với mã hóa này."
+msgstr "TXT/LOG files must use UTF-8 or UTF-16 with BOM."
+
+msgid "File TXT/LOG rỗng hoặc chứa dữ liệu nhị phân không hợp lệ."
+msgstr "TXT/LOG file is empty or contains invalid binary data."
+
+msgid "File không phải PDF hợp lệ."
+msgstr "File is not a valid PDF."
+
+msgid "File sẽ được lưu khi ticket được tạo thành công."
+msgstr "The file will be saved once the ticket is created."
+
+msgid "File vượt quá 10 MB."
+msgstr "File exceeds 10 MB."
+
+msgid "File đính kèm"
+msgstr "Attachment"
+
+msgid "File ảnh bị lỗi hoặc không phải ảnh JPG/PNG hợp lệ."
+msgstr "Image file is corrupted or not a valid JPG/PNG."
+
+msgid "Full English interface for UTH Helpdesk portal and dashboards."
+msgstr "Full English interface for UTH Helpdesk portal and dashboards."
+
+msgid "Ghi chú cập nhật trạng thái…"
+msgstr "Status update note…"
+
+msgid "Ghi chú phân công (tùy chọn):"
+msgstr "Assignment note (optional):"
+
+msgid "Ghi chú phân công (tùy chọn)…"
+msgstr "Assignment note (optional)…"
+
+msgid "Ghi chú xử lý:"
+msgstr "Resolution note:"
+
+msgid "Ghi lại thao tác kỹ thuật đã thực hiện…"
+msgstr "Describe technical actions taken…"
+
+msgid "Ghi lại thời điểm xảy ra lỗi, thiết bị đang dùng và thông báo lỗi hiển thị trên màn hình."
+msgstr "Note when the error occurred, the device used, and any on-screen error message."
+
+msgid "Ghi đúng phòng hoặc vị trí xảy ra sự cố."
+msgstr "Specify the exact room or location where the incident occurred."
+
+msgid "Giao diện hiển thị"
+msgstr "Display Theme"
+
+msgid "Giao kỹ thuật viên"
+msgstr "Assign Technician"
+
+msgid "Giải quyết lần đầu"
+msgstr "First Resolved"
+
+msgid "Giảm chói mắt khi làm việc buổi tối, giữ nguyên độ tương phản cao."
+msgstr "Reduces eye strain at night while preserving high contrast."
+
+msgid "Giới thiệu HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH"
+msgstr "About UTH IT HELPDESK SYSTEM"
+
+msgid "Giữ riêng mật khẩu và mã xác thực."
+msgstr "Keep passwords and verification codes private."
+
+msgid "Gán KTV:"
+msgstr "Assigned Tech:"
+
+msgid "GỬI YÊU CẦU HỖ TRỢ"
+msgstr "SUBMIT SUPPORT REQUEST"
+
+msgid "Gửi câu hỏi"
+msgstr "Send question"
+
+msgid "Gửi liên kết đặt lại mật khẩu"
+msgstr "Send Password Reset Link"
+
+msgid "Gửi lại email xác thực"
+msgstr "Resend verification email"
+
+msgid "Gửi lại liên kết xác thực"
+msgstr "Resend verification link"
+
+msgid "Gửi phản hồi"
+msgstr "Send Reply"
+
+msgid "High – Cao"
+msgstr "High"
+
+msgid "Hiển thị %(start)s–%(end)s / %(total)s tài khoản"
+msgstr "Showing %(start)s–%(end)s of %(total)s accounts"
+
+msgid "Hiển thị <strong>%(start)s–%(end)s</strong> / <strong>%(total)s</strong> ticket"
+msgstr "Showing <strong>%(start)s–%(end)s</strong> of <strong>%(total)s</strong> tickets"
+
+msgid "Hiệu ứng chuyển động"
+msgstr "Motion Effects"
+
+msgid "Hiệu ứng theo mùa trên giao diện."
+msgstr "Seasonal animations on interface."
+
+msgid "Hoàn thành"
+msgstr "Completed"
+
+msgid "Hoạt động"
+msgstr "Active"
+
+msgid "Hãy chọn nhóm sự cố và vị trí hợp lệ để theo dõi."
+msgstr "Please select a valid category and location to follow."
+
+msgid "Hôm nay"
+msgstr "Today"
+
+msgid "Hướng dẫn báo sự cố"
+msgstr "Incident reporting guide"
+
+msgid "Hướng dẫn tự xử lý các sự cố mạng thường gặp."
+msgstr "Self-service guides for common network issues."
+
+msgid "Hạt sáng"
+msgstr "Sun motes"
+
+msgid "HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH"
+msgstr "UTH IT HELPDESK SYSTEM"
+
+msgid "Hệ thống Hỗ trợ Kỹ thuật UTH (UTH IT Helpdesk) — Tiếp nhận và xử lý sự cố kỹ thuật tập trung."
+msgstr "UTH IT Helpdesk — Centralized technical incident intake and resolution."
+
+msgid "Hệ thống quản lý yêu cầu hỗ trợ kỹ thuật, kết nối mạng và thiết bị tập trung cho giảng viên, sinh viên và cán bộ UTH."
+msgstr "Centralized IT support, network connectivity, and equipment management system for UTH faculty, students, and staff."
+
+msgid "Hệ thống sẽ <strong>tự động xác định độ ưu tiên</strong> dựa trên mô tả sự cố và số lượng người cùng báo tại một khu vực, sau đó chuyển trực tiếp cho kỹ thuật viên phù hợp nhất."
+msgstr "The system will <strong>automatically determine priority</strong> based on the description and number of reports in the same area, then route directly to the best technician."
+
+msgid "Hệ thống tự động gửi email thông báo khi ticket được tiếp nhận, phân công xử lý, cập nhật tiến độ hoặc hoàn tất giải quyết tới địa chỉ email đã đăng ký."
+msgstr "The system automatically sends email notifications when a ticket is created, assigned, updated, or resolved to your registered email address."
+
+msgid "Họ và tên"
+msgstr "Full Name"
+
+msgid "Hỏi trợ lý hoặc <a href=\"%(kb_url)s\" data-kb-suggestion data-kb-url=\"%(kb_url)s\">đọc hướng dẫn theo nhóm sự cố</a> trước khi gửi ticket."
+msgstr "Ask the assistant or <a href=\"%(kb_url)s\" data-kb-suggestion data-kb-url=\"%(kb_url)s\">read guides by category</a> before submitting a ticket."
+
+msgid "Hỏi trợ lý hoặc <a href=\"%(kb_url)s?q=%(kb_q)s\" data-kb-suggestion data-kb-url=\"%(kb_url)s\">đọc hướng dẫn theo nhóm sự cố</a> trước khi gửi ticket."
+msgstr "Ask the assistant or <a href=\"%(kb_url)s?q=%(kb_q)s\" data-kb-suggestion data-kb-url=\"%(kb_url)s\">read guides by category</a> before submitting a ticket."
+
+msgid "Hỏi trợ lý về cách sử dụng Helpdesk hoặc các bước kiểm tra lỗi mạng cơ bản."
+msgstr "Ask the assistant how to use Helpdesk or basic network troubleshooting steps."
+
+msgid "Hủy"
+msgstr "Cancel"
+
+msgid "In Progress – Đang xử lý"
+msgstr "In Progress"
+
+msgid "In báo cáo"
+msgstr "Print Report"
+
+msgid "KHÔI PHỤC TÀI KHOẢN"
+msgstr "ACCOUNT RECOVERY"
+
+msgid "KHÔNG GIAN CÁ NHÂN"
+msgstr "PERSONAL WORKSPACE"
+
+msgid "KHÔNG GIAN KỸ THUẬT VIÊN"
+msgstr "TECHNICIAN WORKSPACE"
+
+msgid "Khi cần hỗ trợ, hãy tạo ticket để theo dõi quá trình xử lý."
+msgstr "When you need assistance, create a ticket to track resolution progress."
+
+msgid "Kho kiến thức"
+msgstr "Knowledge Base"
+
+msgid "Khôi phục mặc định"
+msgstr "Reset to Default"
+
+msgid "Không Gian Làm Việc Kỹ Thuật Viên"
+msgstr "Technician Workspace"
+
+msgid "Không chấp nhận file rỗng."
+msgstr "Empty files are not accepted."
+
+msgid "Không có dữ liệu vị trí."
+msgstr "No location data available."
+
+msgid "Không có thông tin nào thay đổi."
+msgstr "No changes were made."
+
+msgid "Không có ticket nào phù hợp với bộ lọc hiện tại."
+msgstr "No tickets match the current filters."
+
+msgid "Không có ticket nào được giao phù hợp với bộ lọc hiện tại."
+msgstr "No assigned tickets match the current filters."
+
+msgid "Không có ticket phù hợp với bộ lọc. File CSV vẫn có hàng tiêu đề."
+msgstr "No tickets match the filter. The CSV file still includes the header row."
+
+msgid "Không có ticket phù hợp để hiển thị thời gian giải quyết."
+msgstr "No matching tickets to display resolution time."
+
+msgid "Không có tài khoản nào phù hợp với bộ lọc hiện tại."
+msgstr "No accounts match the current filters."
+
+msgid "Không gian làm việc"
+msgstr "Workspace"
+
+msgid "Không kết nối được VPN"
+msgstr "Cannot connect to VPN"
+
+msgid "Không kết nối được VPN hoặc không vào được tài nguyên nội bộ."
+msgstr "Unable to connect to VPN or access internal resources."
+
+msgid "Không tìm thấy bài hướng dẫn phù hợp với “%(query)s”. Hãy thử từ khóa khác."
+msgstr "No guide articles found matching “%(query)s”. Try another keyword."
+
+msgid "Không tìm thấy máy in mạng hoặc không gửi được lệnh in."
+msgstr "Network printer not found or unable to print."
+
+msgid "Không tìm thấy ticket phù hợp"
+msgstr "No matching tickets found"
+
+msgid "Khẩn cấp"
+msgstr "Urgent"
+
+msgid "Khẩn cấp (Critical)"
+msgstr "Critical"
+
+msgid "Khối lượng công việc được giao và tỷ lệ giải quyết sự cố theo dữ liệu thực tế."
+msgstr "Assigned workload and incident resolution rate based on live data."
+
+msgid "Kiểm tra kết nối Wi-Fi phòng học"
+msgstr "Check classroom Wi-Fi connectivity"
+
+msgid "Kiểm tra tốc độ mạng"
+msgstr "Network Speed Test"
+
+msgid "Kết nối VPN"
+msgstr "VPN Connection"
+
+msgid "Kết quả chẩn đoán"
+msgstr "Diagnostic Result"
+
+msgid "Kết quả tìm kiếm cho:"
+msgstr "Search results for:"
+
+msgid "Kết quả đánh giá chất lượng mạng sẽ xuất hiện tại đây sau khi đo."
+msgstr "Network quality assessment will appear here after testing."
+
+msgid "Kết thúc tại %(anchor)s, trong phạm vi bộ lọc."
+msgstr "Ending on %(anchor)s, within the filter range."
+
+msgid "Kỹ thuật / Admin"
+msgstr "Tech / Admin"
+
+msgid "Kỹ thuật viên"
+msgstr "Technician"
+
+msgid "Kỹ thuật viên (mẫu)"
+msgstr "Technician (sample)"
+
+msgid "Kỹ thuật viên tự tiếp nhận xử lý sự cố."
+msgstr "Technician self-assigned the ticket."
+
+msgid "Kỹ thuật viên:"
+msgstr "Technician:"
+
+msgid "Light – Sáng"
+msgstr "Light Mode"
+
+msgid "Liệt kê cách bạn đã thử: khởi động lại, đổi dây mạng, kết nối lại Wi-Fi…"
+msgstr "List steps you have tried: rebooting, swapping cables, reconnecting Wi-Fi…"
+
+msgid "Logo UTH"
+msgstr "UTH Logo"
+
+msgid "Low – Thấp"
+msgstr "Low"
+
+msgid "Lá rơi"
+msgstr "Falling leaves"
+
+msgid "Lưu bài hướng dẫn"
+msgstr "Save Guide Article"
+
+msgid "Lưu cập nhật"
+msgstr "Save Update"
+
+msgid "Lưu phân công"
+msgstr "Save Assignment"
+
+msgid "Lưu thay đổi"
+msgstr "Save Changes"
+
+msgid "Lưu trạng thái mới"
+msgstr "Save New Status"
+
+msgid "Lưu ý"
+msgstr "Notes"
+
+msgid "Lưu ý khi chỉnh sửa"
+msgstr "Editing notes"
+
+msgid "Lạnh dịu, tinh tế."
+msgstr "Crisp and minimal."
+
+msgid "Lịch sử hoạt động"
+msgstr "Activity History"
+
+msgid "Lịch sử tiến trình"
+msgstr "Progress History"
+
+msgid "Lịch sử đo gần đây"
+msgstr "Recent Test History"
+
+msgid "Lọc"
+msgstr "Filter"
+
+msgid "Lọc kỹ thuật viên"
+msgstr "Filter by technician"
+
+msgid "Lọc theo ngày tạo ticket (múi giờ %(tz)s). Các biểu đồ, bảng kỹ thuật viên và file CSV dùng cùng bộ lọc."
+msgstr "Filter by ticket creation date (timezone %(tz)s). Charts, technician table, and CSV export share the same filters."
+
+msgid "Lọc thời gian"
+msgstr "Filter by time"
+
+msgid "Lọc thời gian tạo"
+msgstr "Filter by created time"
+
+msgid "Lọc trạng thái"
+msgstr "Filter by status"
+
+msgid "Lọc độ ưu tiên"
+msgstr "Filter by priority"
+
+msgid "Lựa chọn không hợp lệ. Vui lòng chọn lại."
+msgstr "Invalid choice. Please select again."
+
+msgid "Medium – Trung bình"
+msgstr "Normal"
+
+msgid "Máy in"
+msgstr "Printer"
+
+msgid "Máy in mạng bị ngoại tuyến"
+msgstr "Network printer is offline"
+
+msgid "Máy in ngoại tuyến"
+msgstr "Printer offline"
+
+msgid "Máy tính không kết nối được Wi-Fi"
+msgstr "Computer cannot connect to Wi-Fi"
+
+msgid "Mã"
+msgstr "Code"
+
+msgid "Mã HD-*, tiêu đề, phòng, người gửi…"
+msgstr "Code HD-*, title, room, reporter…"
+
+msgid "Mã HD-*, tiêu đề, vị trí, người gửi…"
+msgstr "Code HD-*, title, location, reporter…"
+
+msgid "Mã nhóm"
+msgstr "Category Key"
+
+msgid "Mã phòng"
+msgstr "Room Code"
+
+msgid "Mã ticket"
+msgstr "Ticket Code"
+
+msgid "Mã ticket / Tiêu đề"
+msgstr "Ticket Code / Title"
+
+msgid "Mô tả"
+msgstr "Description"
+
+msgid "Mô tả chi tiết"
+msgstr "Detailed Description"
+
+msgid "Mô tả chi tiết sự cố"
+msgstr "Incident Details"
+
+msgid "Mô tả dấu hiệu, nguyên nhân có thể gặp và các bước kiểm tra, xử lý."
+msgstr "Describe symptoms, possible causes, and troubleshooting steps."
+
+msgid "Mô tả ngắn gọn vấn đề bạn gặp (5–150 ký tự)."
+msgstr "Briefly describe your issue (5–150 characters)."
+
+msgid "Mô tả rõ, hỗ trợ nhanh"
+msgstr "Clear details, faster support"
+
+msgid "Mô tả sự cố của bạn…"
+msgstr "Describe your issue…"
+
+msgid "Mô tả sự cố, theo dõi tiến độ và trao đổi thông tin trên cùng một ticket. Bắt đầu bằng việc chọn nhóm sự cố bạn đang gặp."
+msgstr "Describe the incident, track progress, and communicate in one ticket. Start by choosing the incident category."
+
+msgid "Mô tả và thời điểm xảy ra lỗi"
+msgstr "Description and time of occurrence"
+
+msgid "Mùa hè (Summer)"
+msgstr "Summer"
+
+msgid "Mùa thu (Autumn)"
+msgstr "Autumn"
+
+msgid "Mùa xuân (Spring)"
+msgstr "Spring"
+
+msgid "Mùa đông (Winter)"
+msgstr "Winter"
+
+msgid "Mạng LAN / Wi-Fi"
+msgstr "LAN / Wi-Fi"
+
+msgid "Mạng chậm"
+msgstr "Slow network"
+
+msgid "Mất kết nối, mạng chậm hoặc không truy cập được Internet."
+msgstr "Disconnected, slow network, or no Internet access."
+
+msgid "Mật khẩu"
+msgstr "Password"
+
+msgid "Mọi thay đổi thông tin ticket sẽ được tự động ghi nhận vào lịch sử hoạt động."
+msgstr "All ticket changes are automatically recorded in the activity log."
+
+msgid "Mọi thời gian"
+msgstr "All time"
+
+msgid "Một vài thông tin cụ thể sẽ giúp việc hỗ trợ thuận lợi hơn."
+msgstr "A few specific details will help us assist you faster."
+
+msgid "Mới nhất"
+msgstr "Newest"
+
+msgid "Mở menu"
+msgstr "Open menu"
+
+msgid "Mở phiếu đại diện"
+msgstr "Open representative ticket"
+
+msgid "Mở trợ lý Helpdesk"
+msgstr "Open Helpdesk Assistant"
+
+msgid "Mức Độ Ưu Tiên"
+msgstr "Priority Levels"
+
+msgid "Mức độ ảnh hưởng"
+msgstr "Impact level"
+
+msgid "NHẬN DIỆN VẤN ĐỀ"
+msgstr "IDENTIFY THE ISSUE"
+
+msgid "Ngày không hợp lệ. Vui lòng dùng định dạng năm-tháng-ngày."
+msgstr "Invalid date. Please use YYYY-MM-DD format."
+
+msgid "Ngày nằm ngoài phạm vi hỗ trợ của múi giờ hệ thống."
+msgstr "Date is outside the supported range of the system timezone."
+
+msgid "Ngày tạo"
+msgstr "Created"
+
+msgid "Ngày tạo:"
+msgstr "Created:"
+
+msgid "Ngày, giờ theo múi giờ %(tz)s. CSV xuất toàn bộ ticket theo bộ lọc, kèm thời gian giải quyết tính bằng phút."
+msgstr "Dates and times in %(tz)s timezone. CSV exports all matching tickets with resolution time in minutes."
+
+msgid "Ngôn ngữ"
+msgstr "Language"
+
+msgid "Ngôn ngữ hiển thị"
+msgstr "Display Language"
+
+msgid "Ngôn ngữ mặc định của Hệ thống Hỗ trợ Kỹ thuật UTH."
+msgstr "Default language of the UTH IT Helpdesk System."
+
+msgid "Người dùng"
+msgstr "User"
+
+msgid "Người gửi"
+msgstr "Reporter"
+
+msgid "Người gửi chỉ có thể chỉnh sửa khi ticket đang ở trạng thái <strong>Chờ tiếp nhận</strong> và chưa có kỹ thuật viên phụ trách."
+msgstr "Reporters can only edit while the ticket is <strong>Pending</strong> and unassigned."
+
+msgid "Người phụ trách"
+msgstr "Assignee"
+
+msgid "Người phụ trách hiện tại"
+msgstr "Current Assignee"
+
+msgid "Người được phân công"
+msgstr "Assignee"
+
+msgid "Nhân sự"
+msgstr "Staff"
+
+msgid "Nhóm"
+msgstr "Category"
+
+msgid "Nhóm sự cố"
+msgstr "Issue Categories"
+
+msgid "Nhóm sự cố (Danh mục Ticket)"
+msgstr "Incident Categories"
+
+msgid "Nhóm sự cố / Vai trò"
+msgstr "Categories / Roles"
+
+msgid "Nhấn nút để kiểm tra kết nối của bạn"
+msgstr "Click the button to test your connection"
+
+msgid "Nhận xử lý ticket này"
+msgstr "Claim this ticket"
+
+msgid "Nhập câu hỏi"
+msgstr "Enter your question"
+
+msgid "Nhập ghi chú điều phối…"
+msgstr "Enter dispatch note…"
+
+msgid "Nhập từ khóa: Wi-Fi, VPN, máy in..."
+msgstr "Enter keywords: Wi-Fi, VPN, printer..."
+
+msgid "Nhập địa chỉ email bạn đã dùng khi đăng ký. Nếu tài khoản chưa được xác thực, hệ thống sẽ gửi lại liên kết mới."
+msgstr "Enter the email address you used to register. If unverified, a new verification link will be sent."
+
+msgid "Nhập địa chỉ email gắn với tài khoản của bạn. Chúng tôi sẽ gửi hướng dẫn đặt lại mật khẩu."
+msgstr "Enter the email address associated with your account to receive password reset instructions."
+
+msgid "Nhớ mật khẩu rồi?"
+msgstr "Remembered your password?"
+
+msgid "Nêu thiết bị, vị trí, biểu hiện của lỗi và những thao tác bạn đã thử."
+msgstr "Include device, location, symptoms, and steps you have already tried."
+
+msgid "Nêu thời điểm xảy ra lỗi, thiết bị, mức độ ảnh hưởng và những cách bạn đã thử (ít nhất 20 ký tự)."
+msgstr "Include when the issue started, device, impact, and steps tried (min 20 characters)."
+
+msgid "Năng động, rực rỡ."
+msgstr "Vibrant and bright."
+
+msgid "Nếu gặp sự cố mới, bạn có thể <a href=\"%(url)s\" class=\"fw-semibold\">tạo ticket khác</a>."
+msgstr "If you encounter a new issue, you can <a href=\"%(url)s\" class=\"fw-semibold\">create another ticket</a>."
+
+msgid "Nếu không chọn, bài hướng dẫn được lưu dưới dạng bản nháp và chỉ quản trị viên xem được."
+msgstr "If unchecked, the article is saved as a draft and visible only to administrators."
+
+msgid "Nếu đã chọn file trước đó, hãy chọn lại file trước khi gửi."
+msgstr "If you selected a file previously, please re-select it before submitting."
+
+msgid "Nếu địa chỉ email này đã đăng ký và chưa được xác thực, hệ thống đã gửi lại liên kết xác thực."
+msgstr "If this email is registered and unverified, a verification link has been sent."
+
+msgid "Nền sáng dịu mắt, tối ưu cho môi trường văn phòng ban ngày."
+msgstr "Soft light background, optimized for daytime office use."
+
+msgid "Nền sáng rõ nét."
+msgstr "Crisp light surface."
+
+msgid "Nội dung cuộc trò chuyện"
+msgstr "Conversation content"
+
+msgid "Nội dung file chưa được lưu trong bản xem thử."
+msgstr "File contents are not saved in preview mode."
+
+msgid "Nội dung trao đổi & Phản hồi"
+msgstr "Conversation & Replies"
+
+msgid "Nội dung yêu cầu mới"
+msgstr "New request content"
+
+msgid "Nội dung ảnh không khớp với đuôi file. Hãy xuất lại ảnh đúng định dạng."
+msgstr "Image content does not match its file extension. Please export a valid image."
+
+msgid "Open – Mới tiếp nhận"
+msgstr "Pending"
+
+msgid "PDF cần có ít nhất một trang."
+msgstr "PDF must contain at least one page."
+
+msgid "PHIẾU ĐẠI DIỆN"
+msgstr "REPRESENTATIVE TICKET"
+
+msgid "Phiên xem thử"
+msgstr "Preview mode"
+
+msgid "Phân bổ mức độ nghiêm trọng"
+msgstr "Severity distribution"
+
+msgid "Phân bổ thực tế theo 4 trạng thái trong hệ thống"
+msgstr "Live distribution across 4 statuses"
+
+msgid "Phân công Kỹ thuật viên:"
+msgstr "Assign Technician:"
+
+msgid "Phân công xử lý:"
+msgstr "Assign Ticket:"
+
+msgid "Phân luồng tự động"
+msgstr "Automatic Routing"
+
+msgid "Phân trang bài hướng dẫn"
+msgstr "Guide articles pagination"
+
+msgid "Phân trang người dùng"
+msgstr "Users pagination"
+
+msgid "Phân trang thời gian giải quyết"
+msgstr "Resolution time pagination"
+
+msgid "Phân trang ticket"
+msgstr "Tickets pagination"
+
+msgid "Phân tích với trợ lý AI"
+msgstr "Analyze with AI Assistant"
+
+msgid "Phép đo sử dụng máy chủ kiểm tra tốc độ của Cloudflare. Mỗi lượt đo truyền tối đa khoảng 18 MB dữ liệu thử nghiệm. Máy chủ nhận được địa chỉ IP kết nối của bạn. Ping là độ trễ của yêu cầu HTTP đến Cloudflare, không phải phép đo ICMP truyền thống. Ping được tính bằng trung vị của 8 lần đo; jitter là trung bình chênh lệch tuyệt đối giữa các lần đo liên tiếp. Tốc độ tải lên và tải xuống là trung vị của 3 lần truyền."
+msgstr "Tests use Cloudflare speed test servers. Each run transfers up to ~18 MB of test data and exposes your IP address to the server. Ping measures HTTP request latency (median of 8 samples); jitter is the mean absolute difference between consecutive samples. Download and upload speeds are medians of 3 transfers."
+
+msgid "Phòng / vị trí xảy ra sự cố"
+msgstr "Room / Incident Location"
+
+msgid "Phòng ban"
+msgstr "Department"
+
+msgid "Phòng ban & Vị trí"
+msgstr "Departments & Locations"
+
+msgid "Phòng ban / Vị trí"
+msgstr "Departments / Locations"
+
+msgid "Phòng học"
+msgstr "Room"
+
+msgid "Phản hồi chỉ được dài tối đa 2.000 ký tự."
+msgstr "Replies may not exceed 2,000 characters."
+
+msgid "Phản hồi chỉ được lưu để xem thử trong phiên này."
+msgstr "Replies are only saved for preview in this session."
+
+msgid "Phản hồi cần ít nhất 3 ký tự."
+msgstr "Replies must be at least 3 characters."
+
+msgid "Phụ trách"
+msgstr "Assignee"
+
+msgid "Phụ trách hiện tại:"
+msgstr "Current Assignee:"
+
+msgid "QUẢN LÝ & ĐIỀU PHỐI"
+msgstr "MANAGEMENT & DISPATCH"
+
+msgid "QUẢN TRỊ HỆ THỐNG"
+msgstr "SYSTEM ADMINISTRATION"
+
+msgid "Quay lại kho kiến thức"
+msgstr "Back to Knowledge Base"
+
+msgid "Quay lại đăng nhập"
+msgstr "Back to Sign In"
+
+msgid "Quên mật khẩu"
+msgstr "Forgot Password"
+
+msgid "Quên mật khẩu?"
+msgstr "Forgot password?"
+
+msgid "Quản Lý Người Dùng, Danh Mục & Phòng Ban"
+msgstr "Manage Users, Categories & Departments"
+
+msgid "Quản lý Role"
+msgstr "Manage Roles"
+
+msgid "Quản lý Ticket"
+msgstr "Manage Tickets"
+
+msgid "Quản lý cấu hình hệ thống"
+msgstr "System configuration management"
+
+msgid "Quản lý tất cả Ticket"
+msgstr "Manage All Tickets"
+
+msgid "Quản lý vai trò"
+msgstr "Manage Roles"
+
+msgid "Quản trị hệ thống"
+msgstr "System Admin"
+
+msgid "Quản trị viên"
+msgstr "Administrator"
+
+msgid "Resolved – Đã giải quyết"
+msgstr "Resolved"
+
+msgid "Sau"
+msgstr "Next"
+
+msgid "System – Theo hệ thống"
+msgstr "System Default"
+
+msgid "Sắp xếp"
+msgstr "Sort"
+
+msgid "SẴN SÀNG"
+msgstr "READY"
+
+msgid "Số lượng ticket phát sinh theo ngày / tháng"
+msgstr "Tickets created by day / month"
+
+msgid "Số sự cố"
+msgstr "Incidents"
+
+msgid "Số ticket"
+msgstr "Tickets"
+
+msgid "Số tài khoản"
+msgstr "Accounts"
+
+msgid "Sửa"
+msgstr "Edit"
+
+msgid "Sự cố %(category)s ở %(location)s %(state)s."
+msgstr "Incident %(category)s at %(location)s %(state)s."
+
+msgid "Sự cố bắt đầu khi nào? Bạn nhìn thấy thông báo lỗi gì?"
+msgstr "When did the issue start? What error message did you see?"
+
+msgid "Sự cố khác"
+msgstr "Other Issues"
+
+msgid "Sự cố trước đã kết thúc. Bạn có thể tạo phiếu cho sự cố mới."
+msgstr "The previous incident has ended. You can create a ticket for a new incident."
+
+msgid "Sự cố tôi đang theo dõi"
+msgstr "Incidents I'm Following"
+
+msgid "Sự cố:"
+msgstr "Incident:"
+
+msgid "THEO DÕI YÊU CẦU"
+msgstr "TRACK REQUESTS"
+
+msgid "THỐNG KÊ & SLA"
+msgstr "ANALYTICS & SLA"
+
+msgid "TRUNG TÂM HỖ TRỢ MẠNG"
+msgstr "NETWORK SUPPORT CENTER"
+
+msgid "TRỢ LÝ HỖ TRỢ"
+msgstr "SUPPORT ASSISTANT"
+
+msgid "Teal kết hợp xanh lá tươi mát và điểm nhấn pastel dịu nhẹ."
+msgstr "Fresh Teal paired with vibrant green and soft pastel accents."
+
+msgid "Teal lạnh tối giản, bạc xám và hiệu ứng kính mờ hiện đại."
+msgstr "Minimalist cool Teal, silver gray, and modern frosted glass effects."
+
+msgid "Teal trầm ấm áp phối hổ phách, vàng thu và nền kem tinh tế."
+msgstr "Warm deep Teal with amber, autumn gold, and refined cream tones."
+
+msgid "Thao tác"
+msgstr "Actions"
+
+msgid "Thay đổi ngôn ngữ giao diện hệ thống. Nội dung ticket và bài viết của người dùng được giữ nguyên."
+msgstr "Change the system interface language. User-submitted tickets and articles remain unchanged."
+
+msgid "Theo dõi sự cố"
+msgstr "Incident Tracking"
+
+msgid "Theo dõi tiến trình xử lý"
+msgstr "Track resolution progress"
+
+msgid "Theo dõi trạng thái tiếp nhận, mức độ ưu tiên, xu hướng phát sinh và điều phối kỹ thuật viên."
+msgstr "Monitor intake status, priority levels, incident trends, and technician dispatch."
+
+msgid "Theo dõi trạng thái xử lý theo thời gian thực"
+msgstr "Track resolution status in real time"
+
+msgid "Theo dõi yêu cầu hỗ trợ và tìm hướng dẫn xử lý sự cố của bạn."
+msgstr "Track your support requests and find troubleshooting guides."
+
+msgid "Theo hệ thống (System)"
+msgstr "System Default"
+
+msgid "Theo nhóm sự cố đã lưu; mỗi ticket chỉ được tính một lần"
+msgstr "By saved category; each ticket is counted once"
+
+msgid "Theo nhóm sự cố đã lưu; mỗi ticket chỉ được tính một lần."
+msgstr "By saved category; each ticket is counted once."
+
+msgid "Theo thiết bị đang dùng."
+msgstr "Follows device setting."
+
+msgid "Thiết bị phòng học"
+msgstr "Classroom Equipment"
+
+msgid "Thu gọn hoặc mở rộng thanh bên"
+msgstr "Collapse or expand sidebar"
+
+msgid "Thu gọn thanh bên"
+msgstr "Collapse sidebar"
+
+msgid "Tháng"
+msgstr "Months"
+
+msgid "Tháng này"
+msgstr "This month"
+
+msgid "Thêm người dùng (Admin)"
+msgstr "Add User (Admin)"
+
+msgid "Thêm phản hồi"
+msgstr "Add Reply"
+
+msgid "Thêm phản hồi xem thử"
+msgstr "Add Preview Reply"
+
+msgid "Thông báo qua Email"
+msgstr "Email Notifications"
+
+msgid "Thông tin bài viết"
+msgstr "Article Information"
+
+msgid "Thông tin cần chuẩn bị"
+msgstr "Required Information"
+
+msgid "Thông tin hồ sơ hiện tại đang đăng nhập."
+msgstr "Currently signed-in profile information."
+
+msgid "Thông tin rõ ràng giúp hỗ trợ nhanh hơn"
+msgstr "Clear information speeds up support"
+
+msgid "Thông tin sự cố"
+msgstr "Incident Information"
+
+msgid "Thông tin ticket"
+msgstr "Ticket Information"
+
+msgid "Thông tin tài khoản"
+msgstr "Account Information"
+
+msgid "Thông tin và lịch sử ticket"
+msgstr "Ticket details and history"
+
+msgid "Thấp"
+msgstr "Low"
+
+msgid "Thấp (Low)"
+msgstr "Low"
+
+msgid "Thấp, Bình thường, Cao và Khẩn cấp"
+msgstr "Low, Normal, High, and Urgent"
+
+msgid "Thống kê Ticket theo trạng thái"
+msgstr "Tickets by Status"
+
+msgid "Thống kê báo cáo"
+msgstr "Reports & Analytics"
+
+msgid "Thống kê sự cố theo mức độ ưu tiên"
+msgstr "Incidents by Priority"
+
+msgid "Thống kê theo nhóm sự cố"
+msgstr "Incidents by Category"
+
+msgid "Thời gian"
+msgstr "Time"
+
+msgid "Thời gian giải quyết"
+msgstr "Resolution Time"
+
+msgid "Thời gian giải quyết lần đầu"
+msgstr "First-Resolution Time"
+
+msgid "Thời gian trung bình"
+msgstr "Average Time"
+
+msgid "Thời gian tạo"
+msgstr "Created At"
+
+msgid "Thử kiểm tra nhanh"
+msgstr "Quick self-check"
+
+msgid "Thử lại"
+msgstr "Retry"
+
+msgid "Thử nghiệm màu sắc và hiệu ứng ngay trong khung bên dưới trước khi bấm Áp dụng."
+msgstr "Test colors and seasonal effects right below before clicking Apply."
+
+msgid "Thử từ khóa khác hoặc bỏ bớt điều kiện lọc."
+msgstr "Try another keyword or clear some filters."
+
+msgid "Ticket của tôi"
+msgstr "My Tickets"
+
+msgid "Ticket gần đây"
+msgstr "Recent Tickets"
+
+msgid "Ticket hiện chưa có kỹ thuật viên phụ trách."
+msgstr "This ticket currently has no assigned technician."
+
+msgid "Ticket mới nhất"
+msgstr "Latest Tickets"
+
+msgid "Ticket phụ trách"
+msgstr "Assigned tickets"
+
+msgid "Ticket và phản hồi chỉ dùng thử trong phiên trình duyệt này, <strong>chưa gửi đến bộ phận kỹ thuật</strong>. File đính kèm chỉ được ghi nhận tên và dung lượng."
+msgstr "Tickets and replies are preview-only in this browser session and <strong>are not sent to IT support</strong>."
+
+msgid "Ticket và sự cố tôi theo dõi"
+msgstr "My Tickets & Followed Incidents"
+
+msgid "Ticket xem thử"
+msgstr "Preview ticket"
+
+msgid "Ticket đã gửi"
+msgstr "Submitted tickets"
+
+msgid "Ticket đã đóng."
+msgstr "This ticket is closed."
+
+msgid "Ticket đã được phân công cho người này."
+msgstr "The ticket is already assigned to this technician."
+
+msgid "Ticket được phân công"
+msgstr "Assigned tickets"
+
+msgid "Ticket đủ dữ liệu"
+msgstr "Measured Tickets"
+
+msgid "Tiêu đề không được vượt quá 200 ký tự."
+msgstr "Title must not exceed 200 characters."
+
+msgid "Tiêu đề ngắn gọn, cụ thể"
+msgstr "Short, specific title"
+
+msgid "Tiêu đề sự cố"
+msgstr "Incident Title"
+
+msgid "Tiến trình"
+msgstr "Progress"
+
+msgid "Tiến trình xử lý sự cố"
+msgstr "Incident Resolution Progress"
+
+msgid "Tiến độ hoàn thành"
+msgstr "Completion Rate"
+
+msgid "Tiến độ quy trình xử lý"
+msgstr "Resolution Progress"
+
+msgid "Tiếp nhận nhanh."
+msgstr "Fast intake."
+
+msgid "Tiếp nhận ticket:"
+msgstr "Claim ticket:"
+
+msgid "Tiện ích & Hướng dẫn"
+msgstr "Utilities & Guides"
+
+msgid "Toàn hệ thống"
+msgstr "System-wide"
+
+msgid "Tra cứu kho kiến thức & kiểm tra kết nối mạng"
+msgstr "Browse knowledge base & test network connection"
+
+msgid "Tra cứu và xử lý sự cố mạng"
+msgstr "Look up and resolve network issues"
+
+msgid "Trang %(current)s / %(total)s"
+msgstr "Page %(current)s of %(total)s"
+
+msgid "Trang chủ"
+msgstr "Home"
+
+msgid "Trang nhã, ổn định, chuẩn mực Corporate Classic không hiệu ứng hạt."
+msgstr "Refined, stable Corporate Classic aesthetic with zero particle effects."
+
+msgid "Trang sau"
+msgstr "Next"
+
+msgid "Trang trước"
+msgstr "Previous"
+
+msgid "Trong phiên xem thử"
+msgstr "In preview mode"
+
+msgid "Trò chuyện với trợ lý"
+msgstr "Chat with Assistant"
+
+msgid "Trước"
+msgstr "Prev"
+
+msgid "Trường có dấu <span class=\"required-mark\">*</span> là bắt buộc."
+msgstr "Fields marked with <span class=\"required-mark\">*</span> are required."
+
+msgid "Trạng Thái Ticket"
+msgstr "Ticket Status"
+
+msgid "Trạng thái"
+msgstr "Status"
+
+msgid "Trạng thái gửi thông báo tự động."
+msgstr "Automatic notification delivery status."
+
+msgid "Trạng thái hiện tại:"
+msgstr "Current status:"
+
+msgid "Trạng thái mới"
+msgstr "New status"
+
+msgid "Trạng thái ticket không thay đổi."
+msgstr "Ticket status did not change."
+
+msgid "Trợ lý"
+msgstr "Assistant"
+
+msgid "Trợ lý Helpdesk"
+msgstr "Helpdesk Assistant"
+
+msgid "Tuyết nhẹ"
+msgstr "Snowfall"
+
+msgid "Tài khoản"
+msgstr "Account"
+
+msgid "Tài khoản này chưa được kích hoạt hoặc đã bị vô hiệu hóa."
+msgstr "This account is inactive or has been disabled."
+
+msgid "Tài khoản · HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH"
+msgstr "Account · UTH IT HELPDESK SYSTEM"
+
+msgid "Tên danh mục"
+msgstr "Category Name"
+
+msgid "Tên phòng"
+msgstr "Room Name"
+
+msgid "Tên đăng nhập"
+msgstr "Username"
+
+msgid "Tên đăng nhập hoặc mật khẩu không đúng. Vui lòng kiểm tra lại."
+msgstr "Invalid username or password. Please check and try again."
+
+msgid "Tên đăng nhập, họ tên, email, phòng ban, SĐT…"
+msgstr "Username, full name, email, department, phone…"
+
+msgid "Tìm bài hướng dẫn"
+msgstr "Search guide articles"
+
+msgid "Tìm kiếm"
+msgstr "Search"
+
+msgid "Tìm kiếm, lọc và theo dõi toàn bộ phiếu hỗ trợ trong hệ thống."
+msgstr "Search, filter, and track all support tickets in the system."
+
+msgid "Tìm và lọc người dùng"
+msgstr "Search and filter users"
+
+msgid "Tìm và lọc ticket"
+msgstr "Search and filter tickets"
+
+msgid "Tính từ lúc tạo ticket đến lần đầu chuyển sang Đã xử lý, bao gồm thời gian chờ. Ticket thiếu lịch sử không được tính trung bình."
+msgstr "Measured from ticket creation to first Resolved transition, including wait time. Tickets without history are excluded from the average."
+
+msgid "Tòa nhà"
+msgstr "Building"
+
+msgid "Tùy chỉnh giao diện hiển thị, ngôn ngữ sử dụng và xem thông tin tài khoản của bạn trên UTH Helpdesk."
+msgstr "Customize your display theme, language preference, and view your UTH Helpdesk account info."
+
+msgid "Tĩnh lặng"
+msgstr "Static"
+
+msgid "Tươi mới, nhẹ nhàng."
+msgstr "Fresh and gentle."
+
+msgid "Tạo bài hướng dẫn"
+msgstr "Create Guide"
+
+msgid "Tạo lúc %(created)s bởi <strong>%(reporter)s</strong>"
+msgstr "Created at %(created)s by <strong>%(reporter)s</strong>"
+
+msgid "Tạo ticket"
+msgstr "Create Ticket"
+
+msgid "Tạo ticket hỗ trợ"
+msgstr "Create Support Ticket"
+
+msgid "Tạo ticket mới"
+msgstr "Create New Ticket"
+
+msgid "Tạo ticket xem thử"
+msgstr "Create Preview Ticket"
+
+msgid "Tạo ticket đầu tiên"
+msgstr "Create Your First Ticket"
+
+msgid "Tạo ticket đầu tiên khi cần hỗ trợ sự cố mạng."
+msgstr "Create your first ticket when you need network support."
+
+msgid "Tạo tài khoản"
+msgstr "Create Account"
+
+msgid "Tải lại trang để xem cập nhật mới nhất. Thông báo tiến trình cũng được gửi qua email nếu tài khoản đã có email và hệ thống được cấu hình gửi thư."
+msgstr "Reload the page for the latest updates. Email notifications are also sent if configured."
+
+msgid "Tải tệp"
+msgstr "Download file"
+
+msgid "Tất cả"
+msgstr "All"
+
+msgid "Tất cả kỹ thuật viên"
+msgstr "All technicians"
+
+msgid "Tất cả mức độ"
+msgstr "All priorities"
+
+msgid "Tất cả mức ưu tiên"
+msgstr "All priorities"
+
+msgid "Tất cả người phụ trách"
+msgstr "All assignees"
+
+msgid "Tất cả nhóm"
+msgstr "All categories"
+
+msgid "Tất cả phòng ban"
+msgstr "All departments"
+
+msgid "Tất cả ticket"
+msgstr "All tickets"
+
+msgid "Tất cả trạng thái"
+msgstr "All statuses"
+
+msgid "Tất cả vai trò"
+msgstr "All roles"
+
+msgid "Tất cả yêu cầu"
+msgstr "All requests"
+
+msgid "Tất cả ưu tiên"
+msgstr "All priorities"
+
+msgid "Tắt để tối ưu hiệu năng hoặc giảm chuyển động trên màn hình."
+msgstr "Disable to optimize performance or reduce on-screen motion."
+
+msgid "Tốc độ tải lên"
+msgstr "Upload speed"
+
+msgid "Tốc độ tải xuống"
+msgstr "Download speed"
+
+msgid "Tối"
+msgstr "Dark"
+
+msgid "Tối đa 10 kết quả trong phiên sử dụng hiện tại."
+msgstr "Up to 10 results in the current session."
+
+msgid "Tối đa 150 ký tự. Chỉ bao gồm chữ cái, số và các ký tự @/./+/-/_"
+msgstr "150 characters max. Letters, digits and @/./+/-/_ only."
+
+msgid "Tối đa 150 ký tự. Chỉ bao gồm chữ cái, số và các ký tự @/./+/-/_."
+msgstr "150 characters max. Letters, digits and @/./+/-/_ only."
+
+msgid "Tổng Hợp Năng Suất Kỹ Thuật Viên"
+msgstr "Technician Productivity Summary"
+
+msgid "Tổng Ticket"
+msgstr "Total Tickets"
+
+msgid "Tổng hợp số liệu thực tế về sự cố, thời gian giải quyết lần đầu và hiệu suất xử lý theo kỹ thuật viên."
+msgstr "Live summary of incidents, first-resolution time, and technician performance."
+
+msgid "Tổng hợp trực tiếp từ trường <code>department</code> của hồ sơ người dùng (<code>UserProfile</code>)."
+msgstr "Aggregated directly from the <code>department</code> field of <code>UserProfile</code>."
+
+msgid "Tổng người dùng"
+msgstr "Total Users"
+
+msgid "Tổng quan hệ thống"
+msgstr "System Overview"
+
+msgid "Tổng quan ticket"
+msgstr "Ticket Overview"
+
+msgid "Tổng ticket"
+msgstr "Total Tickets"
+
+msgid "Tổng được giao"
+msgstr "Total Assigned"
+
+msgid "Từ khóa liên quan:"
+msgstr "Related keywords:"
+
+msgid "Từ ngày"
+msgstr "From Date"
+
+msgid "Từ ngày phải nhỏ hơn hoặc bằng Đến ngày."
+msgstr "From Date must be on or before To Date."
+
+msgid "Tự động chuyển đổi Sáng/Tối theo cài đặt của thiết bị."
+msgstr "Automatically switches Light/Dark based on your device settings."
+
+msgid "VPN báo lỗi"
+msgstr "VPN error"
+
+msgid "Vai trò"
+msgstr "Role"
+
+msgid "Vai trò hệ thống"
+msgstr "System Roles"
+
+msgid "Vui lòng nhập hoặc chọn thông tin này."
+msgstr "Please enter or select this field."
+
+msgid "Vui lòng nhập nội dung hướng dẫn."
+msgstr "Please enter article content."
+
+msgid "Vui lòng nhập nội dung phản hồi."
+msgstr "Please enter a reply."
+
+msgid "Vui lòng nhập tiêu đề bài hướng dẫn."
+msgstr "Please enter an article title."
+
+msgid "Vui lòng nhập ít nhất %(limit_value)s ký tự."
+msgstr "Please enter at least %(limit_value)s characters."
+
+msgid "Vui lòng sửa bộ lọc trước khi xem hoặc xuất báo cáo."
+msgstr "Please fix the filter errors before viewing or exporting the report."
+
+msgid "Vui lòng đăng nhập để xem kho kiến thức."
+msgstr "Please sign in to access the Knowledge Base."
+
+msgid "Vào không gian làm việc để tiếp tục gửi và theo dõi yêu cầu hỗ trợ."
+msgstr "Sign in to your workspace to submit and track support requests."
+
+msgid "Ví dụ: Không kết nối được Wi-Fi tại phòng A.201"
+msgstr "Example: Cannot connect to Wi-Fi in room A.201"
+
+msgid "Ví dụ: Khắc phục lỗi không kết nối được Wi-Fi"
+msgstr "Example: Fixing Wi-Fi connection issues"
+
+msgid "Ví dụ: Tòa A, phòng A.201"
+msgstr "Example: Building A, room A.201"
+
+msgid "Ví dụ: “Không kết nối được Wi-Fi tại phòng làm việc”."
+msgstr "Example: “Cannot connect to Wi-Fi in the office”."
+
+msgid "Vô hiệu hóa"
+msgstr "Inactive"
+
+msgid "Về Dashboard"
+msgstr "Back to Dashboard"
+
+msgid "Vị trí"
+msgstr "Location"
+
+msgid "Wi-Fi chậm hoặc chập chờn"
+msgstr "Wi-Fi is slow or unstable"
+
+msgid "Wi-Fi mất kết nối"
+msgstr "Wi-Fi disconnected"
+
+msgid "Wi-Fi, mất kết nối, mạng không dây"
+msgstr "Wi-Fi, disconnected, wireless network"
+
+msgid "XEM THỬ"
+msgstr "PREVIEW"
+
+msgid "Xem"
+msgstr "View"
+
+msgid "Xem bản nháp"
+msgstr "View Draft"
+
+msgid "Xem chi tiết"
+msgstr "View details"
+
+msgid "Xem danh sách"
+msgstr "View list"
+
+msgid "Xem hướng dẫn báo sự cố"
+msgstr "View reporting guide"
+
+msgid "Xem kết quả"
+msgstr "View results"
+
+msgid "Xem lại kết quả đo trong khung chat rồi nhấn Gửi."
+msgstr "Review the test results in the chat box and click Send."
+
+msgid "Xem lịch sử"
+msgstr "View history"
+
+msgid "Xem tiến trình chung"
+msgstr "View shared progress"
+
+msgid "Xem tiến độ"
+msgstr "View progress"
+
+msgid "Xem trước trực tiếp (Live Preview)"
+msgstr "Live Preview"
+
+msgid "Xem trạng thái và tiếp tục trao đổi về các sự cố đã báo."
+msgstr "Check status and continue discussions on your reported incidents."
+
+msgid "Xem tất cả"
+msgstr "View all"
+
+msgid "Xem yêu cầu mới"
+msgstr "View new requests"
+
+msgid "Xin chào <strong>%(name)s</strong>. Danh sách sự cố được phân công trực tiếp cho bạn."
+msgstr "Hello <strong>%(name)s</strong>. Incidents directly assigned to you."
+
+msgid "Xin chào, %(name)s!"
+msgstr "Hello, %(name)s!"
+
+msgid "Xu Hướng Phát Sinh"
+msgstr "Incident Trend"
+
+msgid "Xu hướng ticket theo thời gian"
+msgstr "Ticket Trend Over Time"
+
+msgid "Xuất CSV"
+msgstr "Export CSV"
+
+msgid "XÁC THỰC TÀI KHOẢN"
+msgstr "ACCOUNT VERIFICATION"
+
+msgid "Xóa bộ lọc"
+msgstr "Clear filters"
+
+msgid "Xóa ticket"
+msgstr "Delete ticket"
+
+msgid "Xử lý minh bạch."
+msgstr "Transparent resolution."
+
+msgid "YÊU CẦU GẦN ĐÂY"
+msgstr "RECENT REQUESTS"
+
+msgid "cho"
+msgstr "for"
+
+msgid "giây"
+msgstr "s"
+
+msgid "giờ"
+msgstr "h"
+
+msgid "gửi"
+msgstr "submitted"
+
+msgid "khẩn cấp"
+msgstr "urgent"
+
+msgid "kết quả"
+msgstr "results"
+
+msgid "ngày"
+msgstr "d"
+
+msgid "phòng"
+msgstr "rooms"
+
+msgid "phút"
+msgstr "m"
+
+msgid "phản hồi"
+msgstr "replies"
+
+msgid "ticket đã ghi nhận"
+msgstr "recorded tickets"
+
+msgid "trong phiên xem thử"
+msgstr "in preview mode"
+
+msgid "tài khoản bị khóa"
+msgstr "inactive accounts"
+
+msgid "tòa nhà"
+msgstr "buildings"
+
+msgid "về sự cố mạng?"
+msgstr "with a network issue?"
+
+msgid "xử lý"
+msgstr "assigned"
+
+msgid "Áp dụng"
+msgstr "Apply"
+
+msgid "Áp dụng bộ lọc"
+msgstr "Apply Filters"
+
+msgid "Áp dụng giao diện"
+msgstr "Apply Theme"
+
+msgid "Áp dụng lọc"
+msgstr "Apply filter"
+
+msgid "Đang hoạt động"
+msgstr "Active"
+
+msgid "Đang kiểm tra sự cố tại vị trí đã chọn…"
+msgstr "Checking incidents at the selected location…"
+
+msgid "Đang lọc kết quả"
+msgstr "Filtering results"
+
+msgid "Đang phụ trách"
+msgstr "In charge"
+
+msgid "Đang sử dụng"
+msgstr "Active"
+
+msgid "Đang thực hiện"
+msgstr "In progress"
+
+msgid "Đang xử lý"
+msgstr "In Progress"
+
+msgid "Đang xử lý (In Progress)"
+msgstr "In Progress"
+
+msgid "Điều Phối & Xử Lý"
+msgstr "Dispatch & Handling"
+
+msgid "Điều chỉnh độ sáng giao diện."
+msgstr "Adjust interface brightness."
+
+msgid "Điều hướng chính"
+msgstr "Main navigation"
+
+msgid "Điều hướng khi tắt JavaScript"
+msgstr "Navigation without JavaScript"
+
+msgid "Điều phối"
+msgstr "Dispatch"
+
+msgid "Điện thoại"
+msgstr "Phone"
+
+msgid "Đo tốc độ mạng"
+msgstr "Network Speed Test"
+
+msgid "Đánh dấu Đã xử lý từ Dashboard"
+msgstr "Marked as Resolved from Dashboard"
+
+msgid "Đánh giá"
+msgstr "Rating"
+
+msgid "Đây là phiếu đại diện cho %(count)s người ghi nhận/theo dõi cùng sự cố. Cập nhật trạng thái tại đây sẽ thông báo tiến trình cho những người theo dõi."
+msgstr "This is the representative ticket for %(count)s reporters/followers of the same incident. Updating the status here will notify all followers."
+
+msgid "Đã bỏ phân công kỹ thuật viên."
+msgstr "Technician unassigned."
+
+msgid "Đã có tài khoản?"
+msgstr "Already have an account?"
+
+msgid "Đã cập nhật giao diện hiển thị."
+msgstr "Display theme updated."
+
+msgid "Đã cập nhật ngôn ngữ hiển thị."
+msgstr "Display language updated."
+
+msgid "Đã cập nhật thông tin ticket %(code)s."
+msgstr "Updated ticket %(code)s."
+
+msgid "Đã cập nhật trạng thái thành %(status)s."
+msgstr "Status updated to %(status)s."
+
+msgid "Đã giải quyết"
+msgstr "Resolved"
+
+msgid "Đã giải quyết (Resolved)"
+msgstr "Resolved"
+
+msgid "Đã hoàn thành"
+msgstr "Completed"
+
+msgid "Đã khôi phục giao diện mặc định."
+msgstr "Default theme restored."
+
+msgid "Đã lưu bài hướng dẫn dưới dạng bản nháp."
+msgstr "Guide article saved as draft."
+
+msgid "Đã lưu trữ"
+msgstr "Archived"
+
+msgid "Đã lưu và xuất bản bài hướng dẫn."
+msgstr "Guide article saved and published."
+
+msgid "Đã phân công ticket cho kỹ thuật viên %(name)s."
+msgstr "Assigned ticket to %(name)s."
+
+msgid "Đã thêm phản hồi thành công."
+msgstr "Reply added successfully."
+
+msgid "Đã thêm phản hồi xem thử. Nội dung chưa được gửi đến kỹ thuật viên."
+msgstr "Preview reply added. Not sent to IT support."
+
+msgid "Đã tạo ticket"
+msgstr "Ticket created"
+
+msgid "Đã tạo ticket xem thử. Yêu cầu này chưa được gửi đến bộ phận kỹ thuật."
+msgstr "Preview ticket created. Not sent to IT support."
+
+msgid "Đã tạo yêu cầu hỗ trợ thành công. Hệ thống đã tự động phân loại và chuyển đến kỹ thuật viên."
+msgstr "Support ticket created and automatically routed to a technician."
+
+msgid "Đã xuất bản"
+msgstr "Published"
+
+msgid "Đã xác thực"
+msgstr "Verified"
+
+msgid "Đã xác thực email?"
+msgstr "Email already verified?"
+
+msgid "Đã xóa ticket %(code)s thành công."
+msgstr "Ticket %(code)s deleted successfully."
+
+msgid "Đã xử lý"
+msgstr "Resolved"
+
+msgid "Đã xử lý hoặc đã đóng:"
+msgstr "Resolved or closed:"
+
+msgid "Đã áp dụng giao diện mới cho toàn hệ thống."
+msgstr "New theme applied across the system."
+
+msgid "Đã đóng"
+msgstr "Closed"
+
+msgid "Đã đóng (Closed)"
+msgstr "Closed"
+
+msgid "Đính kèm ảnh thông báo lỗi nếu có. Tránh đưa mật khẩu vào ảnh."
+msgstr "Attach an error screenshot if available. Avoid including passwords."
+
+msgid "Đóng"
+msgstr "Close"
+
+msgid "Đóng khung chat"
+msgstr "Close chat"
+
+msgid "Đóng menu"
+msgstr "Close menu"
+
+msgid "Đóng ticket này"
+msgstr "Close this ticket"
+
+msgid "Đóng ticket từ Dashboard"
+msgstr "Closed ticket from Dashboard"
+
+msgid "Đăng ký"
+msgstr "Register"
+
+msgid "Đăng ký bằng email <strong>@ut.edu.vn</strong> để gửi yêu cầu hỗ trợ và theo dõi tiến độ xử lý."
+msgstr "Register with an <strong>@ut.edu.vn</strong> email to submit support requests and track progress."
+
+msgid "Đăng ký tài khoản"
+msgstr "Register account"
+
+msgid "Đăng nhập"
+msgstr "Sign In"
+
+msgid "Đăng xuất"
+msgstr "Log Out"
+
+msgid "Đơn vị / Phòng ban"
+msgstr "Department"
+
+msgid "Đường dẫn"
+msgstr "Breadcrumb"
+
+msgid "Đầu"
+msgstr "First"
+
+msgid "Đến ngày"
+msgstr "To Date"
+
+msgid "Đến nội dung chính"
+msgstr "Skip to main content"
+
+msgid "Địa chỉ email"
+msgstr "Email Address"
+
+msgid "Địa chỉ email này đã được đăng ký cho một tài khoản khác."
+msgstr "This email address is already registered to another account."
+
+msgid "Định nghĩa từ <code>Ticket.CATEGORY_CHOICES</code>, thống kê trực tiếp từ bảng <code>tickets</code>."
+msgstr "Defined by <code>Ticket.CATEGORY_CHOICES</code>, counted directly from <code>tickets</code>."
+
+msgid "Đọc bài hướng dẫn đã xuất bản"
+msgstr "Read published guide articles"
+
+msgid "Đọc hướng dẫn"
+msgstr "Read Guide"
+
+msgid "Đồng hồ tốc độ mạng"
+msgstr "Network speed gauge"
+
+msgid "Đổi ngôn ngữ"
+msgstr "Switch language"
+
+msgid "Độ dao động độ trễ"
+msgstr "Latency variation"
+
+msgid "Độ trễ HTTP"
+msgstr "HTTP latency"
+
+msgid "Độ ưu tiên"
+msgstr "Priority"
+
+msgid "Độ ưu tiên (tự động)"
+msgstr "Priority (automatic)"
+
+msgid "Độ ưu tiên do hệ thống tự động phân loại. Trạng thái và tệp đính kèm hiện có của ticket sẽ được giữ nguyên."
+msgstr "Priority is classified automatically by the system. Existing status and attachments will be preserved."
+
+msgid "Đủ dữ liệu"
+msgstr "Measured"
+
+msgid "đang được xử lý"
+msgstr "is being processed"
+
+msgid "đã xác thực email"
+msgstr "email verified"
+
+msgid "đã được ghi nhận và đang chờ xử lý"
+msgstr "has been logged and is pending"
+
+msgid "Ưu tiên"
+msgstr "Priority"
+
+msgid "Ưu tiên cao nhất"
+msgstr "Highest priority"
+
+msgid "Ưu tiên cao trước"
+msgstr "Highest priority first"
+
+msgid "Ảnh chụp hoặc thông báo lỗi"
+msgstr "Screenshots or error messages"
+
+msgid "Ảnh vượt quá 20 triệu điểm ảnh. Vui lòng giảm kích thước ảnh."
+msgstr "Image exceeds 20 megapixels. Please resize the image."
+
+msgid "Ảnh đính kèm bạn vừa chọn"
+msgstr "Selected image preview"
+
+msgid "Ấm áp, thanh lịch."
+msgstr "Warm and refined."
+
+msgid "Ổn định, chuyên nghiệp."
+msgstr "Stable and classic."

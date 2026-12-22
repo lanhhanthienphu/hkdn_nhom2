@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% load static %}
-{% block title %}Speed Test · Helpdesk{% endblock %}
-{% block page_title %}Kiểm tra tốc độ mạng{% endblock %}
+{% load static i18n %}
+{% block title %}{% trans "Kiểm tra tốc độ mạng" %} · Helpdesk{% endblock %}
+{% block page_title %}{% trans "Kiểm tra tốc độ mạng" %}{% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="{% static 'css/network-test.css' %}">{% endblock %}
 {% block extra_js %}<script src="{% static 'js/network-test.js' %}?v=3" defer></script>{% endblock %}
 {% block content %}
@@ -17,7 +17,7 @@
     <div class="hero-main">
       <div class="hero-gauge-col">
         <div class="gauge-wrap" aria-live="polite">
-          <svg class="speed-gauge" viewBox="-28 0 416 215" role="img" aria-label="Đồng hồ tốc độ mạng">
+          <svg class="speed-gauge" viewBox="-28 0 416 215" role="img" aria-label="{% trans 'Đồng hồ tốc độ mạng' %}">
             <path class="gauge-track" d="M 35 185 A 145 145 0 0 1 325 185" pathLength="100" />
             <path id="gaugeProgress" class="gauge-progress" d="M 35 185 A 145 145 0 0 1 325 185" pathLength="100" />
             <g class="gauge-ticks" font-size="12">
@@ -32,49 +32,49 @@
           <div class="gauge-reading">
             <strong id="speed">0.0</strong>
             <span>Mbps</span>
-            <small id="speedType" hidden>SẴN SÀNG</small>
+            <small id="speedType" hidden>{% trans "SẴN SÀNG" %}</small>
           </div>
         </div>
 
-        <button type="button" id="go" class="start-button"><span class="play-icon">▶</span> BẮT ĐẦU ĐO</button>
-        <p id="phase" class="phase-text" role="status">Nhấn nút để kiểm tra kết nối của bạn</p>
+        <button type="button" id="go" class="start-button"><span class="play-icon">▶</span> {% trans "BẮT ĐẦU ĐO" %}</button>
+        <p id="phase" class="phase-text" role="status">{% trans "Nhấn nút để kiểm tra kết nối của bạn" %}</p>
       </div>
 
       <div class="metric-grid">
         <article class="metric-card">
           <div class="metric-label"><span class="metric-symbol ping-symbol">◉</span> Ping</div>
           <div class="metric-value"><strong id="lat">—</strong><span>ms</span></div>
-          <small>Độ trễ HTTP</small>
+          <small>{% trans "Độ trễ HTTP" %}</small>
         </article>
         <article class="metric-card">
           <div class="metric-label"><span class="metric-symbol down-symbol">↓</span> Download</div>
           <div class="metric-value"><strong id="down">—</strong><span>Mbps</span></div>
-          <small>Tốc độ tải xuống</small>
+          <small>{% trans "Tốc độ tải xuống" %}</small>
         </article>
         <article class="metric-card">
           <div class="metric-label"><span class="metric-symbol up-symbol">↑</span> Upload</div>
           <div class="metric-value"><strong id="up">—</strong><span>Mbps</span></div>
-          <small>Tốc độ tải lên</small>
+          <small>{% trans "Tốc độ tải lên" %}</small>
         </article>
         <article class="metric-card">
           <div class="metric-label"><span class="metric-symbol jitter-symbol">⌁</span> Jitter</div>
           <div class="metric-value"><strong id="jit">—</strong><span>ms</span></div>
-          <small>Độ dao động độ trễ</small>
+          <small>{% trans "Độ dao động độ trễ" %}</small>
         </article>
       </div>
     </div>
   </section>
 
   <section id="result" class="result-panel">
-    <div id="diagnosis" role="alert"><h2>Kết quả chẩn đoán</h2><p>Kết quả đánh giá chất lượng mạng sẽ xuất hiện tại đây sau khi đo.</p></div>
-    <div class="result-actions"><button type="button" id="askNetwork" data-chatbot-open hidden>Phân tích với trợ lý AI</button>{% if not is_admin %}<a href="{% url 'tickets:create' %}">Tạo ticket hỗ trợ <span>→</span></a>{% endif %}</div>
-    <small id="review" hidden>Xem lại kết quả đo trong khung chat rồi nhấn Gửi.</small>
+    <div id="diagnosis" role="alert"><h2>{% trans "Kết quả chẩn đoán" %}</h2><p>{% trans "Kết quả đánh giá chất lượng mạng sẽ xuất hiện tại đây sau khi đo." %}</p></div>
+    <div class="result-actions"><button type="button" id="askNetwork" data-chatbot-open hidden>{% trans "Phân tích với trợ lý AI" %}</button>{% if not is_admin %}<a href="{% url 'tickets:create' %}">{% trans "Tạo ticket hỗ trợ" %} <span>→</span></a>{% endif %}</div>
+    <small id="review" hidden>{% trans "Xem lại kết quả đo trong khung chat rồi nhấn Gửi." %}</small>
   </section>
 
   <section class="history-panel">
-    <div class="section-heading"><div><span class="eyebrow">YOUR CONNECTION</span><h2>Lịch sử đo gần đây</h2><p>Tối đa 10 kết quả trong phiên sử dụng hiện tại.</p></div><span class="history-icon">◷</span></div>
-    <div class="table-scroll"><table><thead><tr><th>Thời gian</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Đánh giá</th></tr></thead><tbody id="historyRows"><tr class="empty-history"><td colspan="6">Chưa có dữ liệu. Hãy thực hiện phép đo đầu tiên.</td></tr></tbody></table></div>
-    <p class="privacy-note">Phép đo sử dụng máy chủ kiểm tra tốc độ của Cloudflare. Mỗi lượt đo truyền tối đa khoảng 18 MB dữ liệu thử nghiệm. Máy chủ nhận được địa chỉ IP kết nối của bạn. Ping là độ trễ của yêu cầu HTTP đến Cloudflare, không phải phép đo ICMP truyền thống. Ping được tính bằng trung vị của 8 lần đo; jitter là trung bình chênh lệch tuyệt đối giữa các lần đo liên tiếp. Tốc độ tải lên và tải xuống là trung vị của 3 lần truyền.</p>
+    <div class="section-heading"><div><span class="eyebrow">YOUR CONNECTION</span><h2>{% trans "Lịch sử đo gần đây" %}</h2><p>{% trans "Tối đa 10 kết quả trong phiên sử dụng hiện tại." %}</p></div><span class="history-icon">◷</span></div>
+    <div class="table-scroll"><table><thead><tr><th>{% trans "Thời gian" %}</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>{% trans "Đánh giá" %}</th></tr></thead><tbody id="historyRows"><tr class="empty-history"><td colspan="6">{% trans "Chưa có dữ liệu. Hãy thực hiện phép đo đầu tiên." %}</td></tr></tbody></table></div>
+    <p class="privacy-note">{% trans "Phép đo sử dụng máy chủ kiểm tra tốc độ của Cloudflare. Mỗi lượt đo truyền tối đa khoảng 18 MB dữ liệu thử nghiệm. Máy chủ nhận được địa chỉ IP kết nối của bạn. Ping là độ trễ của yêu cầu HTTP đến Cloudflare, không phải phép đo ICMP truyền thống. Ping được tính bằng trung vị của 8 lần đo; jitter là trung bình chênh lệch tuyệt đối giữa các lần đo liên tiếp. Tốc độ tải lên và tải xuống là trung vị của 3 lần truyền." %}</p>
   </section>
 </div>
 {% endblock %}

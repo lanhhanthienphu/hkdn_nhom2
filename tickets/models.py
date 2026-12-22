@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, models, transaction
+from django.utils.translation import gettext, gettext_lazy as _
 
 from notifications.ticket_events import notify_ticket_event
 
@@ -151,15 +152,15 @@ class Ticket(models.Model):
 
     @property
     def category_label(self) -> str:
-        return dict(self.CATEGORY_CHOICES).get(self.category, self.category)
+        return gettext(dict(self.CATEGORY_CHOICES).get(self.category, self.category))
 
     @property
     def priority_label(self) -> str:
-        return dict(self.PRIORITY_CHOICES).get(self.priority, self.priority)
+        return gettext(dict(self.PRIORITY_CHOICES).get(self.priority, self.priority))
 
     @property
     def status_label(self) -> str:
-        return dict(self.STATUS_CHOICES).get(self.status, self.status)
+        return gettext(dict(self.STATUS_CHOICES).get(self.status, self.status))
 
     @property
     def reporter(self) -> str:
@@ -195,11 +196,13 @@ class Ticket(models.Model):
         result = []
         if not has_creation_log:
             result.append({
-                'title': 'Đã tạo ticket',
+                'title': gettext('Đã tạo ticket'),
                 'at': self.created_at,
             })
         for h in histories:
-            title = h.note or f"Chuyển trạng thái: {status_map.get(h.new_status, h.new_status)}"
+            title = h.note or gettext("Chuyển trạng thái: %(status)s") % {
+                "status": status_map.get(h.new_status, h.new_status)
+            }
             result.append({
                 'title': title,
                 'at': h.created_at,
@@ -271,7 +274,7 @@ class Ticket(models.Model):
             current = self.locked_current(database)
             if current.status == 'closed':
                 raise ValidationError('Không thể phân công kỹ thuật viên cho ticket đã đóng.')
-            if current.assigned_to_id == tech.pk:
+            if current.assigned_to_id == tech.pk and current.status != 'new':
                 self.refresh_from_db(using=database)
                 return False
             old_status = current.status

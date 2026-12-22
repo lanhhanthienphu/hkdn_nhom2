@@ -1,5 +1,6 @@
 // Progressive enhancement: forms, filters, and pagination also work without JS.
 document.addEventListener("DOMContentLoaded", () => {
+    const _ = window.gettext || ((s) => s);
     const summary = document.querySelector("[data-error-summary]");
     if (summary) summary.focus();
 
@@ -8,7 +9,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (description && counter) {
         counter.hidden = false;
         const updateCount = () => {
-            counter.textContent = `${Array.from(description.value).length.toLocaleString("vi-VN")} / 5.000 ký tự`;
+            const countText = Array.from(description.value).length.toLocaleString();
+            counter.textContent = `${countText} / ${_("5.000 ký tự")}`;
         };
         description.addEventListener("input", updateCount);
         updateCount();
@@ -36,8 +38,8 @@ document.addEventListener("DOMContentLoaded", () => {
             if (remove) remove.hidden = !file;
             if (!file) return;
             let error = "";
-            if (file.size > Number(input.dataset.maxBytes)) error = "File vượt quá 10 MB. Vui lòng chọn file nhỏ hơn.";
-            else if (!/\.(jpe?g|png|pdf|txt|log)$/i.test(file.name)) error = "Chỉ chấp nhận file JPG, PNG, PDF, TXT hoặc LOG.";
+            if (file.size > Number(input.dataset.maxBytes)) error = _("File vượt quá 10 MB. Vui lòng chọn file nhỏ hơn.");
+            else if (!/\.(jpe?g|png|pdf|txt|log)$/i.test(file.name)) error = _("Chỉ chấp nhận file JPG, PNG, PDF, TXT hoặc LOG.");
             if (error) {
                 input.setCustomValidity(error);
                 feedback.textContent = error;
@@ -47,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     ? `${(file.size / (1024 * 1024)).toFixed(1)} MB`
                     : `${Math.max(1, Math.ceil(file.size / 1024))} KB`;
                 const hint = feedback.dataset.fileHint || "";
-                feedback.textContent = `Đã chọn: ${file.name} (${size}). ${hint}`.trim();
+                feedback.textContent = `${_("Đã chọn:")} ${file.name} (${size}). ${hint}`.trim();
                 if (preview && previewImage && /^(image\/png|image\/jpeg)$/i.test(file.type)) {
                     previewUrl = URL.createObjectURL(file);
                     const currentUrl = previewUrl;
@@ -63,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (remove) remove.addEventListener("click", () => {
             input.value = "";
             updateFile();
-            feedback.textContent = "Đã bỏ file đính kèm.";
+            feedback.textContent = _("Đã bỏ file đính kèm.");
             input.focus();
         });
         window.addEventListener("pagehide", clearPreview);
@@ -86,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
         form.addEventListener("submit", (event) => {
             if (event.defaultPrevented || (event.submitter && event.submitter !== button) || !form.checkValidity()) return;
             button.disabled = true;
-            button.textContent = "Đang xử lý…";
+            button.textContent = _("Đang xử lý…");
         });
         // Restore the button when returning with the browser's Back button.
         window.addEventListener("pageshow", () => {

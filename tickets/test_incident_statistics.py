@@ -48,7 +48,7 @@ class IncidentCategoryStatisticsTests(TestCase):
             self.ticket(category)
         labels, data = get_category_stats()
         self.assertEqual(labels, self.labels)
-        self.assertEqual(data, [1, 1, 1, 1])
+        self.assertEqual(data, [1, 1, 1, 1, 1])
         self.assertEqual(sum(data), Ticket.objects.count())
 
     def test_multiple_network_keywords_in_one_ticket_do_not_inflate_total(self):
@@ -56,28 +56,28 @@ class IncidentCategoryStatisticsTests(TestCase):
                     description='Internet lỗi Wi-Fi, cáp RJ45 và máy chủ cũng cần kiểm tra.')
         labels, data = get_network_incident_types_stats()
         self.assertEqual(labels, self.labels)
-        self.assertEqual(data, [1, 0, 0, 0])
+        self.assertEqual(data, [1, 0, 0, 0, 0])
         self.assertEqual(sum(data), 1)
 
     def test_saved_vpn_printer_and_other_groups_are_not_overridden_by_words(self):
         for category in ('vpn', 'printer', 'other'):
             self.ticket(category, title='Internet Wi-Fi LAN router server', description='VPN, máy in và access point.')
         _, data = get_category_stats()
-        self.assertEqual(data, [0, 1, 1, 1])
+        self.assertEqual(data, [0, 1, 1, 0, 1])
 
     def test_laptop_text_does_not_match_access_point_substring(self):
         self.ticket('other', title='Laptop bị lỗi màn hình')
         self.ticket('printer', title='Laptop không in được qua Wi-Fi')
         _, data = get_category_stats()
-        self.assertEqual(data, [0, 0, 1, 1])
+        self.assertEqual(data, [0, 0, 1, 0, 1])
 
     def test_supplied_queryset_scope_is_preserved_including_an_empty_scope(self):
         self.ticket('network')
         self.ticket('printer', created_by=self.other)
         labels, data = get_category_stats(Ticket.objects.filter(created_by=self.owner))
         self.assertEqual(labels, self.labels)
-        self.assertEqual(data, [1, 0, 0, 0])
-        self.assertEqual(get_category_stats(Ticket.objects.none()), (self.labels, [0, 0, 0, 0]))
+        self.assertEqual(data, [1, 0, 0, 0, 0])
+        self.assertEqual(get_category_stats(Ticket.objects.none()), (self.labels, [0, 0, 0, 0, 0]))
 
     def test_blank_and_unknown_legacy_values_share_a_visible_unclassified_bucket(self):
         original = ['', 'legacy-server', 'VPN', '   ']
@@ -85,7 +85,7 @@ class IncidentCategoryStatisticsTests(TestCase):
         self.ticket('other')
         labels, data = get_category_stats()
         self.assertEqual(labels, self.labels + ['Chưa xác định'])
-        self.assertEqual(data, [0, 0, 0, 1, 4])
+        self.assertEqual(data, [0, 0, 0, 0, 1, 4])
         self.assertEqual(list(Ticket.objects.filter(pk__in=ids).order_by('pk').values_list('category', flat=True)), original)
 
     def test_legacy_raw_values_are_not_used_as_chart_labels(self):
@@ -98,7 +98,7 @@ class IncidentCategoryStatisticsTests(TestCase):
     def test_empty_database_keeps_four_zero_groups_without_a_fallback_group(self):
         chart = get_category_chart_data()
         self.assertEqual(chart['labels'], self.labels)
-        self.assertEqual(chart['data'], [0, 0, 0, 0])
+        self.assertEqual(chart['data'], [0, 0, 0, 0, 0])
         self.assertFalse(chart['has_unclassified'])
 
     def test_duplicate_history_join_rows_count_one_ticket_once(self):
@@ -108,7 +108,7 @@ class IncidentCategoryStatisticsTests(TestCase):
         queryset = Ticket.objects.filter(histories__isnull=False)
         self.assertEqual(queryset.count(), 3)
         _, data = get_category_stats(queryset)
-        self.assertEqual(data, [0, 1, 0, 0])
+        self.assertEqual(data, [0, 1, 0, 0, 0])
 
     def test_group_order_and_colors_stay_stable_across_query_ordering(self):
         self.ticket('other')
@@ -139,7 +139,7 @@ class IncidentCategoryStatisticsTests(TestCase):
         response = self.client.get(reverse('tickets:reports'), params)
         chart = response.context['chart_data']['category']
         rows = self.csv_rows(params)
-        self.assertEqual(chart['data'], [0, 0, 1, 0])
+        self.assertEqual(chart['data'], [0, 0, 1, 0, 0])
         self.assertEqual(sum(chart['data']), response.context['stats']['total'])
         self.assertEqual(len(rows) - 1, sum(chart['data']))
         self.assertEqual(rows[1][0], chosen.code)
@@ -173,7 +173,7 @@ class IncidentCategoryStatisticsTests(TestCase):
 
     def test_correcting_the_stored_group_moves_ticket_without_duplicating_it(self):
         ticket = self.ticket('network', title='Internet Wi-Fi router máy in')
-        self.assertEqual(get_category_stats()[1], [1, 0, 0, 0])
+        self.assertEqual(get_category_stats()[1], [1, 0, 0, 0, 0])
         Ticket.objects.filter(pk=ticket.pk).update(category='printer')
-        self.assertEqual(get_category_stats()[1], [0, 0, 1, 0])
+        self.assertEqual(get_category_stats()[1], [0, 0, 1, 0, 0])
         self.assertEqual(sum(get_category_stats()[1]), 1)

@@ -260,6 +260,30 @@ h1, h2, h3, h4, h5, h6,
     color: var(--uth-gold) !important;
 }
 
+.sidebar-settings-wrap {
+    margin-top: auto;
+    padding-top: 8px;
+    margin-bottom: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sidebar-settings-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.sidebar-settings-link:hover {
+    background: rgba(0, 120, 136, 0.42) !important;
+    color: #FFFFFF !important;
+}
+
+.sidebar-settings-link:hover i {
+    color: #5CE1E6 !important;
+}
+
+.sidebar-footer {
+    margin-top: 0 !important;
+}
+
 .sidebar-collapse-btn:hover {
     background: rgba(248, 184, 40, 0.20) !important;
     border-color: rgba(248, 184, 40, 0.55) !important;
@@ -403,6 +427,156 @@ a.stat-card:hover {
 
 .uth-animate-in {
     animation: uthFadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── SETTINGS PAGE (UTH Enterprise) ── */
+.settings-page {
+    max-width: 980px;
+}
+
+.settings-header-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--uth-primary-soft);
+    color: var(--uth-primary);
+    font-size: 16px;
+}
+
+.settings-card {
+    background: var(--uth-white);
+    border: 1px solid var(--uth-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.settings-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.settings-option-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid var(--uth-border);
+    background: var(--uth-bg);
+    color: var(--uth-text);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.16s ease;
+}
+
+.settings-option-card:hover {
+    border-color: var(--uth-primary);
+    background: var(--uth-white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.settings-option-card.is-active {
+    border-color: var(--uth-primary);
+    background: var(--uth-white);
+    box-shadow: 0 0 0 3px rgba(0, 120, 136, 0.14), var(--shadow-sm);
+}
+
+.settings-option-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.settings-option-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.settings-option-icon-sun {
+    background: rgba(248, 184, 40, 0.18);
+    color: #B47800;
+}
+
+.settings-option-icon-moon {
+    background: rgba(8, 96, 112, 0.14);
+    color: var(--uth-dark);
+}
+
+.settings-option-icon-system {
+    background: var(--uth-primary-soft);
+    color: var(--uth-primary);
+}
+
+.settings-lang-code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    background: var(--uth-primary-soft);
+    color: var(--uth-dark);
+}
+
+.settings-option-check {
+    color: var(--uth-primary);
+    font-size: 18px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.settings-option-card.is-active .settings-option-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.settings-option-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--uth-text);
+}
+
+.settings-option-desc {
+    font-size: 12.5px;
+    color: var(--uth-text-muted);
+    line-height: 1.45;
+}
+
+.settings-account-dl dt {
+    font-weight: 500;
+}
+
+/* Smooth theme transition only during interactive toggle */
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning .card,
+html.theme-transitioning .sidebar,
+html.theme-transitioning .topbar,
+html.theme-transitioning .settings-option-card,
+html.theme-transitioning .form-control,
+html.theme-transitioning .form-select {
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease !important;
 }
 
 /* ── REDUCED MOTION ── */

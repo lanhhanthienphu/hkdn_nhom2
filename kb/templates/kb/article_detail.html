@@ -1,15 +1,16 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}{{ article.title }} · Helpdesk{% endblock %}
 
-{% block page_title %}Bài hướng dẫn{% endblock %}
+{% block page_title %}{% trans "Bài hướng dẫn" %}{% endblock %}
 
 {% block content %}
 <a
     class="btn btn-outline-secondary mb-4"
     href="{% url 'kb:article_list' %}"
 >
-    ← Quay lại kho kiến thức
+    ← {% trans "Quay lại kho kiến thức" %}
 </a>
 
 <article class="card border-0 shadow-sm">
@@ -17,22 +18,22 @@
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
             <h1 class="h3 fw-bold text-break">{{ article.title }}</h1>
             {% if can_manage_articles %}
-            <a class="btn btn-outline-primary" href="{% url 'kb:article_edit' article.pk %}">Chỉnh sửa bài hướng dẫn</a>
+            <a class="btn btn-outline-primary" href="{% url 'kb:article_edit' article.pk %}">{% trans "Chỉnh sửa bài hướng dẫn" %}</a>
             {% endif %}
         </div>
         {% if can_manage_articles %}
         <div class="mb-2">
             {% if article.is_published %}
-            <span class="badge text-bg-success">Đã xuất bản</span>
+            <span class="badge text-bg-success">{% trans "Đã xuất bản" %}</span>
             {% else %}
-            <span class="badge text-bg-secondary">Bản nháp</span>
-            <span class="text-secondary small ms-2">Chỉ quản trị viên xem được.</span>
+            <span class="badge text-bg-secondary">{% trans "Bản nháp" %}</span>
+            <span class="text-secondary small ms-2">{% trans "Chỉ quản trị viên xem được." %}</span>
             {% endif %}
         </div>
         {% endif %}
 
         <p class="text-secondary small mb-4">
-            Cập nhật: {{ article.updated_at|date:"d/m/Y H:i" }}
+            {% trans "Cập nhật:" %} {{ article.updated_at|date:"d/m/Y H:i" }}
         </p>
 
         <div class="text-break">
@@ -40,7 +41,7 @@
         </div>
         {% if can_manage_articles and article.keywords %}
         <div class="border-top pt-3 mt-4 text-break small">
-            <strong>Từ khóa liên quan:</strong> {{ article.keywords }}
+            <strong>{% trans "Từ khóa liên quan:" %}</strong> {{ article.keywords }}
         </div>
         {% endif %}
     </div>

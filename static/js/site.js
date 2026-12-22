@@ -3,11 +3,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const STORAGE_KEY = "helpdesk.sidebar.collapsed";
     const toggleBtn = document.querySelector("[data-sidebar-toggle]");
 
+    const _ = window.gettext || ((s) => s);
     const applyCollapsed = (collapsed) => {
         document.body.classList.toggle("sidebar-collapsed", collapsed);
         if (toggleBtn) {
             toggleBtn.setAttribute("aria-pressed", collapsed ? "true" : "false");
-            toggleBtn.title = collapsed ? "Mở rộng thanh bên" : "Thu gọn thanh bên";
+            toggleBtn.title = collapsed ? _("Mở rộng thanh bên") : _("Thu gọn thanh bên");
         }
     };
 
