@@ -1,6 +1,7 @@
 """First-resolution measurements derived from existing status history."""
 
 from decimal import Decimal
+from django.utils.translation import gettext as _
 
 from django.db.models import (
     Avg, Case, CharField, Count, DateTimeField, DurationField,
@@ -47,15 +48,15 @@ def with_first_resolution(queryset):
 def format_resolution_duration(duration):
     """Round to the nearest second for the report, including an actual zero."""
     if duration is None:
-        return 'Chưa đủ dữ liệu'
+        return _('Chưa đủ dữ liệu')
     seconds = duration.days * 86400 + duration.seconds + (duration.microseconds >= 500000)
     days, seconds = divmod(seconds, 86400)
     hours, seconds = divmod(seconds, 3600)
     minutes, seconds = divmod(seconds, 60)
     parts = [f'{value} {label}' for value, label in (
-        (days, 'ngày'), (hours, 'giờ'), (minutes, 'phút'), (seconds, 'giây'),
+        (days, _('ngày')), (hours, _('giờ')), (minutes, _('phút')), (seconds, _('giây')),
     ) if value]
-    return ' '.join(parts) or '0 giây'
+    return ' '.join(parts) or _('0 giây')
 
 
 def resolution_minutes(duration):
@@ -75,7 +76,7 @@ def first_resolution_summary(queryset):
     )
     result['pending'] = result['total'] - result['measured'] - result['missing']
     result['average_label'] = (format_resolution_duration(result['average'])
-                               if result['average'] is not None else 'Chưa có dữ liệu')
+                               if result['average'] is not None else _('Chưa có dữ liệu'))
     return result
 
 
@@ -86,5 +87,5 @@ def first_resolution_row(ticket):
         'resolved_at': ticket.first_resolved_at,
         'duration_label': format_resolution_duration(ticket.first_resolution_duration),
         'state': state,
-        'state_label': {'measured': 'Đủ dữ liệu', 'pending': 'Chưa giải quyết', 'missing': 'Chưa đủ dữ liệu'}[state],
+        'state_label': {'measured': _('Đủ dữ liệu'), 'pending': _('Chưa giải quyết'), 'missing': _('Chưa đủ dữ liệu')}[state],
     }

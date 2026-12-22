@@ -9,6 +9,7 @@ from django.contrib.auth.forms import (
     UserCreationForm,
 )
 from django.contrib.auth.validators import UnicodeUsernameValidator
+from django.utils.translation import gettext, gettext_lazy as _
 
 from .emails import get_trusted_protocol_and_domain
 from .models import UserProfile
@@ -42,9 +43,9 @@ def style_fields(form):
 
 class LoginForm(AuthenticationForm):
     error_messages = {
-        'invalid_login': 'Tên đăng nhập hoặc mật khẩu không đúng. Vui lòng kiểm tra lại.',
-        'inactive': 'Tài khoản này chưa được kích hoạt hoặc đã bị vô hiệu hóa.',
-        'unverified_email': (
+        'invalid_login': _('Tên đăng nhập hoặc mật khẩu không đúng. Vui lòng kiểm tra lại.'),
+        'inactive': _('Tài khoản này chưa được kích hoạt hoặc đã bị vô hiệu hóa.'),
+        'unverified_email': _(
             'Email của bạn chưa được xác thực. Vui lòng kiểm tra hộp thư và nhấn vào liên kết xác thực '
             'trước khi đăng nhập.'
         ),
@@ -53,9 +54,9 @@ class LoginForm(AuthenticationForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         style_fields(self)
-        self.fields['username'].label = 'Tên đăng nhập'
+        self.fields['username'].label = _('Tên đăng nhập')
         self.fields['username'].widget.attrs['autocomplete'] = 'username'
-        self.fields['password'].label = 'Mật khẩu'
+        self.fields['password'].label = _('Mật khẩu')
         self.fields['password'].widget.attrs['autocomplete'] = 'current-password'
 
     def confirm_login_allowed(self, user):
@@ -75,16 +76,16 @@ class LoginForm(AuthenticationForm):
 
 class RegisterForm(UserCreationForm):
     username = forms.CharField(
-        label="Tên đăng nhập",
+        label=_("Tên đăng nhập"),
         max_length=150,
         validators=[UnicodeUsernameValidator()],
         widget=forms.TextInput(attrs={'autocomplete': 'username'}),
-        help_text="Tối đa 150 ký tự. Chỉ bao gồm chữ cái, số và các ký tự @/./+/-/_.",
+        help_text=_("Tối đa 150 ký tự. Chỉ bao gồm chữ cái, số và các ký tự @/./+/-/_."),
     )
     email = forms.EmailField(
-        label="Địa chỉ email",
+        label=_("Địa chỉ email"),
         required=True,
-        help_text="Chỉ chấp nhận email có đuôi @ut.edu.vn.",
+        help_text=_("Chỉ chấp nhận email có đuôi @ut.edu.vn."),
     )
 
     class Meta:
@@ -100,18 +101,18 @@ class RegisterForm(UserCreationForm):
             'autocomplete': 'email',
             'placeholder': f'tenban@{allowed_domains[0]}',
         })
-        self.fields['email'].help_text = f'Chỉ chấp nhận email có đuôi {formatted_domains}.'
+        self.fields['email'].help_text = gettext('Chỉ chấp nhận email có đuôi %(domains)s.') % {'domains': formatted_domains}
 
     def clean_email(self):
         email = (self.cleaned_data.get('email') or '').strip().lower()
         if not is_allowed_registration_email(email):
             allowed_domains = ', '.join(f'@{domain}' for domain in get_allowed_registration_email_domains())
             raise forms.ValidationError(
-                f'Chỉ chấp nhận địa chỉ email có đuôi {allowed_domains}.',
+                gettext('Chỉ chấp nhận địa chỉ email có đuôi %(domains)s.') % {'domains': allowed_domains},
                 code='disallowed_email_domain',
             )
         if User.objects.filter(email__iexact=email).exists():
-            raise forms.ValidationError('Địa chỉ email này đã được đăng ký cho một tài khoản khác.')
+            raise forms.ValidationError(_('Địa chỉ email này đã được đăng ký cho một tài khoản khác.'))
         return email
 
     def save(self, commit=True):

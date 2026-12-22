@@ -1,0 +1,2213 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: UTH Helpdesk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid " (đã vô hiệu hóa)"
+msgstr " (đã vô hiệu hóa)"
+
+msgid "%(count)s người đã ghi nhận/theo dõi cùng sự cố. Bộ phận kỹ thuật cập nhật chung trên phiếu %(code)s."
+msgstr "%(count)s người đã ghi nhận/theo dõi cùng sự cố. Bộ phận kỹ thuật cập nhật chung trên phiếu %(code)s."
+
+msgid "0 / 5.000 ký tự"
+msgstr "0 / 5.000 ký tự"
+
+msgid "0 giây"
+msgstr "0 giây"
+
+msgid "04 nhóm sự cố"
+msgstr "04 nhóm sự cố"
+
+msgid "1. Chọn chủ đề giao diện"
+msgstr "1. Chọn chủ đề giao diện"
+
+msgid "1. Chọn chủ đề theo mùa"
+msgstr "1. Chọn chủ đề theo mùa"
+
+msgid "2. Chế độ Sáng / Tối"
+msgstr "2. Chế độ Sáng / Tối"
+
+msgid "30 ngày"
+msgstr "30 ngày"
+
+msgid "30 ngày qua"
+msgstr "30 ngày qua"
+
+msgid "6 tháng"
+msgstr "6 tháng"
+
+msgid "7 ngày"
+msgstr "7 ngày"
+
+msgid "7 ngày qua"
+msgstr "7 ngày qua"
+
+msgid "BÁO SỰ CỐ ĐẦY ĐỦ"
+msgstr "BÁO SỰ CỐ ĐẦY ĐỦ"
+
+msgid "Bài hướng dẫn"
+msgstr "Bài hướng dẫn"
+
+msgid "Báo Cáo & Thống Kê Sự Cố"
+msgstr "Báo Cáo & Thống Kê Sự Cố"
+
+msgid "Báo Cáo & Thống Kê Sự Cố Mạng"
+msgstr "Báo Cáo & Thống Kê Sự Cố Mạng"
+
+msgid "Báo cáo thống kê"
+msgstr "Báo cáo thống kê"
+
+msgid "Báo sự cố VPN"
+msgstr "Báo sự cố VPN"
+
+msgid "Báo sự cố khác"
+msgstr "Báo sự cố khác"
+
+msgid "Báo sự cố máy in"
+msgstr "Báo sự cố máy in"
+
+msgid "Báo sự cố mạng"
+msgstr "Báo sự cố mạng"
+
+msgid "Báo sự cố mới"
+msgstr "Báo sự cố mới"
+
+msgid "Báo sự cố nhanh chóng với thông tin vị trí chính xác"
+msgstr "Báo sự cố nhanh chóng với thông tin vị trí chính xác"
+
+msgid "Bình thường"
+msgstr "Bình thường"
+
+msgid "Bình thường (Normal)"
+msgstr "Bình thường (Normal)"
+
+msgid "Bạn chưa có ticket nào"
+msgstr "Bạn chưa có ticket nào"
+
+msgid "Bạn có chắc chắn muốn xóa ticket %(code)s? Hành động này không thể hoàn tác."
+msgstr "Bạn có chắc chắn muốn xóa ticket %(code)s? Hành động này không thể hoàn tác."
+
+msgid "Bạn cần hỗ trợ"
+msgstr "Bạn cần hỗ trợ"
+
+msgid "Bạn cần hỗ trợ gì?"
+msgstr "Bạn cần hỗ trợ gì?"
+
+msgid "Bạn không cần tạo thêm ticket cho sự cố này. Hãy theo dõi phiếu đại diện để nhận tiến trình xử lý."
+msgstr "Bạn không cần tạo thêm ticket cho sự cố này. Hãy theo dõi phiếu đại diện để nhận tiến trình xử lý."
+
+msgid "Bạn vừa yêu cầu gửi email xác thực. Vui lòng đợi khoảng %(seconds)s giây rồi thử lại."
+msgstr "Bạn vừa yêu cầu gửi email xác thực. Vui lòng đợi khoảng %(seconds)s giây rồi thử lại."
+
+msgid "Bạn đang gặp sự cố gì?"
+msgstr "Bạn đang gặp sự cố gì?"
+
+msgid "Bạn đang theo dõi phiếu đại diện; không tạo thêm phiếu trùng."
+msgstr "Bạn đang theo dõi phiếu đại diện; không tạo thêm phiếu trùng."
+
+msgid "Bạn đã đăng ký theo dõi tiến trình xử lý."
+msgstr "Bạn đã đăng ký theo dõi tiến trình xử lý."
+
+msgid "Bản nháp"
+msgstr "Bản nháp"
+
+msgid "Bản xem thử chỉ ghi nhận tên và dung lượng, chưa lưu nội dung file."
+msgstr "Bản xem thử chỉ ghi nhận tên và dung lượng, chưa lưu nội dung file."
+
+msgid "Bảo mật & Phân quyền nội bộ"
+msgstr "Bảo mật & Phân quyền nội bộ"
+
+msgid "Bật hiệu ứng chuyển động theo mùa (Animations)"
+msgstr "Bật hiệu ứng chuyển động theo mùa (Animations)"
+
+msgid "BẮT ĐẦU SỬ DỤNG"
+msgstr "BẮT ĐẦU SỬ DỤNG"
+
+msgid "BẮT ĐẦU ĐO"
+msgstr "BẮT ĐẦU ĐO"
+
+msgid "Bắt đầu cuộc trò chuyện mới"
+msgstr "Bắt đầu cuộc trò chuyện mới"
+
+msgid "Bỏ file đã chọn"
+msgstr "Bỏ file đã chọn"
+
+msgid "Bỏ phân công"
+msgstr "Bỏ phân công"
+
+msgid "Bỏ phân công kỹ thuật viên hiện tại cho ticket %(code)s?"
+msgstr "Bỏ phân công kỹ thuật viên hiện tại cho ticket %(code)s?"
+
+msgid "Bổ sung thông tin hoặc trao đổi về sự cố…"
+msgstr "Bổ sung thông tin hoặc trao đổi về sự cố…"
+
+msgid "Bộ lọc báo cáo"
+msgstr "Bộ lọc báo cáo"
+
+msgid "Bộ lọc thời gian"
+msgstr "Bộ lọc thời gian"
+
+msgid "Bộ sưu tập Theme"
+msgstr "Bộ sưu tập Theme"
+
+msgid "Bộ sưu tập giao diện (5 Chủ đề × Sáng/Tối)"
+msgstr "Bộ sưu tập giao diện (5 Chủ đề × Sáng/Tối)"
+
+msgid "CHÀO MỪNG TRỞ LẠI"
+msgstr "CHÀO MỪNG TRỞ LẠI"
+
+msgid "Cao"
+msgstr "Cao"
+
+msgid "Cao (High)"
+msgstr "Cao (High)"
+
+msgid "Chi tiết"
+msgstr "Chi tiết"
+
+msgid "Chi tiết Audit Log"
+msgstr "Chi tiết Audit Log"
+
+msgid "Chi tiết sự cố"
+msgstr "Chi tiết sự cố"
+
+msgid "Chi tiết thời gian giải quyết lần đầu"
+msgstr "Chi tiết thời gian giải quyết lần đầu"
+
+msgid "Chia sẻ các bước xử lý sự cố để người dùng và trợ lý Helpdesk có thể tra cứu."
+msgstr "Chia sẻ các bước xử lý sự cố để người dùng và trợ lý Helpdesk có thể tra cứu."
+
+msgid "Cho biết lỗi bắt đầu lúc nào và ảnh hưởng đến bao nhiêu người."
+msgstr "Cho biết lỗi bắt đầu lúc nào và ảnh hưởng đến bao nhiêu người."
+
+msgid "Cho biết sự cố ảnh hưởng một người hay nhiều người, và công việc có bị gián đoạn không."
+msgstr "Cho biết sự cố ảnh hưởng một người hay nhiều người, và công việc có bị gián đoạn không."
+
+msgid "Chuyển sang chế độ tối"
+msgstr "Chuyển sang chế độ tối"
+
+msgid "Chuyển sang Đang xử lý từ Dashboard"
+msgstr "Chuyển sang Đang xử lý từ Dashboard"
+
+msgid "Chuyển trạng thái"
+msgstr "Chuyển trạng thái"
+
+msgid "Chuyển trạng thái: %(status)s"
+msgstr "Chuyển trạng thái: %(status)s"
+
+msgid "Chuẩn bị hình ảnh hoặc file log giúp kỹ thuật viên xác định nguyên nhân."
+msgstr "Chuẩn bị hình ảnh hoặc file log giúp kỹ thuật viên xác định nguyên nhân."
+
+msgid "Chuẩn thương hiệu UTH: Teal, xanh biển và Gold cân bằng."
+msgstr "Chuẩn thương hiệu UTH: Teal, xanh biển và Gold cân bằng."
+
+msgid "Chưa có bài hướng dẫn được xuất bản."
+msgstr "Chưa có bài hướng dẫn được xuất bản."
+
+msgid "Chưa có bài hướng dẫn. Hãy tạo bài viết đầu tiên."
+msgstr "Chưa có bài hướng dẫn. Hãy tạo bài viết đầu tiên."
+
+msgid "Chưa có dữ liệu"
+msgstr "Chưa có dữ liệu"
+
+msgid "Chưa có dữ liệu phân công kỹ thuật viên trong hệ thống."
+msgstr "Chưa có dữ liệu phân công kỹ thuật viên trong hệ thống."
+
+msgid "Chưa có dữ liệu. Hãy thực hiện phép đo đầu tiên."
+msgstr "Chưa có dữ liệu. Hãy thực hiện phép đo đầu tiên."
+
+msgid "Chưa có email"
+msgstr "Chưa có email"
+
+msgid "Chưa có người dùng nào khai báo phòng ban trong hồ sơ."
+msgstr "Chưa có người dùng nào khai báo phòng ban trong hồ sơ."
+
+msgid "Chưa có phản hồi nào. Bạn có thể gửi thông tin hoặc hướng dẫn bên dưới."
+msgstr "Chưa có phản hồi nào. Bạn có thể gửi thông tin hoặc hướng dẫn bên dưới."
+
+msgid "Chưa có ticket"
+msgstr "Chưa có ticket"
+
+msgid "Chưa có ticket nào trong hệ thống"
+msgstr "Chưa có ticket nào trong hệ thống"
+
+msgid "Chưa có tài khoản?"
+msgstr "Chưa có tài khoản?"
+
+msgid "Chưa có vai trò nào trong hệ thống."
+msgstr "Chưa có vai trò nào trong hệ thống."
+
+msgid "Chưa cập nhật"
+msgstr "Chưa cập nhật"
+
+msgid "Chưa cập nhật email"
+msgstr "Chưa cập nhật email"
+
+msgid "Chưa giải quyết"
+msgstr "Chưa giải quyết"
+
+msgid "Chưa gán vai trò"
+msgstr "Chưa gán vai trò"
+
+msgid "Chưa hỗ trợ PDF có mật khẩu hoặc mã hóa. Vui lòng chọn bản không khóa."
+msgstr "Chưa hỗ trợ PDF có mật khẩu hoặc mã hóa. Vui lòng chọn bản không khóa."
+
+msgid "Chưa nhận được email xác thực?"
+msgstr "Chưa nhận được email xác thực?"
+
+msgid "Chưa phân công"
+msgstr "Chưa phân công"
+
+msgid "Chưa xác định"
+msgstr "Chưa xác định"
+
+msgid "Chưa xác định (dữ liệu cũ)"
+msgstr "Chưa xác định (dữ liệu cũ)"
+
+msgid "Chưa xác định: có ticket mang nhóm trống hoặc không còn hợp lệ; cần kiểm tra lại dữ liệu."
+msgstr "Chưa xác định: có ticket mang nhóm trống hoặc không còn hợp lệ; cần kiểm tra lại dữ liệu."
+
+msgid "Chưa đăng ký được tiến trình. Vui lòng thử lại."
+msgstr "Chưa đăng ký được tiến trình. Vui lòng thử lại."
+
+msgid "Chưa đủ dữ liệu"
+msgstr "Chưa đủ dữ liệu"
+
+msgid "Chế độ hiển thị"
+msgstr "Chế độ hiển thị"
+
+msgid "Chế độ sáng (Light)"
+msgstr "Chế độ sáng (Light)"
+
+msgid "Chế độ tối (Dark)"
+msgstr "Chế độ tối (Dark)"
+
+msgid "Chỉ chấp nhận email có đuôi %(domains)s."
+msgstr "Chỉ chấp nhận email có đuôi %(domains)s."
+
+msgid "Chỉ chấp nhận email có đuôi @ut.edu.vn."
+msgstr "Chỉ chấp nhận email có đuôi @ut.edu.vn."
+
+msgid "Chỉ chấp nhận file JPG, JPEG, PNG, PDF, TXT hoặc LOG."
+msgstr "Chỉ chấp nhận file JPG, JPEG, PNG, PDF, TXT hoặc LOG."
+
+msgid "Chỉ chấp nhận địa chỉ email có đuôi %(domains)s."
+msgstr "Chỉ chấp nhận địa chỉ email có đuôi %(domains)s."
+
+msgid "Chỉ ghi nhận thông tin file; chưa có nội dung để tải."
+msgstr "Chỉ ghi nhận thông tin file; chưa có nội dung để tải."
+
+msgid "Chỉ hiển thị các ticket được phân công cho tài khoản của bạn."
+msgstr "Chỉ hiển thị các ticket được phân công cho tài khoản của bạn."
+
+msgid "Chỉ quản trị viên xem được."
+msgstr "Chỉ quản trị viên xem được."
+
+msgid "Chỉ được nhập tối đa %(limit_value)s ký tự."
+msgstr "Chỉ được nhập tối đa %(limit_value)s ký tự."
+
+msgid "Chỉnh sửa"
+msgstr "Chỉnh sửa"
+
+msgid "Chỉnh sửa bài hướng dẫn"
+msgstr "Chỉnh sửa bài hướng dẫn"
+
+msgid "Chỉnh sửa ticket"
+msgstr "Chỉnh sửa ticket"
+
+msgid "Chỉnh sửa trong Django Admin"
+msgstr "Chỉnh sửa trong Django Admin"
+
+msgid "Chọn 1 file JPG, PNG, PDF, TXT hoặc LOG; tối đa 10 MB."
+msgstr "Chọn 1 file JPG, PNG, PDF, TXT hoặc LOG; tối đa 10 MB."
+
+msgid "Chọn Kỹ thuật viên phụ trách:"
+msgstr "Chọn Kỹ thuật viên phụ trách:"
+
+msgid "Chọn bảng màu theo mùa, chế độ Sáng/Tối và hiệu ứng chuyển động."
+msgstr "Chọn bảng màu theo mùa, chế độ Sáng/Tối và hiệu ứng chuyển động."
+
+msgid "Chọn chế độ Sáng, Tối hoặc tự động đồng bộ theo thiết lập hệ điều hành."
+msgstr "Chọn chế độ Sáng, Tối hoặc tự động đồng bộ theo thiết lập hệ điều hành."
+
+msgid "Chọn chế độ giao diện"
+msgstr "Chọn chế độ giao diện"
+
+msgid "Chọn chủ đề 4 mùa hoặc Giao diện Cổ điển, kết hợp chế độ Sáng/Tối và hiệu ứng chuyển động."
+msgstr "Chọn chủ đề 4 mùa hoặc Giao diện Cổ điển, kết hợp chế độ Sáng/Tối và hiệu ứng chuyển động."
+
+msgid "Chọn chủ đề theo mùa"
+msgstr "Chọn chủ đề theo mùa"
+
+msgid "Chọn kỹ thuật viên"
+msgstr "Chọn kỹ thuật viên"
+
+msgid "Chọn nhóm sự cố"
+msgstr "Chọn nhóm sự cố"
+
+msgid "Chọn phòng học"
+msgstr "Chọn phòng học"
+
+msgid "Chọn trạng thái mới:"
+msgstr "Chọn trạng thái mới:"
+
+msgid "Chờ tiếp nhận"
+msgstr "Chờ tiếp nhận"
+
+msgid "Chờ xác thực"
+msgstr "Chờ xác thực"
+
+msgid "Chờ xử lý (Open)"
+msgstr "Chờ xử lý (Open)"
+
+msgid "Chủ đề 4 mùa & Chế độ hiển thị"
+msgstr "Chủ đề 4 mùa & Chế độ hiển thị"
+
+msgid "Closed – Đã đóng"
+msgstr "Closed – Đã đóng"
+
+msgid "Critical – Nghiêm trọng"
+msgstr "Critical – Nghiêm trọng"
+
+msgid "Cuối"
+msgstr "Cuối"
+
+msgid "Cuộc trò chuyện mới"
+msgstr "Cuộc trò chuyện mới"
+
+msgid "Cài đặt"
+msgstr "Cài đặt"
+
+msgid "Cài đặt giao diện & Hệ thống"
+msgstr "Cài đặt giao diện & Hệ thống"
+
+msgid "Cài đặt hệ thống"
+msgstr "Cài đặt hệ thống"
+
+msgid "Cá nhân hóa giao diện theo 4 mùa hoặc phong cách Cổ điển, chế độ Sáng/Tối, hiệu ứng chuyển động và ngôn ngữ hiển thị trên UTH Helpdesk."
+msgstr "Cá nhân hóa giao diện theo 4 mùa hoặc phong cách Cổ điển, chế độ Sáng/Tối, hiệu ứng chuyển động và ngôn ngữ hiển thị trên UTH Helpdesk."
+
+msgid "Cá nhân hóa giao diện theo 4 mùa, chế độ Sáng/Tối, hiệu ứng chuyển động và ngôn ngữ hiển thị trên UTH Helpdesk."
+msgstr "Cá nhân hóa giao diện theo 4 mùa, chế độ Sáng/Tối, hiệu ứng chuyển động và ngôn ngữ hiển thị trên UTH Helpdesk."
+
+msgid "Cá nhân hóa giao diện, màu sắc và trải nghiệm Helpdesk UTH."
+msgstr "Cá nhân hóa giao diện, màu sắc và trải nghiệm Helpdesk UTH."
+
+msgid "Các báo cáo trùng được theo dõi trên một phiếu đại diện."
+msgstr "Các báo cáo trùng được theo dõi trên một phiếu đại diện."
+
+msgid "Các trang ticket hiện dùng dữ liệu mẫu để xem thử giao diện."
+msgstr "Các trang ticket hiện dùng dữ liệu mẫu để xem thử giao diện."
+
+msgid "Các trường có dấu <span class=\"required-mark\">*</span> là bắt buộc."
+msgstr "Các trường có dấu <span class=\"required-mark\">*</span> là bắt buộc."
+
+msgid "Các vấn đề mạng hoặc thiết bị chưa thuộc những nhóm trên."
+msgstr "Các vấn đề mạng hoặc thiết bị chưa thuộc những nhóm trên."
+
+msgid "Các yêu cầu hỗ trợ của người dùng sẽ xuất hiện tại đây."
+msgstr "Các yêu cầu hỗ trợ của người dùng sẽ xuất hiện tại đây."
+
+msgid "Cánh hoa"
+msgstr "Cánh hoa"
+
+msgid "Câu hỏi, hội thoại gần đây và trích đoạn hướng dẫn có thể được gửi đến Trợ lý AI."
+msgstr "Câu hỏi, hội thoại gần đây và trích đoạn hướng dẫn có thể được gửi đến Trợ lý AI."
+
+msgid "Có <strong>%(count)s</strong> tài khoản chưa cập nhật phòng ban."
+msgstr "Có <strong>%(count)s</strong> tài khoản chưa cập nhật phòng ban."
+
+msgid "Có <strong>%(count)s</strong> tài khoản thường chưa được gán vai trò cụ thể."
+msgstr "Có <strong>%(count)s</strong> tài khoản thường chưa được gán vai trò cụ thể."
+
+msgid "Có <strong>%(total)s ticket</strong> phù hợp, trong đó <strong>%(unassigned)s</strong> ticket chưa phân công."
+msgstr "Có <strong>%(total)s ticket</strong> phù hợp, trong đó <strong>%(unassigned)s</strong> ticket chưa phân công."
+
+msgid "Cũ nhất"
+msgstr "Cũ nhất"
+
+msgid "Cơ Cấu Nhóm Sự Cố"
+msgstr "Cơ Cấu Nhóm Sự Cố"
+
+msgid "Cơ sở"
+msgstr "Cơ sở"
+
+msgid "CẤU HÌNH & QUẢN TRỊ"
+msgstr "CẤU HÌNH & QUẢN TRỊ"
+
+msgid "Cấu hình & Quản lý"
+msgstr "Cấu hình & Quản lý"
+
+msgid "Cấu hình vị trí từ <code>tickets/data/locations.json</code> (%(c)s cơ sở · %(b)s tòa nhà · %(r)s phòng)."
+msgstr "Cấu hình vị trí từ <code>tickets/data/locations.json</code> (%(c)s cơ sở · %(b)s tòa nhà · %(r)s phòng)."
+
+msgid "Cần bắt đầu xử lý"
+msgstr "Cần bắt đầu xử lý"
+
+msgid "Cần hướng dẫn nhanh?"
+msgstr "Cần hướng dẫn nhanh?"
+
+msgid "Cần kiểm tra lại trường <code>category</code>"
+msgstr "Cần kiểm tra lại trường <code>category</code>"
+
+msgid "CẬP NHẬT THÔNG TIN"
+msgstr "CẬP NHẬT THÔNG TIN"
+
+msgid "Cập nhật"
+msgstr "Cập nhật"
+
+msgid "Cập nhật lần cuối"
+msgstr "Cập nhật lần cuối"
+
+msgid "Cập nhật thông tin sự cố để đội ngũ kỹ thuật hỗ trợ chính xác và nhanh hơn."
+msgstr "Cập nhật thông tin sự cố để đội ngũ kỹ thuật hỗ trợ chính xác và nhanh hơn."
+
+msgid "Cập nhật tiến độ"
+msgstr "Cập nhật tiến độ"
+
+msgid "Cập nhật tiến độ:"
+msgstr "Cập nhật tiến độ:"
+
+msgid "Cập nhật trạng thái:"
+msgstr "Cập nhật trạng thái:"
+
+msgid "Cập nhật tức thì"
+msgstr "Cập nhật tức thì"
+
+msgid "Cập nhật:"
+msgstr "Cập nhật:"
+
+msgid "Cổ điển (Classic)"
+msgstr "Cổ điển (Classic)"
+
+msgid "Cổng hỗ trợ kỹ thuật"
+msgstr "Cổng hỗ trợ kỹ thuật"
+
+msgid "Cổng tiếp nhận & điều phối sự cố CNTT"
+msgstr "Cổng tiếp nhận & điều phối sự cố CNTT"
+
+msgid "Danh mục & Vai trò"
+msgstr "Danh mục & Vai trò"
+
+msgid "Danh mục Cơ sở, Tòa nhà & Phòng học"
+msgstr "Danh mục Cơ sở, Tòa nhà & Phòng học"
+
+msgid "Danh sách Phòng ban"
+msgstr "Danh sách Phòng ban"
+
+msgid "Danh sách Ticket"
+msgstr "Danh sách Ticket"
+
+msgid "Danh sách công việc được giao"
+msgstr "Danh sách công việc được giao"
+
+msgid "Danh sách ticket"
+msgstr "Danh sách ticket"
+
+msgid "Danh sách ticket thực tế từ hệ thống, hỗ trợ tìm kiếm, lọc và điều phối nhanh."
+msgstr "Danh sách ticket thực tế từ hệ thống, hỗ trợ tìm kiếm, lọc và điều phối nhanh."
+
+msgid "Dark – Tối"
+msgstr "Dark – Tối"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Dashboard Kỹ Thuật Viên"
+msgstr "Dashboard Kỹ Thuật Viên"
+
+msgid "Dashboard Quản Trị"
+msgstr "Dashboard Quản Trị"
+
+msgid "Dashboard Quản Trị Hệ Thống"
+msgstr "Dashboard Quản Trị Hệ Thống"
+
+msgid "Dịu mắt ban đêm."
+msgstr "Dịu mắt ban đêm."
+
+msgid "Dữ liệu thực tế từ bảng <code>roles</code>."
+msgstr "Dữ liệu thực tế từ bảng <code>roles</code>."
+
+msgid "Dữ liệu thực tế từ cơ sở dữ liệu hệ thống (tài khoản, vai trò, phòng ban và nhóm sự cố)."
+msgstr "Dữ liệu thực tế từ cơ sở dữ liệu hệ thống (tài khoản, vai trò, phòng ban và nhóm sự cố)."
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Email & Xác thực"
+msgstr "Email & Xác thực"
+
+msgid "Email người gửi"
+msgstr "Email người gửi"
+
+msgid "File PDF bị lỗi hoặc có cấu trúc không được hỗ trợ. Hãy xuất lại file."
+msgstr "File PDF bị lỗi hoặc có cấu trúc không được hỗ trợ. Hãy xuất lại file."
+
+msgid "File TXT/LOG cần dùng UTF-8 hoặc UTF-16 có BOM. Hãy lưu lại file với mã hóa này."
+msgstr "File TXT/LOG cần dùng UTF-8 hoặc UTF-16 có BOM. Hãy lưu lại file với mã hóa này."
+
+msgid "File TXT/LOG rỗng hoặc chứa dữ liệu nhị phân không hợp lệ."
+msgstr "File TXT/LOG rỗng hoặc chứa dữ liệu nhị phân không hợp lệ."
+
+msgid "File không phải PDF hợp lệ."
+msgstr "File không phải PDF hợp lệ."
+
+msgid "File sẽ được lưu khi ticket được tạo thành công."
+msgstr "File sẽ được lưu khi ticket được tạo thành công."
+
+msgid "File vượt quá 10 MB."
+msgstr "File vượt quá 10 MB."
+
+msgid "File đính kèm"
+msgstr "File đính kèm"
+
+msgid "File ảnh bị lỗi hoặc không phải ảnh JPG/PNG hợp lệ."
+msgstr "File ảnh bị lỗi hoặc không phải ảnh JPG/PNG hợp lệ."
+
+msgid "Full English interface for UTH Helpdesk portal and dashboards."
+msgstr "Full English interface for UTH Helpdesk portal and dashboards."
+
+msgid "Ghi chú cập nhật trạng thái…"
+msgstr "Ghi chú cập nhật trạng thái…"
+
+msgid "Ghi chú phân công (tùy chọn):"
+msgstr "Ghi chú phân công (tùy chọn):"
+
+msgid "Ghi chú phân công (tùy chọn)…"
+msgstr "Ghi chú phân công (tùy chọn)…"
+
+msgid "Ghi chú xử lý:"
+msgstr "Ghi chú xử lý:"
+
+msgid "Ghi lại thao tác kỹ thuật đã thực hiện…"
+msgstr "Ghi lại thao tác kỹ thuật đã thực hiện…"
+
+msgid "Ghi lại thời điểm xảy ra lỗi, thiết bị đang dùng và thông báo lỗi hiển thị trên màn hình."
+msgstr "Ghi lại thời điểm xảy ra lỗi, thiết bị đang dùng và thông báo lỗi hiển thị trên màn hình."
+
+msgid "Ghi đúng phòng hoặc vị trí xảy ra sự cố."
+msgstr "Ghi đúng phòng hoặc vị trí xảy ra sự cố."
+
+msgid "Giao diện hiển thị"
+msgstr "Giao diện hiển thị"
+
+msgid "Giao kỹ thuật viên"
+msgstr "Giao kỹ thuật viên"
+
+msgid "Giải quyết lần đầu"
+msgstr "Giải quyết lần đầu"
+
+msgid "Giảm chói mắt khi làm việc buổi tối, giữ nguyên độ tương phản cao."
+msgstr "Giảm chói mắt khi làm việc buổi tối, giữ nguyên độ tương phản cao."
+
+msgid "Giới thiệu HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH"
+msgstr "Giới thiệu HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH"
+
+msgid "Giữ riêng mật khẩu và mã xác thực."
+msgstr "Giữ riêng mật khẩu và mã xác thực."
+
+msgid "Gán KTV:"
+msgstr "Gán KTV:"
+
+msgid "GỬI YÊU CẦU HỖ TRỢ"
+msgstr "GỬI YÊU CẦU HỖ TRỢ"
+
+msgid "Gửi câu hỏi"
+msgstr "Gửi câu hỏi"
+
+msgid "Gửi liên kết đặt lại mật khẩu"
+msgstr "Gửi liên kết đặt lại mật khẩu"
+
+msgid "Gửi lại email xác thực"
+msgstr "Gửi lại email xác thực"
+
+msgid "Gửi lại liên kết xác thực"
+msgstr "Gửi lại liên kết xác thực"
+
+msgid "Gửi phản hồi"
+msgstr "Gửi phản hồi"
+
+msgid "High – Cao"
+msgstr "High – Cao"
+
+msgid "Hiển thị %(start)s–%(end)s / %(total)s tài khoản"
+msgstr "Hiển thị %(start)s–%(end)s / %(total)s tài khoản"
+
+msgid "Hiển thị <strong>%(start)s–%(end)s</strong> / <strong>%(total)s</strong> ticket"
+msgstr "Hiển thị <strong>%(start)s–%(end)s</strong> / <strong>%(total)s</strong> ticket"
+
+msgid "Hiệu ứng chuyển động"
+msgstr "Hiệu ứng chuyển động"
+
+msgid "Hiệu ứng theo mùa trên giao diện."
+msgstr "Hiệu ứng theo mùa trên giao diện."
+
+msgid "Hoàn thành"
+msgstr "Hoàn thành"
+
+msgid "Hoạt động"
+msgstr "Hoạt động"
+
+msgid "Hãy chọn nhóm sự cố và vị trí hợp lệ để theo dõi."
+msgstr "Hãy chọn nhóm sự cố và vị trí hợp lệ để theo dõi."
+
+msgid "Hôm nay"
+msgstr "Hôm nay"
+
+msgid "Hướng dẫn báo sự cố"
+msgstr "Hướng dẫn báo sự cố"
+
+msgid "Hướng dẫn tự xử lý các sự cố mạng thường gặp."
+msgstr "Hướng dẫn tự xử lý các sự cố mạng thường gặp."
+
+msgid "Hạt sáng"
+msgstr "Hạt sáng"
+
+msgid "HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH"
+msgstr "HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH"
+
+msgid "Hệ thống Hỗ trợ Kỹ thuật UTH (UTH IT Helpdesk) — Tiếp nhận và xử lý sự cố kỹ thuật tập trung."
+msgstr "Hệ thống Hỗ trợ Kỹ thuật UTH (UTH IT Helpdesk) — Tiếp nhận và xử lý sự cố kỹ thuật tập trung."
+
+msgid "Hệ thống quản lý yêu cầu hỗ trợ kỹ thuật, kết nối mạng và thiết bị tập trung cho giảng viên, sinh viên và cán bộ UTH."
+msgstr "Hệ thống quản lý yêu cầu hỗ trợ kỹ thuật, kết nối mạng và thiết bị tập trung cho giảng viên, sinh viên và cán bộ UTH."
+
+msgid "Hệ thống sẽ <strong>tự động xác định độ ưu tiên</strong> dựa trên mô tả sự cố và số lượng người cùng báo tại một khu vực, sau đó chuyển trực tiếp cho kỹ thuật viên phù hợp nhất."
+msgstr "Hệ thống sẽ <strong>tự động xác định độ ưu tiên</strong> dựa trên mô tả sự cố và số lượng người cùng báo tại một khu vực, sau đó chuyển trực tiếp cho kỹ thuật viên phù hợp nhất."
+
+msgid "Hệ thống tự động gửi email thông báo khi ticket được tiếp nhận, phân công xử lý, cập nhật tiến độ hoặc hoàn tất giải quyết tới địa chỉ email đã đăng ký."
+msgstr "Hệ thống tự động gửi email thông báo khi ticket được tiếp nhận, phân công xử lý, cập nhật tiến độ hoặc hoàn tất giải quyết tới địa chỉ email đã đăng ký."
+
+msgid "Họ và tên"
+msgstr "Họ và tên"
+
+msgid "Hỏi trợ lý hoặc <a href=\"%(kb_url)s\" data-kb-suggestion data-kb-url=\"%(kb_url)s\">đọc hướng dẫn theo nhóm sự cố</a> trước khi gửi ticket."
+msgstr "Hỏi trợ lý hoặc <a href=\"%(kb_url)s\" data-kb-suggestion data-kb-url=\"%(kb_url)s\">đọc hướng dẫn theo nhóm sự cố</a> trước khi gửi ticket."
+
+msgid "Hỏi trợ lý hoặc <a href=\"%(kb_url)s?q=%(kb_q)s\" data-kb-suggestion data-kb-url=\"%(kb_url)s\">đọc hướng dẫn theo nhóm sự cố</a> trước khi gửi ticket."
+msgstr "Hỏi trợ lý hoặc <a href=\"%(kb_url)s?q=%(kb_q)s\" data-kb-suggestion data-kb-url=\"%(kb_url)s\">đọc hướng dẫn theo nhóm sự cố</a> trước khi gửi ticket."
+
+msgid "Hỏi trợ lý về cách sử dụng Helpdesk hoặc các bước kiểm tra lỗi mạng cơ bản."
+msgstr "Hỏi trợ lý về cách sử dụng Helpdesk hoặc các bước kiểm tra lỗi mạng cơ bản."
+
+msgid "Hủy"
+msgstr "Hủy"
+
+msgid "In Progress – Đang xử lý"
+msgstr "In Progress – Đang xử lý"
+
+msgid "In báo cáo"
+msgstr "In báo cáo"
+
+msgid "KHÔI PHỤC TÀI KHOẢN"
+msgstr "KHÔI PHỤC TÀI KHOẢN"
+
+msgid "KHÔNG GIAN CÁ NHÂN"
+msgstr "KHÔNG GIAN CÁ NHÂN"
+
+msgid "KHÔNG GIAN KỸ THUẬT VIÊN"
+msgstr "KHÔNG GIAN KỸ THUẬT VIÊN"
+
+msgid "Khi cần hỗ trợ, hãy tạo ticket để theo dõi quá trình xử lý."
+msgstr "Khi cần hỗ trợ, hãy tạo ticket để theo dõi quá trình xử lý."
+
+msgid "Kho kiến thức"
+msgstr "Kho kiến thức"
+
+msgid "Khôi phục mặc định"
+msgstr "Khôi phục mặc định"
+
+msgid "Không Gian Làm Việc Kỹ Thuật Viên"
+msgstr "Không Gian Làm Việc Kỹ Thuật Viên"
+
+msgid "Không chấp nhận file rỗng."
+msgstr "Không chấp nhận file rỗng."
+
+msgid "Không có dữ liệu vị trí."
+msgstr "Không có dữ liệu vị trí."
+
+msgid "Không có thông tin nào thay đổi."
+msgstr "Không có thông tin nào thay đổi."
+
+msgid "Không có ticket nào phù hợp với bộ lọc hiện tại."
+msgstr "Không có ticket nào phù hợp với bộ lọc hiện tại."
+
+msgid "Không có ticket nào được giao phù hợp với bộ lọc hiện tại."
+msgstr "Không có ticket nào được giao phù hợp với bộ lọc hiện tại."
+
+msgid "Không có ticket phù hợp với bộ lọc. File CSV vẫn có hàng tiêu đề."
+msgstr "Không có ticket phù hợp với bộ lọc. File CSV vẫn có hàng tiêu đề."
+
+msgid "Không có ticket phù hợp để hiển thị thời gian giải quyết."
+msgstr "Không có ticket phù hợp để hiển thị thời gian giải quyết."
+
+msgid "Không có tài khoản nào phù hợp với bộ lọc hiện tại."
+msgstr "Không có tài khoản nào phù hợp với bộ lọc hiện tại."
+
+msgid "Không gian làm việc"
+msgstr "Không gian làm việc"
+
+msgid "Không kết nối được VPN"
+msgstr "Không kết nối được VPN"
+
+msgid "Không kết nối được VPN hoặc không vào được tài nguyên nội bộ."
+msgstr "Không kết nối được VPN hoặc không vào được tài nguyên nội bộ."
+
+msgid "Không tìm thấy bài hướng dẫn phù hợp với “%(query)s”. Hãy thử từ khóa khác."
+msgstr "Không tìm thấy bài hướng dẫn phù hợp với “%(query)s”. Hãy thử từ khóa khác."
+
+msgid "Không tìm thấy máy in mạng hoặc không gửi được lệnh in."
+msgstr "Không tìm thấy máy in mạng hoặc không gửi được lệnh in."
+
+msgid "Không tìm thấy ticket phù hợp"
+msgstr "Không tìm thấy ticket phù hợp"
+
+msgid "Khẩn cấp"
+msgstr "Khẩn cấp"
+
+msgid "Khẩn cấp (Critical)"
+msgstr "Khẩn cấp (Critical)"
+
+msgid "Khối lượng công việc được giao và tỷ lệ giải quyết sự cố theo dữ liệu thực tế."
+msgstr "Khối lượng công việc được giao và tỷ lệ giải quyết sự cố theo dữ liệu thực tế."
+
+msgid "Kiểm tra kết nối Wi-Fi phòng học"
+msgstr "Kiểm tra kết nối Wi-Fi phòng học"
+
+msgid "Kiểm tra tốc độ mạng"
+msgstr "Kiểm tra tốc độ mạng"
+
+msgid "Kết nối VPN"
+msgstr "Kết nối VPN"
+
+msgid "Kết quả chẩn đoán"
+msgstr "Kết quả chẩn đoán"
+
+msgid "Kết quả tìm kiếm cho:"
+msgstr "Kết quả tìm kiếm cho:"
+
+msgid "Kết quả đánh giá chất lượng mạng sẽ xuất hiện tại đây sau khi đo."
+msgstr "Kết quả đánh giá chất lượng mạng sẽ xuất hiện tại đây sau khi đo."
+
+msgid "Kết thúc tại %(anchor)s, trong phạm vi bộ lọc."
+msgstr "Kết thúc tại %(anchor)s, trong phạm vi bộ lọc."
+
+msgid "Kỹ thuật / Admin"
+msgstr "Kỹ thuật / Admin"
+
+msgid "Kỹ thuật viên"
+msgstr "Kỹ thuật viên"
+
+msgid "Kỹ thuật viên (mẫu)"
+msgstr "Kỹ thuật viên (mẫu)"
+
+msgid "Kỹ thuật viên tự tiếp nhận xử lý sự cố."
+msgstr "Kỹ thuật viên tự tiếp nhận xử lý sự cố."
+
+msgid "Kỹ thuật viên:"
+msgstr "Kỹ thuật viên:"
+
+msgid "Light – Sáng"
+msgstr "Light – Sáng"
+
+msgid "Liệt kê cách bạn đã thử: khởi động lại, đổi dây mạng, kết nối lại Wi-Fi…"
+msgstr "Liệt kê cách bạn đã thử: khởi động lại, đổi dây mạng, kết nối lại Wi-Fi…"
+
+msgid "Logo UTH"
+msgstr "Logo UTH"
+
+msgid "Low – Thấp"
+msgstr "Low – Thấp"
+
+msgid "Lá rơi"
+msgstr "Lá rơi"
+
+msgid "Lưu bài hướng dẫn"
+msgstr "Lưu bài hướng dẫn"
+
+msgid "Lưu cập nhật"
+msgstr "Lưu cập nhật"
+
+msgid "Lưu phân công"
+msgstr "Lưu phân công"
+
+msgid "Lưu thay đổi"
+msgstr "Lưu thay đổi"
+
+msgid "Lưu trạng thái mới"
+msgstr "Lưu trạng thái mới"
+
+msgid "Lưu ý"
+msgstr "Lưu ý"
+
+msgid "Lưu ý khi chỉnh sửa"
+msgstr "Lưu ý khi chỉnh sửa"
+
+msgid "Lạnh dịu, tinh tế."
+msgstr "Lạnh dịu, tinh tế."
+
+msgid "Lịch sử hoạt động"
+msgstr "Lịch sử hoạt động"
+
+msgid "Lịch sử tiến trình"
+msgstr "Lịch sử tiến trình"
+
+msgid "Lịch sử đo gần đây"
+msgstr "Lịch sử đo gần đây"
+
+msgid "Lọc"
+msgstr "Lọc"
+
+msgid "Lọc kỹ thuật viên"
+msgstr "Lọc kỹ thuật viên"
+
+msgid "Lọc theo ngày tạo ticket (múi giờ %(tz)s). Các biểu đồ, bảng kỹ thuật viên và file CSV dùng cùng bộ lọc."
+msgstr "Lọc theo ngày tạo ticket (múi giờ %(tz)s). Các biểu đồ, bảng kỹ thuật viên và file CSV dùng cùng bộ lọc."
+
+msgid "Lọc thời gian"
+msgstr "Lọc thời gian"
+
+msgid "Lọc thời gian tạo"
+msgstr "Lọc thời gian tạo"
+
+msgid "Lọc trạng thái"
+msgstr "Lọc trạng thái"
+
+msgid "Lọc độ ưu tiên"
+msgstr "Lọc độ ưu tiên"
+
+msgid "Lựa chọn không hợp lệ. Vui lòng chọn lại."
+msgstr "Lựa chọn không hợp lệ. Vui lòng chọn lại."
+
+msgid "Medium – Trung bình"
+msgstr "Medium – Trung bình"
+
+msgid "Máy in"
+msgstr "Máy in"
+
+msgid "Máy in mạng bị ngoại tuyến"
+msgstr "Máy in mạng bị ngoại tuyến"
+
+msgid "Máy in ngoại tuyến"
+msgstr "Máy in ngoại tuyến"
+
+msgid "Máy tính không kết nối được Wi-Fi"
+msgstr "Máy tính không kết nối được Wi-Fi"
+
+msgid "Mã"
+msgstr "Mã"
+
+msgid "Mã HD-*, tiêu đề, phòng, người gửi…"
+msgstr "Mã HD-*, tiêu đề, phòng, người gửi…"
+
+msgid "Mã HD-*, tiêu đề, vị trí, người gửi…"
+msgstr "Mã HD-*, tiêu đề, vị trí, người gửi…"
+
+msgid "Mã nhóm"
+msgstr "Mã nhóm"
+
+msgid "Mã phòng"
+msgstr "Mã phòng"
+
+msgid "Mã ticket"
+msgstr "Mã ticket"
+
+msgid "Mã ticket / Tiêu đề"
+msgstr "Mã ticket / Tiêu đề"
+
+msgid "Mô tả"
+msgstr "Mô tả"
+
+msgid "Mô tả chi tiết"
+msgstr "Mô tả chi tiết"
+
+msgid "Mô tả chi tiết sự cố"
+msgstr "Mô tả chi tiết sự cố"
+
+msgid "Mô tả dấu hiệu, nguyên nhân có thể gặp và các bước kiểm tra, xử lý."
+msgstr "Mô tả dấu hiệu, nguyên nhân có thể gặp và các bước kiểm tra, xử lý."
+
+msgid "Mô tả ngắn gọn vấn đề bạn gặp (5–150 ký tự)."
+msgstr "Mô tả ngắn gọn vấn đề bạn gặp (5–150 ký tự)."
+
+msgid "Mô tả rõ, hỗ trợ nhanh"
+msgstr "Mô tả rõ, hỗ trợ nhanh"
+
+msgid "Mô tả sự cố của bạn…"
+msgstr "Mô tả sự cố của bạn…"
+
+msgid "Mô tả sự cố, theo dõi tiến độ và trao đổi thông tin trên cùng một ticket. Bắt đầu bằng việc chọn nhóm sự cố bạn đang gặp."
+msgstr "Mô tả sự cố, theo dõi tiến độ và trao đổi thông tin trên cùng một ticket. Bắt đầu bằng việc chọn nhóm sự cố bạn đang gặp."
+
+msgid "Mô tả và thời điểm xảy ra lỗi"
+msgstr "Mô tả và thời điểm xảy ra lỗi"
+
+msgid "Mùa hè (Summer)"
+msgstr "Mùa hè (Summer)"
+
+msgid "Mùa thu (Autumn)"
+msgstr "Mùa thu (Autumn)"
+
+msgid "Mùa xuân (Spring)"
+msgstr "Mùa xuân (Spring)"
+
+msgid "Mùa đông (Winter)"
+msgstr "Mùa đông (Winter)"
+
+msgid "Mạng LAN / Wi-Fi"
+msgstr "Mạng LAN / Wi-Fi"
+
+msgid "Mạng chậm"
+msgstr "Mạng chậm"
+
+msgid "Mất kết nối, mạng chậm hoặc không truy cập được Internet."
+msgstr "Mất kết nối, mạng chậm hoặc không truy cập được Internet."
+
+msgid "Mật khẩu"
+msgstr "Mật khẩu"
+
+msgid "Mọi thay đổi thông tin ticket sẽ được tự động ghi nhận vào lịch sử hoạt động."
+msgstr "Mọi thay đổi thông tin ticket sẽ được tự động ghi nhận vào lịch sử hoạt động."
+
+msgid "Mọi thời gian"
+msgstr "Mọi thời gian"
+
+msgid "Một vài thông tin cụ thể sẽ giúp việc hỗ trợ thuận lợi hơn."
+msgstr "Một vài thông tin cụ thể sẽ giúp việc hỗ trợ thuận lợi hơn."
+
+msgid "Mới nhất"
+msgstr "Mới nhất"
+
+msgid "Mở menu"
+msgstr "Mở menu"
+
+msgid "Mở phiếu đại diện"
+msgstr "Mở phiếu đại diện"
+
+msgid "Mở trợ lý Helpdesk"
+msgstr "Mở trợ lý Helpdesk"
+
+msgid "Mức Độ Ưu Tiên"
+msgstr "Mức Độ Ưu Tiên"
+
+msgid "Mức độ ảnh hưởng"
+msgstr "Mức độ ảnh hưởng"
+
+msgid "NHẬN DIỆN VẤN ĐỀ"
+msgstr "NHẬN DIỆN VẤN ĐỀ"
+
+msgid "Ngày không hợp lệ. Vui lòng dùng định dạng năm-tháng-ngày."
+msgstr "Ngày không hợp lệ. Vui lòng dùng định dạng năm-tháng-ngày."
+
+msgid "Ngày nằm ngoài phạm vi hỗ trợ của múi giờ hệ thống."
+msgstr "Ngày nằm ngoài phạm vi hỗ trợ của múi giờ hệ thống."
+
+msgid "Ngày tạo"
+msgstr "Ngày tạo"
+
+msgid "Ngày tạo:"
+msgstr "Ngày tạo:"
+
+msgid "Ngày, giờ theo múi giờ %(tz)s. CSV xuất toàn bộ ticket theo bộ lọc, kèm thời gian giải quyết tính bằng phút."
+msgstr "Ngày, giờ theo múi giờ %(tz)s. CSV xuất toàn bộ ticket theo bộ lọc, kèm thời gian giải quyết tính bằng phút."
+
+msgid "Ngôn ngữ"
+msgstr "Ngôn ngữ"
+
+msgid "Ngôn ngữ hiển thị"
+msgstr "Ngôn ngữ hiển thị"
+
+msgid "Ngôn ngữ mặc định của Hệ thống Hỗ trợ Kỹ thuật UTH."
+msgstr "Ngôn ngữ mặc định của Hệ thống Hỗ trợ Kỹ thuật UTH."
+
+msgid "Người dùng"
+msgstr "Người dùng"
+
+msgid "Người gửi"
+msgstr "Người gửi"
+
+msgid "Người gửi chỉ có thể chỉnh sửa khi ticket đang ở trạng thái <strong>Chờ tiếp nhận</strong> và chưa có kỹ thuật viên phụ trách."
+msgstr "Người gửi chỉ có thể chỉnh sửa khi ticket đang ở trạng thái <strong>Chờ tiếp nhận</strong> và chưa có kỹ thuật viên phụ trách."
+
+msgid "Người phụ trách"
+msgstr "Người phụ trách"
+
+msgid "Người phụ trách hiện tại"
+msgstr "Người phụ trách hiện tại"
+
+msgid "Người được phân công"
+msgstr "Người được phân công"
+
+msgid "Nhân sự"
+msgstr "Nhân sự"
+
+msgid "Nhóm"
+msgstr "Nhóm"
+
+msgid "Nhóm sự cố"
+msgstr "Nhóm sự cố"
+
+msgid "Nhóm sự cố (Danh mục Ticket)"
+msgstr "Nhóm sự cố (Danh mục Ticket)"
+
+msgid "Nhóm sự cố / Vai trò"
+msgstr "Nhóm sự cố / Vai trò"
+
+msgid "Nhấn nút để kiểm tra kết nối của bạn"
+msgstr "Nhấn nút để kiểm tra kết nối của bạn"
+
+msgid "Nhận xử lý ticket này"
+msgstr "Nhận xử lý ticket này"
+
+msgid "Nhập câu hỏi"
+msgstr "Nhập câu hỏi"
+
+msgid "Nhập ghi chú điều phối…"
+msgstr "Nhập ghi chú điều phối…"
+
+msgid "Nhập từ khóa: Wi-Fi, VPN, máy in..."
+msgstr "Nhập từ khóa: Wi-Fi, VPN, máy in..."
+
+msgid "Nhập địa chỉ email bạn đã dùng khi đăng ký. Nếu tài khoản chưa được xác thực, hệ thống sẽ gửi lại liên kết mới."
+msgstr "Nhập địa chỉ email bạn đã dùng khi đăng ký. Nếu tài khoản chưa được xác thực, hệ thống sẽ gửi lại liên kết mới."
+
+msgid "Nhập địa chỉ email gắn với tài khoản của bạn. Chúng tôi sẽ gửi hướng dẫn đặt lại mật khẩu."
+msgstr "Nhập địa chỉ email gắn với tài khoản của bạn. Chúng tôi sẽ gửi hướng dẫn đặt lại mật khẩu."
+
+msgid "Nhớ mật khẩu rồi?"
+msgstr "Nhớ mật khẩu rồi?"
+
+msgid "Nêu thiết bị, vị trí, biểu hiện của lỗi và những thao tác bạn đã thử."
+msgstr "Nêu thiết bị, vị trí, biểu hiện của lỗi và những thao tác bạn đã thử."
+
+msgid "Nêu thời điểm xảy ra lỗi, thiết bị, mức độ ảnh hưởng và những cách bạn đã thử (ít nhất 20 ký tự)."
+msgstr "Nêu thời điểm xảy ra lỗi, thiết bị, mức độ ảnh hưởng và những cách bạn đã thử (ít nhất 20 ký tự)."
+
+msgid "Năng động, rực rỡ."
+msgstr "Năng động, rực rỡ."
+
+msgid "Nếu gặp sự cố mới, bạn có thể <a href=\"%(url)s\" class=\"fw-semibold\">tạo ticket khác</a>."
+msgstr "Nếu gặp sự cố mới, bạn có thể <a href=\"%(url)s\" class=\"fw-semibold\">tạo ticket khác</a>."
+
+msgid "Nếu không chọn, bài hướng dẫn được lưu dưới dạng bản nháp và chỉ quản trị viên xem được."
+msgstr "Nếu không chọn, bài hướng dẫn được lưu dưới dạng bản nháp và chỉ quản trị viên xem được."
+
+msgid "Nếu đã chọn file trước đó, hãy chọn lại file trước khi gửi."
+msgstr "Nếu đã chọn file trước đó, hãy chọn lại file trước khi gửi."
+
+msgid "Nếu địa chỉ email này đã đăng ký và chưa được xác thực, hệ thống đã gửi lại liên kết xác thực."
+msgstr "Nếu địa chỉ email này đã đăng ký và chưa được xác thực, hệ thống đã gửi lại liên kết xác thực."
+
+msgid "Nền sáng dịu mắt, tối ưu cho môi trường văn phòng ban ngày."
+msgstr "Nền sáng dịu mắt, tối ưu cho môi trường văn phòng ban ngày."
+
+msgid "Nền sáng rõ nét."
+msgstr "Nền sáng rõ nét."
+
+msgid "Nội dung cuộc trò chuyện"
+msgstr "Nội dung cuộc trò chuyện"
+
+msgid "Nội dung file chưa được lưu trong bản xem thử."
+msgstr "Nội dung file chưa được lưu trong bản xem thử."
+
+msgid "Nội dung trao đổi & Phản hồi"
+msgstr "Nội dung trao đổi & Phản hồi"
+
+msgid "Nội dung yêu cầu mới"
+msgstr "Nội dung yêu cầu mới"
+
+msgid "Nội dung ảnh không khớp với đuôi file. Hãy xuất lại ảnh đúng định dạng."
+msgstr "Nội dung ảnh không khớp với đuôi file. Hãy xuất lại ảnh đúng định dạng."
+
+msgid "Open – Mới tiếp nhận"
+msgstr "Open – Mới tiếp nhận"
+
+msgid "PDF cần có ít nhất một trang."
+msgstr "PDF cần có ít nhất một trang."
+
+msgid "PHIẾU ĐẠI DIỆN"
+msgstr "PHIẾU ĐẠI DIỆN"
+
+msgid "Phiên xem thử"
+msgstr "Phiên xem thử"
+
+msgid "Phân bổ mức độ nghiêm trọng"
+msgstr "Phân bổ mức độ nghiêm trọng"
+
+msgid "Phân bổ thực tế theo 4 trạng thái trong hệ thống"
+msgstr "Phân bổ thực tế theo 4 trạng thái trong hệ thống"
+
+msgid "Phân công Kỹ thuật viên:"
+msgstr "Phân công Kỹ thuật viên:"
+
+msgid "Phân công xử lý:"
+msgstr "Phân công xử lý:"
+
+msgid "Phân luồng tự động"
+msgstr "Phân luồng tự động"
+
+msgid "Phân trang bài hướng dẫn"
+msgstr "Phân trang bài hướng dẫn"
+
+msgid "Phân trang người dùng"
+msgstr "Phân trang người dùng"
+
+msgid "Phân trang thời gian giải quyết"
+msgstr "Phân trang thời gian giải quyết"
+
+msgid "Phân trang ticket"
+msgstr "Phân trang ticket"
+
+msgid "Phân tích với trợ lý AI"
+msgstr "Phân tích với trợ lý AI"
+
+msgid "Phép đo sử dụng máy chủ kiểm tra tốc độ của Cloudflare. Mỗi lượt đo truyền tối đa khoảng 18 MB dữ liệu thử nghiệm. Máy chủ nhận được địa chỉ IP kết nối của bạn. Ping là độ trễ của yêu cầu HTTP đến Cloudflare, không phải phép đo ICMP truyền thống. Ping được tính bằng trung vị của 8 lần đo; jitter là trung bình chênh lệch tuyệt đối giữa các lần đo liên tiếp. Tốc độ tải lên và tải xuống là trung vị của 3 lần truyền."
+msgstr "Phép đo sử dụng máy chủ kiểm tra tốc độ của Cloudflare. Mỗi lượt đo truyền tối đa khoảng 18 MB dữ liệu thử nghiệm. Máy chủ nhận được địa chỉ IP kết nối của bạn. Ping là độ trễ của yêu cầu HTTP đến Cloudflare, không phải phép đo ICMP truyền thống. Ping được tính bằng trung vị của 8 lần đo; jitter là trung bình chênh lệch tuyệt đối giữa các lần đo liên tiếp. Tốc độ tải lên và tải xuống là trung vị của 3 lần truyền."
+
+msgid "Phòng / vị trí xảy ra sự cố"
+msgstr "Phòng / vị trí xảy ra sự cố"
+
+msgid "Phòng ban"
+msgstr "Phòng ban"
+
+msgid "Phòng ban & Vị trí"
+msgstr "Phòng ban & Vị trí"
+
+msgid "Phòng ban / Vị trí"
+msgstr "Phòng ban / Vị trí"
+
+msgid "Phòng học"
+msgstr "Phòng học"
+
+msgid "Phản hồi chỉ được dài tối đa 2.000 ký tự."
+msgstr "Phản hồi chỉ được dài tối đa 2.000 ký tự."
+
+msgid "Phản hồi chỉ được lưu để xem thử trong phiên này."
+msgstr "Phản hồi chỉ được lưu để xem thử trong phiên này."
+
+msgid "Phản hồi cần ít nhất 3 ký tự."
+msgstr "Phản hồi cần ít nhất 3 ký tự."
+
+msgid "Phụ trách"
+msgstr "Phụ trách"
+
+msgid "Phụ trách hiện tại:"
+msgstr "Phụ trách hiện tại:"
+
+msgid "QUẢN LÝ & ĐIỀU PHỐI"
+msgstr "QUẢN LÝ & ĐIỀU PHỐI"
+
+msgid "QUẢN TRỊ HỆ THỐNG"
+msgstr "QUẢN TRỊ HỆ THỐNG"
+
+msgid "Quay lại kho kiến thức"
+msgstr "Quay lại kho kiến thức"
+
+msgid "Quay lại đăng nhập"
+msgstr "Quay lại đăng nhập"
+
+msgid "Quên mật khẩu"
+msgstr "Quên mật khẩu"
+
+msgid "Quên mật khẩu?"
+msgstr "Quên mật khẩu?"
+
+msgid "Quản Lý Người Dùng, Danh Mục & Phòng Ban"
+msgstr "Quản Lý Người Dùng, Danh Mục & Phòng Ban"
+
+msgid "Quản lý Role"
+msgstr "Quản lý Role"
+
+msgid "Quản lý Ticket"
+msgstr "Quản lý Ticket"
+
+msgid "Quản lý cấu hình hệ thống"
+msgstr "Quản lý cấu hình hệ thống"
+
+msgid "Quản lý tất cả Ticket"
+msgstr "Quản lý tất cả Ticket"
+
+msgid "Quản lý vai trò"
+msgstr "Quản lý vai trò"
+
+msgid "Quản trị hệ thống"
+msgstr "Quản trị hệ thống"
+
+msgid "Quản trị viên"
+msgstr "Quản trị viên"
+
+msgid "Resolved – Đã giải quyết"
+msgstr "Resolved – Đã giải quyết"
+
+msgid "Sau"
+msgstr "Sau"
+
+msgid "System – Theo hệ thống"
+msgstr "System – Theo hệ thống"
+
+msgid "Sắp xếp"
+msgstr "Sắp xếp"
+
+msgid "SẴN SÀNG"
+msgstr "SẴN SÀNG"
+
+msgid "Số lượng ticket phát sinh theo ngày / tháng"
+msgstr "Số lượng ticket phát sinh theo ngày / tháng"
+
+msgid "Số sự cố"
+msgstr "Số sự cố"
+
+msgid "Số ticket"
+msgstr "Số ticket"
+
+msgid "Số tài khoản"
+msgstr "Số tài khoản"
+
+msgid "Sửa"
+msgstr "Sửa"
+
+msgid "Sự cố %(category)s ở %(location)s %(state)s."
+msgstr "Sự cố %(category)s ở %(location)s %(state)s."
+
+msgid "Sự cố bắt đầu khi nào? Bạn nhìn thấy thông báo lỗi gì?"
+msgstr "Sự cố bắt đầu khi nào? Bạn nhìn thấy thông báo lỗi gì?"
+
+msgid "Sự cố khác"
+msgstr "Sự cố khác"
+
+msgid "Sự cố trước đã kết thúc. Bạn có thể tạo phiếu cho sự cố mới."
+msgstr "Sự cố trước đã kết thúc. Bạn có thể tạo phiếu cho sự cố mới."
+
+msgid "Sự cố tôi đang theo dõi"
+msgstr "Sự cố tôi đang theo dõi"
+
+msgid "Sự cố:"
+msgstr "Sự cố:"
+
+msgid "THEO DÕI YÊU CẦU"
+msgstr "THEO DÕI YÊU CẦU"
+
+msgid "THỐNG KÊ & SLA"
+msgstr "THỐNG KÊ & SLA"
+
+msgid "TRUNG TÂM HỖ TRỢ MẠNG"
+msgstr "TRUNG TÂM HỖ TRỢ MẠNG"
+
+msgid "TRỢ LÝ HỖ TRỢ"
+msgstr "TRỢ LÝ HỖ TRỢ"
+
+msgid "Teal kết hợp xanh lá tươi mát và điểm nhấn pastel dịu nhẹ."
+msgstr "Teal kết hợp xanh lá tươi mát và điểm nhấn pastel dịu nhẹ."
+
+msgid "Teal lạnh tối giản, bạc xám và hiệu ứng kính mờ hiện đại."
+msgstr "Teal lạnh tối giản, bạc xám và hiệu ứng kính mờ hiện đại."
+
+msgid "Teal trầm ấm áp phối hổ phách, vàng thu và nền kem tinh tế."
+msgstr "Teal trầm ấm áp phối hổ phách, vàng thu và nền kem tinh tế."
+
+msgid "Thao tác"
+msgstr "Thao tác"
+
+msgid "Thay đổi ngôn ngữ giao diện hệ thống. Nội dung ticket và bài viết của người dùng được giữ nguyên."
+msgstr "Thay đổi ngôn ngữ giao diện hệ thống. Nội dung ticket và bài viết của người dùng được giữ nguyên."
+
+msgid "Theo dõi sự cố"
+msgstr "Theo dõi sự cố"
+
+msgid "Theo dõi tiến trình xử lý"
+msgstr "Theo dõi tiến trình xử lý"
+
+msgid "Theo dõi trạng thái tiếp nhận, mức độ ưu tiên, xu hướng phát sinh và điều phối kỹ thuật viên."
+msgstr "Theo dõi trạng thái tiếp nhận, mức độ ưu tiên, xu hướng phát sinh và điều phối kỹ thuật viên."
+
+msgid "Theo dõi trạng thái xử lý theo thời gian thực"
+msgstr "Theo dõi trạng thái xử lý theo thời gian thực"
+
+msgid "Theo dõi yêu cầu hỗ trợ và tìm hướng dẫn xử lý sự cố của bạn."
+msgstr "Theo dõi yêu cầu hỗ trợ và tìm hướng dẫn xử lý sự cố của bạn."
+
+msgid "Theo hệ thống (System)"
+msgstr "Theo hệ thống (System)"
+
+msgid "Theo nhóm sự cố đã lưu; mỗi ticket chỉ được tính một lần"
+msgstr "Theo nhóm sự cố đã lưu; mỗi ticket chỉ được tính một lần"
+
+msgid "Theo nhóm sự cố đã lưu; mỗi ticket chỉ được tính một lần."
+msgstr "Theo nhóm sự cố đã lưu; mỗi ticket chỉ được tính một lần."
+
+msgid "Theo thiết bị đang dùng."
+msgstr "Theo thiết bị đang dùng."
+
+msgid "Thiết bị phòng học"
+msgstr "Thiết bị phòng học"
+
+msgid "Thu gọn hoặc mở rộng thanh bên"
+msgstr "Thu gọn hoặc mở rộng thanh bên"
+
+msgid "Thu gọn thanh bên"
+msgstr "Thu gọn thanh bên"
+
+msgid "Tháng"
+msgstr "Tháng"
+
+msgid "Tháng này"
+msgstr "Tháng này"
+
+msgid "Thêm người dùng (Admin)"
+msgstr "Thêm người dùng (Admin)"
+
+msgid "Thêm phản hồi"
+msgstr "Thêm phản hồi"
+
+msgid "Thêm phản hồi xem thử"
+msgstr "Thêm phản hồi xem thử"
+
+msgid "Thông báo qua Email"
+msgstr "Thông báo qua Email"
+
+msgid "Thông tin bài viết"
+msgstr "Thông tin bài viết"
+
+msgid "Thông tin cần chuẩn bị"
+msgstr "Thông tin cần chuẩn bị"
+
+msgid "Thông tin hồ sơ hiện tại đang đăng nhập."
+msgstr "Thông tin hồ sơ hiện tại đang đăng nhập."
+
+msgid "Thông tin rõ ràng giúp hỗ trợ nhanh hơn"
+msgstr "Thông tin rõ ràng giúp hỗ trợ nhanh hơn"
+
+msgid "Thông tin sự cố"
+msgstr "Thông tin sự cố"
+
+msgid "Thông tin ticket"
+msgstr "Thông tin ticket"
+
+msgid "Thông tin tài khoản"
+msgstr "Thông tin tài khoản"
+
+msgid "Thông tin và lịch sử ticket"
+msgstr "Thông tin và lịch sử ticket"
+
+msgid "Thấp"
+msgstr "Thấp"
+
+msgid "Thấp (Low)"
+msgstr "Thấp (Low)"
+
+msgid "Thấp, Bình thường, Cao và Khẩn cấp"
+msgstr "Thấp, Bình thường, Cao và Khẩn cấp"
+
+msgid "Thống kê Ticket theo trạng thái"
+msgstr "Thống kê Ticket theo trạng thái"
+
+msgid "Thống kê báo cáo"
+msgstr "Thống kê báo cáo"
+
+msgid "Thống kê sự cố theo mức độ ưu tiên"
+msgstr "Thống kê sự cố theo mức độ ưu tiên"
+
+msgid "Thống kê theo nhóm sự cố"
+msgstr "Thống kê theo nhóm sự cố"
+
+msgid "Thời gian"
+msgstr "Thời gian"
+
+msgid "Thời gian giải quyết"
+msgstr "Thời gian giải quyết"
+
+msgid "Thời gian giải quyết lần đầu"
+msgstr "Thời gian giải quyết lần đầu"
+
+msgid "Thời gian trung bình"
+msgstr "Thời gian trung bình"
+
+msgid "Thời gian tạo"
+msgstr "Thời gian tạo"
+
+msgid "Thử kiểm tra nhanh"
+msgstr "Thử kiểm tra nhanh"
+
+msgid "Thử lại"
+msgstr "Thử lại"
+
+msgid "Thử nghiệm màu sắc và hiệu ứng ngay trong khung bên dưới trước khi bấm Áp dụng."
+msgstr "Thử nghiệm màu sắc và hiệu ứng ngay trong khung bên dưới trước khi bấm Áp dụng."
+
+msgid "Thử từ khóa khác hoặc bỏ bớt điều kiện lọc."
+msgstr "Thử từ khóa khác hoặc bỏ bớt điều kiện lọc."
+
+msgid "Ticket của tôi"
+msgstr "Ticket của tôi"
+
+msgid "Ticket gần đây"
+msgstr "Ticket gần đây"
+
+msgid "Ticket hiện chưa có kỹ thuật viên phụ trách."
+msgstr "Ticket hiện chưa có kỹ thuật viên phụ trách."
+
+msgid "Ticket mới nhất"
+msgstr "Ticket mới nhất"
+
+msgid "Ticket phụ trách"
+msgstr "Ticket phụ trách"
+
+msgid "Ticket và phản hồi chỉ dùng thử trong phiên trình duyệt này, <strong>chưa gửi đến bộ phận kỹ thuật</strong>. File đính kèm chỉ được ghi nhận tên và dung lượng."
+msgstr "Ticket và phản hồi chỉ dùng thử trong phiên trình duyệt này, <strong>chưa gửi đến bộ phận kỹ thuật</strong>. File đính kèm chỉ được ghi nhận tên và dung lượng."
+
+msgid "Ticket và sự cố tôi theo dõi"
+msgstr "Ticket và sự cố tôi theo dõi"
+
+msgid "Ticket xem thử"
+msgstr "Ticket xem thử"
+
+msgid "Ticket đã gửi"
+msgstr "Ticket đã gửi"
+
+msgid "Ticket đã đóng."
+msgstr "Ticket đã đóng."
+
+msgid "Ticket đã được phân công cho người này."
+msgstr "Ticket đã được phân công cho người này."
+
+msgid "Ticket được phân công"
+msgstr "Ticket được phân công"
+
+msgid "Ticket đủ dữ liệu"
+msgstr "Ticket đủ dữ liệu"
+
+msgid "Tiêu đề không được vượt quá 200 ký tự."
+msgstr "Tiêu đề không được vượt quá 200 ký tự."
+
+msgid "Tiêu đề ngắn gọn, cụ thể"
+msgstr "Tiêu đề ngắn gọn, cụ thể"
+
+msgid "Tiêu đề sự cố"
+msgstr "Tiêu đề sự cố"
+
+msgid "Tiến trình"
+msgstr "Tiến trình"
+
+msgid "Tiến trình xử lý sự cố"
+msgstr "Tiến trình xử lý sự cố"
+
+msgid "Tiến độ hoàn thành"
+msgstr "Tiến độ hoàn thành"
+
+msgid "Tiến độ quy trình xử lý"
+msgstr "Tiến độ quy trình xử lý"
+
+msgid "Tiếp nhận nhanh."
+msgstr "Tiếp nhận nhanh."
+
+msgid "Tiếp nhận ticket:"
+msgstr "Tiếp nhận ticket:"
+
+msgid "Tiện ích & Hướng dẫn"
+msgstr "Tiện ích & Hướng dẫn"
+
+msgid "Toàn hệ thống"
+msgstr "Toàn hệ thống"
+
+msgid "Tra cứu kho kiến thức & kiểm tra kết nối mạng"
+msgstr "Tra cứu kho kiến thức & kiểm tra kết nối mạng"
+
+msgid "Tra cứu và xử lý sự cố mạng"
+msgstr "Tra cứu và xử lý sự cố mạng"
+
+msgid "Trang %(current)s / %(total)s"
+msgstr "Trang %(current)s / %(total)s"
+
+msgid "Trang chủ"
+msgstr "Trang chủ"
+
+msgid "Trang nhã, ổn định, chuẩn mực Corporate Classic không hiệu ứng hạt."
+msgstr "Trang nhã, ổn định, chuẩn mực Corporate Classic không hiệu ứng hạt."
+
+msgid "Trang sau"
+msgstr "Trang sau"
+
+msgid "Trang trước"
+msgstr "Trang trước"
+
+msgid "Trong phiên xem thử"
+msgstr "Trong phiên xem thử"
+
+msgid "Trò chuyện với trợ lý"
+msgstr "Trò chuyện với trợ lý"
+
+msgid "Trước"
+msgstr "Trước"
+
+msgid "Trường có dấu <span class=\"required-mark\">*</span> là bắt buộc."
+msgstr "Trường có dấu <span class=\"required-mark\">*</span> là bắt buộc."
+
+msgid "Trạng Thái Ticket"
+msgstr "Trạng Thái Ticket"
+
+msgid "Trạng thái"
+msgstr "Trạng thái"
+
+msgid "Trạng thái gửi thông báo tự động."
+msgstr "Trạng thái gửi thông báo tự động."
+
+msgid "Trạng thái hiện tại:"
+msgstr "Trạng thái hiện tại:"
+
+msgid "Trạng thái mới"
+msgstr "Trạng thái mới"
+
+msgid "Trạng thái ticket không thay đổi."
+msgstr "Trạng thái ticket không thay đổi."
+
+msgid "Trợ lý"
+msgstr "Trợ lý"
+
+msgid "Trợ lý Helpdesk"
+msgstr "Trợ lý Helpdesk"
+
+msgid "Tuyết nhẹ"
+msgstr "Tuyết nhẹ"
+
+msgid "Tài khoản"
+msgstr "Tài khoản"
+
+msgid "Tài khoản này chưa được kích hoạt hoặc đã bị vô hiệu hóa."
+msgstr "Tài khoản này chưa được kích hoạt hoặc đã bị vô hiệu hóa."
+
+msgid "Tài khoản · HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH"
+msgstr "Tài khoản · HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH"
+
+msgid "Tên danh mục"
+msgstr "Tên danh mục"
+
+msgid "Tên phòng"
+msgstr "Tên phòng"
+
+msgid "Tên đăng nhập"
+msgstr "Tên đăng nhập"
+
+msgid "Tên đăng nhập hoặc mật khẩu không đúng. Vui lòng kiểm tra lại."
+msgstr "Tên đăng nhập hoặc mật khẩu không đúng. Vui lòng kiểm tra lại."
+
+msgid "Tên đăng nhập, họ tên, email, phòng ban, SĐT…"
+msgstr "Tên đăng nhập, họ tên, email, phòng ban, SĐT…"
+
+msgid "Tìm bài hướng dẫn"
+msgstr "Tìm bài hướng dẫn"
+
+msgid "Tìm kiếm"
+msgstr "Tìm kiếm"
+
+msgid "Tìm kiếm, lọc và theo dõi toàn bộ phiếu hỗ trợ trong hệ thống."
+msgstr "Tìm kiếm, lọc và theo dõi toàn bộ phiếu hỗ trợ trong hệ thống."
+
+msgid "Tìm và lọc người dùng"
+msgstr "Tìm và lọc người dùng"
+
+msgid "Tìm và lọc ticket"
+msgstr "Tìm và lọc ticket"
+
+msgid "Tính từ lúc tạo ticket đến lần đầu chuyển sang Đã xử lý, bao gồm thời gian chờ. Ticket thiếu lịch sử không được tính trung bình."
+msgstr "Tính từ lúc tạo ticket đến lần đầu chuyển sang Đã xử lý, bao gồm thời gian chờ. Ticket thiếu lịch sử không được tính trung bình."
+
+msgid "Tòa nhà"
+msgstr "Tòa nhà"
+
+msgid "Tùy chỉnh giao diện hiển thị, ngôn ngữ sử dụng và xem thông tin tài khoản của bạn trên UTH Helpdesk."
+msgstr "Tùy chỉnh giao diện hiển thị, ngôn ngữ sử dụng và xem thông tin tài khoản của bạn trên UTH Helpdesk."
+
+msgid "Tĩnh lặng"
+msgstr "Tĩnh lặng"
+
+msgid "Tươi mới, nhẹ nhàng."
+msgstr "Tươi mới, nhẹ nhàng."
+
+msgid "Tạo bài hướng dẫn"
+msgstr "Tạo bài hướng dẫn"
+
+msgid "Tạo lúc %(created)s bởi <strong>%(reporter)s</strong>"
+msgstr "Tạo lúc %(created)s bởi <strong>%(reporter)s</strong>"
+
+msgid "Tạo ticket"
+msgstr "Tạo ticket"
+
+msgid "Tạo ticket hỗ trợ"
+msgstr "Tạo ticket hỗ trợ"
+
+msgid "Tạo ticket mới"
+msgstr "Tạo ticket mới"
+
+msgid "Tạo ticket xem thử"
+msgstr "Tạo ticket xem thử"
+
+msgid "Tạo ticket đầu tiên"
+msgstr "Tạo ticket đầu tiên"
+
+msgid "Tạo ticket đầu tiên khi cần hỗ trợ sự cố mạng."
+msgstr "Tạo ticket đầu tiên khi cần hỗ trợ sự cố mạng."
+
+msgid "Tạo tài khoản"
+msgstr "Tạo tài khoản"
+
+msgid "Tải lại trang để xem cập nhật mới nhất. Thông báo tiến trình cũng được gửi qua email nếu tài khoản đã có email và hệ thống được cấu hình gửi thư."
+msgstr "Tải lại trang để xem cập nhật mới nhất. Thông báo tiến trình cũng được gửi qua email nếu tài khoản đã có email và hệ thống được cấu hình gửi thư."
+
+msgid "Tải tệp"
+msgstr "Tải tệp"
+
+msgid "Tất cả"
+msgstr "Tất cả"
+
+msgid "Tất cả kỹ thuật viên"
+msgstr "Tất cả kỹ thuật viên"
+
+msgid "Tất cả mức độ"
+msgstr "Tất cả mức độ"
+
+msgid "Tất cả mức ưu tiên"
+msgstr "Tất cả mức ưu tiên"
+
+msgid "Tất cả người phụ trách"
+msgstr "Tất cả người phụ trách"
+
+msgid "Tất cả nhóm"
+msgstr "Tất cả nhóm"
+
+msgid "Tất cả phòng ban"
+msgstr "Tất cả phòng ban"
+
+msgid "Tất cả ticket"
+msgstr "Tất cả ticket"
+
+msgid "Tất cả trạng thái"
+msgstr "Tất cả trạng thái"
+
+msgid "Tất cả vai trò"
+msgstr "Tất cả vai trò"
+
+msgid "Tất cả yêu cầu"
+msgstr "Tất cả yêu cầu"
+
+msgid "Tất cả ưu tiên"
+msgstr "Tất cả ưu tiên"
+
+msgid "Tắt để tối ưu hiệu năng hoặc giảm chuyển động trên màn hình."
+msgstr "Tắt để tối ưu hiệu năng hoặc giảm chuyển động trên màn hình."
+
+msgid "Tốc độ tải lên"
+msgstr "Tốc độ tải lên"
+
+msgid "Tốc độ tải xuống"
+msgstr "Tốc độ tải xuống"
+
+msgid "Tối"
+msgstr "Tối"
+
+msgid "Tối đa 10 kết quả trong phiên sử dụng hiện tại."
+msgstr "Tối đa 10 kết quả trong phiên sử dụng hiện tại."
+
+msgid "Tối đa 150 ký tự. Chỉ bao gồm chữ cái, số và các ký tự @/./+/-/_"
+msgstr "Tối đa 150 ký tự. Chỉ bao gồm chữ cái, số và các ký tự @/./+/-/_"
+
+msgid "Tối đa 150 ký tự. Chỉ bao gồm chữ cái, số và các ký tự @/./+/-/_."
+msgstr "Tối đa 150 ký tự. Chỉ bao gồm chữ cái, số và các ký tự @/./+/-/_."
+
+msgid "Tổng Hợp Năng Suất Kỹ Thuật Viên"
+msgstr "Tổng Hợp Năng Suất Kỹ Thuật Viên"
+
+msgid "Tổng Ticket"
+msgstr "Tổng Ticket"
+
+msgid "Tổng hợp số liệu thực tế về sự cố, thời gian giải quyết lần đầu và hiệu suất xử lý theo kỹ thuật viên."
+msgstr "Tổng hợp số liệu thực tế về sự cố, thời gian giải quyết lần đầu và hiệu suất xử lý theo kỹ thuật viên."
+
+msgid "Tổng hợp trực tiếp từ trường <code>department</code> của hồ sơ người dùng (<code>UserProfile</code>)."
+msgstr "Tổng hợp trực tiếp từ trường <code>department</code> của hồ sơ người dùng (<code>UserProfile</code>)."
+
+msgid "Tổng người dùng"
+msgstr "Tổng người dùng"
+
+msgid "Tổng quan hệ thống"
+msgstr "Tổng quan hệ thống"
+
+msgid "Tổng quan ticket"
+msgstr "Tổng quan ticket"
+
+msgid "Tổng ticket"
+msgstr "Tổng ticket"
+
+msgid "Tổng được giao"
+msgstr "Tổng được giao"
+
+msgid "Từ khóa liên quan:"
+msgstr "Từ khóa liên quan:"
+
+msgid "Từ ngày"
+msgstr "Từ ngày"
+
+msgid "Từ ngày phải nhỏ hơn hoặc bằng Đến ngày."
+msgstr "Từ ngày phải nhỏ hơn hoặc bằng Đến ngày."
+
+msgid "Tự động chuyển đổi Sáng/Tối theo cài đặt của thiết bị."
+msgstr "Tự động chuyển đổi Sáng/Tối theo cài đặt của thiết bị."
+
+msgid "VPN báo lỗi"
+msgstr "VPN báo lỗi"
+
+msgid "Vai trò"
+msgstr "Vai trò"
+
+msgid "Vai trò hệ thống"
+msgstr "Vai trò hệ thống"
+
+msgid "Vui lòng nhập hoặc chọn thông tin này."
+msgstr "Vui lòng nhập hoặc chọn thông tin này."
+
+msgid "Vui lòng nhập nội dung hướng dẫn."
+msgstr "Vui lòng nhập nội dung hướng dẫn."
+
+msgid "Vui lòng nhập nội dung phản hồi."
+msgstr "Vui lòng nhập nội dung phản hồi."
+
+msgid "Vui lòng nhập tiêu đề bài hướng dẫn."
+msgstr "Vui lòng nhập tiêu đề bài hướng dẫn."
+
+msgid "Vui lòng nhập ít nhất %(limit_value)s ký tự."
+msgstr "Vui lòng nhập ít nhất %(limit_value)s ký tự."
+
+msgid "Vui lòng sửa bộ lọc trước khi xem hoặc xuất báo cáo."
+msgstr "Vui lòng sửa bộ lọc trước khi xem hoặc xuất báo cáo."
+
+msgid "Vui lòng đăng nhập để xem kho kiến thức."
+msgstr "Vui lòng đăng nhập để xem kho kiến thức."
+
+msgid "Vào không gian làm việc để tiếp tục gửi và theo dõi yêu cầu hỗ trợ."
+msgstr "Vào không gian làm việc để tiếp tục gửi và theo dõi yêu cầu hỗ trợ."
+
+msgid "Ví dụ: Không kết nối được Wi-Fi tại phòng A.201"
+msgstr "Ví dụ: Không kết nối được Wi-Fi tại phòng A.201"
+
+msgid "Ví dụ: Khắc phục lỗi không kết nối được Wi-Fi"
+msgstr "Ví dụ: Khắc phục lỗi không kết nối được Wi-Fi"
+
+msgid "Ví dụ: Tòa A, phòng A.201"
+msgstr "Ví dụ: Tòa A, phòng A.201"
+
+msgid "Ví dụ: “Không kết nối được Wi-Fi tại phòng làm việc”."
+msgstr "Ví dụ: “Không kết nối được Wi-Fi tại phòng làm việc”."
+
+msgid "Vô hiệu hóa"
+msgstr "Vô hiệu hóa"
+
+msgid "Về Dashboard"
+msgstr "Về Dashboard"
+
+msgid "Vị trí"
+msgstr "Vị trí"
+
+msgid "Wi-Fi chậm hoặc chập chờn"
+msgstr "Wi-Fi chậm hoặc chập chờn"
+
+msgid "Wi-Fi mất kết nối"
+msgstr "Wi-Fi mất kết nối"
+
+msgid "Wi-Fi, mất kết nối, mạng không dây"
+msgstr "Wi-Fi, mất kết nối, mạng không dây"
+
+msgid "XEM THỬ"
+msgstr "XEM THỬ"
+
+msgid "Xem"
+msgstr "Xem"
+
+msgid "Xem bản nháp"
+msgstr "Xem bản nháp"
+
+msgid "Xem chi tiết"
+msgstr "Xem chi tiết"
+
+msgid "Xem danh sách"
+msgstr "Xem danh sách"
+
+msgid "Xem hướng dẫn báo sự cố"
+msgstr "Xem hướng dẫn báo sự cố"
+
+msgid "Xem kết quả"
+msgstr "Xem kết quả"
+
+msgid "Xem lại kết quả đo trong khung chat rồi nhấn Gửi."
+msgstr "Xem lại kết quả đo trong khung chat rồi nhấn Gửi."
+
+msgid "Xem lịch sử"
+msgstr "Xem lịch sử"
+
+msgid "Xem tiến trình chung"
+msgstr "Xem tiến trình chung"
+
+msgid "Xem tiến độ"
+msgstr "Xem tiến độ"
+
+msgid "Xem trước trực tiếp (Live Preview)"
+msgstr "Xem trước trực tiếp (Live Preview)"
+
+msgid "Xem trạng thái và tiếp tục trao đổi về các sự cố đã báo."
+msgstr "Xem trạng thái và tiếp tục trao đổi về các sự cố đã báo."
+
+msgid "Xem tất cả"
+msgstr "Xem tất cả"
+
+msgid "Xem yêu cầu mới"
+msgstr "Xem yêu cầu mới"
+
+msgid "Xin chào <strong>%(name)s</strong>. Danh sách sự cố được phân công trực tiếp cho bạn."
+msgstr "Xin chào <strong>%(name)s</strong>. Danh sách sự cố được phân công trực tiếp cho bạn."
+
+msgid "Xin chào, %(name)s!"
+msgstr "Xin chào, %(name)s!"
+
+msgid "Xu Hướng Phát Sinh"
+msgstr "Xu Hướng Phát Sinh"
+
+msgid "Xu hướng ticket theo thời gian"
+msgstr "Xu hướng ticket theo thời gian"
+
+msgid "Xuất CSV"
+msgstr "Xuất CSV"
+
+msgid "XÁC THỰC TÀI KHOẢN"
+msgstr "XÁC THỰC TÀI KHOẢN"
+
+msgid "Xóa bộ lọc"
+msgstr "Xóa bộ lọc"
+
+msgid "Xóa ticket"
+msgstr "Xóa ticket"
+
+msgid "Xử lý minh bạch."
+msgstr "Xử lý minh bạch."
+
+msgid "YÊU CẦU GẦN ĐÂY"
+msgstr "YÊU CẦU GẦN ĐÂY"
+
+msgid "cho"
+msgstr "cho"
+
+msgid "giây"
+msgstr "giây"
+
+msgid "giờ"
+msgstr "giờ"
+
+msgid "gửi"
+msgstr "gửi"
+
+msgid "khẩn cấp"
+msgstr "khẩn cấp"
+
+msgid "kết quả"
+msgstr "kết quả"
+
+msgid "ngày"
+msgstr "ngày"
+
+msgid "phòng"
+msgstr "phòng"
+
+msgid "phút"
+msgstr "phút"
+
+msgid "phản hồi"
+msgstr "phản hồi"
+
+msgid "ticket đã ghi nhận"
+msgstr "ticket đã ghi nhận"
+
+msgid "trong phiên xem thử"
+msgstr "trong phiên xem thử"
+
+msgid "tài khoản bị khóa"
+msgstr "tài khoản bị khóa"
+
+msgid "tòa nhà"
+msgstr "tòa nhà"
+
+msgid "về sự cố mạng?"
+msgstr "về sự cố mạng?"
+
+msgid "xử lý"
+msgstr "xử lý"
+
+msgid "Áp dụng"
+msgstr "Áp dụng"
+
+msgid "Áp dụng bộ lọc"
+msgstr "Áp dụng bộ lọc"
+
+msgid "Áp dụng giao diện"
+msgstr "Áp dụng giao diện"
+
+msgid "Áp dụng lọc"
+msgstr "Áp dụng lọc"
+
+msgid "Đang hoạt động"
+msgstr "Đang hoạt động"
+
+msgid "Đang kiểm tra sự cố tại vị trí đã chọn…"
+msgstr "Đang kiểm tra sự cố tại vị trí đã chọn…"
+
+msgid "Đang lọc kết quả"
+msgstr "Đang lọc kết quả"
+
+msgid "Đang phụ trách"
+msgstr "Đang phụ trách"
+
+msgid "Đang sử dụng"
+msgstr "Đang sử dụng"
+
+msgid "Đang thực hiện"
+msgstr "Đang thực hiện"
+
+msgid "Đang xử lý"
+msgstr "Đang xử lý"
+
+msgid "Đang xử lý (In Progress)"
+msgstr "Đang xử lý (In Progress)"
+
+msgid "Điều Phối & Xử Lý"
+msgstr "Điều Phối & Xử Lý"
+
+msgid "Điều chỉnh độ sáng giao diện."
+msgstr "Điều chỉnh độ sáng giao diện."
+
+msgid "Điều hướng chính"
+msgstr "Điều hướng chính"
+
+msgid "Điều hướng khi tắt JavaScript"
+msgstr "Điều hướng khi tắt JavaScript"
+
+msgid "Điều phối"
+msgstr "Điều phối"
+
+msgid "Điện thoại"
+msgstr "Điện thoại"
+
+msgid "Đo tốc độ mạng"
+msgstr "Đo tốc độ mạng"
+
+msgid "Đánh dấu Đã xử lý từ Dashboard"
+msgstr "Đánh dấu Đã xử lý từ Dashboard"
+
+msgid "Đánh giá"
+msgstr "Đánh giá"
+
+msgid "Đây là phiếu đại diện cho %(count)s người ghi nhận/theo dõi cùng sự cố. Cập nhật trạng thái tại đây sẽ thông báo tiến trình cho những người theo dõi."
+msgstr "Đây là phiếu đại diện cho %(count)s người ghi nhận/theo dõi cùng sự cố. Cập nhật trạng thái tại đây sẽ thông báo tiến trình cho những người theo dõi."
+
+msgid "Đã bỏ phân công kỹ thuật viên."
+msgstr "Đã bỏ phân công kỹ thuật viên."
+
+msgid "Đã có tài khoản?"
+msgstr "Đã có tài khoản?"
+
+msgid "Đã cập nhật giao diện hiển thị."
+msgstr "Đã cập nhật giao diện hiển thị."
+
+msgid "Đã cập nhật ngôn ngữ hiển thị."
+msgstr "Đã cập nhật ngôn ngữ hiển thị."
+
+msgid "Đã cập nhật thông tin ticket %(code)s."
+msgstr "Đã cập nhật thông tin ticket %(code)s."
+
+msgid "Đã cập nhật trạng thái thành %(status)s."
+msgstr "Đã cập nhật trạng thái thành %(status)s."
+
+msgid "Đã giải quyết"
+msgstr "Đã giải quyết"
+
+msgid "Đã giải quyết (Resolved)"
+msgstr "Đã giải quyết (Resolved)"
+
+msgid "Đã hoàn thành"
+msgstr "Đã hoàn thành"
+
+msgid "Đã khôi phục giao diện mặc định."
+msgstr "Đã khôi phục giao diện mặc định."
+
+msgid "Đã lưu bài hướng dẫn dưới dạng bản nháp."
+msgstr "Đã lưu bài hướng dẫn dưới dạng bản nháp."
+
+msgid "Đã lưu trữ"
+msgstr "Đã lưu trữ"
+
+msgid "Đã lưu và xuất bản bài hướng dẫn."
+msgstr "Đã lưu và xuất bản bài hướng dẫn."
+
+msgid "Đã phân công ticket cho kỹ thuật viên %(name)s."
+msgstr "Đã phân công ticket cho kỹ thuật viên %(name)s."
+
+msgid "Đã thêm phản hồi thành công."
+msgstr "Đã thêm phản hồi thành công."
+
+msgid "Đã thêm phản hồi xem thử. Nội dung chưa được gửi đến kỹ thuật viên."
+msgstr "Đã thêm phản hồi xem thử. Nội dung chưa được gửi đến kỹ thuật viên."
+
+msgid "Đã tạo ticket"
+msgstr "Đã tạo ticket"
+
+msgid "Đã tạo ticket xem thử. Yêu cầu này chưa được gửi đến bộ phận kỹ thuật."
+msgstr "Đã tạo ticket xem thử. Yêu cầu này chưa được gửi đến bộ phận kỹ thuật."
+
+msgid "Đã tạo yêu cầu hỗ trợ thành công. Hệ thống đã tự động phân loại và chuyển đến kỹ thuật viên."
+msgstr "Đã tạo yêu cầu hỗ trợ thành công. Hệ thống đã tự động phân loại và chuyển đến kỹ thuật viên."
+
+msgid "Đã xuất bản"
+msgstr "Đã xuất bản"
+
+msgid "Đã xác thực"
+msgstr "Đã xác thực"
+
+msgid "Đã xác thực email?"
+msgstr "Đã xác thực email?"
+
+msgid "Đã xóa ticket %(code)s thành công."
+msgstr "Đã xóa ticket %(code)s thành công."
+
+msgid "Đã xử lý"
+msgstr "Đã xử lý"
+
+msgid "Đã xử lý hoặc đã đóng:"
+msgstr "Đã xử lý hoặc đã đóng:"
+
+msgid "Đã áp dụng giao diện mới cho toàn hệ thống."
+msgstr "Đã áp dụng giao diện mới cho toàn hệ thống."
+
+msgid "Đã đóng"
+msgstr "Đã đóng"
+
+msgid "Đã đóng (Closed)"
+msgstr "Đã đóng (Closed)"
+
+msgid "Đính kèm ảnh thông báo lỗi nếu có. Tránh đưa mật khẩu vào ảnh."
+msgstr "Đính kèm ảnh thông báo lỗi nếu có. Tránh đưa mật khẩu vào ảnh."
+
+msgid "Đóng"
+msgstr "Đóng"
+
+msgid "Đóng khung chat"
+msgstr "Đóng khung chat"
+
+msgid "Đóng menu"
+msgstr "Đóng menu"
+
+msgid "Đóng ticket này"
+msgstr "Đóng ticket này"
+
+msgid "Đóng ticket từ Dashboard"
+msgstr "Đóng ticket từ Dashboard"
+
+msgid "Đăng ký"
+msgstr "Đăng ký"
+
+msgid "Đăng ký bằng email <strong>@ut.edu.vn</strong> để gửi yêu cầu hỗ trợ và theo dõi tiến độ xử lý."
+msgstr "Đăng ký bằng email <strong>@ut.edu.vn</strong> để gửi yêu cầu hỗ trợ và theo dõi tiến độ xử lý."
+
+msgid "Đăng ký tài khoản"
+msgstr "Đăng ký tài khoản"
+
+msgid "Đăng nhập"
+msgstr "Đăng nhập"
+
+msgid "Đăng xuất"
+msgstr "Đăng xuất"
+
+msgid "Đơn vị / Phòng ban"
+msgstr "Đơn vị / Phòng ban"
+
+msgid "Đường dẫn"
+msgstr "Đường dẫn"
+
+msgid "Đầu"
+msgstr "Đầu"
+
+msgid "Đến ngày"
+msgstr "Đến ngày"
+
+msgid "Đến nội dung chính"
+msgstr "Đến nội dung chính"
+
+msgid "Địa chỉ email"
+msgstr "Địa chỉ email"
+
+msgid "Địa chỉ email này đã được đăng ký cho một tài khoản khác."
+msgstr "Địa chỉ email này đã được đăng ký cho một tài khoản khác."
+
+msgid "Định nghĩa từ <code>Ticket.CATEGORY_CHOICES</code>, thống kê trực tiếp từ bảng <code>tickets</code>."
+msgstr "Định nghĩa từ <code>Ticket.CATEGORY_CHOICES</code>, thống kê trực tiếp từ bảng <code>tickets</code>."
+
+msgid "Đọc bài hướng dẫn đã xuất bản"
+msgstr "Đọc bài hướng dẫn đã xuất bản"
+
+msgid "Đọc hướng dẫn"
+msgstr "Đọc hướng dẫn"
+
+msgid "Đồng hồ tốc độ mạng"
+msgstr "Đồng hồ tốc độ mạng"
+
+msgid "Đổi ngôn ngữ"
+msgstr "Đổi ngôn ngữ"
+
+msgid "Độ dao động độ trễ"
+msgstr "Độ dao động độ trễ"
+
+msgid "Độ trễ HTTP"
+msgstr "Độ trễ HTTP"
+
+msgid "Độ ưu tiên"
+msgstr "Độ ưu tiên"
+
+msgid "Độ ưu tiên (tự động)"
+msgstr "Độ ưu tiên (tự động)"
+
+msgid "Độ ưu tiên do hệ thống tự động phân loại. Trạng thái và tệp đính kèm hiện có của ticket sẽ được giữ nguyên."
+msgstr "Độ ưu tiên do hệ thống tự động phân loại. Trạng thái và tệp đính kèm hiện có của ticket sẽ được giữ nguyên."
+
+msgid "Đủ dữ liệu"
+msgstr "Đủ dữ liệu"
+
+msgid "đang được xử lý"
+msgstr "đang được xử lý"
+
+msgid "đã xác thực email"
+msgstr "đã xác thực email"
+
+msgid "đã được ghi nhận và đang chờ xử lý"
+msgstr "đã được ghi nhận và đang chờ xử lý"
+
+msgid "Ưu tiên"
+msgstr "Ưu tiên"
+
+msgid "Ưu tiên cao nhất"
+msgstr "Ưu tiên cao nhất"
+
+msgid "Ưu tiên cao trước"
+msgstr "Ưu tiên cao trước"
+
+msgid "Ảnh chụp hoặc thông báo lỗi"
+msgstr "Ảnh chụp hoặc thông báo lỗi"
+
+msgid "Ảnh vượt quá 20 triệu điểm ảnh. Vui lòng giảm kích thước ảnh."
+msgstr "Ảnh vượt quá 20 triệu điểm ảnh. Vui lòng giảm kích thước ảnh."
+
+msgid "Ảnh đính kèm bạn vừa chọn"
+msgstr "Ảnh đính kèm bạn vừa chọn"
+
+msgid "Ấm áp, thanh lịch."
+msgstr "Ấm áp, thanh lịch."
+
+msgid "Ổn định, chuyên nghiệp."
+msgstr "Ổn định, chuyên nghiệp."

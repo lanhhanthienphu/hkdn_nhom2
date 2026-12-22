@@ -1,0 +1,161 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: UTH Helpdesk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "5.000 ký tự"
+msgstr "5,000 characters"
+
+msgid "Bài hướng dẫn liên quan"
+msgstr "Related guides"
+
+msgid "Bạn"
+msgstr "You"
+
+msgid "Chưa nhận được phản hồi. Bạn có thể thử lại."
+msgstr "No response received. Please try again."
+
+msgid "Chất lượng mạng cần lưu ý"
+msgstr "Network quality needs attention"
+
+msgid "Chỉ chấp nhận file JPG, PNG, PDF, TXT hoặc LOG."
+msgstr "Only JPG, PNG, PDF, TXT, or LOG files are accepted."
+
+msgid "Chọn phòng học"
+msgstr "Select room"
+
+msgid "File vượt quá 10 MB. Vui lòng chọn file nhỏ hơn."
+msgstr "File exceeds 10 MB. Please choose a smaller file."
+
+msgid "HOÀN TẤT"
+msgstr "COMPLETED"
+
+msgid "Helpdesk · Hướng dẫn có sẵn"
+msgstr "Helpdesk · Knowledge Base"
+
+msgid "Hiện mật khẩu"
+msgstr "Show password"
+
+msgid "Hãy phân tích kết quả SpeedTest, giải thích tác động và đề xuất cách kiểm tra."
+msgstr "Please analyze these SpeedTest results, explain the impact, and suggest troubleshooting steps."
+
+msgid "Hãy tải lại trang và đăng nhập để tiếp tục."
+msgstr "Please reload the page and sign in to continue."
+
+msgid "Jitter cao. Âm thanh có thể bị ngắt quãng. Thử đến gần điểm Wi-Fi và so sánh kết quả."
+msgstr "High jitter. Audio may stutter. Move closer to the Wi-Fi access point and retest."
+
+msgid "Không hoàn tất phép đo. Kiểm tra kết nối, khả năng truy cập Cloudflare hoặc tiện ích chặn yêu cầu rồi thử lại."
+msgstr "Test could not complete. Check your connection or ad-blockers and retry."
+
+msgid "Kích thước mẫu tải xuống không hợp lệ"
+msgstr "Invalid download sample size"
+
+msgid "Kết nối gián đoạn. Bạn có thể gửi lại câu hỏi."
+msgstr "Connection interrupted. You can resend your question."
+
+msgid "Kết nối ổn định"
+msgstr "Stable connection"
+
+msgid "Mở rộng thanh bên"
+msgstr "Expand sidebar"
+
+msgid "Mở trợ lý Helpdesk"
+msgstr "Open Helpdesk Assistant"
+
+msgid "Phép đo bị gián đoạn"
+msgstr "Measurement interrupted"
+
+msgid "Số ticket"
+msgstr "Tickets"
+
+msgid "Thay nội dung đang soạn bằng kết quả đo mới?"
+msgstr "Replace current draft with new speed test results?"
+
+msgid "Thiết bị đang ngoại tuyến. Kiểm tra Wi-Fi hoặc dây mạng."
+msgstr "Device is offline. Check your Wi-Fi or Ethernet cable."
+
+msgid "Thu gọn thanh bên"
+msgstr "Collapse sidebar"
+
+msgid "Ticket phát sinh"
+msgstr "New tickets"
+
+msgid "Trợ lý AI"
+msgstr "AI Assistant"
+
+msgid "Tải lên"
+msgstr "Upload"
+
+msgid "Tải lên dưới ngưỡng khuyến nghị. Camera khi họp có thể bị mờ. Tạm dừng đồng bộ đám mây rồi đo lại."
+msgstr "Upload is below recommended threshold. Video calls may be blurry. Pause cloud sync and retest."
+
+msgid "Tải xuống"
+msgstr "Download"
+
+msgid "Tải xuống dưới ngưỡng khuyến nghị. Video có thể bị gián đoạn. Thử dừng tải tệp trên các thiết bị dùng chung mạng."
+msgstr "Download is below recommended threshold. Video may buffer. Try pausing downloads on shared devices."
+
+msgid "ĐANG KHỞI ĐỘNG"
+msgstr "WARMING UP"
+
+msgid "ĐO THẤT BẠI"
+msgstr "TEST FAILED"
+
+msgid "Đang khởi tạo kết nối (warm-up)..."
+msgstr "Initializing connection (warm-up)..."
+
+msgid "Đang kiểm tra độ trễ (10 mẫu)"
+msgstr "Measuring latency (10 samples)"
+
+msgid "Đang tìm hướng dẫn phù hợp."
+msgstr "Searching for relevant guides."
+
+msgid "Đang tải lên đa luồng"
+msgstr "Multi-stream upload"
+
+msgid "Đang tải xuống đa luồng"
+msgstr "Multi-stream download"
+
+msgid "Đang xử lý..."
+msgstr "Processing..."
+
+msgid "Đang xử lý…"
+msgstr "Processing…"
+
+msgid "Đo chưa đầy đủ"
+msgstr "Incomplete test"
+
+msgid "Đã bắt đầu cuộc trò chuyện mới."
+msgstr "Started a new conversation."
+
+msgid "Đã bỏ file đính kèm."
+msgstr "Attachment removed."
+
+msgid "Đã chọn:"
+msgstr "Selected:"
+
+msgid "Đã khôi phục giao diện mặc định."
+msgstr "Default theme restored."
+
+msgid "Đã áp dụng giao diện mới cho toàn hệ thống."
+msgstr "New theme applied across the system."
+
+msgid "Đã đo xong · Kết quả được cập nhật ở các chỉ số bên dưới"
+msgstr "Done · Results updated below"
+
+msgid "Đóng trợ lý Helpdesk"
+msgstr "Close Helpdesk Assistant"
+
+msgid "Độ trễ HTTP"
+msgstr "HTTP latency"
+
+msgid "Độ trễ cao. Cuộc gọi hoặc trò chơi có thể phản hồi chậm. Thử đo lại bằng dây LAN."
+msgstr "High latency. Calls may feel laggy. Try testing over a wired LAN connection."
+
+msgid "Ẩn mật khẩu"
+msgstr "Hide password"

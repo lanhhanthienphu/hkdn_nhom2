@@ -1,15 +1,16 @@
 {% extends 'base.html' %}
-{% block title %}Tiến trình {{ incident.code }} · Helpdesk{% endblock %}
-{% block page_title %}Theo dõi sự cố{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Tiến trình" %} {{ incident.code }} · Helpdesk{% endblock %}
+{% block page_title %}{% trans "Theo dõi sự cố" %}{% endblock %}
 {% block content %}
-<div class="page-heading"><div><p class="eyebrow">PHIẾU ĐẠI DIỆN {{ incident.code }}</p><h1>Tiến trình xử lý sự cố</h1><p>{{ incident.category }} · {{ incident.location }}</p></div></div>
+<div class="page-heading"><div><p class="eyebrow">{% trans "PHIẾU ĐẠI DIỆN" %} {{ incident.code }}</p><h1>{% trans "Tiến trình xử lý sự cố" %}</h1><p>{% trans incident.category %} · {{ incident.location }}</p></div></div>
 <section class="surface p-4 mb-4">
-    <h2 class="h5">{{ incident.category }} ở {{ incident.location }}</h2>
-    <p><span class="status-pill status-{{ incident.status }}">{{ incident.status_label }}</span></p>
-    <p>Kỹ thuật viên: <strong>{{ incident.assignee }}</strong></p>
-    <p class="text-muted">{{ reporter_count }} người đã ghi nhận/theo dõi cùng sự cố. Bộ phận kỹ thuật cập nhật chung trên phiếu {{ incident.code }}.</p>
-    <ol class="ticket-progress">{% for step in incident.steps %}<li class="{% if step.done %}step-done{% endif %}{% if step.current %} step-current{% endif %}"{% if step.current %} aria-current="step"{% endif %}><span class="progress-number">{{ forloop.counter }}</span><span>{{ step.label }}</span></li>{% endfor %}</ol>
+    <h2 class="h5">{% trans incident.category %} — {{ incident.location }}</h2>
+    <p><span class="status-pill status-{{ incident.status }}">{% trans incident.status_label %}</span></p>
+    <p>{% trans "Kỹ thuật viên:" %} <strong>{{ incident.assignee }}</strong></p>
+    <p class="text-muted">{% blocktrans with count=reporter_count code=incident.code %}{{ count }} người đã ghi nhận/theo dõi cùng sự cố. Bộ phận kỹ thuật cập nhật chung trên phiếu {{ code }}.{% endblocktrans %}</p>
+    <ol class="ticket-progress">{% for step in incident.steps %}<li class="{% if step.done %}step-done{% endif %}{% if step.current %} step-current{% endif %}"{% if step.current %} aria-current="step"{% endif %}><span class="progress-number">{{ forloop.counter }}</span><span>{% trans step.label %}</span></li>{% endfor %}</ol>
 </section>
-<section class="surface p-4 mb-4"><h2 class="h5">Lịch sử tiến trình</h2><ol>{% for entry in timeline %}<li class="mb-2"><strong>{{ entry.status }}</strong> · {{ entry.at|date:'H:i, d/m/Y' }}</li>{% endfor %}</ol><p class="text-muted mb-0">Tải lại trang để xem cập nhật mới nhất. Thông báo tiến trình cũng được gửi qua email nếu tài khoản đã có email và hệ thống được cấu hình gửi thư.</p></section>
-<div class="d-flex gap-2 flex-wrap"><a class="btn btn-outline-primary" href="{% url 'tickets:list' %}">Ticket và sự cố tôi theo dõi</a>{% if can_open_ticket %}<a class="btn btn-primary" href="{% url 'tickets:detail' incident.id %}">Mở phiếu đại diện</a>{% endif %}{% if not is_admin %}{% if incident.status == 'resolved' or incident.status == 'closed' %}<a class="btn btn-outline-secondary" href="{% url 'tickets:create' %}">Báo sự cố mới</a>{% endif %}{% endif %}</div>
+<section class="surface p-4 mb-4"><h2 class="h5">{% trans "Lịch sử tiến trình" %}</h2><ol>{% for entry in timeline %}<li class="mb-2"><strong>{% trans entry.status %}</strong> · {{ entry.at|date:'H:i, d/m/Y' }}</li>{% endfor %}</ol><p class="text-muted mb-0">{% trans "Tải lại trang để xem cập nhật mới nhất. Thông báo tiến trình cũng được gửi qua email nếu tài khoản đã có email và hệ thống được cấu hình gửi thư." %}</p></section>
+<div class="d-flex gap-2 flex-wrap"><a class="btn btn-outline-primary" href="{% url 'tickets:list' %}">{% trans "Ticket và sự cố tôi theo dõi" %}</a>{% if can_open_ticket %}<a class="btn btn-primary" href="{% url 'tickets:detail' incident.id %}">{% trans "Mở phiếu đại diện" %}</a>{% endif %}{% if not is_admin %}{% if incident.status == 'resolved' or incident.status == 'closed' %}<a class="btn btn-outline-secondary" href="{% url 'tickets:create' %}">{% trans "Báo sự cố mới" %}</a>{% endif %}{% endif %}</div>
 {% endblock %}

@@ -1,27 +1,28 @@
-<div class="ticket-stats personal-stats" aria-label="Tổng quan ticket{% if ticket_demo_enabled %} trong phiên xem thử{% endif %}">
+{% load i18n %}
+<div class="ticket-stats personal-stats" aria-label="{% trans 'Tổng quan ticket' %}{% if ticket_demo_enabled %} {% trans 'trong phiên xem thử' %}{% endif %}">
     <a class="stat-card" href="{% url 'tickets:list' %}">
-        <span><i class="bi bi-layers text-primary" aria-hidden="true"></i> Tổng ticket</span>
+        <span><i class="bi bi-layers text-primary" aria-hidden="true"></i> {% trans "Tổng ticket" %}</span>
         <strong>{{ stats.total }}</strong>
-        <small>{% if ticket_demo_enabled %}Trong phiên xem thử{% else %}Tất cả yêu cầu{% endif %}</small>
+        <small>{% if ticket_demo_enabled %}{% trans "Trong phiên xem thử" %}{% else %}{% trans "Tất cả yêu cầu" %}{% endif %}</small>
     </a>
     <a class="stat-card" href="{% url 'tickets:list' %}?status=new">
-        <span><i class="status-dot dot-new" aria-hidden="true"></i> Chờ tiếp nhận</span>
+        <span><i class="status-dot dot-new" aria-hidden="true"></i> {% trans "Chờ tiếp nhận" %}</span>
         <strong style="color:#b45309;">{{ stats.new }}</strong>
-        <small>Xem yêu cầu mới →</small>
+        <small>{% trans "Xem yêu cầu mới" %} →</small>
     </a>
     <a class="stat-card" href="{% url 'tickets:list' %}?status=in_progress">
-        <span><i class="status-dot dot-active" aria-hidden="true"></i> Đang xử lý</span>
+        <span><i class="status-dot dot-active" aria-hidden="true"></i> {% trans "Đang xử lý" %}</span>
         <strong class="text-primary">{{ stats.in_progress }}</strong>
-        <small>Xem tiến độ →</small>
+        <small>{% trans "Xem tiến độ" %} →</small>
     </a>
     <a class="stat-card" href="{% url 'tickets:list' %}?status=resolved">
-        <span><i class="status-dot dot-resolved" aria-hidden="true"></i> Đã xử lý</span>
+        <span><i class="status-dot dot-resolved" aria-hidden="true"></i> {% trans "Đã xử lý" %}</span>
         <strong class="text-success">{{ stats.resolved }}</strong>
-        <small>Xem kết quả →</small>
+        <small>{% trans "Xem kết quả" %} →</small>
     </a>
     <a class="stat-card" href="{% url 'tickets:list' %}?status=closed">
-        <span><i class="status-dot dot-closed" aria-hidden="true"></i> Đã đóng</span>
+        <span><i class="status-dot dot-closed" aria-hidden="true"></i> {% trans "Đã đóng" %}</span>
         <strong class="text-secondary">{{ stats.closed }}</strong>
-        <small>Xem lịch sử →</small>
+        <small>{% trans "Xem lịch sử" %} →</small>
     </a>
 </div>

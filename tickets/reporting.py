@@ -9,6 +9,7 @@ from django import forms
 from django.db.models import Count, Q
 from django.db.models.functions import TruncDate, TruncMonth
 from django.utils import timezone
+from django.utils.translation import gettext, gettext_lazy as _
 
 from .models import Ticket
 from .resolution_metrics import resolution_minutes, with_first_resolution
@@ -21,57 +22,58 @@ def _day_boundary(day, *, end=False):
 
 class ReportFilterForm(forms.Form):
     date_from = forms.DateField(
-        label='Từ ngày', required=False, input_formats=['%Y-%m-%d'],
+        label=_('Từ ngày'), required=False, input_formats=['%Y-%m-%d'],
         widget=forms.DateInput(format='%Y-%m-%d', attrs={'type': 'date', 'class': 'form-control'}),
     )
     date_to = forms.DateField(
-        label='Đến ngày', required=False, input_formats=['%Y-%m-%d'],
+        label=_('Đến ngày'), required=False, input_formats=['%Y-%m-%d'],
         widget=forms.DateInput(format='%Y-%m-%d', attrs={'type': 'date', 'class': 'form-control'}),
     )
     category = forms.ChoiceField(
-        label='Nhóm sự cố', required=False,
-        choices=[('', 'Tất cả nhóm')] + Ticket.CATEGORY_CHOICES,
+        label=_('Nhóm sự cố'), required=False,
+        choices=[('', _('Tất cả nhóm'))] + [(k, _(v)) for k, v in Ticket.CATEGORY_CHOICES],
         widget=forms.Select(attrs={'class': 'form-select'}),
     )
     technician = forms.ChoiceField(
-        label='Người phụ trách', required=False,
+        label=_('Người phụ trách'), required=False,
         widget=forms.Select(attrs={'class': 'form-select'}),
     )
     status = forms.ChoiceField(
-        label='Trạng thái', required=False,
-        choices=[('', 'Tất cả trạng thái')] + Ticket.STATUS_CHOICES,
+        label=_('Trạng thái'), required=False,
+        choices=[('', _('Tất cả trạng thái'))] + [(k, _(v)) for k, v in Ticket.STATUS_CHOICES],
         widget=forms.Select(attrs={'class': 'form-select'}),
     )
     priority = forms.ChoiceField(
-        label='Độ ưu tiên', required=False,
-        choices=[('', 'Tất cả mức ưu tiên')] + Ticket.PRIORITY_CHOICES,
+        label=_('Độ ưu tiên'), required=False,
+        choices=[('', _('Tất cả mức ưu tiên'))] + [(k, _(v)) for k, v in Ticket.PRIORITY_CHOICES],
         widget=forms.Select(attrs={'class': 'form-select'}),
     )
 
     def __init__(self, *args, technicians, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['technician'].choices = [('', 'Tất cả người phụ trách'), ('unassigned', 'Chưa phân công')] + [
-            (str(tech.pk), (tech.get_full_name() or tech.get_username()) + ('' if tech.is_active else ' (đã vô hiệu hóa)'))
+        inactive_suffix = gettext(' (đã vô hiệu hóa)')
+        self.fields['technician'].choices = [('', _('Tất cả người phụ trách')), ('unassigned', _('Chưa phân công'))] + [
+            (str(tech.pk), (tech.get_full_name() or tech.get_username()) + ('' if tech.is_active else inactive_suffix))
             for tech in technicians
         ]
         for field in self.fields.values():
             field.error_messages.update({
-                'invalid': 'Ngày không hợp lệ. Vui lòng dùng định dạng năm-tháng-ngày.',
-                'invalid_choice': 'Lựa chọn không hợp lệ. Vui lòng chọn lại.',
+                'invalid': _('Ngày không hợp lệ. Vui lòng dùng định dạng năm-tháng-ngày.'),
+                'invalid_choice': _('Lựa chọn không hợp lệ. Vui lòng chọn lại.'),
             })
 
     def clean(self):
         data = super().clean()
         start, end = data.get('date_from'), data.get('date_to')
         if start and end and start > end:
-            raise forms.ValidationError('Từ ngày phải nhỏ hơn hoặc bằng Đến ngày.')
+            raise forms.ValidationError(_('Từ ngày phải nhỏ hơn hoặc bằng Đến ngày.'))
         # Reject dates which cannot be represented in UTC for the configured zone.
         for name, day, is_end in [('date_from', start, False), ('date_to', end, True)]:
             if day:
                 try:
                     _day_boundary(day, end=is_end).astimezone(datetime.timezone.utc)
                 except (ValueError, OverflowError):
-                    self.add_error(name, 'Ngày nằm ngoài phạm vi hỗ trợ của múi giờ hệ thống.')
+                    self.add_error(name, _('Ngày nằm ngoài phạm vi hỗ trợ của múi giờ hệ thống.'))
         return data
 
     def filter_queryset(self, queryset):

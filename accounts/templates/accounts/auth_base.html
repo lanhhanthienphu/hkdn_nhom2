@@ -1,26 +1,30 @@
-{% load static %}
+{% load static i18n %}
 <!doctype html>
-<html lang="vi">
+<html lang="{{ LANGUAGE_CODE|default:'vi' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Tài khoản · HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH{% endblock %}</title>
-    <script>(function(){try{var t=localStorage.getItem('helpdesk.theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;document.documentElement.dataset.bsTheme=t;document.documentElement.style.colorScheme=t;}catch(e){}})();</script>
+    <title>{% block title %}{% trans "Tài khoản · HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH" %}{% endblock %}</title>
+    <script>(function(){try{var g=function(k,c,v,d){var x=localStorage.getItem(k);if(x&&v[x])return x;var m=document.cookie.match(new RegExp('(?:^|;\\s*)'+c+'=([^;]+)'));if(m&&v[m[1]])return m[1];return d;};var s=g('helpdesk.season','helpdesk_season',{spring:1,summer:1,autumn:1,winter:1,classic:1},'summer');var md=g('helpdesk.theme','helpdesk_theme',{light:1,dark:1,system:1},'light');var mo=g('helpdesk.motion','helpdesk_motion',{on:1,off:1},'on');var t=(md==='dark'||md==='light')?md:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.dataset.season=s;r.dataset.themeMode=md;r.dataset.theme=t;r.dataset.bsTheme=t;r.dataset.motion=mo;r.style.colorScheme=t;}catch(e){}})();</script>
+    <style>:root{--bg-spring:url("{% static 'images/season 4/xuan.jpg' %}");--bg-summer:url("{% static 'images/season 4/ha.jpg' %}");--bg-autumn:url("{% static 'images/season 4/thu.jpg' %}");--bg-winter:url("{% static 'images/season 4/dong.jpg' %}");}</style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="{% static 'vendor/bootstrap/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=uth-1">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=uth-2">
     <link rel="stylesheet" href="{% static 'css/tickets.css' %}?v=uth-1">
-    <link rel="stylesheet" href="{% static 'css/uth-theme.css' %}?v=uth-2">
-    <link rel="stylesheet" href="{% static 'css/auth.css' %}?v=uth-2">
-    <link rel="stylesheet" href="{% static 'css/dark-mode.css' %}?v=uth-1">
+    <link rel="stylesheet" href="{% static 'css/uth-theme.css' %}?v=uth-3">
+    <link rel="stylesheet" href="{% static 'css/dark-mode.css' %}?v=uth-3">
+    <link rel="stylesheet" href="{% static 'css/themes-4seasons.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}?v=uth-3">
     <noscript><style>[data-theme-toggle] { display: none !important; }</style></noscript>
 </head>
 <body class="auth-page">
-    <a class="skip-link" href="#auth-main">Đến nội dung chính</a>
+    <div class="auth-season-bg" aria-hidden="true"></div>
+    <canvas class="season-canvas season-canvas-auth" aria-hidden="true" data-season-canvas="auth"></canvas>
+    <a class="skip-link" href="#auth-main">{% trans "Đến nội dung chính" %}</a>
     <div class="auth-shell">
-        <aside class="auth-intro" aria-label="Giới thiệu HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH">
+        <aside class="auth-intro" aria-label="{% trans 'Giới thiệu HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH' %}">
             <span class="auth-glow auth-glow-1" aria-hidden="true"></span>
             <span class="auth-glow auth-glow-2" aria-hidden="true"></span>
             <span class="auth-ring auth-ring-1" aria-hidden="true"></span>
@@ -30,61 +34,70 @@
             <div class="auth-intro-top">
                 <a class="brand-link" href="{% url 'tickets:home' %}">
                     <span class="uth-logo-badge uth-logo-badge-lg" aria-hidden="true">
-                        <img src="{% static 'images/uth-logo.png' %}" alt="Logo UTH" class="uth-logo-img">
+                        <img src="{% static 'images/uth-logo.png' %}" alt="{% trans 'Logo UTH' %}" class="uth-logo-img">
                     </span>
                     <span>
-                        <strong>HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH</strong>
-                        <small>Cổng tiếp nhận &amp; điều phối sự cố CNTT</small>
+                        <strong>{% trans "HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH" %}</strong>
+                        <small>{% trans "Cổng tiếp nhận & điều phối sự cố CNTT" %}</small>
                     </span>
                 </a>
             </div>
 
             <div class="auth-intro-copy">
                 <p class="eyebrow">UTH ENTERPRISE IT SERVICE DESK</p>
-                <h2>Tiếp nhận nhanh.<br>Xử lý minh bạch.</h2>
-                <p>Hệ thống quản lý yêu cầu hỗ trợ kỹ thuật, kết nối mạng và thiết bị tập trung cho giảng viên, sinh viên và cán bộ UTH.</p>
+                <h2>{% trans "Tiếp nhận nhanh." %}<br>{% trans "Xử lý minh bạch." %}</h2>
+                <p>{% trans "Hệ thống quản lý yêu cầu hỗ trợ kỹ thuật, kết nối mạng và thiết bị tập trung cho giảng viên, sinh viên và cán bộ UTH." %}</p>
 
                 <ul class="auth-feature-list">
                     <li>
                         <span class="auth-feature-icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                         </span>
-                        <span>Báo sự cố nhanh chóng với thông tin vị trí chính xác</span>
+                        <span>{% trans "Báo sự cố nhanh chóng với thông tin vị trí chính xác" %}</span>
                     </li>
                     <li>
                         <span class="auth-feature-icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                         </span>
-                        <span>Theo dõi trạng thái xử lý theo thời gian thực</span>
+                        <span>{% trans "Theo dõi trạng thái xử lý theo thời gian thực" %}</span>
                     </li>
                     <li>
                         <span class="auth-feature-icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                         </span>
-                        <span>Tra cứu kho kiến thức &amp; kiểm tra kết nối mạng</span>
+                        <span>{% trans "Tra cứu kho kiến thức & kiểm tra kết nối mạng" %}</span>
                     </li>
                 </ul>
             </div>
 
             <div class="auth-intro-footer">
-                <span>&copy; HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH</span>
-                <span>Bảo mật &amp; Phân quyền nội bộ</span>
+                <span>&copy; {% trans "HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH" %}</span>
+                <span>{% trans "Bảo mật & Phân quyền nội bộ" %}</span>
             </div>
         </aside>
 
         <main id="auth-main" class="auth-main" tabindex="-1">
-            <button class="theme-toggle-btn auth-theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Chuyển sang chế độ tối" title="Chuyển sang chế độ tối">
-                <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-                <span class="theme-toggle-label" data-theme-label>Tối</span>
-            </button>
+            <div class="auth-theme-toggle d-flex align-items-center gap-2">
+                <form method="post" action="{% url 'set_language' %}" class="d-inline-flex">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button type="submit" name="language" value="{% if LANGUAGE_CODE == 'en' %}vi{% else %}en{% endif %}" class="theme-toggle-btn" title="{% trans 'Đổi ngôn ngữ' %}">
+                        <span class="theme-toggle-label">{% if LANGUAGE_CODE == 'en' %}VI{% else %}EN{% endif %}</span>
+                    </button>
+                </form>
+                <button class="theme-toggle-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="{% trans 'Chuyển sang chế độ tối' %}" title="{% trans 'Chuyển sang chế độ tối' %}">
+                    <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    <span class="theme-toggle-label" data-theme-label>{% trans "Tối" %}</span>
+                </button>
+            </div>
             <div class="auth-card">
                 <div class="d-flex d-lg-none flex-column align-items-center text-center gap-2 pb-3 mb-3 border-bottom auth-mobile-brand">
                     <span class="uth-logo-badge uth-logo-badge-lg" aria-hidden="true">
-                        <img src="{% static 'images/uth-logo.png' %}" alt="Logo UTH" class="uth-logo-img">
+                        <img src="{% static 'images/uth-logo.png' %}" alt="{% trans 'Logo UTH' %}" class="uth-logo-img">
                     </span>
                     <span class="fw-bold text-uppercase" style="font-size: 12px; letter-spacing: 0.07em; color: var(--uth-dark, #086070);">
-                        HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH
+                        {% trans "HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH" %}
                     </span>
                 </div>
                 <div class="auth-form-wrap">
@@ -98,10 +111,12 @@
                     {% block content %}{% endblock %}
                 </div>
             </div>
-            <p class="auth-footer">HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH · UTH IT Helpdesk</p>
+            <p class="auth-footer">{% trans "HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH" %} · UTH IT Helpdesk</p>
         </main>
     </div>
-    <script src="{% static 'js/theme.js' %}?v=dark-1" defer></script>
+    <script src="{% url 'javascript-catalog' %}"></script>
+    <script src="{% static 'js/theme.js' %}?v=dark-2" defer></script>
+    <script src="{% static 'js/theme-customizer.js' %}?v=3" defer></script>
     <script src="{% static 'js/auth.js' %}?v=1" defer></script>
 </body>
 </html>

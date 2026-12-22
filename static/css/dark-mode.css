@@ -1142,22 +1142,22 @@
    AUTH PAGES (LOGIN, REGISTER, VERIFY EMAIL, PASSWORD RESET)
    ========================================================================== */
 [data-theme="dark"] .auth-page {
-    background: #0A171A;
-    color: #E6F0F0;
+    background: var(--uth-bg, #0A171A);
+    color: var(--uth-text, #E6F0F0);
 }
 
 [data-theme="dark"] .auth-shell {
-    background: #0A171A;
-    border-color: #213D42;
+    background: transparent;
+    border-color: var(--uth-border, #213D42);
 }
 
 [data-theme="dark"] .auth-main {
-    background: #0A171A;
+    background: rgba(10, 23, 26, 0.74);
 }
 
 [data-theme="dark"] .auth-card {
-    background: #102226;
-    border-color: #213D42;
+    background: var(--uth-white, #102226);
+    border-color: var(--uth-border, #213D42);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48), 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
@@ -1283,8 +1283,7 @@
         transition: none !important;
     }
 }
-<<<<<<< Updated upstream
-=======
+
 [data-theme="dark"] .home-heading h1 {
     color: #FFFFFF !important;
 }
@@ -1292,9 +1291,11 @@
 [data-theme="dark"] .home-heading > div > p:not(.eyebrow) {
     color: #C2D6D8 !important;
 }
+
 .welcome-panel .welcome-copy h2 {
     color: #FFFFFF !important;
 }
+
 [data-theme="dark"] .nav-tabs-saas .nav-link.active {
     color: #38bdf8;
     border-bottom-color: #38bdf8;
@@ -1303,4 +1304,65 @@
 [data-theme="dark"] h1 {
     color: #ffffff;
 }
->>>>>>> Stashed changes
+
+/* ==========================================================================
+   SETTINGS PAGE (DARK MODE)
+   ========================================================================== */
+[data-theme="dark"] .settings-card {
+    background: var(--surface) !important;
+    border-color: var(--border) !important;
+}
+
+[data-theme="dark"] .settings-option-card {
+    background: #0D1C20;
+    border-color: #213D42;
+    color: var(--text);
+}
+
+[data-theme="dark"] .settings-option-card:hover {
+    background: #13282D;
+    border-color: #2AB2C2;
+}
+
+[data-theme="dark"] .settings-option-card.is-active {
+    background: #142C32;
+    border-color: #36C2D2;
+    box-shadow: 0 0 0 3px rgba(54, 194, 210, 0.2), var(--shadow-sm);
+}
+
+[data-theme="dark"] .settings-option-title {
+    color: #F4F7F7;
+}
+
+[data-theme="dark"] .settings-option-desc {
+    color: #9BB5BB;
+}
+
+[data-theme="dark"] .settings-option-check {
+    color: #F8B828;
+}
+
+[data-theme="dark"] .settings-option-icon-sun {
+    background: rgba(248, 184, 40, 0.16);
+    color: #F8B828;
+}
+
+[data-theme="dark"] .settings-option-icon-moon {
+    background: rgba(54, 194, 210, 0.16);
+    color: #5CE1E6;
+}
+
+[data-theme="dark"] .settings-option-icon-system {
+    background: rgba(0, 120, 136, 0.26);
+    color: #4AD1DF;
+}
+
+[data-theme="dark"] .settings-lang-code {
+    background: rgba(54, 194, 210, 0.16);
+    color: #5CE1E6;
+}
+
+[data-theme="dark"] .settings-header-badge {
+    background: rgba(54, 194, 210, 0.16);
+    color: #5CE1E6;
+}

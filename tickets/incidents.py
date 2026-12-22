@@ -3,6 +3,7 @@
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
 from django.db.models import Case, IntegerField, Value, When
+from django.utils.translation import gettext as _
 
 from notifications.ticket_events import notify_incident_progress
 
@@ -88,5 +89,9 @@ def follow_existing_incident(*, user, category, location):
 
 
 def incident_message(ticket):
-    state = 'đang được xử lý' if ticket.status == 'in_progress' else 'đã được ghi nhận và đang chờ xử lý'
-    return f'Sự cố {ticket.category_label} ở {ticket.location} {state}.'
+    state = _('đang được xử lý') if ticket.status == 'in_progress' else _('đã được ghi nhận và đang chờ xử lý')
+    return _('Sự cố %(category)s ở %(location)s %(state)s.') % {
+        'category': ticket.category_label,
+        'location': ticket.location,
+        'state': state,
+    }

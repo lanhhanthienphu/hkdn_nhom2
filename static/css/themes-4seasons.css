@@ -1,0 +1,800 @@
+/* ==========================================================================
+   UTH Helpdesk — 4 Seasons x Light/Dark Theme System (8 Variants)
+   Seasons: spring | summer | autumn | winter
+   Modes:   light | dark
+   Motion:  on | off
+   ========================================================================== */
+
+/* Keep main shell above background seasonal effects */
+.page-shell,
+.auth-shell {
+    position: relative;
+    z-index: 1;
+}
+
+/* ── CANVAS PARTICLE LAYER & SIDEBAR SEASONAL BACKGROUND ── */
+.sidebar {
+    z-index: 1040;
+    overflow: hidden;
+}
+
+.sidebar-brand,
+.sidebar-body {
+    position: relative;
+    z-index: 2;
+}
+
+.sidebar-season-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: opacity 0.4s ease, background-image 0.4s ease;
+}
+
+.sidebar-season-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transition: background 0.4s ease;
+}
+
+[data-season="spring"] .sidebar-season-bg {
+    background-image: var(--bg-spring, none);
+}
+[data-season="spring"] .sidebar-season-bg::after {
+    background: linear-gradient(180deg, rgba(6, 78, 65, 0.80) 0%, rgba(7, 94, 78, 0.72) 50%, rgba(4, 56, 46, 0.88) 100%);
+}
+
+[data-season="summer"] .sidebar-season-bg {
+    background-image: var(--bg-summer, none);
+}
+[data-season="summer"] .sidebar-season-bg::after {
+    background: linear-gradient(180deg, rgba(8, 96, 112, 0.76) 0%, rgba(0, 120, 136, 0.68) 48%, rgba(0, 74, 86, 0.86) 100%);
+}
+
+[data-season="autumn"] .sidebar-season-bg {
+    background-image: var(--bg-autumn, none);
+}
+[data-season="autumn"] .sidebar-season-bg::after {
+    background: linear-gradient(180deg, rgba(10, 62, 68, 0.80) 0%, rgba(92, 52, 16, 0.74) 55%, rgba(45, 28, 12, 0.88) 100%);
+}
+
+[data-season="winter"] .sidebar-season-bg {
+    background-image: var(--bg-winter, none);
+}
+[data-season="winter"] .sidebar-season-bg::after {
+    background: linear-gradient(180deg, rgba(15, 53, 74, 0.82) 0%, rgba(22, 72, 99, 0.74) 50%, rgba(9, 27, 41, 0.90) 100%);
+}
+
+[data-season="classic"] .sidebar-season-bg {
+    background-image:
+        repeating-linear-gradient(45deg, rgba(197, 155, 39, 0.06) 0 10px, transparent 10px 20px),
+        var(--uth-gradient-sidebar);
+}
+[data-season="classic"] .sidebar-season-bg::after {
+    background: transparent;
+}
+
+/* ── HOME HERO BANNER (.welcome-panel) 5-THEME SYNC ── */
+.welcome-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 20px !important;
+    background-color: var(--uth-dark, #086070);
+    background-image: none;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 16px 38px rgba(8, 96, 112, 0.18), 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.35s ease, border-color 0.35s ease, background-color 0.35s ease;
+}
+
+.welcome-panel::before {
+    z-index: 1;
+    opacity: 0.35;
+}
+
+.welcome-panel > .welcome-copy,
+.welcome-panel > .welcome-note {
+    position: relative;
+    z-index: 3 !important;
+}
+
+.season-canvas-hero {
+    z-index: 2 !important;
+}
+
+.welcome-panel .note-icon {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    animation: heroNotePulse 3.6s ease-in-out infinite;
+}
+
+.welcome-panel .welcome-note:hover .note-icon {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 6px rgba(248, 184, 40, 0.22);
+}
+
+@keyframes heroNotePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(248, 184, 40, 0.28); }
+    50% { box-shadow: 0 0 0 6px rgba(248, 184, 40, 0); }
+}
+
+[data-motion="off"] .welcome-panel .note-icon {
+    animation: none !important;
+}
+
+.hero-season-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0 !important;
+    pointer-events: none;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: opacity 0.5s ease, background-image 0.5s ease;
+}
+
+.hero-season-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transition: background 0.45s ease;
+}
+
+[data-season="spring"] .hero-season-bg {
+    background-color: #075E4E;
+    background-image: var(--bg-spring, none);
+}
+[data-season="spring"] .hero-season-bg::after {
+    background: linear-gradient(115deg, rgba(5, 62, 52, 0.72) 0%, rgba(13, 138, 114, 0.46) 54%, rgba(6, 78, 65, 0.62) 100%);
+}
+
+[data-season="summer"] .hero-season-bg {
+    background-color: #086070;
+    background-image: var(--bg-summer, none);
+}
+[data-season="summer"] .hero-season-bg::after {
+    background: linear-gradient(115deg, rgba(6, 68, 82, 0.70) 0%, rgba(0, 120, 136, 0.42) 52%, rgba(2, 92, 116, 0.58) 100%);
+}
+
+[data-season="autumn"] .hero-season-bg {
+    background-color: #5C3410;
+    background-image: var(--bg-autumn, none);
+}
+[data-season="autumn"] .hero-season-bg::after {
+    background: linear-gradient(115deg, rgba(10, 58, 64, 0.74) 0%, rgba(120, 53, 15, 0.48) 54%, rgba(68, 36, 12, 0.66) 100%);
+}
+
+[data-season="winter"] .hero-season-bg {
+    background-color: #164863;
+    background-image: var(--bg-winter, none);
+}
+[data-season="winter"] .hero-season-bg::after {
+    background: linear-gradient(115deg, rgba(12, 42, 60, 0.74) 0%, rgba(22, 72, 99, 0.46) 54%, rgba(9, 27, 41, 0.66) 100%);
+}
+
+[data-season="classic"] .hero-season-bg {
+    background-color: #063F47;
+    background-image:
+        repeating-linear-gradient(45deg, rgba(197, 155, 39, 0.06) 0 12px, transparent 12px 24px),
+        var(--uth-gradient);
+}
+[data-season="classic"] .hero-season-bg::after {
+    background: transparent;
+}
+
+.welcome-panel .eyebrow {
+    color: var(--uth-gold, #F8B828) !important;
+}
+
+.welcome-panel .btn-light {
+    background: #FFFFFF;
+    color: var(--uth-dark, #086070);
+    border-color: rgba(255, 255, 255, 0.9);
+    font-weight: 600;
+}
+
+.welcome-panel .btn-light:hover {
+    background: var(--uth-gold, #F8B828);
+    color: #162326;
+    border-color: var(--uth-gold, #F8B828);
+}
+
+.welcome-panel .btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.65);
+    color: #FFFFFF;
+}
+
+.welcome-panel .btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+}
+
+.season-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    display: block;
+}
+
+.season-canvas-auth {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+}
+
+[data-motion="off"] .season-canvas,
+[data-season="classic"] .season-canvas {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .season-canvas {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
+   1. SPRING (Mùa xuân) — LIGHT & DARK
+   ========================================================================== */
+[data-season="spring"] {
+    --theme-bg-image: var(--bg-spring, none);
+}
+[data-season="spring"][data-theme="light"] {
+    --uth-primary: #0D8A72;
+    --uth-dark: #075E4E;
+    --uth-deep: #064E41;
+    --uth-gold: #EAB308;
+    --uth-bg: #F3FAF7;
+    --uth-white: #FFFFFF;
+    --uth-text: #1B3630;
+    --uth-text-muted: #4E6E66;
+    --uth-border: #D4EAE2;
+    --uth-surface-muted: #E7F5EF;
+    --uth-primary-soft: rgba(13, 138, 114, 0.11);
+    --uth-gradient: linear-gradient(135deg, #075E4E 0%, #0D8A72 58%, #10B981 100%);
+    --uth-gradient-sidebar: linear-gradient(180deg, #075E4E 0%, #054438 100%);
+    --bs-primary: #0D8A72;
+    --bs-primary-rgb: 13, 138, 114;
+    --bs-body-bg: #F3FAF7;
+    --bs-body-color: #1B3630;
+    --bs-border-color: #D4EAE2;
+    --bs-link-color: #0D8A72;
+    --bs-link-hover-color: #075E4E;
+}
+
+[data-season="spring"][data-theme="dark"] {
+    --uth-primary: #2DD4BF;
+    --uth-dark: #0B3B33;
+    --uth-deep: #072923;
+    --uth-gold: #FACC15;
+    --uth-bg: #081714;
+    --uth-white: #0F2420;
+    --uth-text: #E4F5F0;
+    --uth-text-muted: #8EB8AE;
+    --uth-border: #1C3E37;
+    --uth-surface-muted: #15312B;
+    --uth-primary-soft: rgba(45, 212, 191, 0.16);
+    --uth-gradient: linear-gradient(135deg, #0B3B33 0%, #0F594C 60%, #0D8A72 100%);
+    --uth-gradient-sidebar: linear-gradient(180deg, #072B25 0%, #041C18 100%);
+    --bg-light: #081714;
+    --bg-app: #081714;
+    --surface: #0F2420;
+    --surface-elevated: #15312B;
+    --surface-hover: #1C4038;
+    --text: #E4F5F0;
+    --text-secondary: #B7DDD3;
+    --muted: #8EB8AE;
+    --border: #1C3E37;
+    --border-subtle: #14302A;
+    --brand: #2DD4BF;
+    --bs-body-bg: #081714;
+    --bs-body-color: #E4F5F0;
+    --bs-card-bg: #0F2420;
+    --bs-border-color: #1C3E37;
+    --bs-table-color: #E4F5F0;
+    --bs-table-border-color: #1C3E37;
+    --bs-dropdown-bg: #132C27;
+    --bs-modal-bg: #0F2420;
+    --bs-primary: #2DD4BF;
+    --bs-link-color: #5EEAD4;
+}
+
+/* ==========================================================================
+   2. SUMMER (Mùa hè — Default UTH Teal & Gold) — LIGHT & DARK
+   ========================================================================== */
+[data-season="summer"] {
+    --theme-bg-image: var(--bg-summer, none);
+}
+[data-season="summer"][data-theme="light"] {
+    --uth-primary: #007888;
+    --uth-dark: #086070;
+    --uth-deep: #005C68;
+    --uth-gold: #F8B828;
+    --uth-bg: #F4F7F7;
+    --uth-white: #FFFFFF;
+    --uth-text: #263B40;
+    --uth-text-muted: #556E74;
+    --uth-border: #E2EAEA;
+    --uth-surface-muted: #EEF4F4;
+    --uth-primary-soft: rgba(0, 120, 136, 0.10);
+    --uth-gradient: linear-gradient(135deg, #086070 0%, #007888 58%, #0284C7 100%);
+    --uth-gradient-sidebar: linear-gradient(180deg, #086070 0%, #005C68 100%);
+    --bs-primary: #007888;
+    --bs-primary-rgb: 0, 120, 136;
+    --bs-body-bg: #F4F7F7;
+    --bs-body-color: #263B40;
+    --bs-border-color: #E2EAEA;
+    --bs-link-color: #007888;
+    --bs-link-hover-color: #005C68;
+}
+
+[data-season="summer"][data-theme="dark"] {
+    --uth-primary: #2AB2C2;
+    --uth-dark: #053E48;
+    --uth-deep: #032B32;
+    --uth-gold: #F8B828;
+    --uth-bg: #0A171A;
+    --uth-white: #102226;
+    --uth-text: #E6F0F0;
+    --uth-text-muted: #8FAAB0;
+    --uth-border: #213D42;
+    --uth-surface-muted: #162E33;
+    --uth-primary-soft: rgba(42, 178, 194, 0.16);
+    --uth-gradient: linear-gradient(135deg, #053E48 0%, #007888 60%, #0369A1 100%);
+    --uth-gradient-sidebar: linear-gradient(180deg, #053E48 0%, #032B32 100%);
+    --bg-light: #0A171A;
+    --bg-app: #0A171A;
+    --surface: #102226;
+    --surface-elevated: #162E33;
+    --surface-hover: #1C3A40;
+    --text: #E6F0F0;
+    --text-secondary: #C2D6D8;
+    --muted: #8FAAB0;
+    --border: #213D42;
+    --border-subtle: #193136;
+    --brand: #2AB2C2;
+    --bs-body-bg: #0A171A;
+    --bs-body-color: #E6F0F0;
+    --bs-card-bg: #102226;
+    --bs-border-color: #213D42;
+    --bs-table-color: #E6F0F0;
+    --bs-table-border-color: #1D373C;
+    --bs-dropdown-bg: #13292E;
+    --bs-modal-bg: #102226;
+    --bs-primary: #2AB2C2;
+    --bs-link-color: #36C2D2;
+}
+
+[data-season="summer"] .kpi-card:hover,
+[data-season="summer"] .btn-primary:hover {
+    box-shadow: 0 8px 22px rgba(0, 120, 136, 0.24), 0 0 12px rgba(248, 184, 40, 0.18);
+}
+
+/* ==========================================================================
+   3. AUTUMN (Mùa thu) — LIGHT & DARK
+   ========================================================================== */
+[data-season="autumn"] {
+    --theme-bg-image: var(--bg-autumn, none);
+}
+[data-season="autumn"][data-theme="light"] {
+    --uth-primary: #0F6B73;
+    --uth-dark: #0A4D54;
+    --uth-deep: #073B40;
+    --uth-gold: #D97706;
+    --uth-bg: #FAF7F2;
+    --uth-white: #FFFFFF;
+    --uth-text: #2D2A26;
+    --uth-text-muted: #6B635B;
+    --uth-border: #EADFD2;
+    --uth-surface-muted: #F4EDE4;
+    --uth-primary-soft: rgba(217, 119, 6, 0.11);
+    --uth-gradient: linear-gradient(135deg, #0A4D54 0%, #0F6B73 55%, #B45309 100%);
+    --uth-gradient-sidebar: linear-gradient(180deg, #0A4D54 0%, #073439 100%);
+    --bs-primary: #0F6B73;
+    --bs-primary-rgb: 15, 107, 115;
+    --bs-body-bg: #FAF7F2;
+    --bs-body-color: #2D2A26;
+    --bs-border-color: #EADFD2;
+    --bs-link-color: #0F6B73;
+    --bs-link-hover-color: #B45309;
+}
+
+[data-season="autumn"][data-theme="dark"] {
+    --uth-primary: #F59E0B;
+    --uth-dark: #2C2218;
+    --uth-deep: #1E160F;
+    --uth-gold: #FBBF24;
+    --uth-bg: #14110E;
+    --uth-white: #1E1915;
+    --uth-text: #F5EFE6;
+    --uth-text-muted: #B8AA99;
+    --uth-border: #362C23;
+    --uth-surface-muted: #28211B;
+    --uth-primary-soft: rgba(245, 158, 11, 0.16);
+    --uth-gradient: linear-gradient(135deg, #0A4D54 0%, #78350F 65%, #B45309 100%);
+    --uth-gradient-sidebar: linear-gradient(180deg, #073439 0%, #1C1510 100%);
+    --bg-light: #14110E;
+    --bg-app: #14110E;
+    --surface: #1E1915;
+    --surface-elevated: #28211B;
+    --surface-hover: #332A22;
+    --text: #F5EFE6;
+    --text-secondary: #D9CCBC;
+    --muted: #B8AA99;
+    --border: #362C23;
+    --border-subtle: #2C241D;
+    --brand: #F59E0B;
+    --bs-body-bg: #14110E;
+    --bs-body-color: #F5EFE6;
+    --bs-card-bg: #1E1915;
+    --bs-border-color: #362C23;
+    --bs-table-color: #F5EFE6;
+    --bs-table-border-color: #362C23;
+    --bs-dropdown-bg: #261F1A;
+    --bs-modal-bg: #1E1915;
+    --bs-primary: #F59E0B;
+    --bs-link-color: #FBBF24;
+}
+
+/* ==========================================================================
+   4. WINTER (Mùa đông) — LIGHT & DARK
+   ========================================================================== */
+[data-season="winter"] {
+    --theme-bg-image: var(--bg-winter, none);
+}
+[data-season="winter"][data-theme="light"] {
+    --uth-primary: #0F6C82;
+    --uth-dark: #164863;
+    --uth-deep: #0F354A;
+    --uth-gold: #64748B;
+    --uth-bg: #F1F5F9;
+    --uth-white: rgba(255, 255, 255, 0.92);
+    --uth-text: #1E293B;
+    --uth-text-muted: #52637A;
+    --uth-border: #CBD5E1;
+    --uth-surface-muted: #E2E8F0;
+    --uth-primary-soft: rgba(15, 108, 130, 0.11);
+    --uth-gradient: linear-gradient(135deg, #164863 0%, #0F6C82 60%, #427D9D 100%);
+    --uth-gradient-sidebar: linear-gradient(180deg, #164863 0%, #0F354A 100%);
+    --bs-primary: #0F6C82;
+    --bs-primary-rgb: 15, 108, 130;
+    --bs-body-bg: #F1F5F9;
+    --bs-body-color: #1E293B;
+    --bs-border-color: #CBD5E1;
+    --bs-link-color: #0F6C82;
+    --bs-link-hover-color: #164863;
+}
+
+[data-season="winter"][data-theme="dark"] {
+    --uth-primary: #38BDF8;
+    --uth-dark: #0F293D;
+    --uth-deep: #091B29;
+    --uth-gold: #94A3B8;
+    --uth-bg: #08111B;
+    --uth-white: rgba(15, 28, 44, 0.9);
+    --uth-text: #E2ECF5;
+    --uth-text-muted: #94A8C0;
+    --uth-border: #1E344D;
+    --uth-surface-muted: #132438;
+    --uth-primary-soft: rgba(56, 189, 248, 0.16);
+    --uth-gradient: linear-gradient(135deg, #0F293D 0%, #164863 60%, #0284C7 100%);
+    --uth-gradient-sidebar: linear-gradient(180deg, #0B1F30 0%, #06131F 100%);
+    --bg-light: #08111B;
+    --bg-app: #08111B;
+    --surface: #0F1C2C;
+    --surface-elevated: #15263B;
+    --surface-hover: #1C324C;
+    --text: #E2ECF5;
+    --text-secondary: #BDCEE0;
+    --muted: #94A8C0;
+    --border: #1E344D;
+    --border-subtle: #16283D;
+    --brand: #38BDF8;
+    --bs-body-bg: #08111B;
+    --bs-body-color: #E2ECF5;
+    --bs-card-bg: #0F1C2C;
+    --bs-border-color: #1E344D;
+    --bs-table-color: #E2ECF5;
+    --bs-table-border-color: #1E344D;
+    --bs-dropdown-bg: #122236;
+    --bs-modal-bg: #0F1C2C;
+    --bs-primary: #38BDF8;
+    --bs-link-color: #7DD3FC;
+}
+
+[data-season="winter"] .saas-card,
+[data-season="winter"] .kpi-card,
+[data-season="winter"] .settings-card,
+[data-season="winter"] .surface {
+    backdrop-filter: blur(8px);
+}
+
+/* ==========================================================================
+   5. CLASSIC (Giao diện cổ điển Corporate Classic) — LIGHT & DARK
+   ========================================================================== */
+[data-season="classic"] {
+    --theme-bg-image: none;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+}
+
+[data-season="classic"][data-theme="light"] {
+    --uth-primary: #085560;
+    --uth-dark: #063F47;
+    --uth-deep: #042D33;
+    --uth-gold: #C59B27;
+    --uth-bg: #FAF8F3;
+    --uth-white: #FFFFFF;
+    --uth-text: #243236;
+    --uth-text-muted: #5C6B70;
+    --uth-border: #DDD6C8;
+    --uth-surface-muted: #F2EEE4;
+    --uth-primary-soft: rgba(8, 85, 96, 0.09);
+    --uth-gradient: linear-gradient(135deg, #063F47 0%, #085560 70%, #1F5B63 100%);
+    --uth-gradient-sidebar: linear-gradient(180deg, #063F47 0%, #04292E 100%);
+    --shadow-sm: 0 1px 3px rgba(36, 50, 54, 0.08);
+    --shadow-md: 0 6px 16px rgba(36, 50, 54, 0.10);
+    --bs-primary: #085560;
+    --bs-primary-rgb: 8, 85, 96;
+    --bs-body-bg: #FAF8F3;
+    --bs-body-color: #243236;
+    --bs-border-color: #DDD6C8;
+    --bs-link-color: #085560;
+    --bs-link-hover-color: #8C6D18;
+}
+
+[data-season="classic"][data-theme="dark"] {
+    --uth-primary: #D4AF37;
+    --uth-dark: #0D2328;
+    --uth-deep: #08171A;
+    --uth-gold: #E5B942;
+    --uth-bg: #0B1518;
+    --uth-white: #122024;
+    --uth-text: #EFECE4;
+    --uth-text-muted: #A7B4B8;
+    --uth-border: #25373C;
+    --uth-surface-muted: #192B30;
+    --uth-primary-soft: rgba(212, 175, 55, 0.14);
+    --uth-gradient: linear-gradient(135deg, #0D2328 0%, #153840 70%, #3E3317 100%);
+    --uth-gradient-sidebar: linear-gradient(180deg, #08181B 0%, #050F12 100%);
+    --bg-light: #0B1518;
+    --bg-app: #0B1518;
+    --surface: #122024;
+    --surface-elevated: #192B30;
+    --surface-hover: #21373E;
+    --text: #EFECE4;
+    --text-secondary: #D3CEC2;
+    --muted: #A7B4B8;
+    --border: #25373C;
+    --border-subtle: #1C2B30;
+    --brand: #D4AF37;
+    --bs-body-bg: #0B1518;
+    --bs-body-color: #EFECE4;
+    --bs-card-bg: #122024;
+    --bs-border-color: #25373C;
+    --bs-table-color: #EFECE4;
+    --bs-table-border-color: #25373C;
+    --bs-dropdown-bg: #16272C;
+    --bs-modal-bg: #122024;
+    --bs-primary: #D4AF37;
+    --bs-link-color: #E5B942;
+}
+
+[data-season="classic"] h1,
+[data-season="classic"] h2,
+[data-season="classic"] .h1,
+[data-season="classic"] .h2 {
+    font-family: "Be Vietnam Pro", "Inter", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.015em;
+}
+
+[data-season="classic"] .saas-card,
+[data-season="classic"] .kpi-card,
+[data-season="classic"] .settings-card,
+[data-season="classic"] .surface,
+[data-season="classic"] .auth-card {
+    border-radius: 8px;
+}
+
+/* ==========================================================================
+   APPEARANCE GALLERY CARDS (5 THEMES) — 5-COLUMN RESPONSIVE GRID
+   ========================================================================== */
+.theme-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+}
+
+@media (max-width: 1199.98px) {
+    .theme-gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .theme-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .theme-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.theme-gallery-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    border: 1.5px solid var(--uth-border);
+    background: var(--uth-bg);
+    color: var(--uth-text);
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+    height: 100%;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-gallery-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--uth-primary);
+    background: var(--uth-white);
+    box-shadow: var(--shadow-md);
+}
+
+.theme-gallery-card.is-selected {
+    border-color: var(--uth-primary);
+    background: var(--uth-white);
+    box-shadow: 0 0 0 3px var(--uth-primary-soft), var(--shadow-md);
+}
+
+.theme-gallery-thumb {
+    position: relative;
+    height: 112px;
+    overflow: hidden;
+    background: var(--uth-gradient);
+}
+
+.theme-gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.theme-gallery-card:hover .theme-gallery-thumb img {
+    transform: scale(1.06);
+}
+
+.theme-gallery-thumb-classic {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        repeating-linear-gradient(45deg, rgba(197, 155, 39, 0.08) 0 10px, transparent 10px 20px),
+        linear-gradient(135deg, #063F47 0%, #085560 65%, #1D4D54 100%);
+}
+
+.theme-gallery-thumb-classic img.classic-logo {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 4px;
+    border: 1.5px solid rgba(197, 155, 39, 0.75);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.theme-active-pill {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: rgba(8, 96, 112, 0.92);
+    color: #FFFFFF;
+    border: 1px solid rgba(248, 184, 40, 0.75);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.theme-gallery-body {
+    padding: 13px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.theme-gallery-footer {
+    margin-top: auto;
+    padding-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.theme-fx-tag {
+    font-size: 11px;
+    color: var(--uth-text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+[data-theme="dark"] .theme-gallery-card {
+    background: var(--surface, #102226);
+    border-color: var(--border, #213D42);
+    color: var(--text, #E6F0F0);
+}
+
+[data-theme="dark"] .theme-gallery-card.is-selected {
+    background: var(--surface-elevated, #162E33);
+}
+
+.season-swatches {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.season-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.settings-mode-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--uth-border);
+    background: var(--uth-bg);
+    color: var(--uth-text);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.settings-mode-card:hover {
+    border-color: var(--uth-primary);
+    background: var(--uth-white);
+    transform: translateY(-1px);
+}
+
+.settings-mode-card.is-active {
+    border-color: var(--uth-primary);
+    background: var(--uth-white);
+    box-shadow: 0 0 0 3px var(--uth-primary-soft);
+}
+
+[data-theme="dark"] .settings-mode-card {
+    background: var(--surface, #102226);
+    border-color: var(--border, #213D42);
+    color: var(--text, #E6F0F0);
+}
+
+[data-theme="dark"] .settings-mode-card.is-active {
+    background: var(--surface-elevated, #162E33);
+}

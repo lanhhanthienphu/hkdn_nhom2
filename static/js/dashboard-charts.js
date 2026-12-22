@@ -148,6 +148,7 @@ function initDashboardCharts(data) {
         });
     }
 
+    const _ = window.gettext || ((s) => s);
     // 2. Bar Chart: Mức độ ưu tiên
     const elPriority = document.getElementById('priorityChart');
     if (elPriority && data.priority) {
@@ -156,7 +157,7 @@ function initDashboardCharts(data) {
             data: {
                 labels: data.priority.labels,
                 datasets: [{
-                    label: 'Số ticket',
+                    label: _('Số ticket'),
                     data: data.priority.data,
                     backgroundColor: data.priority.colors,
                     borderRadius: 6,
@@ -208,7 +209,7 @@ function initDashboardCharts(data) {
             data: {
                 labels: initialRange.labels,
                 datasets: [{
-                    label: 'Ticket phát sinh',
+                    label: _('Ticket phát sinh'),
                     data: initialRange.data,
                     borderColor: palette.lineColor,
                     borderWidth: 2.25,

@@ -18,6 +18,7 @@ from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.utils.encoding import force_str
 from django.utils.http import url_has_allowed_host_and_scheme, urlsafe_base64_decode
+from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods
 
@@ -119,7 +120,7 @@ def verify_email_resend_view(request):
                 remaining = max(1, int(cooldown - (now_ts - last_sent)))
                 form.add_error(
                     None,
-                    f'Bạn vừa yêu cầu gửi email xác thực. Vui lòng đợi khoảng {remaining} giây rồi thử lại.',
+                    _('Bạn vừa yêu cầu gửi email xác thực. Vui lòng đợi khoảng %(seconds)s giây rồi thử lại.') % {'seconds': remaining},
                 )
             else:
                 email = form.cleaned_data['email']
@@ -132,7 +133,7 @@ def verify_email_resend_view(request):
                 request.session[PENDING_EMAIL_SESSION_KEY] = email
                 messages.success(
                     request,
-                    'Nếu địa chỉ email này đã đăng ký và chưa được xác thực, hệ thống đã gửi lại liên kết xác thực.',
+                    _('Nếu địa chỉ email này đã đăng ký và chưa được xác thực, hệ thống đã gửi lại liên kết xác thực.'),
                 )
                 return redirect(_url_with_next('accounts:verify_email_sent', next_url))
     else:

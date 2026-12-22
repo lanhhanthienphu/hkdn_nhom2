@@ -1,8 +1,8 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}Dashboard Kỹ Thuật Viên · Helpdesk Nhóm 2{% endblock %}
-{% block page_title %}Dashboard Kỹ Thuật Viên{% endblock %}
+{% block title %}{% trans "Dashboard Kỹ Thuật Viên" %} · Helpdesk{% endblock %}
+{% block page_title %}{% trans "Dashboard Kỹ Thuật Viên" %}{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -20,18 +20,18 @@
     <!-- Page Header -->
     <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
         <div>
-            <p class="eyebrow text-primary mb-1">KHÔNG GIAN KỸ THUẬT VIÊN</p>
-            <h1 class="h3 fw-bold text-dark mb-1">Không Gian Làm Việc Kỹ Thuật Viên</h1>
+            <p class="eyebrow text-primary mb-1">{% trans "KHÔNG GIAN KỸ THUẬT VIÊN" %}</p>
+            <h1 class="h3 fw-bold text-dark mb-1">{% trans "Không Gian Làm Việc Kỹ Thuật Viên" %}</h1>
             <p class="text-muted small mb-0">
-                Xin chào <strong>{{ request.user.get_full_name|default:request.user.username }}</strong>. Danh sách sự cố được phân công trực tiếp cho bạn.
+                {% blocktrans with name=request.user.get_full_name|default:request.user.username %}Xin chào <strong>{{ name }}</strong>. Danh sách sự cố được phân công trực tiếp cho bạn.{% endblocktrans %}
             </p>
         </div>
         <div class="d-flex flex-wrap gap-2">
             <a href="{% url 'tickets:list' %}" class="btn btn-outline-secondary">
-                <i class="bi bi-ticket-perforated me-1"></i> Tất cả ticket
+                <i class="bi bi-ticket-perforated me-1"></i> {% trans "Tất cả ticket" %}
             </a>
             <a href="{% url 'tickets:reports' %}" class="btn btn-primary">
-                <i class="bi bi-file-earmark-bar-graph me-1"></i> Thống kê báo cáo
+                <i class="bi bi-file-earmark-bar-graph me-1"></i> {% trans "Thống kê báo cáo" %}
             </a>
         </div>
     </div>
@@ -41,65 +41,65 @@
         <div class="col-6 col-md-4 col-xl">
             <div class="kpi-card">
                 <div class="d-flex justify-content-between align-items-start gap-2">
-                    <span class="text-muted small fw-semibold">Tổng được giao</span>
+                    <span class="text-muted small fw-semibold">{% trans "Tổng được giao" %}</span>
                     <div class="kpi-icon bg-primary-subtle text-primary">
                         <i class="bi bi-briefcase"></i>
                     </div>
                 </div>
                 <div class="kpi-num text-dark">{{ stats.total }}</div>
-                <small class="text-muted mt-2">Ticket phụ trách</small>
+                <small class="text-muted mt-2">{% trans "Ticket phụ trách" %}</small>
             </div>
         </div>
 
         <div class="col-6 col-md-4 col-xl">
             <div class="kpi-card">
                 <div class="d-flex justify-content-between align-items-start gap-2">
-                    <span class="text-muted small fw-semibold">Chờ tiếp nhận</span>
+                    <span class="text-muted small fw-semibold">{% trans "Chờ tiếp nhận" %}</span>
                     <div class="kpi-icon" style="background:#fef3c7;color:#b45309;">
                         <i class="bi bi-hourglass-split"></i>
                     </div>
                 </div>
                 <div class="kpi-num" style="color:#b45309;">{{ stats.open }}</div>
-                <small class="text-muted mt-2">Cần bắt đầu xử lý</small>
+                <small class="text-muted mt-2">{% trans "Cần bắt đầu xử lý" %}</small>
             </div>
         </div>
 
         <div class="col-6 col-md-4 col-xl">
             <div class="kpi-card">
                 <div class="d-flex justify-content-between align-items-start gap-2">
-                    <span class="text-muted small fw-semibold">Đang xử lý</span>
+                    <span class="text-muted small fw-semibold">{% trans "Đang xử lý" %}</span>
                     <div class="kpi-icon" style="background:#dbeafe;color:#1d4ed8;">
                         <i class="bi bi-gear-wide-connected"></i>
                     </div>
                 </div>
                 <div class="kpi-num text-primary">{{ stats.in_progress }}</div>
-                <small class="text-muted mt-2">Đang thực hiện</small>
+                <small class="text-muted mt-2">{% trans "Đang thực hiện" %}</small>
             </div>
         </div>
 
         <div class="col-6 col-md-4 col-xl">
             <div class="kpi-card">
                 <div class="d-flex justify-content-between align-items-start gap-2">
-                    <span class="text-muted small fw-semibold">Đã xử lý</span>
+                    <span class="text-muted small fw-semibold">{% trans "Đã xử lý" %}</span>
                     <div class="kpi-icon" style="background:#dcfce7;color:#15803d;">
                         <i class="bi bi-check2-circle"></i>
                     </div>
                 </div>
                 <div class="kpi-num text-success">{{ stats.resolved }}</div>
-                <small class="text-muted mt-2">Đã hoàn thành</small>
+                <small class="text-muted mt-2">{% trans "Đã hoàn thành" %}</small>
             </div>
         </div>
 
         <div class="col-6 col-md-4 col-xl">
             <div class="kpi-card">
                 <div class="d-flex justify-content-between align-items-start gap-2">
-                    <span class="text-muted small fw-semibold">Đã đóng</span>
+                    <span class="text-muted small fw-semibold">{% trans "Đã đóng" %}</span>
                     <div class="kpi-icon bg-secondary-subtle text-secondary">
                         <i class="bi bi-archive"></i>
                     </div>
                 </div>
                 <div class="kpi-num text-secondary">{{ stats.closed }}</div>
-                <small class="text-muted mt-2">Đã lưu trữ</small>
+                <small class="text-muted mt-2">{% trans "Đã lưu trữ" %}</small>
             </div>
         </div>
     </div>
@@ -109,12 +109,12 @@
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
             <div>
                 <h2 class="h5 mb-1 fw-bold text-dark">
-                    <i class="bi bi-check2-square text-primary me-2"></i>Danh sách công việc được giao
+                    <i class="bi bi-check2-square text-primary me-2"></i>{% trans "Danh sách công việc được giao" %}
                 </h2>
-                <p class="text-muted small mb-0">Chỉ hiển thị các ticket được phân công cho tài khoản của bạn.</p>
+                <p class="text-muted small mb-0">{% trans "Chỉ hiển thị các ticket được phân công cho tài khoản của bạn." %}</p>
             </div>
             <div class="text-muted small">
-                Hiển thị <strong>{{ page_obj.start_index|default:0 }}–{{ page_obj.end_index|default:0 }}</strong> / <strong>{{ page_obj.paginator.count }}</strong> ticket
+                {% blocktrans with start=page_obj.start_index|default:0 end=page_obj.end_index|default:0 total=page_obj.paginator.count %}Hiển thị <strong>{{ start }}–{{ end }}</strong> / <strong>{{ total }}</strong> ticket{% endblocktrans %}
             </div>
         </div>
 
@@ -123,43 +123,43 @@
                 <div class="col-12 col-md-5 col-lg-4">
                     <div class="input-group input-group-sm">
                         <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
-                        <input type="search" name="q" value="{{ query }}" class="form-control border-start-0" placeholder="Mã HD-*, tiêu đề, vị trí, người gửi…">
+                        <input type="search" name="q" value="{{ query }}" class="form-control border-start-0" placeholder="{% trans 'Mã HD-*, tiêu đề, vị trí, người gửi…' %}">
                     </div>
                 </div>
 
                 <div class="col-6 col-md-3 col-lg-3">
-                    <select name="status" class="form-select form-select-sm" aria-label="Lọc trạng thái">
-                        <option value="">Tất cả trạng thái</option>
+                    <select name="status" class="form-select form-select-sm" aria-label="{% trans 'Lọc trạng thái' %}">
+                        <option value="">{% trans "Tất cả trạng thái" %}</option>
                         {% for val, lbl in statuses %}
-                            <option value="{{ val }}"{% if status == val %} selected{% endif %}>{{ lbl }}</option>
+                            <option value="{{ val }}"{% if status == val %} selected{% endif %}>{% trans lbl %}</option>
                         {% endfor %}
                     </select>
                 </div>
 
                 <div class="col-6 col-md-2 col-lg-2">
-                    <select name="priority" class="form-select form-select-sm" aria-label="Lọc độ ưu tiên">
-                        <option value="">Tất cả ưu tiên</option>
+                    <select name="priority" class="form-select form-select-sm" aria-label="{% trans 'Lọc độ ưu tiên' %}">
+                        <option value="">{% trans "Tất cả ưu tiên" %}</option>
                         {% for val, lbl in priorities %}
-                            <option value="{{ val }}"{% if priority == val %} selected{% endif %}>{{ lbl }}</option>
+                            <option value="{{ val }}"{% if priority == val %} selected{% endif %}>{% trans lbl %}</option>
                         {% endfor %}
                     </select>
                 </div>
 
                 <div class="col-6 col-md-2 col-lg-2">
-                    <select name="date_range" class="form-select form-select-sm" aria-label="Lọc thời gian">
-                        <option value="">Mọi thời gian</option>
-                        <option value="today"{% if date_filter == 'today' %} selected{% endif %}>Hôm nay</option>
-                        <option value="7days"{% if date_filter == '7days' %} selected{% endif %}>7 ngày qua</option>
-                        <option value="30days"{% if date_filter == '30days' %} selected{% endif %}>30 ngày qua</option>
+                    <select name="date_range" class="form-select form-select-sm" aria-label="{% trans 'Lọc thời gian' %}">
+                        <option value="">{% trans "Mọi thời gian" %}</option>
+                        <option value="today"{% if date_filter == 'today' %} selected{% endif %}>{% trans "Hôm nay" %}</option>
+                        <option value="7days"{% if date_filter == '7days' %} selected{% endif %}>{% trans "7 ngày qua" %}</option>
+                        <option value="30days"{% if date_filter == '30days' %} selected{% endif %}>{% trans "30 ngày qua" %}</option>
                     </select>
                 </div>
 
                 <div class="col-6 col-md-12 col-lg-1 d-flex gap-1">
-                    <button type="submit" class="btn btn-primary btn-sm w-100" title="Áp dụng lọc">
+                    <button type="submit" class="btn btn-primary btn-sm w-100" title="{% trans 'Áp dụng lọc' %}">
                         <i class="bi bi-funnel"></i>
                     </button>
                     {% if has_filters %}
-                        <a href="{% url 'tickets:technician_dashboard' %}" class="btn btn-outline-secondary btn-sm" title="Xóa bộ lọc">
+                        <a href="{% url 'tickets:technician_dashboard' %}" class="btn btn-outline-secondary btn-sm" title="{% trans 'Xóa bộ lọc' %}">
                             <i class="bi bi-x-lg"></i>
                         </a>
                     {% endif %}
@@ -171,14 +171,14 @@
             <table class="table table-hover table-enterprise mb-0">
                 <thead>
                     <tr>
-                        <th style="width: 100px;">Mã</th>
-                        <th>Tiêu đề sự cố</th>
-                        <th>Người gửi</th>
-                        <th>Nhóm sự cố</th>
-                        <th>Ưu tiên</th>
-                        <th>Trạng thái</th>
-                        <th>Ngày tạo</th>
-                        <th class="text-end" style="width: 170px;">Thao tác</th>
+                        <th style="width: 100px;">{% trans "Mã" %}</th>
+                        <th>{% trans "Tiêu đề sự cố" %}</th>
+                        <th>{% trans "Người gửi" %}</th>
+                        <th>{% trans "Nhóm sự cố" %}</th>
+                        <th>{% trans "Ưu tiên" %}</th>
+                        <th>{% trans "Trạng thái" %}</th>
+                        <th>{% trans "Ngày tạo" %}</th>
+                        <th class="text-end" style="width: 170px;">{% trans "Thao tác" %}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -214,11 +214,11 @@
                         </td>
                         <td class="text-end">
                             <div class="d-flex justify-content-end gap-1">
-                                <a href="{% url 'tickets:detail' ticket.id %}" class="btn btn-sm btn-outline-primary" title="Xem chi tiết">
-                                    Chi tiết
+                                <a href="{% url 'tickets:detail' ticket.id %}" class="btn btn-sm btn-outline-primary" title="{% trans 'Xem chi tiết' %}">
+                                    {% trans "Chi tiết" %}
                                 </a>
-                                <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#updateStatusModal{{ ticket.id }}" title="Cập nhật tiến độ">
-                                    Cập nhật
+                                <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#updateStatusModal{{ ticket.id }}" title="{% trans 'Cập nhật tiến độ' %}">
+                                    {% trans "Cập nhật" %}
                                 </button>
                             </div>
 
@@ -230,31 +230,31 @@
                                         <div class="modal-content">
                                             <div class="modal-header">
                                                 <h5 class="modal-title h6 fw-bold" id="updateStatusLabel{{ ticket.id }}">
-                                                    Cập nhật tiến độ: {{ ticket.code }}
+                                                    {% trans "Cập nhật tiến độ:" %} {{ ticket.code }}
                                                 </h5>
-                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Đóng' %}"></button>
                                             </div>
                                             <div class="modal-body">
-                                                <p class="mb-2"><strong>Sự cố:</strong> {{ ticket.title }}</p>
-                                                <p class="mb-3 text-muted small"><strong>Trạng thái hiện tại:</strong> {{ ticket.status_label }}</p>
+                                                <p class="mb-2"><strong>{% trans "Sự cố:" %}</strong> {{ ticket.title }}</p>
+                                                <p class="mb-3 text-muted small"><strong>{% trans "Trạng thái hiện tại:" %}</strong> {{ ticket.status_label }}</p>
 
                                                 <div class="mb-3">
-                                                    <label class="form-label fw-semibold">Chọn trạng thái mới:</label>
+                                                    <label class="form-label fw-semibold">{% trans "Chọn trạng thái mới:" %}</label>
                                                     <select name="status" class="form-select" required>
                                                         {% for val, lbl in statuses %}
-                                                            <option value="{{ val }}"{% if ticket.status == val %} selected{% endif %}>{{ lbl }}</option>
+                                                            <option value="{{ val }}"{% if ticket.status == val %} selected{% endif %}>{% trans lbl %}</option>
                                                         {% endfor %}
                                                     </select>
                                                 </div>
 
                                                 <div class="mb-3">
-                                                    <label class="form-label fw-semibold">Ghi chú xử lý:</label>
-                                                    <textarea name="note" class="form-control" rows="3" placeholder="Ghi lại thao tác kỹ thuật đã thực hiện…"></textarea>
+                                                    <label class="form-label fw-semibold">{% trans "Ghi chú xử lý:" %}</label>
+                                                    <textarea name="note" class="form-control" rows="3" placeholder="{% trans 'Ghi lại thao tác kỹ thuật đã thực hiện…' %}"></textarea>
                                                 </div>
                                             </div>
                                             <div class="modal-footer">
-                                                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Hủy</button>
-                                                <button type="submit" class="btn btn-primary btn-sm">Lưu cập nhật</button>
+                                                <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">{% trans "Hủy" %}</button>
+                                                <button type="submit" class="btn btn-primary btn-sm">{% trans "Lưu cập nhật" %}</button>
                                             </div>
                                         </div>
                                     </form>
@@ -266,7 +266,7 @@
                     <tr>
                         <td colspan="8" class="text-center py-5 text-muted">
                             <i class="bi bi-clipboard-check fs-1 d-block mb-2 text-success opacity-50"></i>
-                            Không có ticket nào được giao phù hợp với bộ lọc hiện tại.
+                            {% trans "Không có ticket nào được giao phù hợp với bộ lọc hiện tại." %}
                         </td>
                     </tr>
                     {% endfor %}
@@ -277,16 +277,16 @@
         {% if page_obj.has_other_pages %}
         <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
             <span class="text-muted small">
-                Trang {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+                {% blocktrans with current=page_obj.number total=page_obj.paginator.num_pages %}Trang {{ current }} / {{ total }}{% endblocktrans %}
             </span>
-            <nav aria-label="Phân trang ticket">
+            <nav aria-label="{% trans 'Phân trang ticket' %}">
                 <ul class="pagination pagination-sm mb-0">
                     {% if page_obj.has_previous %}
                         <li class="page-item">
-                            <a class="page-link" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page=1">&laquo; Đầu</a>
+                            <a class="page-link" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page=1">&laquo; {% trans "Đầu" %}</a>
                         </li>
                         <li class="page-item">
-                            <a class="page-link" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Trước</a>
+                            <a class="page-link" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">{% trans "Trước" %}</a>
                         </li>
                     {% else %}
                         <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
@@ -298,10 +298,10 @@
 
                     {% if page_obj.has_next %}
                         <li class="page-item">
-                            <a class="page-link" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Sau</a>
+                            <a class="page-link" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">{% trans "Sau" %}</a>
                         </li>
                         <li class="page-item">
-                            <a class="page-link" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.paginator.num_pages }}">Cuối &raquo;</a>
+                            <a class="page-link" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.paginator.num_pages }}">{% trans "Cuối" %} &raquo;</a>
                         </li>
                     {% else %}
                         <li class="page-item disabled"><span class="page-link">&raquo;</span></li>

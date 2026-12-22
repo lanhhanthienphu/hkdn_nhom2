@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}{% trans "Cài đặt hệ thống" %} · {% trans "HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH" %}{% endblock %}
+{% block page_title %}{% trans "Cài đặt hệ thống" %}{% endblock %}
+
+{% block content %}
+<div class="settings-page uth-animate-in" data-appearance-settings style="max-width: 1180px;">
+    <!-- 1. Compact Settings Header -->
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <span class="settings-header-badge">
+            <i class="bi bi-sliders2-vertical" aria-hidden="true"></i>
+        </span>
+        <div>
+            <h1 class="h4 mb-0 fw-bold">{% trans "Cài đặt giao diện & Hệ thống" %}</h1>
+            <p class="text-muted small mb-0">
+                {% trans "Cá nhân hóa giao diện, màu sắc và trải nghiệm Helpdesk UTH." %}
+            </p>
+        </div>
+    </div>
+
+    <div class="d-flex flex-column gap-3">
+        <!-- 2. Theme Gallery (5 Cards on 1 Row on Wide Desktop) -->
+        <section class="card settings-card" aria-labelledby="settings-theme-heading">
+            <div class="card-body p-3 p-md-4">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                    <h2 id="settings-theme-heading" class="h6 fw-bold mb-0">{% trans "Bộ sưu tập Theme" %}</h2>
+                </div>
+
+                <div class="theme-gallery-grid" role="group" aria-label="{% trans 'Chọn chủ đề giao diện' %}">
+                    <!-- Spring -->
+                    <div role="button" tabindex="0" class="theme-gallery-card{% if current_season == 'spring' %} is-selected is-applied{% endif %}" data-select-season="spring" aria-pressed="{% if current_season == 'spring' %}true{% else %}false{% endif %}">
+                        <div class="theme-gallery-thumb">
+                            <img src="{% static 'images/season 4/xuan.jpg' %}" alt="{% trans 'Mùa xuân (Spring)' %}">
+                            <span class="theme-active-pill" data-active-badge{% if current_season != 'spring' %} hidden{% endif %}>{% trans "Đang sử dụng" %}</span>
+                        </div>
+                        <div class="theme-gallery-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="season-swatches">
+                                    <span class="season-swatch" style="background:#0D8A72;"></span>
+                                    <span class="season-swatch" style="background:#10B981;"></span>
+                                    <span class="season-swatch" style="background:#F9A8D4;"></span>
+                                </span>
+                                <i class="bi bi-flower1 text-success" aria-hidden="true"></i>
+                            </div>
+                            <strong class="settings-option-title">{% trans "Mùa xuân (Spring)" %}</strong>
+                            <span class="settings-option-desc text-truncate">{% trans "Tươi mới, nhẹ nhàng." %}</span>
+                            <div class="theme-gallery-footer">
+                                <button type="button" class="btn btn-sm btn-outline-primary w-100" data-quick-apply-season="spring">{% trans "Áp dụng" %}</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summer -->
+                    <div role="button" tabindex="0" class="theme-gallery-card{% if current_season == 'summer' %} is-selected is-applied{% endif %}" data-select-season="summer" aria-pressed="{% if current_season == 'summer' %}true{% else %}false{% endif %}">
+                        <div class="theme-gallery-thumb">
+                            <img src="{% static 'images/season 4/ha.jpg' %}" alt="{% trans 'Mùa hè (Summer)' %}">
+                            <span class="theme-active-pill" data-active-badge{% if current_season != 'summer' %} hidden{% endif %}>{% trans "Đang sử dụng" %}</span>
+                        </div>
+                        <div class="theme-gallery-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="season-swatches">
+                                    <span class="season-swatch" style="background:#007888;"></span>
+                                    <span class="season-swatch" style="background:#0284C7;"></span>
+                                    <span class="season-swatch" style="background:#F8B828;"></span>
+                                </span>
+                                <i class="bi bi-brightness-high text-warning" aria-hidden="true"></i>
+                            </div>
+                            <strong class="settings-option-title">{% trans "Mùa hè (Summer)" %}</strong>
+                            <span class="settings-option-desc text-truncate">{% trans "Năng động, rực rỡ." %}</span>
+                            <div class="theme-gallery-footer">
+                                <button type="button" class="btn btn-sm btn-outline-primary w-100" data-quick-apply-season="summer">{% trans "Áp dụng" %}</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Autumn -->
+                    <div role="button" tabindex="0" class="theme-gallery-card{% if current_season == 'autumn' %} is-selected is-applied{% endif %}" data-select-season="autumn" aria-pressed="{% if current_season == 'autumn' %}true{% else %}false{% endif %}">
+                        <div class="theme-gallery-thumb">
+                            <img src="{% static 'images/season 4/thu.jpg' %}" alt="{% trans 'Mùa thu (Autumn)' %}">
+                            <span class="theme-active-pill" data-active-badge{% if current_season != 'autumn' %} hidden{% endif %}>{% trans "Đang sử dụng" %}</span>
+                        </div>
+                        <div class="theme-gallery-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="season-swatches">
+                                    <span class="season-swatch" style="background:#0F6B73;"></span>
+                                    <span class="season-swatch" style="background:#D97706;"></span>
+                                    <span class="season-swatch" style="background:#FAF7F2;"></span>
+                                </span>
+                                <i class="bi bi-tree text-warning" aria-hidden="true"></i>
+                            </div>
+                            <strong class="settings-option-title">{% trans "Mùa thu (Autumn)" %}</strong>
+                            <span class="settings-option-desc text-truncate">{% trans "Ấm áp, thanh lịch." %}</span>
+                            <div class="theme-gallery-footer">
+                                <button type="button" class="btn btn-sm btn-outline-primary w-100" data-quick-apply-season="autumn">{% trans "Áp dụng" %}</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Winter -->
+                    <div role="button" tabindex="0" class="theme-gallery-card{% if current_season == 'winter' %} is-selected is-applied{% endif %}" data-select-season="winter" aria-pressed="{% if current_season == 'winter' %}true{% else %}false{% endif %}">
+                        <div class="theme-gallery-thumb">
+                            <img src="{% static 'images/season 4/dong.jpg' %}" alt="{% trans 'Mùa đông (Winter)' %}">
+                            <span class="theme-active-pill" data-active-badge{% if current_season != 'winter' %} hidden{% endif %}>{% trans "Đang sử dụng" %}</span>
+                        </div>
+                        <div class="theme-gallery-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="season-swatches">
+                                    <span class="season-swatch" style="background:#164863;"></span>
+                                    <span class="season-swatch" style="background:#38BDF8;"></span>
+                                    <span class="season-swatch" style="background:#CBD5E1;"></span>
+                                </span>
+                                <i class="bi bi-snow2 text-info" aria-hidden="true"></i>
+                            </div>
+                            <strong class="settings-option-title">{% trans "Mùa đông (Winter)" %}</strong>
+                            <span class="settings-option-desc text-truncate">{% trans "Lạnh dịu, tinh tế." %}</span>
+                            <div class="theme-gallery-footer">
+                                <button type="button" class="btn btn-sm btn-outline-primary w-100" data-quick-apply-season="winter">{% trans "Áp dụng" %}</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Classic -->
+                    <div role="button" tabindex="0" class="theme-gallery-card{% if current_season == 'classic' %} is-selected is-applied{% endif %}" data-select-season="classic" aria-pressed="{% if current_season == 'classic' %}true{% else %}false{% endif %}">
+                        <div class="theme-gallery-thumb theme-gallery-thumb-classic">
+                            <img src="{% static 'images/uth-logo.png' %}" alt="{% trans 'Cổ điển (Classic)' %}" class="classic-logo">
+                            <span class="theme-active-pill" data-active-badge{% if current_season != 'classic' %} hidden{% endif %}>{% trans "Đang sử dụng" %}</span>
+                        </div>
+                        <div class="theme-gallery-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="season-swatches">
+                                    <span class="season-swatch" style="background:#085560;"></span>
+                                    <span class="season-swatch" style="background:#C59B27;"></span>
+                                    <span class="season-swatch" style="background:#FAF8F3;"></span>
+                                </span>
+                                <i class="bi bi-bank text-secondary" aria-hidden="true"></i>
+                            </div>
+                            <strong class="settings-option-title">{% trans "Cổ điển (Classic)" %}</strong>
+                            <span class="settings-option-desc text-truncate">{% trans "Ổn định, chuyên nghiệp." %}</span>
+                            <div class="theme-gallery-footer">
+                                <button type="button" class="btn btn-sm btn-outline-primary w-100" data-quick-apply-season="classic">{% trans "Áp dụng" %}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Display Mode (Light / Dark / System) -->
+        <section class="card settings-card" aria-labelledby="settings-mode-heading">
+            <div class="card-body p-3 p-md-4">
+                <div class="mb-3">
+                    <h2 id="settings-mode-heading" class="h6 fw-bold mb-0">{% trans "Chế độ hiển thị" %}</h2>
+                    <p class="text-muted small mb-0">{% trans "Điều chỉnh độ sáng giao diện." %}</p>
+                </div>
+
+                <div class="row g-2" role="group" aria-label="{% trans 'Chọn chế độ giao diện' %}">
+                    <div class="col-12 col-md-4">
+                        <button type="button"
+                                class="settings-mode-card w-100{% if current_theme == 'light' %} is-active{% endif %}"
+                                data-select-mode="light"
+                                aria-pressed="{% if current_theme == 'light' %}true{% else %}false{% endif %}">
+                            <span class="settings-option-icon settings-option-icon-sun">
+                                <i class="bi bi-sun" aria-hidden="true"></i>
+                            </span>
+                            <span class="min-w-0">
+                                <strong class="d-block settings-option-title">{% trans "Light – Sáng" %}</strong>
+                                <span class="d-block settings-option-desc">{% trans "Nền sáng rõ nét." %}</span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <button type="button"
+                                class="settings-mode-card w-100{% if current_theme == 'dark' %} is-active{% endif %}"
+                                data-select-mode="dark"
+                                aria-pressed="{% if current_theme == 'dark' %}true{% else %}false{% endif %}">
+                            <span class="settings-option-icon settings-option-icon-moon">
+                                <i class="bi bi-moon-stars" aria-hidden="true"></i>
+                            </span>
+                            <span class="min-w-0">
+                                <strong class="d-block settings-option-title">{% trans "Dark – Tối" %}</strong>
+                                <span class="d-block settings-option-desc">{% trans "Dịu mắt ban đêm." %}</span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <button type="button"
+                                class="settings-mode-card w-100{% if current_theme == 'system' %} is-active{% endif %}"
+                                data-select-mode="system"
+                                aria-pressed="{% if current_theme == 'system' %}true{% else %}false{% endif %}">
+                            <span class="settings-option-icon settings-option-icon-system">
+                                <i class="bi bi-display" aria-hidden="true"></i>
+                            </span>
+                            <span class="min-w-0">
+                                <strong class="d-block settings-option-title">{% trans "System – Theo hệ thống" %}</strong>
+                                <span class="d-block settings-option-desc">{% trans "Theo thiết bị đang dùng." %}</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Motion & 5. Language -->
+        <div class="row g-3">
+            <!-- 4. Motion Toggle -->
+            <div class="col-12 col-lg-5">
+                <section class="card settings-card h-100" aria-labelledby="settings-motion-heading">
+                    <div class="card-body p-3 p-md-4 d-flex align-items-center justify-content-between gap-3">
+                        <div>
+                            <h2 id="settings-motion-heading" class="h6 fw-bold mb-1">{% trans "Hiệu ứng chuyển động" %}</h2>
+                            <p class="text-muted small mb-0">{% trans "Hiệu ứng theo mùa trên giao diện." %}</p>
+                        </div>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" style="width: 3rem; height: 1.5rem; cursor: pointer;" type="checkbox" role="switch" id="motionToggleSwitch" aria-label="{% trans 'Hiệu ứng chuyển động' %}" data-select-motion{% if current_motion == 'on' %} checked{% endif %}>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- 5. Language Switcher -->
+            <div class="col-12 col-lg-7">
+                <section class="card settings-card h-100" aria-labelledby="settings-lang-heading">
+                    <div class="card-body p-3 p-md-4">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                            <h2 id="settings-lang-heading" class="h6 fw-bold mb-0">
+                                <i class="bi bi-translate text-primary me-2" aria-hidden="true"></i>{% trans "Ngôn ngữ" %}
+                            </h2>
+                            <span class="badge bg-primary-subtle text-primary px-3 py-1 rounded-pill">
+                                {% if current_language == 'en' %}English (EN) 🇬🇧{% else %}Tiếng Việt (VI) 🇻🇳{% endif %}
+                            </span>
+                        </div>
+
+                        <form method="post" action="{% url 'set_language' %}" class="row g-2">
+                            {% csrf_token %}
+                            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                            <div class="col-6">
+                                <button type="submit" name="language" value="vi" class="settings-mode-card w-100{% if current_language == 'vi' %} is-active{% endif %}">
+                                    <span class="settings-lang-code">🇻🇳 VI</span>
+                                    <strong class="settings-option-title">Tiếng Việt</strong>
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button type="submit" name="language" value="en" class="settings-mode-card w-100{% if current_language == 'en' %} is-active{% endif %}">
+                                    <span class="settings-lang-code">🇬🇧 EN</span>
+                                    <strong class="settings-option-title">English</strong>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- 6. Bottom Action Bar -->
+        <section class="card settings-card">
+            <div class="card-body p-3 p-md-4 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                <div class="flex-grow-1">
+                    <div class="alert alert-success mb-0 py-2 px-3 small" role="status" data-appearance-feedback hidden></div>
+                </div>
+                <form method="post" action="{% url 'settings' %}" class="d-flex flex-wrap align-items-center justify-content-end gap-2">
+                    {% csrf_token %}
+                    <input type="hidden" name="season" value="{{ current_season }}">
+                    <input type="hidden" name="theme" value="{{ current_theme }}">
+                    <input type="hidden" name="motion" value="{{ current_motion }}">
+                    <button type="button" class="btn btn-outline-secondary" data-appearance-reset>
+                        <i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>{% trans "Khôi phục mặc định" %}
+                    </button>
+                    <button type="button" class="btn btn-primary" data-appearance-apply>
+                        <i class="bi bi-check2-circle me-1" aria-hidden="true"></i>{% trans "Áp dụng giao diện" %}
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

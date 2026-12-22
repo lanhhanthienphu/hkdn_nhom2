@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
+{% load i18n %}
 
-{% block title %}{% if is_admin %}Quản lý Ticket · Helpdesk Nhóm 2{% elif is_technician %}Danh sách Ticket · Helpdesk Nhóm 2{% else %}Ticket của tôi · Helpdesk Nhóm 2{% endif %}{% endblock %}
-{% block page_title %}{% if is_admin or is_technician %}Quản lý Ticket{% else %}Ticket của tôi{% endif %}{% endblock %}
+{% block title %}{% if is_admin %}{% trans "Quản lý Ticket" %}{% elif is_technician %}{% trans "Danh sách Ticket" %}{% else %}{% trans "Ticket của tôi" %}{% endif %} · Helpdesk{% endblock %}
+{% block page_title %}{% if is_admin or is_technician %}{% trans "Quản lý Ticket" %}{% else %}{% trans "Ticket của tôi" %}{% endif %}{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -18,13 +19,13 @@
 <div class="d-flex flex-column gap-4">
     <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
         <div>
-            <p class="eyebrow text-primary mb-1">{% if is_admin or is_technician %}QUẢN LÝ &amp; ĐIỀU PHỐI{% else %}THEO DÕI YÊU CẦU{% endif %}</p>
-            <h1 class="h3 fw-bold text-dark mb-1">{% if is_admin or is_technician %}Quản lý tất cả Ticket{% else %}Ticket của tôi{% endif %}</h1>
-            <p class="text-muted small mb-0">{% if is_admin or is_technician %}Tìm kiếm, lọc và theo dõi toàn bộ phiếu hỗ trợ trong hệ thống.{% else %}Xem trạng thái và tiếp tục trao đổi về các sự cố đã báo.{% endif %}</p>
+            <p class="eyebrow text-primary mb-1">{% if is_admin or is_technician %}{% trans "QUẢN LÝ & ĐIỀU PHỐI" %}{% else %}{% trans "THEO DÕI YÊU CẦU" %}{% endif %}</p>
+            <h1 class="h3 fw-bold text-dark mb-1">{% if is_admin or is_technician %}{% trans "Quản lý tất cả Ticket" %}{% else %}{% trans "Ticket của tôi" %}{% endif %}</h1>
+            <p class="text-muted small mb-0">{% if is_admin or is_technician %}{% trans "Tìm kiếm, lọc và theo dõi toàn bộ phiếu hỗ trợ trong hệ thống." %}{% else %}{% trans "Xem trạng thái và tiếp tục trao đổi về các sự cố đã báo." %}{% endif %}</p>
         </div>
         {% if not is_admin %}
         <a class="btn btn-primary" href="{% url 'tickets:create' %}">
-            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Tạo ticket
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> {% trans "Tạo ticket" %}
         </a>
         {% endif %}
     </div>
@@ -33,8 +34,8 @@
     {% include 'tickets/_stats.html' %}
     {% if followed_incidents %}
     <section class="surface p-4" aria-labelledby="followed-incidents-heading">
-        <h2 class="h5" id="followed-incidents-heading">Sự cố tôi đang theo dõi</h2>
-        <p class="text-muted">Các báo cáo trùng được theo dõi trên một phiếu đại diện.</p>
+        <h2 class="h5" id="followed-incidents-heading">{% trans "Sự cố tôi đang theo dõi" %}</h2>
+        <p class="text-muted">{% trans "Các báo cáo trùng được theo dõi trên một phiếu đại diện." %}</p>
         <ul class="list-unstyled mb-0">{% for subscription in followed_incidents %}{% with incident=subscription.group.representative %}<li class="py-2 border-bottom"><a href="{% url 'tickets:progress' incident.id %}">{{ incident.code }} · {{ incident.category_label }} · {{ incident.location }}</a> <span class="status-pill status-{{ incident.status }}">{{ incident.status_label }}</span></li>{% endwith %}{% endfor %}</ul>
     </section>
     {% endif %}
@@ -42,59 +43,59 @@
     <section class="saas-card p-4" aria-labelledby="list-heading">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
             <h2 id="list-heading" class="h5 fw-bold text-dark mb-0">
-                <i class="bi bi-ticket-perforated text-primary me-2"></i>Danh sách ticket
+                <i class="bi bi-ticket-perforated text-primary me-2"></i>{% trans "Danh sách ticket" %}
             </h2>
-            <span class="badge-pastel badge-status-closed">{{ page_obj.paginator.count }} kết quả</span>
+            <span class="badge-pastel badge-status-closed">{{ page_obj.paginator.count }} {% trans "kết quả" %}</span>
         </div>
 
-        <form method="get" class="ticket-filter-panel mb-3" role="search" aria-label="Tìm và lọc ticket">
+        <form method="get" class="ticket-filter-panel mb-3" role="search" aria-label="{% trans 'Tìm và lọc ticket' %}">
             <div class="row g-2 align-items-end">
                 <div class="col-12 col-lg-3">
-                    <label for="ticket-query" class="form-label mb-1">Tìm kiếm</label>
+                    <label for="ticket-query" class="form-label mb-1">{% trans "Tìm kiếm" %}</label>
                     <div class="input-group input-group-sm">
                         <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
-                        <input class="form-control border-start-0" id="ticket-query" name="q" type="search" maxlength="150" value="{{ query }}" placeholder="Mã HD-*, tiêu đề, phòng, người gửi…">
+                        <input class="form-control border-start-0" id="ticket-query" name="q" type="search" maxlength="150" value="{{ query }}" placeholder="{% trans 'Mã HD-*, tiêu đề, phòng, người gửi…' %}">
                     </div>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2">
-                    <label for="ticket-status" class="form-label mb-1">Trạng thái</label>
+                    <label for="ticket-status" class="form-label mb-1">{% trans "Trạng thái" %}</label>
                     <select class="form-select form-select-sm" name="status" id="ticket-status">
-                        <option value="">Tất cả trạng thái</option>
+                        <option value="">{% trans "Tất cả trạng thái" %}</option>
                         {% for value,label in statuses %}
-                            <option value="{{ value }}"{% if status == value %} selected{% endif %}>{{ label }}</option>
+                            <option value="{{ value }}"{% if status == value %} selected{% endif %}>{% trans label %}</option>
                         {% endfor %}
                     </select>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2">
-                    <label for="ticket-category" class="form-label mb-1">Nhóm sự cố</label>
+                    <label for="ticket-category" class="form-label mb-1">{% trans "Nhóm sự cố" %}</label>
                     <select class="form-select form-select-sm" name="category" id="ticket-category">
-                        <option value="">Tất cả nhóm</option>
+                        <option value="">{% trans "Tất cả nhóm" %}</option>
                         {% for value,label in categories %}
-                            <option value="{{ value }}"{% if category == value %} selected{% endif %}>{{ label }}</option>
+                            <option value="{{ value }}"{% if category == value %} selected{% endif %}>{% trans label %}</option>
                         {% endfor %}
                     </select>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2">
-                    <label for="ticket-priority" class="form-label mb-1">Độ ưu tiên</label>
+                    <label for="ticket-priority" class="form-label mb-1">{% trans "Độ ưu tiên" %}</label>
                     <select class="form-select form-select-sm" name="priority" id="ticket-priority">
-                        <option value="">Tất cả mức độ</option>
+                        <option value="">{% trans "Tất cả mức độ" %}</option>
                         {% for value,label in priorities %}
-                            <option value="{{ value }}"{% if priority == value %} selected{% endif %}>{{ label }}</option>
+                            <option value="{{ value }}"{% if priority == value %} selected{% endif %}>{% trans label %}</option>
                         {% endfor %}
                     </select>
                 </div>
                 <div class="col-6 col-md-3 col-lg-2">
-                    <label for="ticket-sort" class="form-label mb-1">Sắp xếp</label>
+                    <label for="ticket-sort" class="form-label mb-1">{% trans "Sắp xếp" %}</label>
                     <select class="form-select form-select-sm" name="sort" id="ticket-sort">
-                        <option value="newest"{% if sort == 'newest' %} selected{% endif %}>Mới nhất</option>
-                        <option value="oldest"{% if sort == 'oldest' %} selected{% endif %}>Cũ nhất</option>
-                        <option value="priority"{% if sort == 'priority' %} selected{% endif %}>Ưu tiên cao trước</option>
+                        <option value="newest"{% if sort == 'newest' %} selected{% endif %}>{% trans "Mới nhất" %}</option>
+                        <option value="oldest"{% if sort == 'oldest' %} selected{% endif %}>{% trans "Cũ nhất" %}</option>
+                        <option value="priority"{% if sort == 'priority' %} selected{% endif %}>{% trans "Ưu tiên cao trước" %}</option>
                     </select>
                 </div>
                 <div class="col-12 col-lg-1 d-flex gap-1">
-                    <button class="btn btn-primary btn-sm w-100" type="submit" title="Áp dụng lọc">Lọc</button>
+                    <button class="btn btn-primary btn-sm w-100" type="submit" title="{% trans 'Áp dụng lọc' %}">{% trans "Lọc" %}</button>
                     {% if has_filters %}
-                        <a href="{% url 'tickets:list' %}" class="btn btn-outline-secondary btn-sm" title="Xóa bộ lọc">
+                        <a href="{% url 'tickets:list' %}" class="btn btn-outline-secondary btn-sm" title="{% trans 'Xóa bộ lọc' %}">
                             <i class="bi bi-x-lg"></i>
                         </a>
                     {% endif %}
@@ -104,8 +105,8 @@
 
         {% if has_filters %}
         <p class="small text-muted mb-3">
-            Đang lọc kết quả{% if query %} cho “<strong>{{ query }}</strong>”{% endif %}.
-            <a href="{% url 'tickets:list' %}" class="ms-1 text-decoration-none">Xóa bộ lọc</a>
+            {% trans "Đang lọc kết quả" %}{% if query %} {% trans "cho" %} “<strong>{{ query }}</strong>”{% endif %}.
+            <a href="{% url 'tickets:list' %}" class="ms-1 text-decoration-none">{% trans "Xóa bộ lọc" %}</a>
         </p>
         {% endif %}
 
@@ -114,14 +115,14 @@
                 <table class="table table-hover table-enterprise mb-0">
                     <thead>
                         <tr>
-                            <th style="width: 100px;">Mã</th>
-                            <th>Tiêu đề sự cố</th>
-                            <th>Người gửi</th>
-                            <th>Người được phân công</th>
-                            <th>Ưu tiên</th>
-                            <th>Trạng thái</th>
-                            <th>Ngày tạo</th>
-                            <th class="text-end" style="width: 110px;">Thao tác</th>
+                            <th style="width: 100px;">{% trans "Mã" %}</th>
+                            <th>{% trans "Tiêu đề sự cố" %}</th>
+                            <th>{% trans "Người gửi" %}</th>
+                            <th>{% trans "Người được phân công" %}</th>
+                            <th>{% trans "Ưu tiên" %}</th>
+                            <th>{% trans "Trạng thái" %}</th>
+                            <th>{% trans "Ngày tạo" %}</th>
+                            <th class="text-end" style="width: 110px;">{% trans "Thao tác" %}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -147,13 +148,13 @@
                             </td>
                             <td>
                                 {% if ticket_demo_enabled %}
-                                    <span class="badge-pastel badge-status-closed">Phiên xem thử</span>
+                                    <span class="badge-pastel badge-status-closed">{% trans "Phiên xem thử" %}</span>
                                 {% elif ticket.assigned_to %}
                                     <span class="badge-pastel badge-role-tech">
                                         <i class="bi bi-person-check"></i>{{ ticket.assignee_name }}
                                     </span>
                                 {% else %}
-                                    <span class="badge-pastel badge-status-new">Chưa phân công</span>
+                                    <span class="badge-pastel badge-status-new">{% trans "Chưa phân công" %}</span>
                                 {% endif %}
                             </td>
                             <td>
@@ -170,7 +171,7 @@
                             </td>
                             <td class="text-end">
                                 <a href="{% url 'tickets:detail' ticket.id %}" class="btn btn-sm btn-outline-primary">
-                                    Chi tiết
+                                    {% trans "Chi tiết" %}
                                 </a>
                             </td>
                         </tr>
@@ -181,15 +182,15 @@
 
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mt-3 pt-3 border-top">
                 <p class="mb-0 text-muted small">
-                    Hiển thị <strong>{{ page_obj.start_index }}–{{ page_obj.end_index }}</strong> / <strong>{{ page_obj.paginator.count }}</strong> ticket
+                    {% blocktrans with start=page_obj.start_index end=page_obj.end_index total=page_obj.paginator.count %}Hiển thị <strong>{{ start }}–{{ end }}</strong> / <strong>{{ total }}</strong> ticket{% endblocktrans %}
                 </p>
-                <nav aria-label="Phân trang ticket" class="d-flex align-items-center gap-2">
+                <nav aria-label="{% trans 'Phân trang ticket' %}" class="d-flex align-items-center gap-2">
                     {% if page_obj.has_previous %}
-                        <a class="btn btn-sm btn-outline-secondary" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" aria-label="Trang trước">← Trước</a>
+                        <a class="btn btn-sm btn-outline-secondary" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" aria-label="{% trans 'Trang trước' %}">← {% trans "Trước" %}</a>
                     {% endif %}
-                    <span class="text-muted small px-2">Trang {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+                    <span class="text-muted small px-2">{% blocktrans with current=page_obj.number total=page_obj.paginator.num_pages %}Trang {{ current }} / {{ total }}{% endblocktrans %}</span>
                     {% if page_obj.has_next %}
-                        <a class="btn btn-sm btn-outline-secondary" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}" aria-label="Trang sau">Sau →</a>
+                        <a class="btn btn-sm btn-outline-secondary" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}" aria-label="{% trans 'Trang sau' %}">{% trans "Sau" %} →</a>
                     {% endif %}
                 </nav>
             </div>
@@ -199,16 +200,16 @@
                     <svg viewBox="0 0 24 24"><path d="M5 3h14v18H5Z"/><path d="M8 8h8M8 12h5"/></svg>
                 </div>
                 {% if has_filters %}
-                    <h3>Không tìm thấy ticket phù hợp</h3>
-                    <p>Thử từ khóa khác hoặc bỏ bớt điều kiện lọc.</p>
-                    <a class="btn btn-outline-primary" href="{% url 'tickets:list' %}">Xóa bộ lọc</a>
+                    <h3>{% trans "Không tìm thấy ticket phù hợp" %}</h3>
+                    <p>{% trans "Thử từ khóa khác hoặc bỏ bớt điều kiện lọc." %}</p>
+                    <a class="btn btn-outline-primary" href="{% url 'tickets:list' %}">{% trans "Xóa bộ lọc" %}</a>
                 {% elif is_admin %}
-                    <h3>Chưa có ticket nào trong hệ thống</h3>
-                    <p>Các yêu cầu hỗ trợ của người dùng sẽ xuất hiện tại đây.</p>
+                    <h3>{% trans "Chưa có ticket nào trong hệ thống" %}</h3>
+                    <p>{% trans "Các yêu cầu hỗ trợ của người dùng sẽ xuất hiện tại đây." %}</p>
                 {% else %}
-                    <h3>Bạn chưa có ticket nào</h3>
-                    <p>Tạo ticket đầu tiên khi cần hỗ trợ sự cố mạng.</p>
-                    <a class="btn btn-primary" href="{% url 'tickets:create' %}">Tạo ticket</a>
+                    <h3>{% trans "Bạn chưa có ticket nào" %}</h3>
+                    <p>{% trans "Tạo ticket đầu tiên khi cần hỗ trợ sự cố mạng." %}</p>
+                    <a class="btn btn-primary" href="{% url 'tickets:create' %}">{% trans "Tạo ticket" %}</a>
                 {% endif %}
             </div>
         {% endif %}

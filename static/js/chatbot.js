@@ -98,6 +98,7 @@
         target.focus({ preventScroll: true });
     }
 
+    const _ = window.gettext || ((s) => s);
     function setOpen(open, trigger = launcher) {
         if (open) opener = trigger;
         panel.hidden = !open;
@@ -105,7 +106,7 @@
         for (const button of [launcher, ...openers]) {
             button.setAttribute("aria-expanded", String(open));
         }
-        launcher.setAttribute("aria-label", open ? "Đóng trợ lý Helpdesk" : "Mở trợ lý Helpdesk");
+        launcher.setAttribute("aria-label", open ? _("Đóng trợ lý Helpdesk") : _("Mở trợ lý Helpdesk"));
         if (open) {
             updateComposer();
             focusChat();
@@ -165,13 +166,13 @@
         turn.className = reply ? "chatbot-turn" : "chatbot-turn chatbot-turn-user";
         const author = document.createElement("span");
         author.className = "chatbot-turn-author";
-        author.textContent = reply ? (reply.cloud ? "Trợ lý AI" : "Helpdesk · Hướng dẫn có sẵn") : "Bạn";
+        author.textContent = reply ? (reply.cloud ? _("Trợ lý AI") : _("Helpdesk · Hướng dẫn có sẵn")) : _("Bạn");
         const bubble = document.createElement("div");
         bubble.className = "chatbot-message";
         turn.append(author, bubble);
         if (reply) {
             appendText(bubble, reply.answer);
-            appendLinks(bubble, reply.articles, "title", "Bài hướng dẫn liên quan");
+            appendLinks(bubble, reply.articles, "title", _("Bài hướng dẫn liên quan"));
             appendLinks(bubble, reply.actions, "label", "");
             if (showFollowUp && reply.follow_up) {
                 const followUp = document.createElement("button");
@@ -211,7 +212,7 @@
         failed = "";
         pending = true;
         typing.hidden = false;
-        status.textContent = "Đang tìm hướng dẫn phù hợp.";
+        status.textContent = _("Đang tìm hướng dẫn phù hợp.");
         updateComposer();
         scrollToLatest();
 
@@ -231,12 +232,12 @@
             });
 
             if (response.status === 401 || response.status === 403) {
-                throw new Error("Hãy tải lại trang và đăng nhập để tiếp tục.");
+                throw new Error(_("Hãy tải lại trang và đăng nhập để tiếp tục."));
             }
-            if (!response.ok) throw new Error("Chưa nhận được phản hồi. Bạn có thể thử lại.");
+            if (!response.ok) throw new Error(_("Chưa nhận được phản hồi. Bạn có thể thử lại."));
 
             const reply = readReply(await response.json().catch(() => null));
-            if (!reply) throw new Error("Chưa nhận được phản hồi. Bạn có thể thử lại.");
+            if (!reply) throw new Error(_("Chưa nhận được phản hồi. Bạn có thể thử lại."));
 
             conversation.push({ question, reply });
             if (conversation.length > TURN_LIMIT) conversation.shift();
@@ -252,7 +253,7 @@
         } catch (error) {
             failed = question;
             const message = error instanceof TypeError || error.name === "AbortError"
-                ? "Kết nối gián đoạn. Bạn có thể gửi lại câu hỏi."
+                ? _("Kết nối gián đoạn. Bạn có thể gửi lại câu hỏi.")
                 : error.message;
             errorText.textContent = message;
             status.textContent = message;
@@ -272,7 +273,7 @@
         trigger.addEventListener("click", (event) => {
             event.preventDefault();
             if (trigger.id === "askNetwork" && input.value.trim() && input.value !== trigger.dataset.chatbotPrompt) {
-                if (!window.confirm("Thay nội dung đang soạn bằng kết quả đo mới?")) return;
+                if (!window.confirm(_("Thay nội dung đang soạn bằng kết quả đo mới?"))) return;
                 input.value = "";
             }
             if (trigger.dataset.chatbotPrompt && !input.value.trim()) {
@@ -306,7 +307,7 @@
         errorBox.hidden = true;
         failed = "";
         input.value = "";
-        status.textContent = "Đã bắt đầu cuộc trò chuyện mới.";
+        status.textContent = _("Đã bắt đầu cuộc trò chuyện mới.");
         updateComposer();
         scroll.scrollTop = 0;
         focusChat();

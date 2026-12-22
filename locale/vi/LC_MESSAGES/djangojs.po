@@ -1,0 +1,161 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: UTH Helpdesk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "5.000 ký tự"
+msgstr "5.000 ký tự"
+
+msgid "Bài hướng dẫn liên quan"
+msgstr "Bài hướng dẫn liên quan"
+
+msgid "Bạn"
+msgstr "Bạn"
+
+msgid "Chưa nhận được phản hồi. Bạn có thể thử lại."
+msgstr "Chưa nhận được phản hồi. Bạn có thể thử lại."
+
+msgid "Chất lượng mạng cần lưu ý"
+msgstr "Chất lượng mạng cần lưu ý"
+
+msgid "Chỉ chấp nhận file JPG, PNG, PDF, TXT hoặc LOG."
+msgstr "Chỉ chấp nhận file JPG, PNG, PDF, TXT hoặc LOG."
+
+msgid "Chọn phòng học"
+msgstr "Chọn phòng học"
+
+msgid "File vượt quá 10 MB. Vui lòng chọn file nhỏ hơn."
+msgstr "File vượt quá 10 MB. Vui lòng chọn file nhỏ hơn."
+
+msgid "HOÀN TẤT"
+msgstr "HOÀN TẤT"
+
+msgid "Helpdesk · Hướng dẫn có sẵn"
+msgstr "Helpdesk · Hướng dẫn có sẵn"
+
+msgid "Hiện mật khẩu"
+msgstr "Hiện mật khẩu"
+
+msgid "Hãy phân tích kết quả SpeedTest, giải thích tác động và đề xuất cách kiểm tra."
+msgstr "Hãy phân tích kết quả SpeedTest, giải thích tác động và đề xuất cách kiểm tra."
+
+msgid "Hãy tải lại trang và đăng nhập để tiếp tục."
+msgstr "Hãy tải lại trang và đăng nhập để tiếp tục."
+
+msgid "Jitter cao. Âm thanh có thể bị ngắt quãng. Thử đến gần điểm Wi-Fi và so sánh kết quả."
+msgstr "Jitter cao. Âm thanh có thể bị ngắt quãng. Thử đến gần điểm Wi-Fi và so sánh kết quả."
+
+msgid "Không hoàn tất phép đo. Kiểm tra kết nối, khả năng truy cập Cloudflare hoặc tiện ích chặn yêu cầu rồi thử lại."
+msgstr "Không hoàn tất phép đo. Kiểm tra kết nối, khả năng truy cập Cloudflare hoặc tiện ích chặn yêu cầu rồi thử lại."
+
+msgid "Kích thước mẫu tải xuống không hợp lệ"
+msgstr "Kích thước mẫu tải xuống không hợp lệ"
+
+msgid "Kết nối gián đoạn. Bạn có thể gửi lại câu hỏi."
+msgstr "Kết nối gián đoạn. Bạn có thể gửi lại câu hỏi."
+
+msgid "Kết nối ổn định"
+msgstr "Kết nối ổn định"
+
+msgid "Mở rộng thanh bên"
+msgstr "Mở rộng thanh bên"
+
+msgid "Mở trợ lý Helpdesk"
+msgstr "Mở trợ lý Helpdesk"
+
+msgid "Phép đo bị gián đoạn"
+msgstr "Phép đo bị gián đoạn"
+
+msgid "Số ticket"
+msgstr "Số ticket"
+
+msgid "Thay nội dung đang soạn bằng kết quả đo mới?"
+msgstr "Thay nội dung đang soạn bằng kết quả đo mới?"
+
+msgid "Thiết bị đang ngoại tuyến. Kiểm tra Wi-Fi hoặc dây mạng."
+msgstr "Thiết bị đang ngoại tuyến. Kiểm tra Wi-Fi hoặc dây mạng."
+
+msgid "Thu gọn thanh bên"
+msgstr "Thu gọn thanh bên"
+
+msgid "Ticket phát sinh"
+msgstr "Ticket phát sinh"
+
+msgid "Trợ lý AI"
+msgstr "Trợ lý AI"
+
+msgid "Tải lên"
+msgstr "Tải lên"
+
+msgid "Tải lên dưới ngưỡng khuyến nghị. Camera khi họp có thể bị mờ. Tạm dừng đồng bộ đám mây rồi đo lại."
+msgstr "Tải lên dưới ngưỡng khuyến nghị. Camera khi họp có thể bị mờ. Tạm dừng đồng bộ đám mây rồi đo lại."
+
+msgid "Tải xuống"
+msgstr "Tải xuống"
+
+msgid "Tải xuống dưới ngưỡng khuyến nghị. Video có thể bị gián đoạn. Thử dừng tải tệp trên các thiết bị dùng chung mạng."
+msgstr "Tải xuống dưới ngưỡng khuyến nghị. Video có thể bị gián đoạn. Thử dừng tải tệp trên các thiết bị dùng chung mạng."
+
+msgid "ĐANG KHỞI ĐỘNG"
+msgstr "ĐANG KHỞI ĐỘNG"
+
+msgid "ĐO THẤT BẠI"
+msgstr "ĐO THẤT BẠI"
+
+msgid "Đang khởi tạo kết nối (warm-up)..."
+msgstr "Đang khởi tạo kết nối (warm-up)..."
+
+msgid "Đang kiểm tra độ trễ (10 mẫu)"
+msgstr "Đang kiểm tra độ trễ (10 mẫu)"
+
+msgid "Đang tìm hướng dẫn phù hợp."
+msgstr "Đang tìm hướng dẫn phù hợp."
+
+msgid "Đang tải lên đa luồng"
+msgstr "Đang tải lên đa luồng"
+
+msgid "Đang tải xuống đa luồng"
+msgstr "Đang tải xuống đa luồng"
+
+msgid "Đang xử lý..."
+msgstr "Đang xử lý..."
+
+msgid "Đang xử lý…"
+msgstr "Đang xử lý…"
+
+msgid "Đo chưa đầy đủ"
+msgstr "Đo chưa đầy đủ"
+
+msgid "Đã bắt đầu cuộc trò chuyện mới."
+msgstr "Đã bắt đầu cuộc trò chuyện mới."
+
+msgid "Đã bỏ file đính kèm."
+msgstr "Đã bỏ file đính kèm."
+
+msgid "Đã chọn:"
+msgstr "Đã chọn:"
+
+msgid "Đã khôi phục giao diện mặc định."
+msgstr "Đã khôi phục giao diện mặc định."
+
+msgid "Đã áp dụng giao diện mới cho toàn hệ thống."
+msgstr "Đã áp dụng giao diện mới cho toàn hệ thống."
+
+msgid "Đã đo xong · Kết quả được cập nhật ở các chỉ số bên dưới"
+msgstr "Đã đo xong · Kết quả được cập nhật ở các chỉ số bên dưới"
+
+msgid "Đóng trợ lý Helpdesk"
+msgstr "Đóng trợ lý Helpdesk"
+
+msgid "Độ trễ HTTP"
+msgstr "Độ trễ HTTP"
+
+msgid "Độ trễ cao. Cuộc gọi hoặc trò chơi có thể phản hồi chậm. Thử đo lại bằng dây LAN."
+msgstr "Độ trễ cao. Cuộc gọi hoặc trò chơi có thể phản hồi chậm. Thử đo lại bằng dây LAN."
+
+msgid "Ẩn mật khẩu"
+msgstr "Ẩn mật khẩu"

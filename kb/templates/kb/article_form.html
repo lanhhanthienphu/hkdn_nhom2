@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}{% if article %}Chỉnh sửa bài hướng dẫn{% else %}Tạo bài hướng dẫn{% endif %} · Helpdesk{% endblock %}
-{% block page_title %}Kho kiến thức{% endblock %}
+{% block title %}{% if article %}{% trans "Chỉnh sửa bài hướng dẫn" %}{% else %}{% trans "Tạo bài hướng dẫn" %}{% endif %} · Helpdesk{% endblock %}
+{% block page_title %}{% trans "Kho kiến thức" %}{% endblock %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/kb-article-form.css' %}?v=1">
@@ -10,21 +10,21 @@
 
 {% block content %}
 <div class="kb-editor">
-    <nav class="ticket-breadcrumb" aria-label="Đường dẫn">
-        <a href="{% url 'kb:article_list' %}">Kho kiến thức</a>
+    <nav class="ticket-breadcrumb" aria-label="{% trans 'Đường dẫn' %}">
+        <a href="{% url 'kb:article_list' %}">{% trans "Kho kiến thức" %}</a>
         <span aria-hidden="true">/</span>
-        <span aria-current="page">{% if article %}Chỉnh sửa bài hướng dẫn{% else %}Tạo bài hướng dẫn{% endif %}</span>
+        <span aria-current="page">{% if article %}{% trans "Chỉnh sửa bài hướng dẫn" %}{% else %}{% trans "Tạo bài hướng dẫn" %}{% endif %}</span>
     </nav>
     <div class="page-heading">
         <div>
-            <h1>{% if article %}Chỉnh sửa bài hướng dẫn{% else %}Tạo bài hướng dẫn{% endif %}</h1>
-            <p>Chia sẻ các bước xử lý sự cố để người dùng và trợ lý Helpdesk có thể tra cứu.</p>
+            <h1>{% if article %}{% trans "Chỉnh sửa bài hướng dẫn" %}{% else %}{% trans "Tạo bài hướng dẫn" %}{% endif %}</h1>
+            <p>{% trans "Chia sẻ các bước xử lý sự cố để người dùng và trợ lý Helpdesk có thể tra cứu." %}</p>
         </div>
     </div>
     <section class="surface" aria-labelledby="article-form-heading">
         <div class="surface-heading">
-            <h2 id="article-form-heading" class="mb-0">Thông tin bài viết</h2>
-            <p>Trường có dấu <span class="required-mark">*</span> là bắt buộc.</p>
+            <h2 id="article-form-heading" class="mb-0">{% trans "Thông tin bài viết" %}</h2>
+            <p>{% blocktrans %}Trường có dấu <span class="required-mark">*</span> là bắt buộc.{% endblocktrans %}</p>
         </div>
         <form method="post" class="ticket-form kb-article-form" data-ticket-form>
             {% csrf_token %}
@@ -35,17 +35,17 @@
             <div class="kb-publish-panel">
                 <div class="form-check">
                     {{ form.is_published }}
-                    <label class="form-check-label fw-semibold" for="{{ form.is_published.id_for_label }}">Đã xuất bản</label>
-                    <div class="form-text">Nếu không chọn, bài hướng dẫn được lưu dưới dạng bản nháp và chỉ quản trị viên xem được.</div>
+                    <label class="form-check-label fw-semibold" for="{{ form.is_published.id_for_label }}">{% trans "Đã xuất bản" %}</label>
+                    <div class="form-text">{% trans "Nếu không chọn, bài hướng dẫn được lưu dưới dạng bản nháp và chỉ quản trị viên xem được." %}</div>
                     {{ form.is_published.errors }}
                 </div>
             </div>
             {% if article %}
-            <p class="text-secondary small mb-0">Ngày tạo: {{ article.created_at|date:"d/m/Y H:i" }} · Cập nhật: {{ article.updated_at|date:"d/m/Y H:i" }}</p>
+            <p class="text-secondary small mb-0">{% trans "Ngày tạo:" %} {{ article.created_at|date:"d/m/Y H:i" }} · {% trans "Cập nhật:" %} {{ article.updated_at|date:"d/m/Y H:i" }}</p>
             {% endif %}
             <div class="form-actions">
-                <a class="btn btn-outline-secondary" href="{% if article %}{% url 'kb:article_detail' article.pk %}{% else %}{% url 'kb:article_list' %}{% endif %}">Hủy</a>
-                <button type="submit" class="btn btn-primary" data-submit-button>Lưu bài hướng dẫn <span aria-hidden="true">→</span></button>
+                <a class="btn btn-outline-secondary" href="{% if article %}{% url 'kb:article_detail' article.pk %}{% else %}{% url 'kb:article_list' %}{% endif %}">{% trans "Hủy" %}</a>
+                <button type="submit" class="btn btn-primary" data-submit-button>{% trans "Lưu bài hướng dẫn" %} <span aria-hidden="true">→</span></button>
             </div>
         </form>
     </section>

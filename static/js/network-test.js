@@ -72,12 +72,13 @@
         return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
     }
 
+    const _ = window.gettext || ((s) => s);
     function diagnose(v, t) {
         const notes = [];
-        if (v.down < t.minD) notes.push('Tải xuống dưới ' + t.minD + ' Mbps. Video có thể bị gián đoạn. Thử dừng tải tệp trên các thiết bị dùng chung mạng.');
-        if (v.up < t.minU) notes.push('Tải lên dưới ' + t.minU + ' Mbps. Camera khi họp có thể bị mờ. Tạm dừng đồng bộ đám mây rồi đo lại.');
-        if (v.lat > t.maxL) notes.push('Độ trễ vượt ' + t.maxL + ' ms. Cuộc gọi hoặc trò chơi có thể phản hồi chậm. Thử đo lại bằng dây LAN.');
-        if (v.jit > t.maxJ) notes.push('Jitter vượt ' + t.maxJ + ' ms. Âm thanh có thể bị ngắt quãng. Thử đến gần điểm Wi-Fi và so sánh kết quả.');
+        if (v.down < t.minD) notes.push(_('Tải xuống dưới ngưỡng khuyến nghị. Video có thể bị gián đoạn. Thử dừng tải tệp trên các thiết bị dùng chung mạng.'));
+        if (v.up < t.minU) notes.push(_('Tải lên dưới ngưỡng khuyến nghị. Camera khi họp có thể bị mờ. Tạm dừng đồng bộ đám mây rồi đo lại.'));
+        if (v.lat > t.maxL) notes.push(_('Độ trễ cao. Cuộc gọi hoặc trò chơi có thể phản hồi chậm. Thử đo lại bằng dây LAN.'));
+        if (v.jit > t.maxJ) notes.push(_('Jitter cao. Âm thanh có thể bị ngắt quãng. Thử đến gần điểm Wi-Fi và so sánh kết quả.'));
         return notes;
     }
 
@@ -118,7 +119,7 @@
             });
             if (!res.ok) throw Error('HTTP ' + res.status);
             const bytes = (await res.arrayBuffer()).byteLength;
-            if (key === 'down' && bytes !== size) throw Error('Kích thước mẫu tải xuống không hợp lệ');
+            if (key === 'down' && bytes !== size) throw Error(_('Kích thước mẫu tải xuống không hợp lệ'));
             return size;
         } finally {
             clearTimeout(timeout);
@@ -127,7 +128,7 @@
 
     async function parallelThroughput(key, sizePerStream) {
         el('speedType').textContent = key === 'up' ? 'UPLOAD' : 'DOWNLOAD';
-        el('phase').textContent = (key === 'up' ? 'Đang tải lên đa luồng (' : 'Đang tải xuống đa luồng (') + PARALLEL_STREAMS + ' luồng)';
+        el('phase').textContent = (key === 'up' ? _('Đang tải lên đa luồng') : _('Đang tải xuống đa luồng')) + ` (${PARALLEL_STREAMS})`;
 
         let body;
         if (key === 'up') {
@@ -166,9 +167,9 @@
         el('review').hidden = true;
         el('go').disabled = true;
         keys.forEach(k => el(k).textContent = '—');
-        el('speedType').textContent = 'ĐANG KHỞI ĐỘNG';
+        el('speedType').textContent = _('ĐANG KHỞI ĐỘNG');
         showSpeed(0, true);
-        el('phase').textContent = 'Đang khởi tạo kết nối (warm-up)...';
+        el('phase').textContent = _('Đang khởi tạo kết nối (warm-up)...');
 
         const v = {};
         let notes = [],
@@ -179,7 +180,7 @@
                 await pingOnce();
             }
 
-            el('phase').textContent = 'Đang kiểm tra độ trễ (10 mẫu)';
+            el('phase').textContent = _('Đang kiểm tra độ trễ (10 mẫu)');
             const times = [];
             for (let i = 0; i < PING_SAMPLES; i++) {
                 times.push(await pingOnce());
@@ -201,13 +202,13 @@
             v.up = await parallelThroughput('up', UPLOAD_SIZE_PER_STREAM);
         } catch (e) {
             error = navigator.onLine
-                ? 'Không hoàn tất phép đo. Kiểm tra kết nối, khả năng truy cập Cloudflare hoặc tiện ích chặn yêu cầu rồi thử lại. ' + e.message
-                : 'Thiết bị đang ngoại tuyến. Kiểm tra Wi-Fi hoặc dây mạng.';
+                ? _('Không hoàn tất phép đo. Kiểm tra kết nối, khả năng truy cập Cloudflare hoặc tiện ích chặn yêu cầu rồi thử lại.') + ' ' + e.message
+                : _('Thiết bị đang ngoại tuyến. Kiểm tra Wi-Fi hoặc dây mạng.');
         }
 
         notes = error ? [error] : diagnose(v, DEFAULT_LIMITS);
         const bad = notes.length > 0;
-        const title = error ? 'Đo chưa đầy đủ' : bad ? 'Chất lượng mạng cần lưu ý' : 'Kết nối ổn định';
+        const title = error ? _('Đo chưa đầy đủ') : bad ? _('Chất lượng mạng cần lưu ý') : _('Kết nối ổn định');
         const box = el('diagnosis');
         el('result').className = bad ? 'bad' : 'good';
         const heading = document.createElement('h2');
@@ -221,11 +222,11 @@
 
         if (!error) {
             el('askNetwork').dataset.chatbotPrompt = [
-                'Hãy phân tích kết quả SpeedTest, giải thích tác động và đề xuất cách kiểm tra.',
-                'Tải xuống ' + v.down.toFixed(2) + ' Mbps.',
-                'Tải lên ' + v.up.toFixed(2) + ' Mbps.',
-                'Độ trễ HTTP ' + v.lat.toFixed(2) + ' ms.',
-                'Jitter ' + v.jit.toFixed(2) + ' ms.'
+                _('Hãy phân tích kết quả SpeedTest, giải thích tác động và đề xuất cách kiểm tra.'),
+                `${_('Tải xuống')} ${v.down.toFixed(2)} Mbps.`,
+                `${_('Tải lên')} ${v.up.toFixed(2)} Mbps.`,
+                `${_('Độ trễ HTTP')} ${v.lat.toFixed(2)} ms.`,
+                `Jitter ${v.jit.toFixed(2)} ms.`
             ].join(' ');
             el('askNetwork').hidden = false;
             el('review').hidden = false;
@@ -235,15 +236,15 @@
         const emptyRow = rows.querySelector('.empty-history');
         if (emptyRow) emptyRow.remove();
         const row = rows.insertRow(0);
-        for (const val of [new Date().toLocaleTimeString('vi-VN'), ...keys.map(k => v[k]?.toFixed(2) ?? '—'), title]) {
+        for (const val of [new Date().toLocaleTimeString(), ...keys.map(k => v[k]?.toFixed(2) ?? '—'), title]) {
             row.insertCell().textContent = val;
         }
         if (rows.rows.length > 10) rows.deleteRow(10);
 
-        el('speedType').textContent = error ? 'ĐO THẤT BẠI' : 'HOÀN TẤT';
+        el('speedType').textContent = error ? _('ĐO THẤT BẠI') : _('HOÀN TẤT');
         if (error) showSpeed(0, true);
         else showSpeed(v.up);
-        el('phase').textContent = error ? 'Phép đo bị gián đoạn' : 'Đã đo xong · Kết quả được cập nhật ở các chỉ số bên dưới';
+        el('phase').textContent = error ? _('Phép đo bị gián đoạn') : _('Đã đo xong · Kết quả được cập nhật ở các chỉ số bên dưới');
         el('go').disabled = false;
         busy = false;
     }

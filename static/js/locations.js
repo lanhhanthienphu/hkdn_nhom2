@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const _ = window.gettext || ((s) => s);
     const picker = document.querySelector("[data-location-picker]");
     const dataNode = document.getElementById("ticket-location-options");
     if (!picker || !dataNode) return;
@@ -10,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const options = JSON.parse(dataNode.textContent);
 
     function updateRooms(selectedValue = "") {
-        room.replaceChildren(new Option("Chọn phòng học", ""));
+        room.replaceChildren(new Option(_("Chọn phòng học"), ""));
 
         for (const item of options) {
             if (item.building_id === building.value) {

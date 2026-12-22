@@ -1,8 +1,8 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static i18n %}
 
-{% block title %}{{ ticket.code }} · Helpdesk Nhóm 2{% endblock %}
-{% block page_title %}Chi tiết sự cố {{ ticket.code }}{% endblock %}
+{% block title %}{{ ticket.code }} · Helpdesk{% endblock %}
+{% block page_title %}{% trans "Chi tiết sự cố" %} {{ ticket.code }}{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -43,8 +43,8 @@
 {% endblock %}
 
 {% block content %}
-<nav class="ticket-breadcrumb mb-3" aria-label="Đường dẫn">
-    <a href="{% url 'tickets:list' %}">Quản lý Ticket</a>
+<nav class="ticket-breadcrumb mb-3" aria-label="{% trans 'Đường dẫn' %}">
+    <a href="{% url 'tickets:list' %}">{% trans "Quản lý Ticket" %}</a>
     <span aria-hidden="true">/</span>
     <span aria-current="page">{{ ticket.code }}</span>
 </nav>
@@ -55,23 +55,23 @@
         <p class="eyebrow mb-1 text-primary">{{ ticket.code }} · {{ ticket.category_label }}</p>
         <h1 class="h2 fw-bold text-dark mb-1">{{ ticket.title }}</h1>
         <p class="text-muted small mb-0">
-            Tạo lúc {{ ticket.created_at|date:'H:i, d/m/Y' }} bởi <strong>{{ ticket.reporter }}</strong>
+            {% blocktrans with created=ticket.created_at|date:'H:i, d/m/Y' reporter=ticket.reporter %}Tạo lúc {{ created }} bởi <strong>{{ reporter }}</strong>{% endblocktrans %}
             {% if ticket.created_by.email %} ({{ ticket.created_by.email }}){% endif %}
-            {% if ticket_demo_enabled %} <span aria-hidden="true">·</span> Ticket xem thử{% endif %}
+            {% if ticket_demo_enabled %} <span aria-hidden="true">·</span> {% trans "Ticket xem thử" %}{% endif %}
         </p>
     </div>
     <div class="d-flex align-items-center gap-2 flex-wrap">
         <span class="status-pill status-{{ ticket.status }}">{{ ticket.status_label }}</span>
         {% if can_edit and not ticket_demo_enabled %}
             <a href="{% url 'tickets:edit' ticket.id %}" class="btn btn-outline-primary btn-sm">
-                <i class="bi bi-pencil-square me-1"></i>Chỉnh sửa
+                <i class="bi bi-pencil-square me-1"></i>{% trans "Chỉnh sửa" %}
             </a>
         {% endif %}
         {% if can_delete and not ticket_demo_enabled %}
-            <form method="post" action="{% url 'tickets:delete' ticket.id %}" class="d-inline" onsubmit="return confirm('Bạn có chắc chắn muốn xóa ticket {{ ticket.code }}? Hành động này không thể hoàn tác.');">
+            <form method="post" action="{% url 'tickets:delete' ticket.id %}" class="d-inline" onsubmit="return confirm('{% blocktrans with code=ticket.code %}Bạn có chắc chắn muốn xóa ticket {{ code }}? Hành động này không thể hoàn tác.{% endblocktrans %}');">
                 {% csrf_token %}
                 <button type="submit" class="btn btn-outline-danger btn-sm">
-                    <i class="bi bi-trash me-1"></i>Xóa ticket
+                    <i class="bi bi-trash me-1"></i>{% trans "Xóa ticket" %}
                 </button>
             </form>
         {% endif %}
@@ -80,17 +80,17 @@
 
 {% include 'tickets/_demo_banner.html' %}
 {% if incident_reporter_count > 1 %}
-<div class="alert alert-info">Đây là phiếu đại diện cho {{ incident_reporter_count }} người ghi nhận/theo dõi cùng sự cố. Cập nhật trạng thái tại đây sẽ thông báo tiến trình cho những người theo dõi. <a href="{% url 'tickets:progress' ticket.id %}">Xem tiến trình chung</a></div>
+<div class="alert alert-info">{% blocktrans with count=incident_reporter_count %}Đây là phiếu đại diện cho {{ count }} người ghi nhận/theo dõi cùng sự cố. Cập nhật trạng thái tại đây sẽ thông báo tiến trình cho những người theo dõi.{% endblocktrans %} <a href="{% url 'tickets:progress' ticket.id %}">{% trans "Xem tiến trình chung" %}</a></div>
 {% endif %}
 
 <!-- Thanh tiến độ 4 bước -->
 <section class="surface progress-panel mb-4" aria-labelledby="progress-heading">
-    <h2 id="progress-heading" class="h6 fw-bold mb-3">Tiến độ quy trình xử lý</h2>
+    <h2 id="progress-heading" class="h6 fw-bold mb-3">{% trans "Tiến độ quy trình xử lý" %}</h2>
     <ol class="ticket-progress">
         {% for step in ticket.steps %}
         <li class="{% if step.done %}step-done{% endif %}{% if step.current %} step-current{% endif %}"{% if step.current %} aria-current="step"{% endif %}>
             <span class="progress-number" aria-hidden="true">{{ forloop.counter }}</span>
-            <span>{{ step.label }}</span>
+            <span>{% trans step.label %}</span>
         </li>
         {% endfor %}
     </ol>
@@ -103,7 +103,7 @@
         <section class="surface mb-4" aria-labelledby="description-heading">
             <div class="surface-heading d-flex justify-content-between align-items-center">
                 <h2 id="description-heading" class="h6 fw-bold mb-0">
-                    <i class="bi bi-card-text text-primary me-2"></i>Mô tả chi tiết sự cố
+                    <i class="bi bi-card-text text-primary me-2"></i>{% trans "Mô tả chi tiết sự cố" %}
                 </h2>
                 <span class="badge-pastel badge-status-closed"><i class="bi bi-geo-alt"></i>{{ ticket.location }}</span>
             </div>
@@ -120,9 +120,9 @@
         <section id="conversation" class="surface" aria-labelledby="conversation-heading">
             <div class="surface-heading d-flex justify-content-between align-items-center">
                 <h2 id="conversation-heading" class="h6 fw-bold mb-0">
-                    <i class="bi bi-chat-dots text-primary me-2"></i>Nội dung trao đổi &amp; Phản hồi
+                    <i class="bi bi-chat-dots text-primary me-2"></i>{% trans "Nội dung trao đổi & Phản hồi" %}
                 </h2>
-                <span class="badge-pastel badge-status-closed">{{ replies|length }} phản hồi</span>
+                <span class="badge-pastel badge-status-closed">{{ replies|length }} {% trans "phản hồi" %}</span>
             </div>
             <div class="surface-body">
                 {% if replies %}
@@ -137,7 +137,7 @@
                                     <div>
                                         <strong>{{ reply.author }}</strong>
                                         {% if reply.role == 'staff' %}
-                                            <span class="badge-pastel badge-role-tech ms-1" style="font-size: 10.5px;">Kỹ thuật viên</span>
+                                            <span class="badge-pastel badge-role-tech ms-1" style="font-size: 10.5px;">{% trans "Kỹ thuật viên" %}</span>
                                         {% endif %}
                                     </div>
                                     <time datetime="{{ reply.at|date:'c' }}">{{ reply.at|date:'H:i, d/m/Y' }}</time>
@@ -150,7 +150,7 @@
                 {% else %}
                     <p class="conversation-empty text-muted text-center py-3">
                         <i class="bi bi-chat-square-text fs-4 d-block mb-1 text-secondary opacity-50"></i>
-                        Chưa có phản hồi nào. Bạn có thể gửi thông tin hoặc hướng dẫn bên dưới.
+                        {% trans "Chưa có phản hồi nào. Bạn có thể gửi thông tin hoặc hướng dẫn bên dưới." %}
                     </p>
                 {% endif %}
 
@@ -158,7 +158,7 @@
                     {% include 'tickets/_errors.html' %}
                     <div class="alert alert-secondary d-flex align-items-center gap-2 mb-0">
                         <i class="bi bi-lock-fill"></i>
-                        <div>Ticket đã đóng.{% if not is_admin %} Nếu gặp sự cố mới, bạn có thể <a href="{% url 'tickets:create' %}" class="fw-semibold">tạo ticket khác</a>.{% endif %}</div>
+                        <div>{% trans "Ticket đã đóng." %}{% if not is_admin %} {% url 'tickets:create' as create_url %}{% blocktrans with url=create_url %}Nếu gặp sự cố mới, bạn có thể <a href="{{ url }}" class="fw-semibold">tạo ticket khác</a>.{% endblocktrans %}{% endif %}</div>
                     </div>
                 {% else %}
                     <form method="post" class="reply-form" data-ticket-form>
@@ -166,11 +166,11 @@
                         {% include 'tickets/_errors.html' %}
                         {% include 'tickets/_field.html' with field=form.content %}
                         {% if ticket_demo_enabled %}
-                            <p class="form-text text-muted">Phản hồi chỉ được lưu để xem thử trong phiên này.</p>
+                            <p class="form-text text-muted">{% trans "Phản hồi chỉ được lưu để xem thử trong phiên này." %}</p>
                         {% endif %}
                         <div class="reply-actions mt-3 d-flex justify-content-end">
                             <button class="btn btn-primary" type="submit" data-submit-button>
-                                <i class="bi bi-send me-1"></i> {% if ticket_demo_enabled %}Thêm phản hồi xem thử{% else %}Gửi phản hồi{% endif %}
+                                <i class="bi bi-send me-1"></i> {% if ticket_demo_enabled %}{% trans "Thêm phản hồi xem thử" %}{% else %}{% trans "Gửi phản hồi" %}{% endif %}
                             </button>
                         </div>
                     </form>
@@ -181,23 +181,23 @@
     </div>
 
     <!-- CỘT BÊN PHẢI -->
-    <aside class="ticket-aside" aria-label="Thông tin và lịch sử ticket">
+    <aside class="ticket-aside" aria-label="{% trans 'Thông tin và lịch sử ticket' %}">
         {% if can_assign or can_claim or can_change_status %}
         <section class="surface aside-card mb-3">
             <h2 class="h6 fw-bold text-primary mb-3">
-                <i class="bi bi-sliders me-2"></i>Điều Phối &amp; Xử Lý
+                <i class="bi bi-sliders me-2"></i>{% trans "Điều Phối & Xử Lý" %}
             </h2>
 
             {% if can_assign %}
             <div class="mb-3 pb-3 border-bottom">
                 <label class="form-label fw-semibold small text-uppercase text-secondary mb-1">
-                    <i class="bi bi-person-gear me-1"></i>Phân công Kỹ thuật viên:
+                    <i class="bi bi-person-gear me-1"></i>{% trans "Phân công Kỹ thuật viên:" %}
                 </label>
                 <form method="post" action="{% url 'tickets:assign' ticket.id %}">
                     {% csrf_token %}
                     <div class="mb-2">
                         <select name="technician_id" class="form-select form-select-sm" required>
-                            <option value="">-- Chọn kỹ thuật viên --</option>
+                            <option value="">-- {% trans "Chọn kỹ thuật viên" %} --</option>
                             {% for tech in technicians %}
                                 <option value="{{ tech.id }}"{% if ticket.assigned_to_id == tech.id %} selected{% endif %}>
                                     {{ tech.get_full_name|default:tech.username }}
@@ -206,30 +206,30 @@
                         </select>
                     </div>
                     <div class="mb-2">
-                        <input type="text" name="note" class="form-control form-control-sm" placeholder="Ghi chú phân công (tùy chọn)…">
+                        <input type="text" name="note" class="form-control form-control-sm" placeholder="{% trans 'Ghi chú phân công (tùy chọn)…' %}">
                     </div>
                     <button type="submit" class="btn btn-primary btn-sm w-100">
-                        <i class="bi bi-save me-1"></i> Lưu phân công
+                        <i class="bi bi-save me-1"></i> {% trans "Lưu phân công" %}
                     </button>
                 </form>
                 {% if can_unassign %}
-                <form method="post" action="{% url 'tickets:unassign' ticket.id %}" class="mt-2" onsubmit="return confirm('Bỏ phân công kỹ thuật viên hiện tại cho ticket {{ ticket.code }}?');">
+                <form method="post" action="{% url 'tickets:unassign' ticket.id %}" class="mt-2" onsubmit="return confirm('{% blocktrans with code=ticket.code %}Bỏ phân công kỹ thuật viên hiện tại cho ticket {{ code }}?{% endblocktrans %}');">
                     {% csrf_token %}
                     <button type="submit" class="btn btn-outline-secondary btn-sm w-100">
-                        <i class="bi bi-person-dash me-1"></i> Bỏ phân công
+                        <i class="bi bi-person-dash me-1"></i> {% trans "Bỏ phân công" %}
                     </button>
                 </form>
                 {% endif %}
             </div>
             {% elif can_claim %}
             <div class="mb-3 pb-3 border-bottom">
-                <label class="form-label fw-semibold small text-uppercase text-secondary mb-1">Tiếp nhận ticket:</label>
+                <label class="form-label fw-semibold small text-uppercase text-secondary mb-1">{% trans "Tiếp nhận ticket:" %}</label>
                 <form method="post" action="{% url 'tickets:assign' ticket.id %}">
                     {% csrf_token %}
                     <input type="hidden" name="technician_id" value="{{ request.user.id }}">
-                    <input type="hidden" name="note" value="Kỹ thuật viên tự tiếp nhận xử lý sự cố.">
+                    <input type="hidden" name="note" value="{% trans 'Kỹ thuật viên tự tiếp nhận xử lý sự cố.' %}">
                     <button type="submit" class="btn btn-outline-primary btn-sm w-100">
-                        <i class="bi bi-hand-index-thumb me-1"></i> Nhận xử lý ticket này
+                        <i class="bi bi-hand-index-thumb me-1"></i> {% trans "Nhận xử lý ticket này" %}
                     </button>
                 </form>
             </div>
@@ -238,7 +238,7 @@
             {% if can_change_status %}
             <div>
                 <label class="form-label fw-semibold small text-uppercase text-secondary mb-1">
-                    <i class="bi bi-arrow-repeat me-1"></i>Cập nhật trạng thái:
+                    <i class="bi bi-arrow-repeat me-1"></i>{% trans "Cập nhật trạng thái:" %}
                 </label>
                 <form method="post" action="{% url 'tickets:change_status' ticket.id %}">
                     {% csrf_token %}
@@ -246,18 +246,18 @@
                         <select name="status" class="form-select form-select-sm" required>
                             {% if user_is_admin or user_is_tech %}
                                 {% for val, lbl in statuses %}
-                                    <option value="{{ val }}"{% if ticket.status == val %} selected{% endif %}>{{ lbl }}</option>
+                                    <option value="{{ val }}"{% if ticket.status == val %} selected{% endif %}>{% trans lbl %}</option>
                                 {% endfor %}
                             {% else %}
-                                <option value="closed">Đóng ticket này</option>
+                                <option value="closed">{% trans "Đóng ticket này" %}</option>
                             {% endif %}
                         </select>
                     </div>
                     <div class="mb-2">
-                        <input type="text" name="note" class="form-control form-control-sm" placeholder="Ghi chú cập nhật trạng thái…">
+                        <input type="text" name="note" class="form-control form-control-sm" placeholder="{% trans 'Ghi chú cập nhật trạng thái…' %}">
                     </div>
                     <button type="submit" class="btn btn-outline-success btn-sm w-100">
-                        <i class="bi bi-check2 me-1"></i> Lưu trạng thái mới
+                        <i class="bi bi-check2 me-1"></i> {% trans "Lưu trạng thái mới" %}
                     </button>
                 </form>
             </div>
@@ -267,32 +267,32 @@
 
         <!-- 2. THÔNG TIN TICKET -->
         <section class="surface aside-card mb-3">
-            <h2 class="h6 fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2"></i>Thông tin ticket</h2>
+            <h2 class="h6 fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2"></i>{% trans "Thông tin ticket" %}</h2>
             <dl class="ticket-properties">
                 <div>
-                    <dt>Mã ticket</dt>
+                    <dt>{% trans "Mã ticket" %}</dt>
                     <dd><span class="ticket-code-pill">{{ ticket.code }}</span></dd>
                 </div>
                 <div>
-                    <dt>Người gửi</dt>
+                    <dt>{% trans "Người gửi" %}</dt>
                     <dd>{{ ticket.reporter }}</dd>
                 </div>
                 {% if ticket.created_by.email %}
                 <div>
-                    <dt>Email người gửi</dt>
+                    <dt>{% trans "Email người gửi" %}</dt>
                     <dd class="text-truncate" title="{{ ticket.created_by.email }}">{{ ticket.created_by.email }}</dd>
                 </div>
                 {% endif %}
                 <div>
-                    <dt>Nhóm sự cố</dt>
+                    <dt>{% trans "Nhóm sự cố" %}</dt>
                     <dd>{{ ticket.category_label }}</dd>
                 </div>
                 <div>
-                    <dt>Vị trí</dt>
+                    <dt>{% trans "Vị trí" %}</dt>
                     <dd>{{ ticket.location }}</dd>
                 </div>
                 <div>
-                    <dt>Độ ưu tiên</dt>
+                    <dt>{% trans "Độ ưu tiên" %}</dt>
                     <dd>
                         <span class="badge-pastel badge-priority-{{ ticket.priority }}">
                             {% if ticket.priority == 'urgent' %}<i class="bi bi-exclamation-circle"></i>{% endif %}
@@ -301,28 +301,28 @@
                     </dd>
                 </div>
                 <div>
-                    <dt>Trạng thái</dt>
+                    <dt>{% trans "Trạng thái" %}</dt>
                     <dd>
                         <span class="badge-pastel badge-status-{{ ticket.status }}">{{ ticket.status_label }}</span>
                     </dd>
                 </div>
                 <div>
-                    <dt>Người phụ trách</dt>
+                    <dt>{% trans "Người phụ trách" %}</dt>
                     <dd>
                         {% if ticket_demo_enabled %}
-                            {% if ticket.status == 'new' %}Chưa phân công{% else %}Kỹ thuật viên (mẫu){% endif %}
+                            {% if ticket.status == 'new' %}{% trans "Chưa phân công" %}{% else %}{% trans "Kỹ thuật viên (mẫu)" %}{% endif %}
                         {% else %}
                             {{ ticket.assignee_name }}
                         {% endif %}
                     </dd>
                 </div>
                 <div>
-                    <dt>Thời gian tạo</dt>
+                    <dt>{% trans "Thời gian tạo" %}</dt>
                     <dd class="small text-muted font-monospace">{{ ticket.created_at|date:'H:i, d/m/Y' }}</dd>
                 </div>
                 {% if ticket.updated_at %}
                 <div>
-                    <dt>Cập nhật lần cuối</dt>
+                    <dt>{% trans "Cập nhật lần cuối" %}</dt>
                     <dd class="small text-muted font-monospace">{{ ticket.updated_at|date:'H:i, d/m/Y' }}</dd>
                 </div>
                 {% endif %}
@@ -332,7 +332,7 @@
         <!-- 3. LỊCH SỬ HOẠT ĐỘNG -->
         <section class="surface aside-card">
             <h2 class="h6 fw-bold mb-3">
-                <i class="bi bi-clock-history text-primary me-2"></i>Lịch sử hoạt động
+                <i class="bi bi-clock-history text-primary me-2"></i>{% trans "Lịch sử hoạt động" %}
             </h2>
 
             <ol class="activity-list mb-3">
@@ -346,7 +346,7 @@
 
             {% if histories %}
             <div class="mt-3 pt-3 border-top">
-                <h3 class="small fw-bold text-uppercase text-muted mb-3">Chi tiết Audit Log ({{ histories|length }})</h3>
+                <h3 class="small fw-bold text-uppercase text-muted mb-3">{% trans "Chi tiết Audit Log" %} ({{ histories|length }})</h3>
                 <div class="timeline-container">
                     {% for h in histories %}
                     <div class="timeline-item">
@@ -364,7 +364,7 @@
                             {% endif %}
                             {% if h.assigned_to %}
                                 <div class="text-primary mt-1">
-                                    <i class="bi bi-person-check me-1"></i>Gán KTV: {{ h.assigned_to.get_full_name|default:h.assigned_to.username }}
+                                    <i class="bi bi-person-check me-1"></i>{% trans "Gán KTV:" %} {{ h.assigned_to.get_full_name|default:h.assigned_to.username }}
                                 </div>
                             {% endif %}
                             {% if h.note %}

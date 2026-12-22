@@ -1,18 +1,19 @@
 {% extends 'accounts/auth_base.html' %}
-{% block title %}Đăng ký · HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Đăng ký" %} · {% trans "HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH" %}{% endblock %}
 {% block content %}
-<p class="eyebrow auth-stagger">BẮT ĐẦU SỬ DỤNG</p>
-<h1 class="auth-stagger">Tạo tài khoản</h1>
-<p class="auth-subtitle auth-stagger">Đăng ký bằng email <strong>@ut.edu.vn</strong> để gửi yêu cầu hỗ trợ và theo dõi tiến độ xử lý.</p>
+<p class="eyebrow auth-stagger">{% trans "BẮT ĐẦU SỬ DỤNG" %}</p>
+<h1 class="auth-stagger">{% trans "Tạo tài khoản" %}</h1>
+<p class="auth-subtitle auth-stagger">{% blocktrans %}Đăng ký bằng email <strong>@ut.edu.vn</strong> để gửi yêu cầu hỗ trợ và theo dõi tiến độ xử lý.{% endblocktrans %}</p>
 <form method="post" class="auth-form">
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ next }}">
     {% include 'tickets/_errors.html' %}
     {% for field in form %}{% include 'accounts/_auth_field.html' %}{% endfor %}
     <button class="btn btn-primary auth-submit auth-stagger" type="submit">
-        <span>Tạo tài khoản</span>
+        <span>{% trans "Tạo tài khoản" %}</span>
         <span aria-hidden="true">→</span>
     </button>
 </form>
-<p class="auth-switch auth-stagger">Đã có tài khoản? <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Đăng nhập</a></p>
+<p class="auth-switch auth-stagger">{% trans "Đã có tài khoản?" %} <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% trans "Đăng nhập" %}</a></p>
 {% endblock %}

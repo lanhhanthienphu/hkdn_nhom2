@@ -1,21 +1,22 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Kho kiến thức · Helpdesk{% endblock %}
+{% block title %}{% trans "Kho kiến thức" %} · Helpdesk{% endblock %}
 
-{% block page_title %}Kho kiến thức{% endblock %}
+{% block page_title %}{% trans "Kho kiến thức" %}{% endblock %}
 
 {% block content %}
 <section aria-labelledby="kb-heading">
     <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
         <div>
-            <h1 id="kb-heading" class="h3 fw-bold">Kho kiến thức</h1>
+            <h1 id="kb-heading" class="h3 fw-bold">{% trans "Kho kiến thức" %}</h1>
             <p class="text-secondary mb-0">
-                Hướng dẫn tự xử lý các sự cố mạng thường gặp.
+                {% trans "Hướng dẫn tự xử lý các sự cố mạng thường gặp." %}
             </p>
         </div>
         {% if can_manage_articles %}
         <a class="btn btn-primary" href="{% url 'kb:article_create' %}" data-kb-create-action>
-            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Tạo bài hướng dẫn
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> {% trans "Tạo bài hướng dẫn" %}
         </a>
         {% endif %}
     </div>
@@ -27,7 +28,7 @@
         role="search"
     >
         <label for="kb-search" class="form-label">
-            Tìm bài hướng dẫn
+            {% trans "Tìm bài hướng dẫn" %}
         </label>
 
         <div class="d-flex flex-wrap gap-2">
@@ -37,11 +38,11 @@
                 name="q"
                 value="{{ query }}"
                 class="form-control flex-grow-1 w-auto"
-                placeholder="Nhập từ khóa: Wi-Fi, VPN, máy in..."
+                placeholder="{% trans 'Nhập từ khóa: Wi-Fi, VPN, máy in...' %}"
             >
 
             <button type="submit" class="btn btn-primary">
-                Tìm kiếm
+                {% trans "Tìm kiếm" %}
             </button>
 
             {% if query %}
@@ -49,7 +50,7 @@
                 href="{% url 'kb:article_list' %}"
                 class="btn btn-outline-secondary"
             >
-                Xóa bộ lọc
+                {% trans "Xóa bộ lọc" %}
             </a>
             {% endif %}
         </div>
@@ -57,7 +58,7 @@
 
     {% if query %}
     <p class="text-secondary">
-        Kết quả tìm kiếm cho: <strong>{{ query }}</strong>
+        {% trans "Kết quả tìm kiếm cho:" %} <strong>{{ query }}</strong>
     </p>
     {% endif %}
     <div class="row g-4">
@@ -68,9 +69,9 @@
                     {% if can_manage_articles %}
                     <div class="mb-2">
                         {% if article.is_published %}
-                        <span class="badge text-bg-success">Đã xuất bản</span>
+                        <span class="badge text-bg-success">{% trans "Đã xuất bản" %}</span>
                         {% else %}
-                        <span class="badge text-bg-secondary">Bản nháp</span>
+                        <span class="badge text-bg-secondary">{% trans "Bản nháp" %}</span>
                         {% endif %}
                     </div>
                     {% endif %}
@@ -89,10 +90,10 @@
 
                     <div class="d-flex flex-wrap gap-2">
                         <a class="btn btn-outline-primary btn-sm" href="{% url 'kb:article_detail' article.pk %}">
-                            {% if article.is_published %}Đọc hướng dẫn{% else %}Xem bản nháp{% endif %}
+                            {% if article.is_published %}{% trans "Đọc hướng dẫn" %}{% else %}{% trans "Xem bản nháp" %}{% endif %}
                         </a>
                         {% if can_manage_articles %}
-                        <a class="btn btn-outline-secondary btn-sm" href="{% url 'kb:article_edit' article.pk %}">Chỉnh sửa</a>
+                        <a class="btn btn-outline-secondary btn-sm" href="{% url 'kb:article_edit' article.pk %}">{% trans "Chỉnh sửa" %}</a>
                         {% endif %}
                     </div>
                 </div>
@@ -102,17 +103,16 @@
         <div class="col-12">
             <div class="alert alert-info">
                 {% if query %}
-                    Không tìm thấy bài hướng dẫn phù hợp với “{{ query }}”.
-                    Hãy thử từ khóa khác.
+                    {% blocktrans with query=query %}Không tìm thấy bài hướng dẫn phù hợp với “{{ query }}”. Hãy thử từ khóa khác.{% endblocktrans %}
                 {% else %}
-                    {% if can_manage_articles %}Chưa có bài hướng dẫn. Hãy tạo bài viết đầu tiên.{% else %}Chưa có bài hướng dẫn được xuất bản.{% endif %}
+                    {% if can_manage_articles %}{% trans "Chưa có bài hướng dẫn. Hãy tạo bài viết đầu tiên." %}{% else %}{% trans "Chưa có bài hướng dẫn được xuất bản." %}{% endif %}
                 {% endif %}
             </div>
         </div>
         {% endfor %}
     </div>
     {% if page_obj.has_other_pages %}
-    <nav class="mt-4" aria-label="Phân trang bài hướng dẫn">
+    <nav class="mt-4" aria-label="{% trans 'Phân trang bài hướng dẫn' %}">
         <ul class="pagination justify-content-center flex-wrap">
             {% if page_obj.has_previous %}
             <li class="page-item">
@@ -120,14 +120,14 @@
                     class="page-link"
                     href="?q={{ query|urlencode }}&amp;page={{ page_obj.previous_page_number }}"
                 >
-                    Trang trước
+                    {% trans "Trang trước" %}
                 </a>
             </li>
             {% endif %}
 
             <li class="page-item active">
                 <span class="page-link" aria-current="page">
-                    Trang {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+                    {% blocktrans with current=page_obj.number total=page_obj.paginator.num_pages %}Trang {{ current }} / {{ total }}{% endblocktrans %}
                 </span>
             </li>
 
@@ -137,7 +137,7 @@
                     class="page-link"
                     href="?q={{ query|urlencode }}&amp;page={{ page_obj.next_page_number }}"
                 >
-                    Trang sau
+                    {% trans "Trang sau" %}
                 </a>
             </li>
             {% endif %}

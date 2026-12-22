@@ -16,6 +16,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET, require_http_methods, require_POST, require_safe
 
@@ -109,10 +110,10 @@ def get_category_stats(base_qs=None):
         else:
             unclassified += item['count']
 
-    labels = [label for _, label in Ticket.CATEGORY_CHOICES]
+    labels = [_(label) for _key, label in Ticket.CATEGORY_CHOICES]
     data = list(counts.values())
     if unclassified:
-        labels.append('Chưa xác định')
+        labels.append(_('Chưa xác định'))
         data.append(unclassified)
     return labels, data
 
@@ -384,7 +385,7 @@ def ticket_create(request):
                 }
                 tickets.append(ticket)
                 demo_store.save_tickets(request, tickets)
-                messages.success(request, 'Đã tạo ticket xem thử. Yêu cầu này chưa được gửi đến bộ phận kỹ thuật.')
+                messages.success(request, _('Đã tạo ticket xem thử. Yêu cầu này chưa được gửi đến bộ phận kỹ thuật.'))
                 return redirect('tickets:detail', ticket_id=ticket['id'])
         kb_query = {'network': 'Wi-Fi', 'vpn': 'VPN', 'printer': 'máy in', 'classroom_equipment': 'máy chiếu'}.get(form['category'].value(), '')
         return render(request, 'tickets/create.html', {'form': form, 'kb_query': kb_query, 'ticket_demo_enabled': True})
@@ -410,11 +411,11 @@ def ticket_create(request):
         else:
             if getattr(ticket, 'incident_duplicate', False):
                 auto_triage_ticket(ticket, get_technicians_queryset(), save=True)
-                messages.info(request, incident_message(ticket) + ' Bạn đang theo dõi phiếu đại diện; không tạo thêm phiếu trùng.')
+                messages.info(request, incident_message(ticket) + ' ' + _('Bạn đang theo dõi phiếu đại diện; không tạo thêm phiếu trùng.'))
                 return redirect('tickets:progress', ticket_id=ticket.id)
 
             auto_triage_ticket(ticket, get_technicians_queryset(), save=True)
-            messages.success(request, 'Đã tạo yêu cầu hỗ trợ thành công. Hệ thống đã tự động phân loại và chuyển đến kỹ thuật viên.')
+            messages.success(request, _('Đã tạo yêu cầu hỗ trợ thành công. Hệ thống đã tự động phân loại và chuyển đến kỹ thuật viên.'))
             return redirect('tickets:detail', ticket_id=ticket.id)
 
     kb_query = {'network': 'Wi-Fi', 'vpn': 'VPN', 'printer': 'máy in', 'classroom_equipment': 'máy chiếu'}.get(form['category'].value(), '')
@@ -445,7 +446,7 @@ def incident_follow(request):
         raise Http404
     form = IncidentLookupForm(request.POST)
     if not form.is_valid():
-        messages.error(request, 'Hãy chọn nhóm sự cố và vị trí hợp lệ để theo dõi.')
+        messages.error(request, _('Hãy chọn nhóm sự cố và vị trí hợp lệ để theo dõi.'))
         return redirect('tickets:create')
     try:
         ticket = follow_existing_incident(
@@ -453,12 +454,12 @@ def incident_follow(request):
         )
     except DatabaseError:
         logger.exception('Could not follow incident for user %s', request.user.pk)
-        messages.error(request, 'Chưa đăng ký được tiến trình. Vui lòng thử lại.')
+        messages.error(request, _('Chưa đăng ký được tiến trình. Vui lòng thử lại.'))
         return redirect('tickets:create')
     if ticket is None:
-        messages.info(request, 'Sự cố trước đã kết thúc. Bạn có thể tạo phiếu cho sự cố mới.')
+        messages.info(request, _('Sự cố trước đã kết thúc. Bạn có thể tạo phiếu cho sự cố mới.'))
         return redirect('tickets:create')
-    messages.info(request, incident_message(ticket) + ' Bạn đã đăng ký theo dõi tiến trình xử lý.')
+    messages.info(request, incident_message(ticket) + ' ' + _('Bạn đã đăng ký theo dõi tiến trình xử lý.'))
     return redirect('tickets:progress', ticket_id=ticket.pk)
 
 
@@ -477,7 +478,7 @@ def incident_progress(request, ticket_id):
     status_labels = dict(Ticket.STATUS_CHOICES)
     for entry in ticket.histories.order_by('created_at', 'pk'):
         if entry.old_status and entry.old_status != entry.new_status:
-            timeline.append({'status': status_labels.get(entry.new_status, entry.new_status), 'at': entry.created_at})
+            timeline.append({'status': _(status_labels.get(entry.new_status, entry.new_status)), 'at': entry.created_at})
     return render(request, 'tickets/incident_progress.html', {
         'incident': {'id': ticket.pk, 'code': ticket.code, 'category': ticket.category_label,
                      'location': ticket.location, 'status': ticket.status,
@@ -512,7 +513,7 @@ def ticket_detail(request, ticket_id):
                                           'content': form.cleaned_data['content'],
                                           'at': timezone.now().isoformat()})
                 demo_store.save_tickets(request, tickets)
-                messages.success(request, 'Đã thêm phản hồi xem thử. Nội dung chưa được gửi đến kỹ thuật viên.')
+                messages.success(request, _('Đã thêm phản hồi xem thử. Nội dung chưa được gửi đến kỹ thuật viên.'))
                 return redirect(reverse('tickets:detail', args=[ticket_id]) + '#conversation')
         return render(request, 'tickets/detail.html', {'ticket': demo_store.present(ticket), 'form': form, 'ticket_demo_enabled': True})
 
@@ -546,7 +547,7 @@ def ticket_detail(request, ticket_id):
             form.add_error(None, 'Chưa gửi được phản hồi. Nội dung của bạn vẫn được giữ bên dưới; vui lòng thử lại.')
         else:
             if not form.errors:
-                messages.success(request, 'Đã thêm phản hồi thành công.')
+                messages.success(request, _('Đã thêm phản hồi thành công.'))
                 return redirect(reverse('tickets:detail', args=[ticket_id]) + '#conversation')
 
     user_admin = is_admin_user(request.user)
@@ -603,9 +604,9 @@ def ticket_edit(request, ticket_id):
             form.add_error(None, error)
         else:
             if changed:
-                messages.success(request, f'Đã cập nhật thông tin ticket {ticket.code}.')
+                messages.success(request, _('Đã cập nhật thông tin ticket %(code)s.') % {'code': ticket.code})
             else:
-                messages.info(request, 'Không có thông tin nào thay đổi.')
+                messages.info(request, _('Không có thông tin nào thay đổi.'))
             return redirect('tickets:detail', ticket_id=ticket.id)
 
     return render(request, 'tickets/edit.html', {
@@ -637,7 +638,7 @@ def ticket_delete(request, ticket_id):
         if not ticket.can_delete(request.user):
             return HttpResponseForbidden('Phiếu đại diện đang được nhiều người theo dõi, không thể xóa.')
         ticket.delete()
-    messages.success(request, f'Đã xóa ticket {code} thành công.')
+    messages.success(request, _('Đã xóa ticket %(code)s thành công.') % {'code': code})
 
     next_url = _safe_next_url(request)
     if next_url:
@@ -702,9 +703,9 @@ def ticket_assign(request, ticket_id):
         messages.error(request, ' '.join(error.messages))
     else:
         if changed:
-            messages.success(request, f"Đã phân công ticket cho kỹ thuật viên {tech.get_full_name() or tech.username}.")
+            messages.success(request, _('Đã phân công ticket cho kỹ thuật viên %(name)s.') % {'name': tech.get_full_name() or tech.username})
         else:
-            messages.info(request, 'Ticket đã được phân công cho người này.')
+            messages.info(request, _('Ticket đã được phân công cho người này.'))
 
     next_url = _safe_next_url(request)
     if next_url:
@@ -729,9 +730,9 @@ def ticket_unassign(request, ticket_id):
         messages.error(request, ' '.join(error.messages))
     else:
         if changed:
-            messages.success(request, 'Đã bỏ phân công kỹ thuật viên.')
+            messages.success(request, _('Đã bỏ phân công kỹ thuật viên.'))
         else:
-            messages.info(request, 'Ticket hiện chưa có kỹ thuật viên phụ trách.')
+            messages.info(request, _('Ticket hiện chưa có kỹ thuật viên phụ trách.'))
 
     next_url = _safe_next_url(request)
     if next_url:
@@ -767,9 +768,9 @@ def ticket_change_status(request, ticket_id):
         messages.error(request, ' '.join(error.messages))
     else:
         if changed:
-            messages.success(request, f"Đã cập nhật trạng thái thành {ticket.status_label}.")
+            messages.success(request, _('Đã cập nhật trạng thái thành %(status)s.') % {'status': ticket.status_label})
         else:
-            messages.info(request, 'Trạng thái ticket không thay đổi.')
+            messages.info(request, _('Trạng thái ticket không thay đổi.'))
 
     next_url = _safe_next_url(request)
     if next_url:
@@ -817,12 +818,12 @@ def admin_dashboard(request):
 
     chart_data = {
         'status': {
-            'labels': ['Open – Mới tiếp nhận', 'In Progress – Đang xử lý', 'Resolved – Đã giải quyết', 'Closed – Đã đóng'],
+            'labels': [_('Open – Mới tiếp nhận'), _('In Progress – Đang xử lý'), _('Resolved – Đã giải quyết'), _('Closed – Đã đóng')],
             'data': [stats['open'], stats['in_progress'], stats['resolved'], stats['closed']],
             'colors': ['#007888', '#F8B828', '#086070', '#8DA5A9'],
         },
         'priority': {
-            'labels': ['Low – Thấp', 'Medium – Trung bình', 'High – Cao', 'Critical – Nghiêm trọng'],
+            'labels': [_('Low – Thấp'), _('Medium – Trung bình'), _('High – Cao'), _('Critical – Nghiêm trọng')],
             'data': [priority_stats['low'], priority_stats['normal'], priority_stats['high'], priority_stats['urgent']],
             'colors': ['#8DA5A9', '#007888', '#F8B828', '#005C68'],
         },
@@ -1079,12 +1080,12 @@ def _report_context(form, base_qs, technicians, resolution_page=None):
 
     chart_data = {
         'status': {
-            'labels': ['Chờ xử lý (Open)', 'Đang xử lý (In Progress)', 'Đã giải quyết (Resolved)', 'Đã đóng (Closed)'],
+            'labels': [_('Chờ xử lý (Open)'), _('Đang xử lý (In Progress)'), _('Đã giải quyết (Resolved)'), _('Đã đóng (Closed)')],
             'data': [stats['open'], stats['in_progress'], stats['resolved'], stats['closed']],
             'colors': ['#007888', '#F8B828', '#086070', '#8DA5A9'],
         },
         'priority': {
-            'labels': ['Thấp (Low)', 'Bình thường (Normal)', 'Cao (High)', 'Khẩn cấp (Critical)'],
+            'labels': [_('Thấp (Low)'), _('Bình thường (Normal)'), _('Cao (High)'), _('Khẩn cấp (Critical)')],
             'data': [priority_stats['low'], priority_stats['normal'], priority_stats['high'], priority_stats['urgent']],
             'colors': ['#8DA5A9', '#007888', '#F8B828', '#005C68'],
         },
