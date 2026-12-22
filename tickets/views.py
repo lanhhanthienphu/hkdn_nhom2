@@ -373,7 +373,7 @@ def ticket_create(request):
                 data = form.cleaned_data
                 attachment = data.get('attachment')
                 now = timezone.now().isoformat()
-                auto_priority = detect_priority(data['title'], data['description'])
+                auto_priority = data.get('priority') or detect_priority(data['title'], data['description'])
                 ticket = {
                     'id': max((t['id'] for t in tickets), default=1000) + 1,
                     **{key: data[key] for key in ('title', 'description', 'category', 'location')},
@@ -403,6 +403,12 @@ def ticket_create(request):
     if request.method == 'POST' and form.is_valid():
         try:
             ticket = create_ticket_with_attachment(author=request.user, data=form.cleaned_data)
+            auto_triage_ticket(
+                ticket,
+                get_technicians_queryset(),
+                save=True,
+                preserve_priority=bool(form.cleaned_data.get('priority')),
+            )
         except ValidationError as exc:
             form.add_error('attachment', exc)
         except (OSError, DatabaseError):
@@ -410,11 +416,9 @@ def ticket_create(request):
             form.add_error(None, 'Chưa lưu được ticket. Vui lòng thử lại; nếu có tệp đính kèm, hãy chọn lại tệp.')
         else:
             if getattr(ticket, 'incident_duplicate', False):
-                auto_triage_ticket(ticket, get_technicians_queryset(), save=True)
                 messages.info(request, incident_message(ticket) + ' ' + _('Bạn đang theo dõi phiếu đại diện; không tạo thêm phiếu trùng.'))
                 return redirect('tickets:progress', ticket_id=ticket.id)
 
-            auto_triage_ticket(ticket, get_technicians_queryset(), save=True)
             messages.success(request, _('Đã tạo yêu cầu hỗ trợ thành công. Hệ thống đã tự động phân loại và chuyển đến kỹ thuật viên.'))
             return redirect('tickets:detail', ticket_id=ticket.id)
 
@@ -593,13 +597,17 @@ def ticket_edit(request, ticket_id):
     initial = {
         'title': ticket.title,
         'category': ticket.category,
+        'priority': ticket.priority,
         'location': ticket.location,
         'description': ticket.description,
     }
     form = TicketEditForm(request.POST if request.method == 'POST' else None, initial=initial)
     if request.method == 'POST' and form.is_valid():
         try:
-            changed = ticket.update_details(data=form.cleaned_data, by=request.user)
+            edit_data = dict(form.cleaned_data)
+            if not edit_data.get('priority'):
+                edit_data['priority'] = ticket.priority
+            changed = ticket.update_details(data=edit_data, by=request.user)
         except ValidationError as error:
             form.add_error(None, error)
         else:

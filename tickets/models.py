@@ -274,7 +274,7 @@ class Ticket(models.Model):
             current = self.locked_current(database)
             if current.status == 'closed':
                 raise ValidationError('Không thể phân công kỹ thuật viên cho ticket đã đóng.')
-            if current.assigned_to_id == tech.pk:
+            if current.assigned_to_id == tech.pk and current.status != 'new':
                 self.refresh_from_db(using=database)
                 return False
             old_status = current.status

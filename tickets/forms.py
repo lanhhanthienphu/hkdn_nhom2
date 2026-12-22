@@ -117,6 +117,9 @@ class TicketForm(LocationFormMixin, forms.Form):
     category = forms.ChoiceField(
         label=_('Nhóm sự cố'), choices=[('', _('Chọn nhóm sự cố'))] + Ticket.CATEGORY_CHOICES,
         widget=forms.Select(attrs={'class': 'form-select'}))
+    priority = forms.ChoiceField(
+        label=_('Độ ưu tiên'), choices=Ticket.PRIORITY_CHOICES, required=False,
+        widget=forms.Select(attrs={'class': 'form-select'}))
     location = forms.CharField(
         label=_('Phòng / vị trí xảy ra sự cố'), max_length=100,
         widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': _('Ví dụ: Tòa A, phòng A.201')}))
@@ -158,6 +161,9 @@ class TicketEditForm(LocationFormMixin, forms.Form):
         widget=forms.TextInput(attrs={'class': 'form-control'}))
     category = forms.ChoiceField(
         label=_('Nhóm sự cố'), choices=Ticket.CATEGORY_CHOICES,
+        widget=forms.Select(attrs={'class': 'form-select'}))
+    priority = forms.ChoiceField(
+        label=_('Độ ưu tiên'), choices=Ticket.PRIORITY_CHOICES, required=False,
         widget=forms.Select(attrs={'class': 'form-select'}))
     location = forms.CharField(
         label=_('Phòng / vị trí xảy ra sự cố'), max_length=100,

@@ -61,21 +61,21 @@ def get_least_loaded_technician(technicians_qs):
     )
 
 
-def auto_triage_ticket(ticket, technicians_qs, save: bool = True):
+def auto_triage_ticket(ticket, technicians_qs, save: bool = True, preserve_priority: bool = False):
     """
-    Tự động gán priority (không cho user chọn) và tự phân công kỹ thuật viên.
+    Tự động gán priority (nếu chưa chỉ định) và tự phân công kỹ thuật viên.
     """
-    reporter_count = IncidentSubscription.objects.filter(group__representative=ticket).count()
-    new_priority = detect_priority(
-        title=ticket.title,
-        description=ticket.description,
-        reporter_count=reporter_count,
-    )
-
     update_fields = []
-    if ticket.priority != new_priority:
-        ticket.priority = new_priority
-        update_fields.append("priority")
+    if not preserve_priority:
+        reporter_count = IncidentSubscription.objects.filter(group__representative=ticket).count()
+        new_priority = detect_priority(
+            title=ticket.title,
+            description=ticket.description,
+            reporter_count=reporter_count,
+        )
+        if ticket.priority != new_priority:
+            ticket.priority = new_priority
+            update_fields.append("priority")
 
     assigned_tech = None
     if ticket.assigned_to_id is None:
