@@ -595,6 +595,9 @@ msgstr "Specify the exact room or location where the incident occurred."
 msgid "Giao diện hiển thị"
 msgstr "Display Theme"
 
+msgid "Giao diện pastel dễ thương với hình ảnh Usagi và hiệu ứng sinh động."
+msgstr "Cute pastel interface featuring Usagi artwork and lively animations."
+
 msgid "Giao kỹ thuật viên"
 msgstr "Assign Technician"
 
@@ -711,6 +714,9 @@ msgstr "PERSONAL WORKSPACE"
 
 msgid "KHÔNG GIAN KỸ THUẬT VIÊN"
 msgstr "TECHNICIAN WORKSPACE"
+
+msgid "Kem mật ong ấm áp, dễ thương."
+msgstr "Warm honey cream, cute & cozy."
 
 msgid "Khi cần hỗ trợ, hãy tạo ticket để theo dõi quá trình xử lý."
 msgstr "When you need assistance, create a ticket to track resolution progress."
@@ -1755,6 +1761,9 @@ msgstr "From Date must be on or before To Date."
 
 msgid "Tự động chuyển đổi Sáng/Tối theo cài đặt của thiết bị."
 msgstr "Automatically switches Light/Dark based on your device settings."
+
+msgid "Usagi Theme"
+msgstr "Usagi Theme"
 
 msgid "VPN báo lỗi"
 msgstr "VPN error"

@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="{% trans 'Hệ thống Hỗ trợ Kỹ thuật UTH (UTH IT Helpdesk) — Tiếp nhận và xử lý sự cố kỹ thuật tập trung.' %}">
     <title>{% block title %}{% trans "HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH" %}{% endblock %}</title>
-    <script>(function(){try{var g=function(k,c,v,d){var x=localStorage.getItem(k);if(x&&v[x])return x;var m=document.cookie.match(new RegExp('(?:^|;\\s*)'+c+'=([^;]+)'));if(m&&v[m[1]])return m[1];return d;};var s=g('helpdesk.season','helpdesk_season',{spring:1,summer:1,autumn:1,winter:1,classic:1},'summer');var md=g('helpdesk.theme','helpdesk_theme',{light:1,dark:1,system:1},'light');var mo=g('helpdesk.motion','helpdesk_motion',{on:1,off:1},'on');var t=(md==='dark'||md==='light')?md:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.dataset.season=s;r.dataset.themeMode=md;r.dataset.theme=t;r.dataset.bsTheme=t;r.dataset.motion=mo;r.style.colorScheme=t;}catch(e){}})();</script>
-    <style>:root{--bg-spring:url("{% static 'images/season 4/xuan.jpg' %}");--bg-summer:url("{% static 'images/season 4/ha.jpg' %}");--bg-autumn:url("{% static 'images/season 4/thu.jpg' %}");--bg-winter:url("{% static 'images/season 4/dong.jpg' %}");}</style>
+    <script>(function(){try{var g=function(k,c,v,d){var x=localStorage.getItem(k);if(x&&v[x])return x;var m=document.cookie.match(new RegExp('(?:^|;\\s*)'+c+'=([^;]+)'));if(m&&v[m[1]])return m[1];return d;};var s=g('helpdesk.season','helpdesk_season',{spring:1,summer:1,autumn:1,winter:1,classic:1,usagi:1},'summer');var md=g('helpdesk.theme','helpdesk_theme',{light:1,dark:1,system:1},'light');var mo=g('helpdesk.motion','helpdesk_motion',{on:1,off:1},'on');var t=(md==='dark'||md==='light')?md:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var r=document.documentElement;r.dataset.season=s;r.dataset.themeMode=md;r.dataset.theme=t;r.dataset.bsTheme=t;r.dataset.motion=mo;r.style.colorScheme=t;}catch(e){}})();</script>
+    <style>:root{--bg-spring:url("{% static 'images/season 4/xuan.jpg' %}");--bg-summer:url("{% static 'images/season 4/ha.jpg' %}");--bg-autumn:url("{% static 'images/season 4/thu.jpg' %}");--bg-winter:url("{% static 'images/season 4/dong.jpg' %}");--bg-usagi:url("{% static 'images/season 4/usagi.png' %}");}</style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap">
     <link href="{% static 'vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="{% static 'css/site.css' %}?v=uth-2">
@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="{% static 'css/chatbot.css' %}?v=uth-1">
     {% block extra_css %}{% endblock %}
     <link rel="stylesheet" href="{% static 'css/dark-mode.css' %}?v=uth-3">
-    <link rel="stylesheet" href="{% static 'css/themes-4seasons.css' %}?v=3">
+    <link rel="stylesheet" href="{% static 'css/themes-4seasons.css' %}?v=4">
     <link rel="stylesheet" href="{% static 'css/navigation-large.css' %}?v=large4-d6e7e31250">
     <link rel="stylesheet" href="{% static 'css/mobile-responsive.css' %}?v=6">
 </head>
@@ -148,6 +148,15 @@
             </div>
             {% endif %}
 
+            <div class="usagi-sidebar-mascot" aria-hidden="true">
+                <div class="usagi-mascot-frame">
+                    <img src="{% static 'images/season 4/usagi.png' %}" alt="" class="usagi-mascot-img">
+                    <span class="usagi-sparkle usagi-sparkle-1">✦</span>
+                    <span class="usagi-sparkle usagi-sparkle-2">✦</span>
+                </div>
+                <span class="usagi-mascot-caption">Usagi · UTH</span>
+            </div>
+
             <div class="sidebar-footer">
                 <span class="group-dot" aria-hidden="true"></span>
                 <span class="sidebar-footer-text">{% trans "HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH" %}</span>
@@ -250,7 +259,7 @@
     <script src="{% url 'javascript-catalog' %}"></script>
     <script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
     <script src="{% static 'js/theme.js' %}?v=dark-2" defer></script>
-    <script src="{% static 'js/theme-customizer.js' %}?v=3" defer></script>
+    <script src="{% static 'js/theme-customizer.js' %}?v=4" defer></script>
     <script src="{% static 'js/site.js' %}?v=saas-1" defer></script>
     <script src="{% static 'js/chatbot.js' %}?v=ai-4" defer></script>
     {% block extra_js %}{% endblock %}

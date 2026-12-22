@@ -51,10 +51,10 @@ class SettingsAndI18nTests(TestCase):
         self.assertNotIn('data-season-canvas="preview"', html)
         self.assertIn('data-season-canvas="sidebar"', html)
         self.assertIn('class="sidebar-season-bg"', html)
-        for season in ("spring", "summer", "autumn", "winter", "classic"):
+        for season in ("spring", "summer", "autumn", "winter", "classic", "usagi"):
             self.assertIn(f'data-select-season="{season}"', html)
             self.assertIn(f'data-quick-apply-season="{season}"', html)
-        for img_path in ("xuan.jpg", "ha.jpg", "thu.jpg", "dong.jpg", "uth-logo.png"):
+        for img_path in ("xuan.jpg", "ha.jpg", "thu.jpg", "dong.jpg", "uth-logo.png", "usagi.png"):
             self.assertIn(img_path, html)
         for mode in ("light", "dark", "system"):
             self.assertIn(f'data-select-mode="{mode}"', html)
@@ -193,7 +193,38 @@ class SettingsAndI18nTests(TestCase):
             self.assertIn("--bg-summer:", auth_html)
             self.assertIn("--bg-autumn:", auth_html)
             self.assertIn("--bg-winter:", auth_html)
+            self.assertIn("--bg-usagi:", auth_html)
             self.assertIn("themes-4seasons.css", auth_html)
             self.assertIn("theme-customizer.js", auth_html)
             self.assertIn('class="auth-season-bg"', auth_html)
             self.assertIn('data-season-canvas="auth"', auth_html)
+
+    def test_usagi_theme_persistence_and_translation(self):
+        self.client.force_login(self.user)
+        resp = self.client.post(
+            reverse("settings"),
+            {
+                "action": "save_appearance",
+                "season": "usagi",
+                "theme": "light",
+                "motion": "on",
+            },
+        )
+        self.assertEqual(resp.status_code, 302)
+        self.assertEqual(resp.cookies["helpdesk_season"].value, "usagi")
+        self.assertEqual(self.client.session.get("helpdesk_season"), "usagi")
+
+        home_html = self.client.get(reverse("tickets:home")).content.decode("utf-8")
+        self.assertIn("usagi-hero-mascot", home_html)
+        self.assertIn("usagi-sidebar-mascot", home_html)
+        self.assertIn("usagi.png", home_html)
+
+        en_resp = self.client.post(
+            reverse("set_language"),
+            {"language": "en", "next": reverse("settings")},
+            follow=True,
+        )
+        self.assertEqual(en_resp.status_code, 200)
+        en_settings_html = en_resp.content.decode("utf-8")
+        self.assertIn("Usagi Theme", en_settings_html)
+        self.assertIn("Warm honey cream, cute & cozy.", en_settings_html)

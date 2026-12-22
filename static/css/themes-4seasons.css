@@ -79,6 +79,21 @@
     background: transparent;
 }
 
+[data-season="usagi"] .sidebar-season-bg {
+    background-image: var(--bg-usagi, none);
+    background-position: center 45%;
+    opacity: 0.42;
+}
+[data-season="usagi"][data-theme="light"] .sidebar-season-bg::after {
+    background: linear-gradient(180deg, rgba(240, 204, 118, 0.88) 0%, rgba(232, 185, 79, 0.90) 55%, rgba(214, 166, 61, 0.94) 100%);
+}
+[data-season="usagi"][data-theme="dark"] .sidebar-season-bg {
+    opacity: 0.35;
+}
+[data-season="usagi"][data-theme="dark"] .sidebar-season-bg::after {
+    background: linear-gradient(180deg, rgba(38, 28, 20, 0.90) 0%, rgba(30, 22, 16, 0.94) 60%, rgba(22, 16, 12, 0.97) 100%);
+}
+
 /* ── HOME HERO BANNER (.welcome-panel) 5-THEME SYNC ── */
 .welcome-panel {
     position: relative;
@@ -186,6 +201,21 @@
     background: transparent;
 }
 
+[data-season="usagi"] .hero-season-bg {
+    background-color: #FFB66D;
+    background-image: var(--bg-usagi, none);
+    background-position: center 44%;
+}
+[data-season="usagi"][data-theme="light"] .hero-season-bg::after {
+    background: linear-gradient(135deg, rgba(255, 182, 109, 0.86) 0%, rgba(255, 217, 102, 0.84) 100%);
+}
+[data-season="usagi"][data-theme="dark"] .hero-season-bg {
+    background-color: #5A3519;
+}
+[data-season="usagi"][data-theme="dark"] .hero-season-bg::after {
+    background: linear-gradient(135deg, rgba(74, 42, 18, 0.88) 0%, rgba(114, 68, 22, 0.84) 100%);
+}
+
 .welcome-panel .eyebrow {
     color: var(--uth-gold, #F8B828) !important;
 }
@@ -203,15 +233,46 @@
     border-color: var(--uth-gold, #F8B828);
 }
 
-.welcome-panel .btn-outline-light {
-    border-color: rgba(255, 255, 255, 0.65);
-    color: #FFFFFF;
+.welcome-panel .welcome-actions .btn-outline-light.guide-button {
+    position: relative;
+    z-index: 1;
+    opacity: 1;
+    background-color: var(--hero-btn-secondary-bg, #FFFFFF);
+    color: var(--hero-btn-secondary-color, #0B2E59);
+    border: 1.5px solid var(--hero-btn-secondary-border, #1E6FA8);
+    border-radius: 10px;
+    padding: 10px 18px;
+    min-height: 42px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.welcome-panel .btn-outline-light:hover {
-    background: rgba(255, 255, 255, 0.16);
-    border-color: #FFFFFF;
-    color: #FFFFFF;
+.welcome-panel .welcome-actions .btn-outline-light.guide-button i,
+.welcome-panel .welcome-actions .btn-outline-light.guide-button svg {
+    color: currentColor;
+}
+
+.welcome-panel .welcome-actions .btn-outline-light.guide-button:hover {
+    background-color: var(--hero-btn-secondary-hover-bg, #EFF7FC);
+    color: var(--hero-btn-secondary-color, #0B2E59);
+    border-color: var(--hero-btn-secondary-hover-border, #0B2E59);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+}
+
+.welcome-panel .welcome-actions .btn-outline-light.guide-button:focus-visible {
+    outline: 2px solid var(--hero-btn-secondary-hover-border, #0B2E59);
+    outline-offset: 2px;
+}
+
+.welcome-panel .welcome-actions .btn-outline-light.guide-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
 }
 
 .season-canvas {
@@ -248,6 +309,11 @@
    ========================================================================== */
 [data-season="spring"] {
     --theme-bg-image: var(--bg-spring, none);
+    --hero-btn-secondary-bg: #FFFDF5;
+    --hero-btn-secondary-color: #0D4A3A;
+    --hero-btn-secondary-border: #2A7F6E;
+    --hero-btn-secondary-hover-bg: #F1FAF6;
+    --hero-btn-secondary-hover-border: #0D4A3A;
 }
 [data-season="spring"][data-theme="light"] {
     --uth-primary: #0D8A72;
@@ -314,6 +380,11 @@
    ========================================================================== */
 [data-season="summer"] {
     --theme-bg-image: var(--bg-summer, none);
+    --hero-btn-secondary-bg: #FFFFFF;
+    --hero-btn-secondary-color: #0B2E59;
+    --hero-btn-secondary-border: #1E6FA8;
+    --hero-btn-secondary-hover-bg: #EFF7FC;
+    --hero-btn-secondary-hover-border: #0B2E59;
 }
 [data-season="summer"][data-theme="light"] {
     --uth-primary: #007888;
@@ -385,6 +456,11 @@
    ========================================================================== */
 [data-season="autumn"] {
     --theme-bg-image: var(--bg-autumn, none);
+    --hero-btn-secondary-bg: #FFF8EC;
+    --hero-btn-secondary-color: #4A2E14;
+    --hero-btn-secondary-border: #A86B2D;
+    --hero-btn-secondary-hover-bg: #FCEFD8;
+    --hero-btn-secondary-hover-border: #4A2E14;
 }
 [data-season="autumn"][data-theme="light"] {
     --uth-primary: #0F6B73;
@@ -451,6 +527,11 @@
    ========================================================================== */
 [data-season="winter"] {
     --theme-bg-image: var(--bg-winter, none);
+    --hero-btn-secondary-bg: #FFFFFF;
+    --hero-btn-secondary-color: #12324A;
+    --hero-btn-secondary-border: #4A7A9B;
+    --hero-btn-secondary-hover-bg: #EEF6FB;
+    --hero-btn-secondary-hover-border: #12324A;
 }
 [data-season="winter"][data-theme="light"] {
     --uth-primary: #0F6C82;
@@ -524,6 +605,11 @@
    ========================================================================== */
 [data-season="classic"] {
     --theme-bg-image: none;
+    --hero-btn-secondary-bg: #FFFFFF;
+    --hero-btn-secondary-color: #00545F;
+    --hero-btn-secondary-border: #006B78;
+    --hero-btn-secondary-hover-bg: #EEF7F8;
+    --hero-btn-secondary-hover-border: #00545F;
     --radius-sm: 4px;
     --radius-md: 6px;
     --radius-lg: 8px;
@@ -608,21 +694,473 @@
 }
 
 /* ==========================================================================
-   APPEARANCE GALLERY CARDS (5 THEMES) — 5-COLUMN RESPONSIVE GRID
+   6. USAGI THEME (Pastel Cream & Honey) — LIGHT & DARK
    ========================================================================== */
-.theme-gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 14px;
+[data-season="usagi"] {
+    --theme-bg-image: var(--bg-usagi, none);
+    --hero-btn-secondary-bg: #FFF9E6;
+    --hero-btn-secondary-color: #493729;
+    --hero-btn-secondary-border: #C08924;
+    --hero-btn-secondary-hover-bg: #FFF1CC;
+    --hero-btn-secondary-hover-border: #9A6814;
+    font-family: "Be Vietnam Pro", "Nunito", "Inter", system-ui, -apple-system, sans-serif;
 }
 
-@media (max-width: 1199.98px) {
-    .theme-gallery-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+[data-season="usagi"][data-theme="light"] {
+    --uth-primary: #F5B91B;
+    --uth-dark: #D9822B;
+    --uth-deep: #B45309;
+    --uth-gold: #F5B91B;
+    --uth-bg: #FFF9E8;
+    --uth-white: #FFFEF8;
+    --uth-text: #493729;
+    --uth-text-muted: #7C6652;
+    --uth-border: #F0E2B8;
+    --uth-surface-muted: #FFF3D0;
+    --uth-primary-soft: rgba(245, 185, 27, 0.18);
+    --uth-gradient: linear-gradient(135deg, #FFB66D 0%, #FFD966 100%);
+    --uth-gradient-sidebar: linear-gradient(180deg, #FFF3D0 0%, #FFEAB3 100%);
+    --bg-light: #FFF9E8;
+    --bg-app: #FFF9E8;
+    --surface: #FFFEF8;
+    --surface-elevated: #FFF3D0;
+    --surface-hover: #FFEDC2;
+    --text: #493729;
+    --text-secondary: #6A523F;
+    --muted: #7C6652;
+    --border: #F0E2B8;
+    --border-subtle: #F7ECCD;
+    --brand: #F5B91B;
+    --shadow-sm: 0 2px 8px rgba(73, 55, 41, 0.06);
+    --shadow-md: 0 10px 26px rgba(217, 130, 43, 0.14);
+    --bs-primary: #F5B91B;
+    --bs-primary-rgb: 245, 185, 27;
+    --bs-body-bg: #FFF9E8;
+    --bs-body-color: #493729;
+    --bs-card-bg: #FFFEF8;
+    --bs-border-color: #F0E2B8;
+    --bs-link-color: #B45309;
+    --bs-link-hover-color: #92400E;
+}
+
+[data-season="usagi"][data-theme="dark"] {
+    --uth-primary: #F5B91B;
+    --uth-dark: #4A321F;
+    --uth-deep: #2E1F13;
+    --uth-gold: #FFD966;
+    --uth-bg: #1E1712;
+    --uth-white: #281F18;
+    --uth-text: #FDF6E7;
+    --uth-text-muted: #CBB89D;
+    --uth-border: #4A392B;
+    --uth-surface-muted: #32271F;
+    --uth-primary-soft: rgba(245, 185, 27, 0.18);
+    --uth-gradient: linear-gradient(135deg, #5A3519 0%, #8A5220 58%, #B46F24 100%);
+    --uth-gradient-sidebar: linear-gradient(180deg, #2A2018 0%, #1C1510 100%);
+    --bg-light: #1E1712;
+    --bg-app: #1E1712;
+    --surface: #281F18;
+    --surface-elevated: #32271F;
+    --surface-hover: #3D3026;
+    --text: #FDF6E7;
+    --text-secondary: #E8D9C1;
+    --muted: #CBB89D;
+    --border: #4A392B;
+    --border-subtle: #382B20;
+    --brand: #F5B91B;
+    --bs-body-bg: #1E1712;
+    --bs-body-color: #FDF6E7;
+    --bs-card-bg: #281F18;
+    --bs-border-color: #4A392B;
+    --bs-table-color: #FDF6E7;
+    --bs-table-border-color: #4A392B;
+    --bs-dropdown-bg: #2E241C;
+    --bs-modal-bg: #281F18;
+    --bs-primary: #F5B91B;
+    --bs-link-color: #FFD966;
+}
+
+/* Usagi Sidebar (Rich Honey Caramel in Light Mode, Espresso in Dark Mode) */
+[data-season="usagi"][data-theme="light"] .sidebar {
+    background: linear-gradient(180deg, #F0CC76 0%, #E8B94F 55%, #D6A63D 100%) !important;
+    color: #493729;
+    border-right: 1px solid #C99834;
+}
+[data-season="usagi"][data-theme="light"] .sidebar .uth-logo-badge {
+    background: #FFFEF8;
+    border: 1.5px solid #B8811E;
+    box-shadow: 0 2px 8px rgba(73, 55, 41, 0.16);
+}
+[data-season="usagi"][data-theme="light"] .sidebar .brand-text strong,
+[data-season="usagi"][data-theme="light"] .sidebar .brand-text small,
+[data-season="usagi"][data-theme="light"] .sidebar .sidebar-link,
+[data-season="usagi"][data-theme="light"] .sidebar .sidebar-settings-link,
+[data-season="usagi"][data-theme="light"] .sidebar .sidebar-footer {
+    color: #493729;
+}
+[data-season="usagi"][data-theme="light"] .sidebar .nav-caption {
+    color: #5C432E;
+    font-weight: 700;
+}
+[data-season="usagi"][data-theme="light"] .sidebar .sidebar-link i,
+[data-season="usagi"][data-theme="light"] .sidebar .sidebar-settings-link i {
+    color: #493729;
+}
+[data-season="usagi"][data-theme="light"] .sidebar .sidebar-link:hover,
+[data-season="usagi"][data-theme="light"] .sidebar .sidebar-settings-link:hover {
+    background: rgba(73, 55, 41, 0.11);
+    color: #493729;
+    transition: background-color 0.22s ease, color 0.22s ease;
+}
+[data-season="usagi"][data-theme="light"] .sidebar .sidebar-link.is-active,
+[data-season="usagi"][data-theme="light"] .sidebar .sidebar-settings-link.is-active {
+    background: #C46F14;
+    color: #FFFFFF;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(124, 63, 0, 0.26);
+}
+[data-season="usagi"][data-theme="light"] .sidebar .sidebar-link.is-active::before {
+    background: #FFF8E1;
+}
+[data-season="usagi"][data-theme="light"] .sidebar .sidebar-link.is-active i,
+[data-season="usagi"][data-theme="light"] .sidebar .sidebar-settings-link.is-active i {
+    color: #FFFFFF;
+}
+[data-season="usagi"][data-theme="light"] .sidebar .sidebar-settings-wrap,
+[data-season="usagi"][data-theme="light"] .sidebar .sidebar-footer,
+[data-season="usagi"][data-theme="light"] .sidebar .sidebar-brand {
+    border-color: rgba(73, 55, 41, 0.18);
+}
+[data-season="usagi"][data-theme="light"] .sidebar .sidebar-collapse-btn {
+    color: #493729;
+    border-color: rgba(73, 55, 41, 0.28);
+    background: rgba(255, 251, 240, 0.72);
+}
+[data-season="usagi"][data-theme="light"] .sidebar .sidebar-collapse-btn:hover {
+    background: #C46F14;
+    border-color: #C46F14;
+    color: #FFFFFF;
+}
+
+/* Usagi Hero Banner */
+[data-season="usagi"][data-theme="light"] .welcome-panel {
+    background-color: #FFB66D;
+    border-color: #E8B94F;
+    color: #493729;
+    box-shadow: 0 16px 36px rgba(217, 130, 43, 0.22), 0 4px 12px rgba(73, 55, 41, 0.08);
+}
+[data-season="usagi"][data-theme="light"] .welcome-panel h2,
+[data-season="usagi"][data-theme="light"] .welcome-panel .welcome-description,
+[data-season="usagi"][data-theme="light"] .welcome-panel .welcome-demo-note,
+[data-season="usagi"][data-theme="light"] .welcome-panel .welcome-note {
+    color: #493729;
+}
+[data-season="usagi"][data-theme="light"] .welcome-panel .eyebrow {
+    color: #7C3F00 !important;
+}
+[data-season="usagi"][data-theme="light"] .welcome-panel .welcome-note {
+    background: transparent;
+    border: none;
+    border-left: 1px solid rgba(73, 55, 41, 0.25);
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+[data-season="usagi"][data-theme="light"] .welcome-panel .note-icon {
+    background: rgba(255, 251, 240, 0.55);
+    border: 1.5px solid rgba(73, 55, 41, 0.35);
+    color: #493729;
+}
+[data-season="usagi"] .welcome-panel .welcome-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+[data-season="usagi"] .welcome-panel .guide-button {
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+[data-season="usagi"][data-theme="light"] .welcome-panel .btn-light.guide-button {
+    background: #F5B91B;
+    color: #493729;
+    border: 1.5px solid #B8811E;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+[data-season="usagi"][data-theme="light"] .welcome-panel .btn-light.guide-button:hover {
+    background: #FFB66D;
+    color: #493729;
+    border-color: #9A6814;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(73, 55, 41, 0.14);
+}
+
+/* Usagi Cards & Primary Buttons */
+[data-season="usagi"] .saas-card,
+[data-season="usagi"] .kpi-card,
+[data-season="usagi"] .settings-card,
+[data-season="usagi"] .surface,
+[data-season="usagi"] .assistant-home-card,
+[data-season="usagi"] .auth-card {
+    border-radius: 16px;
+    border-color: var(--uth-border);
+    background: var(--uth-white);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+[data-season="usagi"] .kpi-card:hover,
+[data-season="usagi"] .saas-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(217, 130, 43, 0.14);
+}
+[data-season="usagi"] .btn-primary {
+    background-color: #F5B91B;
+    border-color: #F5B91B;
+    color: #493729;
+    font-weight: 600;
+    transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+}
+[data-season="usagi"] .btn-primary:hover,
+[data-season="usagi"] .btn-primary:focus-visible {
+    background-color: #FFB66D;
+    border-color: #F59E0B;
+    color: #493729;
+    box-shadow: 0 6px 16px rgba(245, 185, 27, 0.28);
+}
+
+/* Usagi Auth (Login / Register) */
+[data-season="usagi"][data-theme="light"] .auth-season-bg::after {
+    background: linear-gradient(135deg, rgba(255, 249, 232, 0.72) 0%, rgba(255, 243, 208, 0.64) 100%);
+}
+[data-season="usagi"][data-theme="dark"] .auth-season-bg::after {
+    background: linear-gradient(135deg, rgba(30, 23, 18, 0.86) 0%, rgba(40, 31, 24, 0.82) 100%);
+}
+[data-season="usagi"][data-theme="light"] .auth-intro {
+    background: linear-gradient(145deg, rgba(255, 182, 109, 0.88) 0%, rgba(255, 217, 102, 0.86) 100%);
+    color: #493729;
+}
+[data-season="usagi"][data-theme="light"] .auth-intro a,
+[data-season="usagi"][data-theme="light"] .auth-intro .eyebrow,
+[data-season="usagi"][data-theme="light"] .auth-intro strong,
+[data-season="usagi"][data-theme="light"] .auth-intro small,
+[data-season="usagi"][data-theme="light"] .auth-intro h2,
+[data-season="usagi"][data-theme="light"] .auth-intro p,
+[data-season="usagi"][data-theme="light"] .auth-intro li {
+    color: #493729;
+}
+[data-season="usagi"][data-theme="dark"] .auth-intro {
+    background: linear-gradient(145deg, rgba(66, 39, 18, 0.88) 0%, rgba(102, 62, 22, 0.84) 100%);
+    color: #FDF6E7;
+}
+
+/* Usagi Chatbot Sync */
+[data-season="usagi"][data-theme="light"] .chatbot-launcher,
+[data-season="usagi"][data-theme="light"] .chatbot-header {
+    background: linear-gradient(135deg, #FFB66D 0%, #FFD966 100%);
+    color: #493729;
+    border-color: #F0E2B8;
+}
+[data-season="usagi"][data-theme="light"] .chatbot-header .chatbot-icon-button,
+[data-season="usagi"][data-theme="light"] .chatbot-header p {
+    color: #493729;
+}
+[data-season="usagi"][data-theme="dark"] .chatbot-launcher,
+[data-season="usagi"][data-theme="dark"] .chatbot-header {
+    background: linear-gradient(135deg, #5A3519 0%, #8A5220 100%);
+    color: #FDF6E7;
+}
+
+/* Usagi Mascot Decorations (Hidden unless data-season="usagi") */
+.usagi-sidebar-mascot,
+.usagi-hero-mascot,
+.usagi-chat-avatar-img {
+    display: none;
+}
+
+[data-season="usagi"] .usagi-sidebar-mascot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px 4px;
+    position: relative;
+    z-index: 2;
+}
+
+[data-season="usagi"] .usagi-mascot-frame {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    padding: 2px;
+    background: linear-gradient(135deg, #FFB66D, #FFD966);
+    box-shadow: 0 4px 12px rgba(217, 130, 43, 0.25);
+    animation: usagiFloat 3.8s ease-in-out infinite, usagiSway 5.4s ease-in-out infinite;
+    transition: transform 0.25s ease;
+}
+
+[data-season="usagi"] .usagi-sidebar-mascot:hover .usagi-mascot-frame,
+[data-season="usagi"] .usagi-hero-mascot:hover .usagi-hero-badge {
+    animation: usagiBounce 0.55s ease;
+}
+
+[data-season="usagi"] .usagi-mascot-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+    border-radius: 50%;
+    display: block;
+    background: #FFF9E8;
+}
+
+[data-season="usagi"] .usagi-mascot-caption {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--uth-text);
+    background: rgba(255, 254, 248, 0.65);
+    border: 1px solid var(--uth-border);
+    border-radius: 999px;
+    padding: 3px 9px;
+}
+
+[data-season="usagi"][data-theme="dark"] .usagi-mascot-caption {
+    background: rgba(40, 31, 24, 0.85);
+    color: #FDF6E7;
+}
+
+[data-season="usagi"] .usagi-hero-mascot {
+    display: block;
+    position: absolute;
+    right: 18px;
+    bottom: 14px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+[data-season="usagi"] .usagi-hero-badge {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(135deg, #FFFEF8, #FFD966);
+    border: 2px solid rgba(255, 254, 248, 0.9);
+    box-shadow: 0 8px 20px rgba(73, 55, 41, 0.20);
+    animation: usagiFloat 4.2s ease-in-out infinite, usagiSway 6s ease-in-out infinite;
+}
+
+[data-season="usagi"] .usagi-sparkle {
+    position: absolute;
+    font-size: 11px;
+    color: #F5B91B;
+    text-shadow: 0 0 6px rgba(255, 217, 102, 0.85);
+    pointer-events: none;
+    animation: usagiSparkle 2.4s ease-in-out infinite;
+}
+
+[data-season="usagi"] .usagi-sparkle-1 {
+    top: -4px;
+    right: -4px;
+}
+
+[data-season="usagi"] .usagi-sparkle-2 {
+    bottom: 0;
+    left: -6px;
+    animation-delay: 1.1s;
+    color: #FFB66D;
+}
+
+[data-season="usagi"] .chatbot-launcher-icon .chatbot-speech-icon,
+[data-season="usagi"] .chatbot-avatar .chatbot-speech-icon {
+    display: none;
+}
+
+[data-season="usagi"] .usagi-chat-avatar-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+    border-radius: 50%;
+}
+
+/* Collapsed sidebar & mobile responsive safety for Usagi mascots */
+body.sidebar-collapsed[data-season="usagi"] .usagi-mascot-caption,
+html[data-season="usagi"] body.sidebar-collapsed .usagi-mascot-caption {
+    display: none;
+}
+
+html[data-season="usagi"] body.sidebar-collapsed .usagi-mascot-frame {
+    width: 38px;
+    height: 38px;
 }
 
 @media (max-width: 767.98px) {
+    [data-season="usagi"] .usagi-hero-mascot {
+        display: none;
+    }
+}
+
+@keyframes usagiFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes usagiSway {
+    0%, 100% { rotate: -2deg; }
+    50% { rotate: 2.5deg; }
+}
+
+@keyframes usagiBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    40% { transform: translateY(-8px) scale(1.06); }
+    70% { transform: translateY(-2px) scale(0.98); }
+}
+
+@keyframes usagiSparkle {
+    0%, 100% { opacity: 0.45; transform: scale(0.85) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.2) rotate(18deg); }
+}
+
+[data-motion="off"] .usagi-mascot-frame,
+[data-motion="off"] .usagi-hero-badge,
+[data-motion="off"] .usagi-sparkle {
+    animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .usagi-mascot-frame,
+    .usagi-hero-badge,
+    .usagi-sparkle {
+        animation: none !important;
+    }
+}
+
+.theme-gallery-thumb-usagi {
+    background: #FFF9E8;
+}
+.theme-gallery-thumb-usagi img {
+    object-position: 50% 45%;
+}
+
+/* ==========================================================================
+   APPEARANCE GALLERY CARDS (6 THEMES) — 3x2 BALANCED GRID
+   ========================================================================== */
+.theme-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+@media (max-width: 991.98px) {
     .theme-gallery-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }

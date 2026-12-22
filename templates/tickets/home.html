@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load i18n %}
+{% load static i18n %}
 
 {% block title %}{% trans "Trang chủ" %} · {% trans "HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH" %}{% endblock %}
 {% block page_title %}{% trans "Trang chủ" %}{% endblock %}
@@ -41,6 +41,13 @@
         <span class="note-icon" aria-hidden="true">i</span>
         <p class="mb-2 fw-semibold">{% trans "Thông tin rõ ràng giúp hỗ trợ nhanh hơn" %}</p>
         <p class="mb-0">{% trans "Ghi lại thời điểm xảy ra lỗi, thiết bị đang dùng và thông báo lỗi hiển thị trên màn hình." %}</p>
+    </div>
+    <div class="usagi-hero-mascot" aria-hidden="true">
+        <div class="usagi-hero-badge">
+            <img src="{% static 'images/season 4/usagi.png' %}" alt="" class="usagi-mascot-img">
+            <span class="usagi-sparkle usagi-sparkle-1">✦</span>
+            <span class="usagi-sparkle usagi-sparkle-2">✦</span>
+        </div>
     </div>
 </section>
 
