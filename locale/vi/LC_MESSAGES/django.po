@@ -595,6 +595,9 @@ msgstr "Ghi đúng phòng hoặc vị trí xảy ra sự cố."
 msgid "Giao diện hiển thị"
 msgstr "Giao diện hiển thị"
 
+msgid "Giao diện pastel dễ thương với hình ảnh Usagi và hiệu ứng sinh động."
+msgstr "Giao diện pastel dễ thương với hình ảnh Usagi và hiệu ứng sinh động."
+
 msgid "Giao kỹ thuật viên"
 msgstr "Giao kỹ thuật viên"
 
@@ -711,6 +714,9 @@ msgstr "KHÔNG GIAN CÁ NHÂN"
 
 msgid "KHÔNG GIAN KỸ THUẬT VIÊN"
 msgstr "KHÔNG GIAN KỸ THUẬT VIÊN"
+
+msgid "Kem mật ong ấm áp, dễ thương."
+msgstr "Kem mật ong ấm áp, dễ thương."
 
 msgid "Khi cần hỗ trợ, hãy tạo ticket để theo dõi quá trình xử lý."
 msgstr "Khi cần hỗ trợ, hãy tạo ticket để theo dõi quá trình xử lý."
@@ -1755,6 +1761,9 @@ msgstr "Từ ngày phải nhỏ hơn hoặc bằng Đến ngày."
 
 msgid "Tự động chuyển đổi Sáng/Tối theo cài đặt của thiết bị."
 msgstr "Tự động chuyển đổi Sáng/Tối theo cài đặt của thiết bị."
+
+msgid "Usagi Theme"
+msgstr "Usagi Theme"
 
 msgid "VPN báo lỗi"
 msgstr "VPN báo lỗi"

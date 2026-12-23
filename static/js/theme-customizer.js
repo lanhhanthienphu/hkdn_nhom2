@@ -9,7 +9,7 @@
     var COOKIE_THEME = "helpdesk_theme";
     var COOKIE_MOTION = "helpdesk_motion";
 
-    var VALID_SEASONS = { spring: true, summer: true, autumn: true, winter: true, classic: true };
+    var VALID_SEASONS = { spring: true, summer: true, autumn: true, winter: true, classic: true, usagi: true };
     var VALID_MODES = { light: true, dark: true, system: true };
     var VALID_MOTIONS = { on: true, off: true };
 
@@ -97,6 +97,7 @@
         summer: ["#F8B828", "#38BDF8", "#FFFFFF", "#7DD3FC"],
         autumn: ["#F59E0B", "#D97706", "#EA580C", "#B45309", "#0F6B73"],
         winter: ["#FFFFFF", "#BAE6FD", "#CBD5E1", "#7DD3FC"],
+        usagi: ["#EC4899", "#F59E0B", "#FB923C", "#F472B6", "#FBBF24", "#FFE066"],
     };
 
     var ParticleController = (function () {
@@ -107,6 +108,25 @@
         function createParticle(season, w, h, randomY) {
             var palette = SEASON_PALETTES[season] || SEASON_PALETTES.summer;
             var color = palette[Math.floor(Math.random() * palette.length)];
+            if (season === "usagi") {
+                var roll = Math.random();
+                var kind = roll < 0.34 ? "heart" : roll < 0.74 ? "sparkle" : "orb";
+                var floatUp = kind === "heart";
+                return {
+                    kind: kind,
+                    x: Math.random() * Math.max(w, 120),
+                    y: randomY ? Math.random() * Math.max(h, 120) : floatUp ? h + 16 : -16 - Math.random() * 30,
+                    size: kind === "orb" ? 3.2 + Math.random() * 3.0 : 6.5 + Math.random() * 5.3,
+                    speedY: floatUp ? -(20 + Math.random() * 22) : 16 + Math.random() * 22,
+                    driftAmp: 14 + Math.random() * 22,
+                    driftFreq: 0.9 + Math.random() * 1.2,
+                    phase: Math.random() * Math.PI * 2,
+                    angle: (Math.random() - 0.5) * 0.5,
+                    spin: (Math.random() - 0.5) * 1.8,
+                    alpha: 0.68 + Math.random() * 0.28,
+                    color: color,
+                };
+            }
             var sizeBase = season === "summer" ? 2.2 : season === "winter" ? 2.8 : 5.5;
             return {
                 x: Math.random() * Math.max(w, 120),
@@ -150,6 +170,9 @@
                 : slot.role === "preview"
                     ? 14
                     : Math.min(20, Math.max(10, Math.floor(area / 14000)));
+            if (slot.season === "usagi") {
+                count = Math.min(slot.role === "auth" ? 56 : 34, Math.round(count * 1.6));
+            }
             for (var i = 0; i < count; i++) {
                 slot.particles.push(createParticle(slot.season, slot.width, slot.height, true));
             }
@@ -194,6 +217,47 @@
                 ctx.beginPath();
                 ctx.arc(0, 0, p.size, 0, Math.PI * 2);
                 ctx.fill();
+            } else if (season === "usagi") {
+                var pulse = 0.72 + 0.28 * Math.sin(t * 3.6 + p.phase);
+                var scale = 0.88 + 0.20 * Math.sin(t * 3.2 + p.phase);
+                ctx.globalAlpha = p.alpha * pulse;
+                ctx.scale(scale, scale);
+                ctx.fillStyle = p.color;
+                if (p.kind === "heart") {
+                    ctx.rotate(p.angle * 0.4);
+                    ctx.shadowColor = p.color;
+                    ctx.shadowBlur = 10;
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+                    ctx.lineWidth = 0.8;
+                    var hs = p.size * 0.72;
+                    ctx.beginPath();
+                    ctx.moveTo(0, hs * 0.4);
+                    ctx.bezierCurveTo(hs * 0.8, -hs * 0.5, hs * 1.4, hs * 0.5, 0, hs * 1.35);
+                    ctx.bezierCurveTo(-hs * 1.4, hs * 0.5, -hs * 0.8, -hs * 0.5, 0, hs * 0.4);
+                    ctx.fill();
+                    ctx.stroke();
+                } else if (p.kind === "sparkle") {
+                    ctx.rotate(p.angle);
+                    ctx.shadowColor = p.color;
+                    ctx.shadowBlur = 12;
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
+                    ctx.lineWidth = 0.8;
+                    var sp = p.size * 1.15;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -sp);
+                    ctx.quadraticCurveTo(0, 0, sp, 0);
+                    ctx.quadraticCurveTo(0, 0, 0, sp);
+                    ctx.quadraticCurveTo(0, 0, -sp, 0);
+                    ctx.quadraticCurveTo(0, 0, 0, -sp);
+                    ctx.fill();
+                    ctx.stroke();
+                } else {
+                    ctx.shadowColor = p.color;
+                    ctx.shadowBlur = 12;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
             }
 
             ctx.restore();
@@ -242,7 +306,7 @@
                     p.y += p.speedY * dt;
                     p.x += Math.sin(t * p.driftFreq + p.phase) * p.driftAmp * dt;
                     p.angle += p.spin * dt;
-                    if (p.y > slot.height + 16) {
+                    if ((p.speedY >= 0 && p.y > slot.height + 16) || (p.speedY < 0 && p.y < -20)) {
                         slot.particles[j] = createParticle(slot.season, slot.width, slot.height, false);
                     }
                     drawParticle(slot.ctx, slot.season, p, t);
@@ -498,7 +562,7 @@
     function preloadSeasonalImages() {
         try {
             var style = window.getComputedStyle(root);
-            ["--bg-spring", "--bg-summer", "--bg-autumn", "--bg-winter"].forEach(function (prop) {
+            ["--bg-spring", "--bg-summer", "--bg-autumn", "--bg-winter", "--bg-usagi"].forEach(function (prop) {
                 var val = style.getPropertyValue(prop);
                 var match = val && val.match(/url\(["']?([^"')]+)["']?\)/);
                 if (match && match[1]) {

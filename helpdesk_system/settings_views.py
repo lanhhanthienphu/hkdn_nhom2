@@ -13,7 +13,7 @@ SEASON_COOKIE_NAME = "helpdesk_season"
 THEME_COOKIE_NAME = "helpdesk_theme"
 MOTION_COOKIE_NAME = "helpdesk_motion"
 
-VALID_SEASONS = {"spring", "summer", "autumn", "winter", "classic"}
+VALID_SEASONS = {"spring", "summer", "autumn", "winter", "classic", "usagi"}
 VALID_THEMES = {"light", "dark", "system"}
 VALID_MOTIONS = {"on", "off"}
 

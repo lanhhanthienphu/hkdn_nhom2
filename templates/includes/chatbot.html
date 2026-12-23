@@ -1,17 +1,19 @@
-{% load i18n %}
+{% load static i18n %}
 <section class="chatbot" data-chatbot data-chat-url="{% url 'kb_api:chat' %}" data-chat-user="{{ request.user.pk }}"{% if is_admin %} data-admin-ticket-create-url="{% url 'tickets:create' %}"{% endif %} aria-label="{% trans 'Trợ lý Helpdesk' %}">
     <button class="chatbot-launcher" type="button" data-chatbot-toggle
             aria-label="{% trans 'Mở trợ lý Helpdesk' %}" aria-controls="helpdesk-chat-panel"
             aria-haspopup="dialog" aria-expanded="false">
         <span class="chatbot-launcher-icon" aria-hidden="true">
             <span class="chatbot-speech-icon"></span>
+            <img src="{% static 'images/season 4/usagi.png' %}" alt="" class="usagi-chat-avatar-img">
+            <img src="{% static 'images/usagi-chat.png' %}" alt="" class="usagi-chat-launcher-img">
         </span>
         <span>{% trans "Trợ lý" %}</span>
     </button>
     <div class="chatbot-panel" id="helpdesk-chat-panel" data-chatbot-panel role="dialog"
          aria-labelledby="chatbot-title" tabindex="-1" hidden>
         <header class="chatbot-header">
-            <span class="chatbot-avatar" aria-hidden="true"><span class="chatbot-speech-icon"></span></span>
+            <span class="chatbot-avatar" aria-hidden="true"><span class="chatbot-speech-icon"></span><img src="{% static 'images/season 4/usagi.png' %}" alt="" class="usagi-chat-avatar-img"></span>
             <div class="chatbot-heading">
                 <h2 id="chatbot-title">{% trans "Trợ lý Helpdesk" %}</h2>
                 <p>{% trans "Tra cứu và xử lý sự cố mạng" %}</p>

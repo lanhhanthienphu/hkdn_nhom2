@@ -142,6 +142,29 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Usagi (Pastel Cream & Honey) -->
+                    <div role="button" tabindex="0" class="theme-gallery-card{% if current_season == 'usagi' %} is-selected is-applied{% endif %}" data-select-season="usagi" aria-pressed="{% if current_season == 'usagi' %}true{% else %}false{% endif %}">
+                        <div class="theme-gallery-thumb theme-gallery-thumb-usagi">
+                            <img src="{% static 'images/season 4/usagi.png' %}" alt="{% trans 'Usagi Theme' %}">
+                            <span class="theme-active-pill" data-active-badge{% if current_season != 'usagi' %} hidden{% endif %}>{% trans "Đang sử dụng" %}</span>
+                        </div>
+                        <div class="theme-gallery-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="season-swatches">
+                                    <span class="season-swatch" style="background:#FFF9E8;"></span>
+                                    <span class="season-swatch" style="background:#F5B91B;"></span>
+                                    <span class="season-swatch" style="background:#FFB66D;"></span>
+                                </span>
+                                <i class="bi bi-stars text-warning" aria-hidden="true"></i>
+                            </div>
+                            <strong class="settings-option-title">{% trans "Usagi Theme" %}</strong>
+                            <span class="settings-option-desc text-truncate">{% trans "Kem mật ong ấm áp, dễ thương." %}</span>
+                            <div class="theme-gallery-footer">
+                                <button type="button" class="btn btn-sm btn-outline-primary w-100" data-quick-apply-season="usagi">{% trans "Áp dụng" %}</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
