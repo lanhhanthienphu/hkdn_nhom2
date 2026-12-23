@@ -210,14 +210,21 @@ class DashboardAndManagementTests(TestCase):
         })
         self.assertEqual(resp.status_code, 403)
 
-        # Tech 1 tự gán cho chính mình (claim) -> Cho phép
+        # Tech 1 tự gán cho chính mình -> Cũng bị chặn 403! Chỉ Admin mới được phân công.
         resp_self = client.post(reverse('tickets:assign', args=[self.ticket_1.id]), {
             'technician_id': self.tech_user_1.id,
             'note': 'Tôi tự nhận sự cố này',
         })
-        self.assertEqual(resp_self.status_code, 302)
+        self.assertEqual(resp_self.status_code, 403)
         self.ticket_1.refresh_from_db()
-        self.assertEqual(self.ticket_1.assigned_to, self.tech_user_1)
+        self.assertIsNone(self.ticket_1.assigned_to)
+
+        # Giao diện chi tiết ticket của Tech 1 không hiển thị nút/form phân công
+        detail_resp = client.get(reverse('tickets:detail', args=[self.ticket_1.id]))
+        self.assertEqual(detail_resp.status_code, 200)
+        self.assertFalse(detail_resp.context['can_assign'])
+        self.assertFalse(detail_resp.context['can_claim'])
+        self.assertNotContains(detail_resp, reverse('tickets:assign', args=[self.ticket_1.id]))
 
     def test_admin_can_reassign_to_any_technician(self):
         client = Client()

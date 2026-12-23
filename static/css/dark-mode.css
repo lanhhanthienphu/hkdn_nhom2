@@ -80,12 +80,20 @@
 }
 
 @media (max-width: 767.98px) {
-    .theme-toggle-btn .theme-toggle-label {
+    .theme-toggle-btn:not([name="language"]) .theme-toggle-label {
         display: none;
     }
-    .theme-toggle-btn {
+    .theme-toggle-btn:not([name="language"]) {
         width: 36px;
         padding: 0;
+    }
+    button[name="language"].theme-toggle-btn {
+        width: auto;
+        min-width: 36px;
+        padding: 0 10px;
+    }
+    button[name="language"].theme-toggle-btn .theme-toggle-label {
+        display: inline;
     }
     .auth-theme-toggle {
         top: 14px;

@@ -740,45 +740,6 @@ h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; margin: 0; lin
     .topbar { padding: 10px 20px; }
     .main-content { padding: 22px 20px 32px; }
     .page-footer { padding: 16px 20px; }
-<<<<<<< Updated upstream
-}
-
-@media (max-width: 767.98px) {
-    .topbar { min-height: 60px; padding: 10px 16px; }
-    .main-content { padding: 18px 16px 28px; }
-    .welcome-panel { padding: 22px 20px; flex-direction: column; align-items: flex-start; }
-    .welcome-note { display: none; }
-    .section-count { display: none; }
-    h2 { font-size: 17px; }
-    .content-section { margin-top: 22px; }
-    .guide-panel { padding: 0 18px; }
-    .page-footer { padding: 14px 16px; flex-direction: column; }
-    .assistant-home-card { align-items: flex-start; flex-wrap: wrap; padding: 18px; }
-    .assistant-home-card > div:nth-child(2) { width: calc(100% - 66px); flex: 1 1 calc(100% - 66px); }
-    .assistant-home-button { margin-left: 66px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .main-content,
-    .kpi-stagger {
-        animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-    }
-    .sidebar,
-    .page-shell,
-    .sidebar-link,
-    .kpi-card,
-    .incident-card,
-    .table-enterprise tbody tr {
-        transition: none !important;
-    }
-    .kpi-card:hover,
-    .incident-card:hover {
-        transform: none !important;
-    }
-=======
->>>>>>> Stashed changes
 }
 
 @media (max-width: 767.98px) {

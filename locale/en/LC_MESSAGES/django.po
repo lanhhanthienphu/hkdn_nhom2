@@ -2220,3 +2220,429 @@ msgstr "Warm and refined."
 
 msgid "Ổn định, chuyên nghiệp."
 msgstr "Stable and classic."
+
+msgid "Bạn không có quyền chỉnh sửa tài khoản Superuser."
+msgstr "You do not have permission to edit a Superuser account."
+
+msgid "Bạn không có quyền cập nhật độ ưu tiên ticket này."
+msgstr "You do not have permission to update this ticket's priority."
+
+msgid "Bạn không có quyền gửi tin nhắn trong phiếu này."
+msgstr "You do not have permission to send messages in this ticket."
+
+msgid "Bạn không có quyền quản lý tài khoản."
+msgstr "You do not have permission to manage accounts."
+
+msgid "Bạn không có quyền thay đổi trạng thái ticket này."
+msgstr "You do not have permission to change this ticket's status."
+
+msgid "Bạn không có quyền thay đổi trạng thái tài khoản Superuser."
+msgstr "You do not have permission to change a Superuser account's status."
+
+msgid "Bạn không có quyền truy cập cuộc trò chuyện của phiếu này."
+msgstr "You do not have permission to access this ticket's chat."
+
+msgid "Bạn không có quyền truy cập trang cấu hình và quản lý."
+msgstr "You do not have permission to access the configuration and management page."
+
+msgid "Bạn không có quyền xóa tài khoản Superuser."
+msgstr "You do not have permission to delete a Superuser account."
+
+msgid "Bạn không có quyền đặt lại mật khẩu tài khoản Superuser."
+msgstr "You do not have permission to reset a Superuser account's password."
+
+msgid "Bạn không thể tự gỡ quyền staff của chính mình."
+msgstr "You cannot remove your own staff privileges."
+
+msgid "Bạn không thể tự hạ quyền Superuser của chính mình."
+msgstr "You cannot demote your own Superuser privileges."
+
+msgid "Bạn không thể tự hạ vai trò quản trị của chính mình."
+msgstr "You cannot demote your own administrator role."
+
+msgid "Bạn không thể tự khóa hoặc vô hiệu hóa tài khoản đang đăng nhập."
+msgstr "You cannot lock or disable your currently signed-in account."
+
+msgid "Bạn không thể tự khóa tài khoản đang đăng nhập."
+msgstr "You cannot lock your currently signed-in account."
+
+msgid "Bạn không thể tự xóa tài khoản đang đăng nhập."
+msgstr "You cannot delete your currently signed-in account."
+
+msgid "Bạn đang đăng nhập bằng tài khoản này nên không thể tự khóa, tự hạ quyền hoặc tự xóa."
+msgstr "You are currently signed in with this account and cannot lock, demote, or delete it."
+
+msgid "Bắt đầu trao đổi trực tiếp về phiếu hỗ trợ này."
+msgstr "Start a direct conversation about this support ticket."
+
+msgid "Chat với kỹ thuật viên phụ trách"
+msgstr "Chat with assigned technician"
+
+msgid "Chat với người tạo phiếu"
+msgstr "Chat with ticket creator"
+
+msgid "Chưa có nhóm quyền nào."
+msgstr "No permission groups available."
+
+msgid "Chưa có tin nhắn nào"
+msgstr "No messages yet"
+
+msgid "Chỉ Superuser mới có thể cấp quyền Superuser."
+msgstr "Only a Superuser can grant Superuser privileges."
+
+msgid "Chỉ Superuser mới có thể thay đổi quyền Superuser."
+msgstr "Only a Superuser can change Superuser privileges."
+
+msgid "Chỉ người tạo phiếu khi phiếu chưa được tiếp nhận mới được chỉnh sửa nội dung báo cáo gốc."
+msgstr "Only the ticket creator can edit the original report content before the ticket is assigned."
+
+msgid "Chỉnh sửa tài khoản"
+msgstr "Edit account"
+
+msgid "Cập nhật mật khẩu mới"
+msgstr "Update new password"
+
+msgid "Cập nhật độ ưu tiên thành %(priority)s"
+msgstr "Updated priority to %(priority)s"
+
+msgid "Cập nhật độ ưu tiên:"
+msgstr "Update priority:"
+
+msgid "Dữ liệu gửi lên không hợp lệ."
+msgstr "Invalid request payload."
+
+msgid "Ghi chú thay đổi độ ưu tiên…"
+msgstr "Priority change note…"
+
+msgid "Giữ Ctrl (hoặc Cmd) để chọn nhiều quyền."
+msgstr "Hold Ctrl (or Cmd) to select multiple permissions."
+
+msgid "Gửi tin nhắn"
+msgstr "Send message"
+
+msgid "Hành động này không thể hoàn tác. Dữ liệu liên kết có thể bị xóa theo."
+msgstr "This action cannot be undone. Related data may also be deleted."
+
+msgid "Họ"
+msgstr "First name"
+
+msgid "Khóa tài khoản"
+msgstr "Lock account"
+
+msgid "Khôi phục quyền đăng nhập cho tài khoản này."
+msgstr "Restore sign-in access for this account."
+
+msgid "Không thể thay đổi độ ưu tiên cho ticket đã đóng."
+msgstr "Cannot change priority for a closed ticket."
+
+msgid "Kỹ thuật viên phụ trách"
+msgstr "Assigned technician"
+
+msgid "Lưu độ ưu tiên"
+msgstr "Save priority"
+
+msgid "Lịch sử tin nhắn"
+msgstr "Message history"
+
+msgid "Mật khẩu mới"
+msgstr "New password"
+
+msgid "Mật khẩu xác nhận không khớp."
+msgstr "The two password fields didn't match."
+
+msgid "Mở khóa tài khoản"
+msgstr "Unlock account"
+
+msgid "Người tạo phiếu"
+msgstr "Ticket creator"
+
+msgid "Nhóm quyền (Groups)"
+msgstr "Groups"
+
+msgid "Nhập tin nhắn"
+msgstr "Enter message"
+
+msgid "Nhập tin nhắn… (Enter để gửi)"
+msgstr "Type a message… (Enter to send)"
+
+msgid "Phiếu đã đóng, không thể gửi tin nhắn mới."
+msgstr "This ticket is closed; new messages cannot be sent."
+
+msgid "Phiếu đã đóng. Bạn vẫn có thể xem lại lịch sử tin nhắn."
+msgstr "This ticket is closed. You can still view the message history."
+
+msgid "Phòng học không thuộc tòa nhà đã chọn."
+msgstr "The selected room does not belong to the chosen building."
+
+msgid "QUẢN LÝ TÀI KHOẢN"
+msgstr "ACCOUNT MANAGEMENT"
+
+msgid "Quay lại danh sách"
+msgstr "Back to list"
+
+msgid "Quyền truy cập Django Admin (staff)"
+msgstr "Django Admin access (staff)"
+
+msgid "Quyền truy cập chi tiết"
+msgstr "Detailed permissions"
+
+msgid "Quản trị tối cao (superuser)"
+msgstr "Superuser status"
+
+msgid "Số điện thoại"
+msgstr "Phone number"
+
+msgid "Thiết lập thông tin đăng nhập, vai trò Helpdesk và quyền truy cập hệ thống."
+msgstr "Configure sign-in credentials, Helpdesk role, and system permissions."
+
+msgid "Thêm người dùng"
+msgstr "Add user"
+
+msgid "Thêm tài khoản"
+msgstr "Add account"
+
+msgid "Thông tin tài khoản & Phân quyền"
+msgstr "Account information & permissions"
+
+msgid "Tin nhắn không được vượt quá %(limit)s ký tự."
+msgstr "Message cannot exceed %(limit)s characters."
+
+msgid "Tin nhắn mới"
+msgstr "New message"
+
+msgid "Trạng thái & Quyền hệ thống"
+msgstr "Status & system permissions"
+
+msgid "Trạng thái & Xóa tài khoản"
+msgstr "Account status & deletion"
+
+msgid "Tài khoản bị khóa sẽ không thể đăng nhập vào hệ thống cho đến khi được mở khóa lại."
+msgstr "A locked account cannot sign in until it is unlocked."
+
+msgid "Tài khoản của bạn"
+msgstr "Your account"
+
+msgid "Tài khoản đang hoạt động"
+msgstr "Active account"
+
+msgid "Tên"
+msgstr "Last name"
+
+msgid "Tên đăng nhập này đã tồn tại."
+msgstr "This username already exists."
+
+msgid "Tên đăng nhập này đã được sử dụng bởi tài khoản khác."
+msgstr "This username is already used by another account."
+
+msgid "Tạo tài khoản người dùng mới"
+msgstr "Create new user account"
+
+msgid "Vai trò & Quyền truy cập"
+msgstr "Role & access permissions"
+
+msgid "Vai trò Helpdesk"
+msgstr "Helpdesk role"
+
+msgid "Vui lòng nhập nội dung tin nhắn."
+msgstr "Please enter a message."
+
+msgid "Vui lòng đăng nhập."
+msgstr "Please sign in."
+
+msgid "Xác nhận khóa"
+msgstr "Confirm lock"
+
+msgid "Xác nhận khóa tài khoản"
+msgstr "Confirm account lock"
+
+msgid "Xác nhận mật khẩu"
+msgstr "Confirm password"
+
+msgid "Xác nhận mật khẩu mới"
+msgstr "Confirm new password"
+
+msgid "Xác nhận mở khóa"
+msgstr "Confirm unlock"
+
+msgid "Xác nhận mở khóa tài khoản"
+msgstr "Confirm account unlock"
+
+msgid "Xác nhận xóa tài khoản"
+msgstr "Confirm account deletion"
+
+msgid "Xóa tài khoản"
+msgstr "Delete account"
+
+msgid "Xóa vĩnh viễn"
+msgstr "Delete permanently"
+
+msgid "Xóa vĩnh viễn tài khoản"
+msgstr "Permanently delete account"
+
+msgid "ticket gửi"
+msgstr "submitted"
+
+msgid "ticket xử lý"
+msgstr "assigned"
+
+msgid "Đã cập nhật thông tin tài khoản %(username)s."
+msgstr "Updated account %(username)s."
+
+msgid "Đã cập nhật độ ưu tiên thành %(priority)s."
+msgstr "Updated priority to %(priority)s."
+
+msgid "Đã khóa"
+msgstr "Locked"
+
+msgid "Đã khóa tài khoản %(username)s."
+msgstr "Locked account %(username)s."
+
+msgid "Đã mở khóa tài khoản %(username)s."
+msgstr "Unlocked account %(username)s."
+
+msgid "Đã tạo tài khoản %(username)s thành công."
+msgstr "Created account %(username)s successfully."
+
+msgid "Đã xác thực email"
+msgstr "Email verified"
+
+msgid "Đã xóa tài khoản %(username)s."
+msgstr "Deleted account %(username)s."
+
+msgid "Đã đặt lại mật khẩu cho tài khoản %(username)s."
+msgstr "Reset password for account %(username)s."
+
+msgid "Đóng cửa sổ chat"
+msgstr "Close chat window"
+
+msgid "Đặt lại mật khẩu"
+msgstr "Reset password"
+
+msgid "Độ ưu tiên không hợp lệ."
+msgstr "Invalid priority."
+
+msgid "Độ ưu tiên ticket không thay đổi."
+msgstr "Ticket priority did not change."
+
+msgid "Bạn có chắc chắn muốn khóa tài khoản <strong>@%(username)s</strong>? Người dùng sẽ không thể đăng nhập cho đến khi được mở khóa."
+msgstr "Are you sure you want to lock account <strong>@%(username)s</strong>? The user will not be able to sign in until unlocked."
+
+msgid "Bạn có chắc chắn muốn mở khóa tài khoản <strong>@%(username)s</strong>?"
+msgstr "Are you sure you want to unlock account <strong>@%(username)s</strong>?"
+
+msgid "Bạn có chắc chắn muốn xóa vĩnh viễn tài khoản <strong>@%(username)s</strong>? Hành động này không thể hoàn tác."
+msgstr "Are you sure you want to permanently delete account <strong>@%(username)s</strong>? This action cannot be undone."
+
+msgid "Bây giờ bạn có thể đăng nhập vào hệ thống Helpdesk bằng mật khẩu mới."
+msgstr "You can now sign in to the Helpdesk system with your new password."
+
+msgid "BẢO MẬT TÀI KHOẢN"
+msgstr "ACCOUNT SECURITY"
+
+msgid "Chỉ quản trị viên mới có quyền phân công phiếu hỗ trợ."
+msgstr "Only administrators have permission to assign support tickets."
+
+msgid "Email đã được xác thực"
+msgstr "Email verified"
+
+msgid "HOÀN TẤT"
+msgstr "COMPLETED"
+
+msgid "HOÀN TẤT XÁC THỰC"
+msgstr "VERIFICATION COMPLETE"
+
+msgid "KIỂM TRA HỘP THƯ"
+msgstr "CHECK YOUR INBOX"
+
+msgid "Không tìm thấy kỹ thuật viên."
+msgstr "Technician not found."
+
+msgid "LIÊN KẾT KHÔNG HỢP LỆ"
+msgstr "INVALID LINK"
+
+msgid "Liên kết không hợp lệ hoặc đã hết hạn"
+msgstr "Invalid or expired link"
+
+msgid "Liên kết này không hợp lệ hoặc đã được sử dụng trước đó."
+msgstr "This link is invalid or has already been used."
+
+msgid "Liên kết xác thực không hợp lệ"
+msgstr "Invalid verification link"
+
+msgid "Liên kết xác thực này có thể đã được sử dụng trước đó, bị sai hoặc đã quá thời hạn hiệu lực."
+msgstr "This verification link may have already been used, is incorrect, or has expired."
+
+msgid "Liên kết đặt lại mật khẩu đã hết hạn"
+msgstr "Password reset link expired"
+
+msgid "Lưu mật khẩu mới"
+msgstr "Save new password"
+
+msgid "Mật khẩu tài khoản của bạn đã được cập nhật an toàn."
+msgstr "Your account password has been updated securely."
+
+msgid "Nhập lại địa chỉ email khác"
+msgstr "Try another email address"
+
+msgid "Nếu bạn chưa xác thực tài khoản, vui lòng yêu cầu gửi lại một liên kết xác thực mới. Nếu tài khoản đã xác thực trước đó, bạn có thể đăng nhập ngay."
+msgstr "If you have not verified your account yet, please request a new verification link. If your account is already verified, you can sign in now."
+
+msgid "Nếu địa chỉ email bạn vừa nhập khớp với một tài khoản đang hoạt động trong hệ thống, chúng tôi đã gửi liên kết đặt lại mật khẩu đến hộp thư đó."
+msgstr "If the email address you entered matches an active account in the system, we have sent a password reset link to that inbox."
+
+msgid "Tài khoản của bạn đã sẵn sàng sử dụng trên hệ thống Helpdesk."
+msgstr "Your account is ready to use on the Helpdesk system."
+
+msgid "UTH ENTERPRISE IT SERVICE DESK"
+msgstr "UTH ENTERPRISE IT SERVICE DESK"
+
+msgid "Vui lòng gửi lại yêu cầu đặt lại mật khẩu mới để nhận liên kết khác qua email."
+msgstr "Please submit a new password reset request to receive another link by email."
+
+msgid "Vui lòng nhập mật khẩu mới hai lần để xác nhận thay đổi cho tài khoản của bạn."
+msgstr "Please enter your new password twice to confirm the change for your account."
+
+msgid "Vui lòng nhập thông tin này."
+msgstr "This field is required."
+
+msgid "Vui lòng nhập địa chỉ email."
+msgstr "Please enter an email address."
+
+msgid "XÁC THỰC KHÔNG THÀNH CÔNG"
+msgstr "VERIFICATION FAILED"
+
+msgid "Xác thực email thành công"
+msgstr "Email verification successful"
+
+msgid "Yêu cầu khôi phục mật khẩu của bạn đã được tiếp nhận."
+msgstr "Your password recovery request has been received."
+
+msgid "Yêu cầu đặt lại mật khẩu mới"
+msgstr "Request a new password reset"
+
+msgid "Đã gửi hướng dẫn đặt lại mật khẩu"
+msgstr "Password reset instructions sent"
+
+msgid "Đã gửi yêu cầu đặt lại mật khẩu"
+msgstr "Password reset request sent"
+
+msgid "Đăng nhập ngay"
+msgstr "Sign in now"
+
+msgid "Đặt lại mật khẩu thành công"
+msgstr "Password reset successful"
+
+msgid "Đặt mật khẩu mới"
+msgstr "Set new password"
+
+msgid "Địa chỉ email không hợp lệ."
+msgstr "Invalid email address."
+
+msgid "Địa chỉ email đã đăng ký"
+msgstr "Registered email address"
+
+msgid "Hãy kiểm tra cả thư mục <strong>Thư rác / Spam</strong>. Ở môi trường chạy thử cục bộ (console), liên kết đặt lại mật khẩu được in trực tiếp trong cửa sổ Terminal chạy Django."
+msgstr "Please also check your <strong>Spam / Junk</strong> folder. In local console mode, the password reset link is printed directly in the Django Terminal window."
+
+msgid "Tài khoản <strong>%(username)s</strong> (%(email)s) đã xác thực email thành công. Bạn có thể đăng nhập ngay bây giờ."
+msgstr "Account <strong>%(username)s</strong> (%(email)s) has verified its email successfully. You can sign in now."

@@ -140,12 +140,12 @@ class TicketModelTests(TestCase):
         user_admin.profile.role = role_admin
         user_admin.profile.save()
 
-        # New & unassigned: creator can edit and delete; tech can edit only; admin can both; other neither
+        # New & unassigned: only creator can edit original report; admin/creator can delete; other neither
         self.assertTrue(self.ticket.can_edit(self.user_reporter))
         self.assertTrue(self.ticket.can_delete(self.user_reporter))
-        self.assertTrue(self.ticket.can_edit(self.user_tech))
+        self.assertFalse(self.ticket.can_edit(self.user_tech))
         self.assertFalse(self.ticket.can_delete(self.user_tech))
-        self.assertTrue(self.ticket.can_edit(user_admin))
+        self.assertFalse(self.ticket.can_edit(user_admin))
         self.assertTrue(self.ticket.can_delete(user_admin))
         self.assertFalse(self.ticket.can_edit(self.user_other))
         self.assertFalse(self.ticket.can_delete(self.user_other))
@@ -155,8 +155,8 @@ class TicketModelTests(TestCase):
         self.assertFalse(self.ticket.can_edit(self.user_reporter))
         self.assertFalse(self.ticket.can_delete(self.user_reporter))
 
-        # After closed: tech can no longer edit; admin still can
+        # After closed: admin and tech still cannot edit original report; admin can delete
         self.ticket.change_status('closed', by=user_admin)
         self.assertFalse(self.ticket.can_edit(self.user_tech))
-        self.assertTrue(self.ticket.can_edit(user_admin))
+        self.assertFalse(self.ticket.can_edit(user_admin))
         self.assertTrue(self.ticket.can_delete(user_admin))

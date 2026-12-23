@@ -16,6 +16,12 @@
     bottom: var(--chat-bottom);
     z-index: 1035;
     color: var(--chat-text);
+    pointer-events: none;
+}
+
+.chatbot-launcher,
+.chatbot-panel {
+    pointer-events: auto;
 }
 
 @supports (height: 100dvh) {

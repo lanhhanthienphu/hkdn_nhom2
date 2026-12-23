@@ -239,17 +239,24 @@ class Ticket(models.Model):
             return True
         return False
 
+    def can_chat(self, user) -> bool:
+        if not user or not user.is_authenticated or not user.is_active:
+            return False
+        if self.duplicate_of_id or not self.assigned_to_id:
+            return False
+        return user.id in (self.created_by_id, self.assigned_to_id)
+
     def can_edit(self, user) -> bool:
         if not user or not user.is_authenticated:
             return False
         if self.duplicate_of_id:
             return False
-        if user.is_superuser or (hasattr(user, 'profile') and user.profile.is_admin()):
-            return True
-        if hasattr(user, 'profile') and user.profile.is_technician():
-            return self.status != 'closed'
-        return (self.created_by_id == user.id and self.status == 'new'
-                and self.assigned_to_id is None and not self.has_other_reporters)
+        return (
+            self.created_by_id == user.id
+            and self.status == 'new'
+            and self.assigned_to_id is None
+            and not self.has_other_reporters
+        )
 
     def can_delete(self, user) -> bool:
         if not user or not user.is_authenticated:
@@ -322,9 +329,9 @@ class Ticket(models.Model):
         database = self._state.db or 'default'
         with transaction.atomic(using=database):
             current = self.locked_current(database)
+            if not current.can_edit(by):
+                raise ValidationError(gettext('Chỉ người tạo phiếu khi phiếu chưa được tiếp nhận mới được chỉnh sửa nội dung báo cáo gốc.'))
             changed_fields = []
-            if current.has_other_reporters and not current.can_edit(by):
-                raise ValidationError('Phiếu đại diện đang được nhiều người theo dõi; hãy để bộ phận kỹ thuật cập nhật.')
             changed_labels = []
             for field_name, label in editable_fields:
                 if field_name in data and getattr(current, field_name) != data[field_name]:
@@ -368,6 +375,33 @@ class Ticket(models.Model):
             )
             if new_status == 'resolved':
                 notify_ticket_event(current, 'resolved')
+            self.refresh_from_db(using=database)
+        return True
+
+    def change_priority(self, new_priority: str, by, note: str = "") -> bool:
+        if new_priority not in dict(self.PRIORITY_CHOICES):
+            raise ValidationError(gettext('Độ ưu tiên không hợp lệ.'))
+        database = self._state.db or 'default'
+        with transaction.atomic(using=database):
+            current = self.locked_current(database)
+            if current.status == 'closed':
+                raise ValidationError(gettext('Không thể thay đổi độ ưu tiên cho ticket đã đóng.'))
+            if current.priority == new_priority:
+                self.refresh_from_db(using=database)
+                return False
+            current.priority = new_priority
+            current.save(using=database, update_fields=['priority', 'updated_at'])
+            log_note = note or gettext("Cập nhật độ ưu tiên thành %(priority)s") % {
+                'priority': current.priority_label,
+            }
+            TicketHistory.objects.using(database).create(
+                ticket=current,
+                changed_by=by,
+                old_status=current.status,
+                new_status=current.status,
+                assigned_to=current.assigned_to,
+                note=log_note[:255],
+            )
             self.refresh_from_db(using=database)
         return True
 
@@ -482,3 +516,64 @@ class TicketHistory(models.Model):
 
     def __str__(self):
         return f"Lịch sử {self.ticket.get_code()} ({self.new_status}) lúc {self.created_at}"
+
+
+class TicketChatMessage(models.Model):
+    ticket = models.ForeignKey(
+        Ticket,
+        on_delete=models.CASCADE,
+        related_name='chat_messages',
+        verbose_name='Phiếu hỗ trợ',
+    )
+    sender = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='sent_ticket_chat_messages',
+        verbose_name='Người gửi',
+    )
+    content = models.TextField(verbose_name='Nội dung tin nhắn')
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name='Thời gian gửi')
+
+    class Meta:
+        db_table = 'ticket_chat_messages'
+        ordering = ['created_at', 'id']
+        verbose_name = 'Tin nhắn hỗ trợ'
+        verbose_name_plural = 'Tin nhắn hỗ trợ'
+        indexes = [
+            models.Index(fields=['ticket', 'id'], name='chat_ticket_id_idx'),
+            models.Index(fields=['ticket', 'created_at'], name='chat_ticket_created_idx'),
+        ]
+
+    def __str__(self):
+        return f"Chat #{self.id} ({self.ticket.get_code()}) - {self.sender.username}"
+
+
+class TicketChatReadState(models.Model):
+    ticket = models.ForeignKey(
+        Ticket,
+        on_delete=models.CASCADE,
+        related_name='chat_read_states',
+        verbose_name='Phiếu hỗ trợ',
+    )
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='ticket_chat_read_states',
+        verbose_name='Người dùng',
+    )
+    last_read_message_id = models.PositiveIntegerField(
+        default=0,
+        verbose_name='ID tin nhắn đã đọc cuối',
+    )
+    updated_at = models.DateTimeField(auto_now=True, verbose_name='Cập nhật lần cuối')
+
+    class Meta:
+        db_table = 'ticket_chat_read_states'
+        verbose_name = 'Trạng thái đã đọc chat'
+        verbose_name_plural = 'Trạng thái đã đọc chat'
+        constraints = [
+            models.UniqueConstraint(fields=['ticket', 'user'], name='unique_ticket_chat_read_state'),
+        ]
+
+    def __str__(self):
+        return f"ReadState({self.ticket.get_code()}, {self.user.username}: {self.last_read_message_id})"

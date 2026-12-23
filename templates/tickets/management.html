@@ -51,8 +51,8 @@
             <p class="text-muted small mb-0">{% trans "Dữ liệu thực tế từ cơ sở dữ liệu hệ thống (tài khoản, vai trò, phòng ban và nhóm sự cố)." %}</p>
         </div>
         <div class="d-flex flex-wrap gap-2">
-            <a href="/admin/auth/user/add/" target="_blank" rel="noopener" class="btn btn-primary">
-                <i class="bi bi-person-plus me-1"></i> {% trans "Thêm người dùng (Admin)" %}
+            <a href="{% url 'tickets:user_add' %}" class="btn btn-primary">
+                <i class="bi bi-person-plus me-1"></i> {% trans "Thêm người dùng" %}
             </a>
             <a href="/admin/accounts/role/" target="_blank" rel="noopener" class="btn btn-outline-secondary">
                 <i class="bi bi-shield-check me-1"></i> {% trans "Quản lý vai trò" %}
@@ -192,6 +192,7 @@
                             <th>{% trans "Vai trò" %}</th>
                             <th class="text-center">Ticket</th>
                             <th>{% trans "Trạng thái" %}</th>
+                            <th>{% trans "Ngày tạo" %}</th>
                             <th class="text-end">{% trans "Thao tác" %}</th>
                         </tr>
                     </thead>
@@ -256,15 +257,18 @@
                                     <span class="badge-pastel badge-inactive">{% trans "Vô hiệu hóa" %}</span>
                                 {% endif %}
                             </td>
+                            <td class="small text-muted font-monospace text-nowrap">
+                                {{ u.date_joined|date:'d/m/Y' }}
+                            </td>
                             <td class="text-end">
-                                <a href="/admin/auth/user/{{ u.id }}/change/" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary" title="{% trans 'Chỉnh sửa trong Django Admin' %}">
+                                <a href="{% url 'tickets:user_edit' u.id %}" class="btn btn-sm btn-outline-secondary" title="{% trans 'Chỉnh sửa tài khoản' %}">
                                     <i class="bi bi-pencil-square me-1"></i>{% trans "Sửa" %}
                                 </a>
                             </td>
                         </tr>
                         {% empty %}
                         <tr>
-                            <td colspan="8" class="text-center py-5 text-muted">
+                            <td colspan="9" class="text-center py-5 text-muted">
                                 {% trans "Không có tài khoản nào phù hợp với bộ lọc hiện tại." %}
                             </td>
                         </tr>

@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Thêm tài khoản" %} · Helpdesk{% endblock %}
+{% block page_title %}{% trans "Thêm tài khoản" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column gap-4">
+    <nav class="ticket-breadcrumb mb-0" aria-label="{% trans 'Đường dẫn' %}">
+        <a href="{{ management_url }}">{% trans "Cấu hình & Quản lý" %}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{% trans "Thêm tài khoản" %}</span>
+    </nav>
+
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+            <p class="eyebrow text-primary mb-1">{% trans "QUẢN LÝ TÀI KHOẢN" %}</p>
+            <h1 class="h3 fw-bold text-dark mb-1">{% trans "Tạo tài khoản người dùng mới" %}</h1>
+            <p class="text-muted small mb-0">{% trans "Thiết lập thông tin đăng nhập, vai trò Helpdesk và quyền truy cập hệ thống." %}</p>
+        </div>
+        <div>
+            <a href="{{ management_url }}" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left me-1"></i>{% trans "Quay lại danh sách" %}
+            </a>
+        </div>
+    </div>
+
+    <form method="post" class="saas-card p-4" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger" role="alert">
+                {% for error in form.non_field_errors %}<p class="mb-0">{{ error }}</p>{% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="row g-4">
+            <div class="col-12 col-lg-7">
+                <h2 class="h6 fw-bold text-dark mb-3">{% trans "Thông tin tài khoản" %}</h2>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="{{ form.username.id_for_label }}" class="form-label">{{ form.username.label }} *</label>
+                        {{ form.username }}
+                        {% for err in form.username.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="{{ form.email.id_for_label }}" class="form-label">{{ form.email.label }}</label>
+                        {{ form.email }}
+                        {% for err in form.email.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="{{ form.first_name.id_for_label }}" class="form-label">{{ form.first_name.label }}</label>
+                        {{ form.first_name }}
+                        {% for err in form.first_name.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="{{ form.last_name.id_for_label }}" class="form-label">{{ form.last_name.label }}</label>
+                        {{ form.last_name }}
+                        {% for err in form.last_name.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="{{ form.department.id_for_label }}" class="form-label">{{ form.department.label }}</label>
+                        {{ form.department }}
+                        {% for err in form.department.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="{{ form.phone.id_for_label }}" class="form-label">{{ form.phone.label }}</label>
+                        {{ form.phone }}
+                        {% for err in form.phone.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="{{ form.password1.id_for_label }}" class="form-label">{{ form.password1.label }} *</label>
+                        {{ form.password1 }}
+                        {% for err in form.password1.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="{{ form.password2.id_for_label }}" class="form-label">{{ form.password2.label }} *</label>
+                        {{ form.password2 }}
+                        {% for err in form.password2.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-5">
+                <h2 class="h6 fw-bold text-dark mb-3">{% trans "Vai trò & Quyền truy cập" %}</h2>
+                <div class="d-flex flex-column gap-3">
+                    <div>
+                        <label for="{{ form.role.id_for_label }}" class="form-label">{{ form.role.label }}</label>
+                        {{ form.role }}
+                        {% for err in form.role.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+
+                    <div class="border rounded-3 p-3">
+                        <div class="form-check mb-2">
+                            {{ form.is_active }}
+                            <label class="form-check-label" for="{{ form.is_active.id_for_label }}">{{ form.is_active.label }}</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            {{ form.email_verified }}
+                            <label class="form-check-label" for="{{ form.email_verified.id_for_label }}">{{ form.email_verified.label }}</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            {{ form.is_staff }}
+                            <label class="form-check-label" for="{{ form.is_staff.id_for_label }}">{{ form.is_staff.label }}</label>
+                        </div>
+                        <div class="form-check">
+                            {{ form.is_superuser }}
+                            <label class="form-check-label" for="{{ form.is_superuser.id_for_label }}">{{ form.is_superuser.label }}</label>
+                            {% if form.is_superuser.help_text %}
+                                <div class="form-text">{{ form.is_superuser.help_text }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="form-label">{{ form.groups.label }}</label>
+                        <div class="border rounded-3 p-2" style="max-height: 150px; overflow-y: auto;">
+                            {% for checkbox in form.groups %}
+                                <div class="form-check">
+                                    {{ checkbox.tag }}
+                                    <label class="form-check-label small" for="{{ checkbox.id_for_label }}">{{ checkbox.choice_label }}</label>
+                                </div>
+                            {% empty %}
+                                <span class="text-muted small">{% trans "Chưa có nhóm quyền nào." %}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="{{ form.user_permissions.id_for_label }}" class="form-label">{{ form.user_permissions.label }}</label>
+                        {{ form.user_permissions }}
+                        <div class="form-text">{% trans "Giữ Ctrl (hoặc Cmd) để chọn nhiều quyền." %}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+            <a href="{{ management_url }}" class="btn btn-outline-secondary">{% trans "Hủy" %}</a>
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-person-plus me-1"></i>{% trans "Tạo tài khoản" %}
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

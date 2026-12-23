@@ -80,10 +80,23 @@ class FrontendDatabaseIntegrationTests(TestCase):
         finally:
             download.close()
 
-        # Exercise the existing backend routes; the customer page must reflect them.
+        # Exercise the existing backend routes; technician cannot assign (403), admin assigns.
         technician = Client()
         technician.force_login(self.technician)
-        assigned = technician.post(reverse('tickets:assign', args=[ticket.pk]), {
+        self.assertEqual(
+            technician.post(reverse('tickets:assign', args=[ticket.pk]), {
+                'technician_id': self.technician.pk, 'note': 'Đã nhận xử lý mạng A.201',
+            }).status_code,
+            403,
+        )
+        admin_user = get_user_model().objects.create_user(
+            username='frontend-admin', password='TestPassword_2026!',
+        )
+        admin_user.profile.role = Role.objects.get_or_create(name='admin')[0]
+        admin_user.profile.save()
+        admin_client = Client()
+        admin_client.force_login(admin_user)
+        assigned = admin_client.post(reverse('tickets:assign', args=[ticket.pk]), {
             'technician_id': self.technician.pk, 'note': 'Đã nhận xử lý mạng A.201',
         })
         self.assertEqual(assigned.status_code, 302)

@@ -33,6 +33,26 @@ a,
   touch-action: manipulation;
 }
 
+.season-canvas,
+.sidebar-season-bg,
+.auth-season-bg {
+  pointer-events: none !important;
+}
+
+[data-appearance-settings],
+.theme-gallery-grid,
+.theme-gallery-card,
+[data-select-season],
+[data-quick-apply-season],
+[data-select-mode],
+[data-select-motion],
+[data-appearance-apply],
+[data-appearance-reset] {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
 /* Đảm bảo menu Sidebar luôn nổi TRÊN nút Trợ lý khi mở trên mobile */
 .sidebar.offcanvas-lg {
   z-index: 1055 !important;
@@ -67,6 +87,12 @@ a,
   .sidebar-link {
     font-size: 0.92rem !important;
     padding: 10px 12px !important;
+    min-height: 44px;
+  }
+
+  .sidebar-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .sidebar-link-label {
@@ -102,7 +128,7 @@ a,
   }
 
   .account-name,
-  .theme-toggle-label {
+  .theme-toggle-btn:not([name="language"]) .theme-toggle-label {
     display: none !important;
   }
 
@@ -172,6 +198,38 @@ a,
   .table-scroll table {
     min-width: 580px;
     font-size: 0.85rem;
+  }
+
+  /* Theme gallery: 2 columns on tablet & standard phones */
+  .theme-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  /* Ensure cards, charts, and tabs never cause horizontal page overflow */
+  .saas-card,
+  .surface,
+  .card,
+  .chart-wrap,
+  .chart-container {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .nav-tabs-saas {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .nav-tabs-saas::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-tabs-saas .nav-link {
+    white-space: nowrap;
+    min-height: 42px;
   }
 
   .hero-gauge-col {
@@ -265,15 +323,68 @@ a,
     grid-template-columns: 1fr !important;
   }
 
+  /* Theme gallery cards compact 2-col layout on phones (360px - 575px) */
+  .theme-gallery-thumb {
+    height: 88px !important;
+  }
+
+  .theme-gallery-body {
+    padding: 10px !important;
+    gap: 6px !important;
+  }
+
+  .theme-gallery-body .settings-option-title {
+    font-size: 0.88rem;
+  }
+
+  .theme-gallery-footer .btn {
+    min-height: 38px;
+  }
+
+  /* Modals & dropdowns fit within mobile viewport + virtual keyboard */
+  .modal-dialog {
+    margin: 12px !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+
+  .modal-body {
+    max-height: 70dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dropdown-menu {
+    max-width: calc(100vw - 24px);
+  }
+
+  /* Touch-friendly action buttons in settings & headers */
+  [data-appearance-settings] .btn,
+  .detail-heading .btn {
+    min-height: 42px;
+  }
+
+  [data-appearance-settings] form .btn {
+    width: 100%;
+  }
+
+  /* Ticket chat full-screen safe-area support */
+  .ticket-chat-drawer {
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
+  }
+
+  .ticket-chat-input {
+    font-size: 16px !important;
+  }
+
   [data-chatbot-open].chatbot-fab,
   .chatbot-toggle {
     right: calc(12px + var(--safe-right)) !important;
     bottom: calc(12px + var(--safe-bottom)) !important;
   }
 
-  .chatbot,
-  .chatbot-panel,
-  .chatbot-window {
+  .chatbot-panel:not([hidden]),
+  .chatbot-window:not([hidden]) {
     position: fixed !important;
     inset: auto calc(8px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(8px + var(--safe-left)) !important;
     width: auto !important;
@@ -281,6 +392,7 @@ a,
     height: 78dvh !important;
     max-height: calc(100dvh - 20px - var(--safe-top) - var(--safe-bottom)) !important;
     border-radius: 16px !important;
+    pointer-events: auto;
   }
 
   .ticket-description,
@@ -321,13 +433,29 @@ a,
   .stats-grid,
   .summary-grid,
   .kpi-grid,
-  .metric-grid {
+  .metric-grid,
+  .theme-gallery-grid {
     grid-template-columns: 1fr !important;
   }
 
   .main-content {
     padding-left: calc(8px + var(--safe-left)) !important;
     padding-right: calc(8px + var(--safe-right)) !important;
+  }
+
+  .topbar {
+    padding-left: calc(8px + var(--safe-left)) !important;
+    padding-right: calc(8px + var(--safe-right)) !important;
+  }
+
+  .kpi-num {
+    font-size: 1.35rem !important;
+  }
+}
+
+@media (hover: none) {
+  .theme-gallery-card:hover {
+    transform: none !important;
   }
 }
 /* ===== Bong bóng Trợ lý kéo thả (PC + Mobile) ===== */

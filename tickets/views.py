@@ -558,6 +558,13 @@ def ticket_detail(request, ticket_id):
     user_tech = is_technician_user(request.user)
     technicians = get_technicians_queryset() if user_admin else []
     histories = ticket.histories.select_related('changed_by', 'assigned_to').order_by('created_at')
+    can_chat = ticket.can_chat(request.user)
+    chat_unread_count = 0
+    chat_partner = None
+    if can_chat:
+        from .chat_views import _serialize_partner, get_ticket_chat_unread_count
+        chat_unread_count = get_ticket_chat_unread_count(ticket, request.user)
+        chat_partner = _serialize_partner(ticket, request.user)
 
     return render(request, 'tickets/detail.html', {
         'ticket': ticket,
@@ -570,11 +577,16 @@ def ticket_detail(request, ticket_id):
         'user_is_tech': user_tech,
         'can_assign': user_admin and ticket.status != 'closed',
         'can_unassign': user_admin and ticket.assigned_to_id is not None and ticket.status != 'closed',
-        'can_claim': (user_tech and not user_admin and ticket.assigned_to_id != request.user.id and ticket.status != 'closed'),
+        'can_claim': False,
         'can_change_status': user_admin or user_tech or (ticket.created_by_id == request.user.id and ticket.status != 'closed' and not ticket.has_other_reporters),
+        'can_change_priority': (user_admin or user_tech) and ticket.status != 'closed',
         'can_edit': ticket.can_edit(request.user),
         'can_delete': ticket.can_delete(request.user),
+        'can_chat': can_chat,
+        'chat_unread_count': chat_unread_count,
+        'chat_partner': chat_partner,
         'statuses': Ticket.STATUS_CHOICES,
+        'priorities': Ticket.PRIORITY_CHOICES,
         'incident_reporter_count': IncidentSubscription.objects.filter(group__representative=ticket).count(),
     })
 
@@ -592,7 +604,7 @@ def ticket_edit(request, ticket_id):
         }, status=404)
 
     if not ticket.can_edit(request.user):
-        return HttpResponseForbidden('Bạn không có quyền chỉnh sửa ticket này ở trạng thái hiện tại.')
+        return HttpResponseForbidden(_('Chỉ người tạo phiếu khi phiếu chưa được tiếp nhận mới được chỉnh sửa nội dung báo cáo gốc.'))
 
     initial = {
         'title': ticket.title,
@@ -683,12 +695,10 @@ def attachment_download(request, ticket_id, attachment_id):
 def ticket_assign(request, ticket_id):
     user = request.user
     if not user.is_authenticated:
-        return HttpResponseForbidden("Vui lòng đăng nhập.")
+        return HttpResponseForbidden(_("Vui lòng đăng nhập."))
 
-    is_admin = is_admin_user(user)
-    is_tech = is_technician_user(user)
-    if not (is_tech or is_admin):
-        return HttpResponseForbidden("Bạn không có quyền phân công sự cố.")
+    if not is_admin_user(user):
+        return HttpResponseForbidden(_("Chỉ quản trị viên mới có quyền phân công phiếu hỗ trợ."))
 
     ticket = get_object_or_404(Ticket, id=ticket_id)
     tech_id = request.POST.get('technician_id')
@@ -699,12 +709,9 @@ def ticket_assign(request, ticket_id):
         if tech_id <= 0 or tech_id > 9223372036854775807:
             raise ValueError
     except (TypeError, ValueError):
-        raise Http404('Không tìm thấy kỹ thuật viên.')
+        raise Http404(_('Không tìm thấy kỹ thuật viên.'))
 
     tech = get_object_or_404(User, id=tech_id)
-
-    if is_tech and not is_admin and tech.id != user.id:
-        return HttpResponseForbidden("Kỹ thuật viên không có quyền phân công ticket cho người khác.")
     try:
         changed = ticket.assign_technician(tech, by=user, note=note)
     except ValidationError as error:
@@ -767,7 +774,7 @@ def ticket_change_status(request, ticket_id):
         return HttpResponseForbidden("Trạng thái không hợp lệ.")
 
     if not (is_admin or is_tech or (is_creator and new_status == 'closed' and not ticket.has_other_reporters)):
-        return HttpResponseForbidden("Bạn không có quyền thay đổi trạng thái ticket này.")
+        return HttpResponseForbidden(_("Bạn không có quyền thay đổi trạng thái ticket này."))
 
     note = request.POST.get('note', '').strip()
     try:
@@ -779,6 +786,41 @@ def ticket_change_status(request, ticket_id):
             messages.success(request, _('Đã cập nhật trạng thái thành %(status)s.') % {'status': ticket.status_label})
         else:
             messages.info(request, _('Trạng thái ticket không thay đổi.'))
+
+    next_url = _safe_next_url(request)
+    if next_url:
+        return redirect(next_url)
+    return redirect('tickets:detail', ticket_id=ticket.id)
+
+
+@require_POST
+@never_cache
+def ticket_change_priority(request, ticket_id):
+    user = request.user
+    if not user.is_authenticated:
+        return HttpResponseForbidden(_("Vui lòng đăng nhập."))
+
+    if not (is_admin_user(user) or is_technician_user(user)):
+        return HttpResponseForbidden(_("Bạn không có quyền cập nhật độ ưu tiên ticket này."))
+
+    ticket = get_object_or_404(Ticket, id=ticket_id)
+    new_priority = request.POST.get('priority', '').strip()
+    if new_priority not in dict(Ticket.PRIORITY_CHOICES):
+        return HttpResponseForbidden(_("Độ ưu tiên không hợp lệ."))
+
+    note = request.POST.get('note', '').strip()
+    try:
+        changed = ticket.change_priority(new_priority, by=user, note=note)
+    except ValidationError as error:
+        messages.error(request, ' '.join(error.messages))
+    else:
+        if changed:
+            messages.success(
+                request,
+                _('Đã cập nhật độ ưu tiên thành %(priority)s.') % {'priority': ticket.priority_label},
+            )
+        else:
+            messages.info(request, _('Độ ưu tiên ticket không thay đổi.'))
 
     next_url = _safe_next_url(request)
     if next_url:
@@ -1157,7 +1199,7 @@ def reports_export_csv(request):
 @require_safe
 def management_view(request):
     if not is_admin_user(request.user):
-        return HttpResponseForbidden('Bạn không có quyền truy cập trang cấu hình và quản lý.')
+        return HttpResponseForbidden(_('Bạn không có quyền truy cập trang cấu hình và quản lý.'))
 
     tab = request.GET.get('tab', 'users').strip()
     if tab not in ('users', 'categories', 'departments'):

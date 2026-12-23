@@ -159,3 +159,12 @@ msgstr "Độ trễ cao. Cuộc gọi hoặc trò chơi có thể phản hồi c
 
 msgid "Ẩn mật khẩu"
 msgstr "Ẩn mật khẩu"
+
+msgid "Không thể tải tin nhắn."
+msgstr "Không thể tải tin nhắn."
+
+msgid "Vui lòng nhập nội dung tin nhắn."
+msgstr "Vui lòng nhập nội dung tin nhắn."
+
+msgid "Không thể gửi tin nhắn."
+msgstr "Không thể gửi tin nhắn."

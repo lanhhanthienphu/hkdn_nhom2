@@ -2220,3 +2220,439 @@ msgstr "Ấm áp, thanh lịch."
 
 msgid "Ổn định, chuyên nghiệp."
 msgstr "Ổn định, chuyên nghiệp."
+
+msgid "Bạn không có quyền chỉnh sửa tài khoản Superuser."
+msgstr "Bạn không có quyền chỉnh sửa tài khoản Superuser."
+
+msgid "Bạn không có quyền cập nhật độ ưu tiên ticket này."
+msgstr "Bạn không có quyền cập nhật độ ưu tiên ticket này."
+
+msgid "Bạn không có quyền gửi tin nhắn trong phiếu này."
+msgstr "Bạn không có quyền gửi tin nhắn trong phiếu này."
+
+msgid "Bạn không có quyền quản lý tài khoản."
+msgstr "Bạn không có quyền quản lý tài khoản."
+
+msgid "Bạn không có quyền thay đổi trạng thái ticket này."
+msgstr "Bạn không có quyền thay đổi trạng thái ticket này."
+
+msgid "Bạn không có quyền thay đổi trạng thái tài khoản Superuser."
+msgstr "Bạn không có quyền thay đổi trạng thái tài khoản Superuser."
+
+msgid "Bạn không có quyền truy cập cuộc trò chuyện của phiếu này."
+msgstr "Bạn không có quyền truy cập cuộc trò chuyện của phiếu này."
+
+msgid "Bạn không có quyền truy cập trang cấu hình và quản lý."
+msgstr "Bạn không có quyền truy cập trang cấu hình và quản lý."
+
+msgid "Bạn không có quyền xóa tài khoản Superuser."
+msgstr "Bạn không có quyền xóa tài khoản Superuser."
+
+msgid "Bạn không có quyền đặt lại mật khẩu tài khoản Superuser."
+msgstr "Bạn không có quyền đặt lại mật khẩu tài khoản Superuser."
+
+msgid "Bạn không thể tự gỡ quyền staff của chính mình."
+msgstr "Bạn không thể tự gỡ quyền staff của chính mình."
+
+msgid "Bạn không thể tự hạ quyền Superuser của chính mình."
+msgstr "Bạn không thể tự hạ quyền Superuser của chính mình."
+
+msgid "Bạn không thể tự hạ vai trò quản trị của chính mình."
+msgstr "Bạn không thể tự hạ vai trò quản trị của chính mình."
+
+msgid "Bạn không thể tự khóa hoặc vô hiệu hóa tài khoản đang đăng nhập."
+msgstr "Bạn không thể tự khóa hoặc vô hiệu hóa tài khoản đang đăng nhập."
+
+msgid "Bạn không thể tự khóa tài khoản đang đăng nhập."
+msgstr "Bạn không thể tự khóa tài khoản đang đăng nhập."
+
+msgid "Bạn không thể tự xóa tài khoản đang đăng nhập."
+msgstr "Bạn không thể tự xóa tài khoản đang đăng nhập."
+
+msgid "Bạn đang đăng nhập bằng tài khoản này nên không thể tự khóa, tự hạ quyền hoặc tự xóa."
+msgstr "Bạn đang đăng nhập bằng tài khoản này nên không thể tự khóa, tự hạ quyền hoặc tự xóa."
+
+msgid "Bắt đầu trao đổi trực tiếp về phiếu hỗ trợ này."
+msgstr "Bắt đầu trao đổi trực tiếp về phiếu hỗ trợ này."
+
+msgid "Chat với kỹ thuật viên phụ trách"
+msgstr "Chat với kỹ thuật viên phụ trách"
+
+msgid "Chat với người tạo phiếu"
+msgstr "Chat với người tạo phiếu"
+
+msgid "Chưa có nhóm quyền nào."
+msgstr "Chưa có nhóm quyền nào."
+
+msgid "Chưa có tin nhắn nào"
+msgstr "Chưa có tin nhắn nào"
+
+msgid "Chỉ Superuser mới có thể cấp quyền Superuser."
+msgstr "Chỉ Superuser mới có thể cấp quyền Superuser."
+
+msgid "Chỉ Superuser mới có thể thay đổi quyền Superuser."
+msgstr "Chỉ Superuser mới có thể thay đổi quyền Superuser."
+
+msgid "Chỉ người tạo phiếu khi phiếu chưa được tiếp nhận mới được chỉnh sửa nội dung báo cáo gốc."
+msgstr "Chỉ người tạo phiếu khi phiếu chưa được tiếp nhận mới được chỉnh sửa nội dung báo cáo gốc."
+
+msgid "Chỉnh sửa tài khoản"
+msgstr "Chỉnh sửa tài khoản"
+
+msgid "Cập nhật mật khẩu mới"
+msgstr "Cập nhật mật khẩu mới"
+
+msgid "Cập nhật độ ưu tiên thành %(priority)s"
+msgstr "Cập nhật độ ưu tiên thành %(priority)s"
+
+msgid "Cập nhật độ ưu tiên:"
+msgstr "Cập nhật độ ưu tiên:"
+
+msgid "Dữ liệu gửi lên không hợp lệ."
+msgstr "Dữ liệu gửi lên không hợp lệ."
+
+msgid "Ghi chú thay đổi độ ưu tiên…"
+msgstr "Ghi chú thay đổi độ ưu tiên…"
+
+msgid "Giữ Ctrl (hoặc Cmd) để chọn nhiều quyền."
+msgstr "Giữ Ctrl (hoặc Cmd) để chọn nhiều quyền."
+
+msgid "Gửi tin nhắn"
+msgstr "Gửi tin nhắn"
+
+msgid "Hành động này không thể hoàn tác. Dữ liệu liên kết có thể bị xóa theo."
+msgstr "Hành động này không thể hoàn tác. Dữ liệu liên kết có thể bị xóa theo."
+
+msgid "Họ"
+msgstr "Họ"
+
+msgid "Khóa tài khoản"
+msgstr "Khóa tài khoản"
+
+msgid "Khôi phục quyền đăng nhập cho tài khoản này."
+msgstr "Khôi phục quyền đăng nhập cho tài khoản này."
+
+msgid "Không thể thay đổi độ ưu tiên cho ticket đã đóng."
+msgstr "Không thể thay đổi độ ưu tiên cho ticket đã đóng."
+
+msgid "Kỹ thuật viên phụ trách"
+msgstr "Kỹ thuật viên phụ trách"
+
+msgid "Lưu độ ưu tiên"
+msgstr "Lưu độ ưu tiên"
+
+msgid "Lịch sử tin nhắn"
+msgstr "Lịch sử tin nhắn"
+
+msgid "Mật khẩu mới"
+msgstr "Mật khẩu mới"
+
+msgid "Mật khẩu xác nhận không khớp."
+msgstr "Mật khẩu xác nhận không khớp."
+
+msgid "Mở khóa tài khoản"
+msgstr "Mở khóa tài khoản"
+
+msgid "Người tạo phiếu"
+msgstr "Người tạo phiếu"
+
+msgid "Nhóm quyền (Groups)"
+msgstr "Nhóm quyền (Groups)"
+
+msgid "Nhập tin nhắn"
+msgstr "Nhập tin nhắn"
+
+msgid "Nhập tin nhắn… (Enter để gửi)"
+msgstr "Nhập tin nhắn… (Enter để gửi)"
+
+msgid "Phiếu đã đóng, không thể gửi tin nhắn mới."
+msgstr "Phiếu đã đóng, không thể gửi tin nhắn mới."
+
+msgid "Phiếu đã đóng. Bạn vẫn có thể xem lại lịch sử tin nhắn."
+msgstr "Phiếu đã đóng. Bạn vẫn có thể xem lại lịch sử tin nhắn."
+
+msgid "Phòng học không thuộc tòa nhà đã chọn."
+msgstr "Phòng học không thuộc tòa nhà đã chọn."
+
+msgid "QUẢN LÝ TÀI KHOẢN"
+msgstr "QUẢN LÝ TÀI KHOẢN"
+
+msgid "Quay lại danh sách"
+msgstr "Quay lại danh sách"
+
+msgid "Quyền truy cập Django Admin (staff)"
+msgstr "Quyền truy cập Django Admin (staff)"
+
+msgid "Quyền truy cập chi tiết"
+msgstr "Quyền truy cập chi tiết"
+
+msgid "Quản trị tối cao (superuser)"
+msgstr "Quản trị tối cao (superuser)"
+
+msgid "Số điện thoại"
+msgstr "Số điện thoại"
+
+msgid "Thiết lập thông tin đăng nhập, vai trò Helpdesk và quyền truy cập hệ thống."
+msgstr "Thiết lập thông tin đăng nhập, vai trò Helpdesk và quyền truy cập hệ thống."
+
+msgid "Thêm người dùng"
+msgstr "Thêm người dùng"
+
+msgid "Thêm tài khoản"
+msgstr "Thêm tài khoản"
+
+msgid "Thông tin tài khoản & Phân quyền"
+msgstr "Thông tin tài khoản & Phân quyền"
+
+msgid "Tin nhắn không được vượt quá %(limit)s ký tự."
+msgstr "Tin nhắn không được vượt quá %(limit)s ký tự."
+
+msgid "Tin nhắn mới"
+msgstr "Tin nhắn mới"
+
+msgid "Trạng thái & Quyền hệ thống"
+msgstr "Trạng thái & Quyền hệ thống"
+
+msgid "Trạng thái & Xóa tài khoản"
+msgstr "Trạng thái & Xóa tài khoản"
+
+msgid "Tài khoản bị khóa sẽ không thể đăng nhập vào hệ thống cho đến khi được mở khóa lại."
+msgstr "Tài khoản bị khóa sẽ không thể đăng nhập vào hệ thống cho đến khi được mở khóa lại."
+
+msgid "Tài khoản của bạn"
+msgstr "Tài khoản của bạn"
+
+msgid "Tài khoản đang hoạt động"
+msgstr "Tài khoản đang hoạt động"
+
+msgid "Tên"
+msgstr "Tên"
+
+msgid "Tên đăng nhập này đã tồn tại."
+msgstr "Tên đăng nhập này đã tồn tại."
+
+msgid "Tên đăng nhập này đã được sử dụng bởi tài khoản khác."
+msgstr "Tên đăng nhập này đã được sử dụng bởi tài khoản khác."
+
+msgid "Tạo tài khoản người dùng mới"
+msgstr "Tạo tài khoản người dùng mới"
+
+msgid "Vai trò & Quyền truy cập"
+msgstr "Vai trò & Quyền truy cập"
+
+msgid "Vai trò Helpdesk"
+msgstr "Vai trò Helpdesk"
+
+msgid "Vui lòng nhập nội dung tin nhắn."
+msgstr "Vui lòng nhập nội dung tin nhắn."
+
+msgid "Vui lòng đăng nhập."
+msgstr "Vui lòng đăng nhập."
+
+msgid "Xác nhận khóa"
+msgstr "Xác nhận khóa"
+
+msgid "Xác nhận khóa tài khoản"
+msgstr "Xác nhận khóa tài khoản"
+
+msgid "Xác nhận mật khẩu"
+msgstr "Xác nhận mật khẩu"
+
+msgid "Xác nhận mật khẩu mới"
+msgstr "Xác nhận mật khẩu mới"
+
+msgid "Xác nhận mở khóa"
+msgstr "Xác nhận mở khóa"
+
+msgid "Xác nhận mở khóa tài khoản"
+msgstr "Xác nhận mở khóa tài khoản"
+
+msgid "Xác nhận xóa tài khoản"
+msgstr "Xác nhận xóa tài khoản"
+
+msgid "Xóa tài khoản"
+msgstr "Xóa tài khoản"
+
+msgid "Xóa vĩnh viễn"
+msgstr "Xóa vĩnh viễn"
+
+msgid "Xóa vĩnh viễn tài khoản"
+msgstr "Xóa vĩnh viễn tài khoản"
+
+msgid "ticket gửi"
+msgstr "ticket gửi"
+
+msgid "ticket xử lý"
+msgstr "ticket xử lý"
+
+msgid "Đã cập nhật thông tin tài khoản %(username)s."
+msgstr "Đã cập nhật thông tin tài khoản %(username)s."
+
+msgid "Đã cập nhật độ ưu tiên thành %(priority)s."
+msgstr "Đã cập nhật độ ưu tiên thành %(priority)s."
+
+msgid "Đã khóa"
+msgstr "Đã khóa"
+
+msgid "Đã khóa tài khoản %(username)s."
+msgstr "Đã khóa tài khoản %(username)s."
+
+msgid "Đã mở khóa tài khoản %(username)s."
+msgstr "Đã mở khóa tài khoản %(username)s."
+
+msgid "Đã tạo tài khoản %(username)s thành công."
+msgstr "Đã tạo tài khoản %(username)s thành công."
+
+msgid "Đã xác thực email"
+msgstr "Đã xác thực email"
+
+msgid "Đã xóa tài khoản %(username)s."
+msgstr "Đã xóa tài khoản %(username)s."
+
+msgid "Đã đặt lại mật khẩu cho tài khoản %(username)s."
+msgstr "Đã đặt lại mật khẩu cho tài khoản %(username)s."
+
+msgid "Đóng cửa sổ chat"
+msgstr "Đóng cửa sổ chat"
+
+msgid "Đặt lại mật khẩu"
+msgstr "Đặt lại mật khẩu"
+
+msgid "Độ ưu tiên không hợp lệ."
+msgstr "Độ ưu tiên không hợp lệ."
+
+msgid "Độ ưu tiên ticket không thay đổi."
+msgstr "Độ ưu tiên ticket không thay đổi."
+
+msgid "Bạn có chắc chắn muốn khóa tài khoản <strong>@%(username)s</strong>? Người dùng sẽ không thể đăng nhập cho đến khi được mở khóa."
+msgstr "Bạn có chắc chắn muốn khóa tài khoản <strong>@%(username)s</strong>? Người dùng sẽ không thể đăng nhập cho đến khi được mở khóa."
+
+msgid "Bạn có chắc chắn muốn mở khóa tài khoản <strong>@%(username)s</strong>?"
+msgstr "Bạn có chắc chắn muốn mở khóa tài khoản <strong>@%(username)s</strong>?"
+
+msgid "Bạn có chắc chắn muốn xóa vĩnh viễn tài khoản <strong>@%(username)s</strong>? Hành động này không thể hoàn tác."
+msgstr "Bạn có chắc chắn muốn xóa vĩnh viễn tài khoản <strong>@%(username)s</strong>? Hành động này không thể hoàn tác."
+
+msgid "Bây giờ bạn có thể đăng nhập vào hệ thống Helpdesk bằng mật khẩu mới."
+msgstr "Bây giờ bạn có thể đăng nhập vào hệ thống Helpdesk bằng mật khẩu mới."
+
+msgid "BẢO MẬT TÀI KHOẢN"
+msgstr "BẢO MẬT TÀI KHOẢN"
+
+msgid "Chỉ quản trị viên mới có quyền phân công phiếu hỗ trợ."
+msgstr "Chỉ quản trị viên mới có quyền phân công phiếu hỗ trợ."
+
+msgid "Email đã được xác thực"
+msgstr "Email đã được xác thực"
+
+msgid "HOÀN TẤT"
+msgstr "HOÀN TẤT"
+
+msgid "HOÀN TẤT XÁC THỰC"
+msgstr "HOÀN TẤT XÁC THỰC"
+
+msgid "KIỂM TRA HỘP THƯ"
+msgstr "KIỂM TRA HỘP THƯ"
+
+msgid "Không tìm thấy kỹ thuật viên."
+msgstr "Không tìm thấy kỹ thuật viên."
+
+msgid "LIÊN KẾT KHÔNG HỢP LỆ"
+msgstr "LIÊN KẾT KHÔNG HỢP LỆ"
+
+msgid "Liên kết không hợp lệ hoặc đã hết hạn"
+msgstr "Liên kết không hợp lệ hoặc đã hết hạn"
+
+msgid "Liên kết này không hợp lệ hoặc đã được sử dụng trước đó."
+msgstr "Liên kết này không hợp lệ hoặc đã được sử dụng trước đó."
+
+msgid "Liên kết xác thực không hợp lệ"
+msgstr "Liên kết xác thực không hợp lệ"
+
+msgid "Liên kết xác thực này có thể đã được sử dụng trước đó, bị sai hoặc đã quá thời hạn hiệu lực."
+msgstr "Liên kết xác thực này có thể đã được sử dụng trước đó, bị sai hoặc đã quá thời hạn hiệu lực."
+
+msgid "Liên kết đặt lại mật khẩu đã hết hạn"
+msgstr "Liên kết đặt lại mật khẩu đã hết hạn"
+
+msgid "Lưu mật khẩu mới"
+msgstr "Lưu mật khẩu mới"
+
+msgid "Mật khẩu tài khoản của bạn đã được cập nhật an toàn."
+msgstr "Mật khẩu tài khoản của bạn đã được cập nhật an toàn."
+
+msgid "Nhập lại địa chỉ email khác"
+msgstr "Nhập lại địa chỉ email khác"
+
+msgid "Nếu bạn chưa xác thực tài khoản, vui lòng yêu cầu gửi lại một liên kết xác thực mới. Nếu tài khoản đã xác thực trước đó, bạn có thể đăng nhập ngay."
+msgstr "Nếu bạn chưa xác thực tài khoản, vui lòng yêu cầu gửi lại một liên kết xác thực mới. Nếu tài khoản đã xác thực trước đó, bạn có thể đăng nhập ngay."
+
+msgid "Nếu địa chỉ email bạn vừa nhập khớp với một tài khoản đang hoạt động trong hệ thống, chúng tôi đã gửi liên kết đặt lại mật khẩu đến hộp thư đó."
+msgstr "Nếu địa chỉ email bạn vừa nhập khớp với một tài khoản đang hoạt động trong hệ thống, chúng tôi đã gửi liên kết đặt lại mật khẩu đến hộp thư đó."
+
+msgid "Tài khoản của bạn đã sẵn sàng sử dụng trên hệ thống Helpdesk."
+msgstr "Tài khoản của bạn đã sẵn sàng sử dụng trên hệ thống Helpdesk."
+
+msgid "UTH ENTERPRISE IT SERVICE DESK"
+msgstr "HỆ THỐNG HỖ TRỢ KỸ THUẬT UTH"
+
+msgid "Vui lòng gửi lại yêu cầu đặt lại mật khẩu mới để nhận liên kết khác qua email."
+msgstr "Vui lòng gửi lại yêu cầu đặt lại mật khẩu mới để nhận liên kết khác qua email."
+
+msgid "Vui lòng nhập mật khẩu mới hai lần để xác nhận thay đổi cho tài khoản của bạn."
+msgstr "Vui lòng nhập mật khẩu mới hai lần để xác nhận thay đổi cho tài khoản của bạn."
+
+msgid "Vui lòng nhập thông tin này."
+msgstr "Vui lòng nhập thông tin này."
+
+msgid "Vui lòng nhập địa chỉ email."
+msgstr "Vui lòng nhập địa chỉ email."
+
+msgid "XÁC THỰC KHÔNG THÀNH CÔNG"
+msgstr "XÁC THỰC KHÔNG THÀNH CÔNG"
+
+msgid "Xác thực email thành công"
+msgstr "Xác thực email thành công"
+
+msgid "Yêu cầu khôi phục mật khẩu của bạn đã được tiếp nhận."
+msgstr "Yêu cầu khôi phục mật khẩu của bạn đã được tiếp nhận."
+
+msgid "Yêu cầu đặt lại mật khẩu mới"
+msgstr "Yêu cầu đặt lại mật khẩu mới"
+
+msgid "Đã gửi hướng dẫn đặt lại mật khẩu"
+msgstr "Đã gửi hướng dẫn đặt lại mật khẩu"
+
+msgid "Đã gửi yêu cầu đặt lại mật khẩu"
+msgstr "Đã gửi yêu cầu đặt lại mật khẩu"
+
+msgid "Đăng nhập ngay"
+msgstr "Đăng nhập ngay"
+
+msgid "Đặt lại mật khẩu thành công"
+msgstr "Đặt lại mật khẩu thành công"
+
+msgid "Đặt mật khẩu mới"
+msgstr "Đặt mật khẩu mới"
+
+msgid "Địa chỉ email không hợp lệ."
+msgstr "Địa chỉ email không hợp lệ."
+
+msgid "Địa chỉ email đã đăng ký"
+msgstr "Địa chỉ email đã đăng ký"
+
+msgid "Hãy kiểm tra cả thư mục <strong>Thư rác / Spam</strong>. Ở môi trường chạy thử cục bộ (console), liên kết đặt lại mật khẩu được in trực tiếp trong cửa sổ Terminal chạy Django."
+msgstr "Hãy kiểm tra cả thư mục <strong>Thư rác / Spam</strong>. Ở môi trường chạy thử cục bộ (console), liên kết đặt lại mật khẩu được in trực tiếp trong cửa sổ Terminal chạy Django."
+
+msgid "Tài khoản <strong>%(username)s</strong> (%(email)s) đã xác thực email thành công. Bạn có thể đăng nhập ngay bây giờ."
+msgstr "Tài khoản <strong>%(username)s</strong> (%(email)s) đã xác thực email thành công. Bạn có thể đăng nhập ngay bây giờ."
+
+msgid "This password is too short. It must contain at least %(min_length)d character."
+msgid_plural "This password is too short. It must contain at least %(min_length)d characters."
+msgstr[0] "Mật khẩu này quá ngắn. Mật khẩu phải chứa ít nhất %(min_length)d ký tự."
+msgstr[1] "Mật khẩu này quá ngắn. Mật khẩu phải chứa ít nhất %(min_length)d ký tự."
+
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural "This password is too short. It must contain at least %d characters."
+msgstr[0] "Mật khẩu này quá ngắn. Mật khẩu phải chứa ít nhất %d ký tự."
+msgstr[1] "Mật khẩu này quá ngắn. Mật khẩu phải chứa ít nhất %d ký tự."

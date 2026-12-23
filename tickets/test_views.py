@@ -25,6 +25,10 @@ class TicketViewsDBTests(TestCase):
         self.user_tech.profile.role = self.role_tech
         self.user_tech.profile.save()
 
+        self.user_admin = User.objects.create_user(username='admin_db', password='Password_123!')
+        self.user_admin.profile.role = self.role_admin
+        self.user_admin.profile.save()
+
         self.user_other = User.objects.create_user(username='other_db', password='Password_123!')
         self.user_other.profile.role = self.role_user
         self.user_other.profile.save()
@@ -147,10 +151,19 @@ class TicketViewsDBTests(TestCase):
         client_tech = Client()
         client_tech.force_login(self.user_tech)
 
-        # Assign technician
-        resp_assign = client_tech.post(reverse('tickets:assign', args=[ticket.id]), {
+        # Technician cannot assign tickets directly (403)
+        resp_tech_assign = client_tech.post(reverse('tickets:assign', args=[ticket.id]), {
             'technician_id': self.user_tech.id,
             'note': 'Kỹ thuật viên tiếp nhận xử lý',
+        })
+        self.assertEqual(resp_tech_assign.status_code, 403)
+
+        # Admin assigns technician
+        client_admin = Client()
+        client_admin.force_login(self.user_admin)
+        resp_assign = client_admin.post(reverse('tickets:assign', args=[ticket.id]), {
+            'technician_id': self.user_tech.id,
+            'note': 'Phân công kỹ thuật viên xử lý',
         })
         self.assertEqual(resp_assign.status_code, 302)
 
@@ -229,14 +242,14 @@ class TicketViewsDBTests(TestCase):
         self.assertEqual(ticket.priority, 'urgent')
         self.assertEqual(ticket.histories.count(), 1)
 
-        # Once assigned, creator can no longer edit (403), but tech can
-        ticket.assign_technician(self.user_tech, by=self.user_tech)
+        # Once assigned, neither creator nor technician can edit the original report (403)
+        ticket.assign_technician(self.user_tech, by=self.user_admin)
         self.assertEqual(client_rep.get(edit_url).status_code, 403)
         self.assertEqual(client_rep.post(edit_url, updated_payload).status_code, 403)
 
         client_tech = Client()
         client_tech.force_login(self.user_tech)
-        self.assertEqual(client_tech.get(edit_url).status_code, 200)
+        self.assertEqual(client_tech.get(edit_url).status_code, 403)
 
     def test_delete_ticket_permissions(self):
         admin_user = User.objects.create_user(username='admin_del', password='Password_123!')
@@ -337,12 +350,14 @@ class TicketViewsDBTests(TestCase):
             description='Mô tả sự cố kiểm tra chuyển hướng an toàn.',
             created_by=self.user_reporter,
         )
+        client_admin = Client()
+        client_admin.force_login(self.user_admin)
         client_tech = Client()
         client_tech.force_login(self.user_tech)
         detail_url = reverse('tickets:detail', args=[ticket.id])
 
         for malicious_next in ('//evil.com/phish', 'https://evil.com/phish', '/\\evil.com'):
-            resp_assign = client_tech.post(reverse('tickets:assign', args=[ticket.id]), {
+            resp_assign = client_admin.post(reverse('tickets:assign', args=[ticket.id]), {
                 'technician_id': self.user_tech.id,
                 'next': malicious_next,
             })

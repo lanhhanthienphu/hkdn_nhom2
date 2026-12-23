@@ -40,6 +40,9 @@
     .timeline-dot-success { background: #10b981; }
     .timeline-dot-secondary { background: #64748b; }
 </style>
+{% if can_chat and not ticket_demo_enabled %}
+<link rel="stylesheet" href="{% static 'css/ticket-chat.css' %}?v=1">
+{% endif %}
 {% endblock %}
 
 {% block content %}
@@ -62,6 +65,19 @@
     </div>
     <div class="d-flex align-items-center gap-2 flex-wrap">
         <span class="status-pill status-{{ ticket.status }}">{{ ticket.status_label }}</span>
+        {% if can_chat and not ticket_demo_enabled %}
+            <button type="button" class="btn btn-primary btn-sm ticket-chat-trigger" data-ticket-chat-open>
+                <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+                <span>
+                    {% if ticket.assigned_to_id == request.user.id and ticket.created_by_id != request.user.id %}
+                        {% trans "Chat với người tạo phiếu" %}
+                    {% else %}
+                        {% trans "Chat với kỹ thuật viên phụ trách" %}
+                    {% endif %}
+                </span>
+                <span class="ticket-chat-badge" data-ticket-chat-badge{% if not chat_unread_count %} hidden{% endif %}>{{ chat_unread_count }}</span>
+            </button>
+        {% endif %}
         {% if can_edit and not ticket_demo_enabled %}
             <a href="{% url 'tickets:edit' ticket.id %}" class="btn btn-outline-primary btn-sm">
                 <i class="bi bi-pencil-square me-1"></i>{% trans "Chỉnh sửa" %}
@@ -182,7 +198,7 @@
 
     <!-- CỘT BÊN PHẢI -->
     <aside class="ticket-aside" aria-label="{% trans 'Thông tin và lịch sử ticket' %}">
-        {% if can_assign or can_claim or can_change_status %}
+        {% if can_assign or can_change_status or can_change_priority %}
         <section class="surface aside-card mb-3">
             <h2 class="h6 fw-bold text-primary mb-3">
                 <i class="bi bi-sliders me-2"></i>{% trans "Điều Phối & Xử Lý" %}
@@ -221,18 +237,6 @@
                 </form>
                 {% endif %}
             </div>
-            {% elif can_claim %}
-            <div class="mb-3 pb-3 border-bottom">
-                <label class="form-label fw-semibold small text-uppercase text-secondary mb-1">{% trans "Tiếp nhận ticket:" %}</label>
-                <form method="post" action="{% url 'tickets:assign' ticket.id %}">
-                    {% csrf_token %}
-                    <input type="hidden" name="technician_id" value="{{ request.user.id }}">
-                    <input type="hidden" name="note" value="{% trans 'Kỹ thuật viên tự tiếp nhận xử lý sự cố.' %}">
-                    <button type="submit" class="btn btn-outline-primary btn-sm w-100">
-                        <i class="bi bi-hand-index-thumb me-1"></i> {% trans "Nhận xử lý ticket này" %}
-                    </button>
-                </form>
-            </div>
             {% endif %}
 
             {% if can_change_status %}
@@ -258,6 +262,29 @@
                     </div>
                     <button type="submit" class="btn btn-outline-success btn-sm w-100">
                         <i class="bi bi-check2 me-1"></i> {% trans "Lưu trạng thái mới" %}
+                    </button>
+                </form>
+            </div>
+            {% endif %}
+            {% if can_change_priority %}
+            <div class="mt-3 pt-3 border-top">
+                <label class="form-label fw-semibold small text-uppercase text-secondary mb-1">
+                    <i class="bi bi-flag me-1"></i>{% trans "Cập nhật độ ưu tiên:" %}
+                </label>
+                <form method="post" action="{% url 'tickets:change_priority' ticket.id %}">
+                    {% csrf_token %}
+                    <div class="mb-2">
+                        <select name="priority" class="form-select form-select-sm" required>
+                            {% for val, lbl in priorities %}
+                                <option value="{{ val }}"{% if ticket.priority == val %} selected{% endif %}>{% trans lbl %}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <input type="text" name="note" class="form-control form-control-sm" placeholder="{% trans 'Ghi chú thay đổi độ ưu tiên…' %}">
+                    </div>
+                    <button type="submit" class="btn btn-outline-primary btn-sm w-100">
+                        <i class="bi bi-flag-fill me-1"></i> {% trans "Lưu độ ưu tiên" %}
                     </button>
                 </form>
             </div>
@@ -386,4 +413,8 @@
 
 {% block extra_js %}
 <script src="{% static 'js/tickets.js' %}" defer></script>
+{% if can_chat and not ticket_demo_enabled %}
+    {% include 'tickets/_ticket_chat.html' %}
+    <script src="{% static 'js/ticket-chat.js' %}?v=1" defer></script>
+{% endif %}
 {% endblock %}

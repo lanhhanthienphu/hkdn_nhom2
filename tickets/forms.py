@@ -98,7 +98,7 @@ class LocationFormMixin:
             if self._location_buildings.get(location) != building:
                 self.add_error(
                     "location",
-                    "Phòng học không thuộc tòa nhà đã chọn.",
+                    _("Phòng học không thuộc tòa nhà đã chọn."),
                 )
 
         return cleaned

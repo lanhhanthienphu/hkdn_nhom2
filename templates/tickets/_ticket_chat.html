@@ -1,0 +1,69 @@
+{% load i18n %}
+<div class="ticket-chat-backdrop" data-ticket-chat-backdrop hidden></div>
+
+<button type="button" class="ticket-chat-toast" data-ticket-chat-toast hidden aria-live="polite">
+    <i class="bi bi-chat-dots-fill text-primary fs-5" aria-hidden="true"></i>
+    <div class="text-start min-w-0">
+        <div class="fw-semibold small">{% trans "Tin nhắn mới" %}</div>
+        <div class="small text-muted text-truncate" data-ticket-chat-toast-text></div>
+    </div>
+</button>
+
+<aside class="ticket-chat-drawer"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="ticket-chat-heading"
+       data-ticket-chat
+       data-messages-url="{% url 'tickets:chat_messages' ticket.id %}"
+       data-mark-read-url="{% url 'tickets:chat_mark_read' ticket.id %}"
+       data-ticket-closed="{% if ticket.status == 'closed' %}true{% else %}false{% endif %}"
+       hidden>
+    <header class="ticket-chat-header">
+        <div class="ticket-chat-partner">
+            <span class="ticket-chat-avatar" aria-hidden="true">{{ chat_partner.initials }}</span>
+            <div class="ticket-chat-title-wrap">
+                <h2 id="ticket-chat-heading" class="ticket-chat-title">{{ chat_partner.name }}</h2>
+                <p class="ticket-chat-subtitle">
+                    <span>{{ chat_partner.role_label }}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{{ ticket.code }}</span>
+                </p>
+            </div>
+        </div>
+        <button type="button" class="ticket-chat-close" data-ticket-chat-close aria-label="{% trans 'Đóng cửa sổ chat' %}" title="{% trans 'Đóng' %}">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+    </header>
+
+    <div class="ticket-chat-body" data-ticket-chat-body tabindex="0" aria-label="{% trans 'Lịch sử tin nhắn' %}">
+        <div class="ticket-chat-empty" data-ticket-chat-empty>
+            <i class="bi bi-chat-square-heart" aria-hidden="true"></i>
+            <p class="fw-semibold mb-1">{% trans "Chưa có tin nhắn nào" %}</p>
+            <p class="small mb-0">{% trans "Bắt đầu trao đổi trực tiếp về phiếu hỗ trợ này." %}</p>
+        </div>
+        <div class="ticket-chat-messages" data-ticket-chat-messages role="log" aria-live="polite" aria-relevant="additions"></div>
+    </div>
+
+    <div class="ticket-chat-closed-banner" data-ticket-chat-closed-banner{% if ticket.status != 'closed' %} hidden{% endif %}>
+        <i class="bi bi-lock-fill" aria-hidden="true"></i>
+        <span>{% trans "Phiếu đã đóng. Bạn vẫn có thể xem lại lịch sử tin nhắn." %}</span>
+    </div>
+
+    <footer class="ticket-chat-footer">
+        <div class="ticket-chat-error" data-ticket-chat-error hidden role="alert"></div>
+        <form class="ticket-chat-form" data-ticket-chat-form{% if ticket.status == 'closed' %} hidden{% endif %}>
+            {% csrf_token %}
+            <label for="ticket-chat-input" class="visually-hidden">{% trans "Nhập tin nhắn" %}</label>
+            <textarea id="ticket-chat-input"
+                      class="ticket-chat-input"
+                      data-ticket-chat-input
+                      rows="1"
+                      maxlength="2000"
+                      placeholder="{% trans 'Nhập tin nhắn… (Enter để gửi)' %}"
+                      required></textarea>
+            <button type="submit" class="btn btn-primary btn-sm px-3 py-2" data-ticket-chat-send aria-label="{% trans 'Gửi tin nhắn' %}">
+                <i class="bi bi-send-fill" aria-hidden="true"></i>
+            </button>
+        </form>
+    </footer>
+</aside>

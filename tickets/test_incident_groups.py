@@ -126,7 +126,7 @@ class IncidentGroupingTests(TestCase):
 
     def test_relocating_representative_updates_identity_and_releases_old_location(self):
         ticket = self.create()
-        ticket.update_details(data={'location': 'Cơ sở 1 · Tòa B · B101'}, by=self.admin)
+        ticket.update_details(data={'location': 'Cơ sở 1 · Tòa B · B101'}, by=self.owner)
         new_at_old_location = self.create(self.stranger)
         self.assertNotEqual(ticket.pk, new_at_old_location.pk)
         duplicate = self.create(self.follower, location='Cơ sở 1 · Tòa B · B101')

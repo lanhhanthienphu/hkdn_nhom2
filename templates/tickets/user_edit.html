@@ -1,0 +1,279 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Chỉnh sửa tài khoản" %} · {{ target_user.username }} · Helpdesk{% endblock %}
+{% block page_title %}{% trans "Chỉnh sửa tài khoản" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column gap-4">
+    <nav class="ticket-breadcrumb mb-0" aria-label="{% trans 'Đường dẫn' %}">
+        <a href="{{ management_url }}">{% trans "Cấu hình & Quản lý" %}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">@{{ target_user.username }}</span>
+    </nav>
+
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <span class="account-avatar" style="width:46px;height:46px;font-size:18px;">{{ target_user.username|first|upper }}</span>
+            <div>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <h1 class="h3 fw-bold text-dark mb-0">{{ target_user.get_full_name|default:target_user.username }}</h1>
+                    {% if target_user.is_active %}
+                        <span class="badge-pastel badge-active">{% trans "Hoạt động" %}</span>
+                    {% else %}
+                        <span class="badge-pastel badge-inactive">{% trans "Đã khóa" %}</span>
+                    {% endif %}
+                    {% if is_self %}
+                        <span class="badge-pastel badge-role-admin">{% trans "Tài khoản của bạn" %}</span>
+                    {% endif %}
+                </div>
+                <p class="text-muted small mb-0 mt-1">
+                    <span class="font-monospace">@{{ target_user.username }}</span>
+                    · {% trans "Ngày tạo:" %} {{ target_user.date_joined|date:'d/m/Y H:i' }}
+                    · {{ created_ticket_count }} {% trans "ticket gửi" %} / {{ assigned_ticket_count }} {% trans "ticket xử lý" %}
+                </p>
+            </div>
+        </div>
+        <div>
+            <a href="{{ management_url }}" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left me-1"></i>{% trans "Quay lại danh sách" %}
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Cột trái: Thông tin & Phân quyền -->
+        <div class="col-12 col-xl-8">
+            <form method="post" class="saas-card p-4" novalidate>
+                {% csrf_token %}
+                <h2 class="h6 fw-bold text-dark mb-3">
+                    <i class="bi bi-person-gear text-primary me-2"></i>{% trans "Thông tin tài khoản & Phân quyền" %}
+                </h2>
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger" role="alert">
+                        {% for error in form.non_field_errors %}<p class="mb-0">{{ error }}</p>{% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="{{ form.username.id_for_label }}" class="form-label">{{ form.username.label }} *</label>
+                        {{ form.username }}
+                        {% for err in form.username.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="{{ form.email.id_for_label }}" class="form-label">{{ form.email.label }}</label>
+                        {{ form.email }}
+                        {% for err in form.email.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="{{ form.first_name.id_for_label }}" class="form-label">{{ form.first_name.label }}</label>
+                        {{ form.first_name }}
+                        {% for err in form.first_name.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="{{ form.last_name.id_for_label }}" class="form-label">{{ form.last_name.label }}</label>
+                        {{ form.last_name }}
+                        {% for err in form.last_name.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="{{ form.department.id_for_label }}" class="form-label">{{ form.department.label }}</label>
+                        {{ form.department }}
+                        {% for err in form.department.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="{{ form.phone.id_for_label }}" class="form-label">{{ form.phone.label }}</label>
+                        {{ form.phone }}
+                        {% for err in form.phone.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="{{ form.role.id_for_label }}" class="form-label">{{ form.role.label }}</label>
+                        {{ form.role }}
+                        {% for err in form.role.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label d-block">{% trans "Trạng thái & Quyền hệ thống" %}</label>
+                        <div class="border rounded-3 p-3">
+                            <div class="form-check mb-2">
+                                {{ form.is_active }}
+                                <label class="form-check-label" for="{{ form.is_active.id_for_label }}">{{ form.is_active.label }}</label>
+                                {% if form.is_active.help_text %}<div class="form-text">{{ form.is_active.help_text }}</div>{% endif %}
+                                {% for err in form.is_active.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                            </div>
+                            <div class="form-check mb-2">
+                                {{ form.email_verified }}
+                                <label class="form-check-label" for="{{ form.email_verified.id_for_label }}">{{ form.email_verified.label }}</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                {{ form.is_staff }}
+                                <label class="form-check-label" for="{{ form.is_staff.id_for_label }}">{{ form.is_staff.label }}</label>
+                                {% for err in form.is_staff.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                            </div>
+                            <div class="form-check">
+                                {{ form.is_superuser }}
+                                <label class="form-check-label" for="{{ form.is_superuser.id_for_label }}">{{ form.is_superuser.label }}</label>
+                                {% if form.is_superuser.help_text %}<div class="form-text">{{ form.is_superuser.help_text }}</div>{% endif %}
+                                {% for err in form.is_superuser.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label">{{ form.groups.label }}</label>
+                        <div class="border rounded-3 p-2" style="max-height: 180px; overflow-y: auto;">
+                            {% for checkbox in form.groups %}
+                                <div class="form-check">
+                                    {{ checkbox.tag }}
+                                    <label class="form-check-label small" for="{{ checkbox.id_for_label }}">{{ checkbox.choice_label }}</label>
+                                </div>
+                            {% empty %}
+                                <span class="text-muted small">{% trans "Chưa có nhóm quyền nào." %}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="{{ form.user_permissions.id_for_label }}" class="form-label">{{ form.user_permissions.label }}</label>
+                        {{ form.user_permissions }}
+                        <div class="form-text">{% trans "Giữ Ctrl (hoặc Cmd) để chọn nhiều quyền." %}</div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check2-circle me-1"></i>{% trans "Lưu thay đổi" %}
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Cột phải: Đặt lại mật khẩu, Khóa/Mở khóa, Xóa -->
+        <div class="col-12 col-xl-4 d-flex flex-column gap-4">
+            <!-- Đặt lại mật khẩu -->
+            <section class="saas-card p-4" aria-labelledby="reset-password-heading">
+                <h2 id="reset-password-heading" class="h6 fw-bold text-dark mb-3">
+                    <i class="bi bi-key text-primary me-2"></i>{% trans "Đặt lại mật khẩu" %}
+                </h2>
+                <form method="post" action="{% url 'tickets:user_reset_password' target_user.id %}" novalidate>
+                    {% csrf_token %}
+                    {% if password_form.non_field_errors %}
+                        <div class="alert alert-danger py-2 small" role="alert">
+                            {% for error in password_form.non_field_errors %}<p class="mb-0">{{ error }}</p>{% endfor %}
+                        </div>
+                    {% endif %}
+                    <div class="mb-3">
+                        <label for="{{ password_form.new_password1.id_for_label }}" class="form-label">{{ password_form.new_password1.label }}</label>
+                        {{ password_form.new_password1 }}
+                        {% for err in password_form.new_password1.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        <label for="{{ password_form.new_password2.id_for_label }}" class="form-label">{{ password_form.new_password2.label }}</label>
+                        {{ password_form.new_password2 }}
+                        {% for err in password_form.new_password2.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+                    </div>
+                    <button type="submit" class="btn btn-outline-primary w-100">
+                        <i class="bi bi-shield-lock me-1"></i>{% trans "Cập nhật mật khẩu mới" %}
+                    </button>
+                </form>
+            </section>
+
+            <!-- Khóa / Mở khóa & Xóa tài khoản -->
+            <section class="saas-card p-4 border-danger-subtle" aria-labelledby="danger-zone-heading">
+                <h2 id="danger-zone-heading" class="h6 fw-bold text-danger mb-3">
+                    <i class="bi bi-exclamation-triangle me-2"></i>{% trans "Trạng thái & Xóa tài khoản" %}
+                </h2>
+
+                {% if is_self %}
+                    <div class="alert alert-info small mb-0">
+                        <i class="bi bi-info-circle me-1"></i>
+                        {% trans "Bạn đang đăng nhập bằng tài khoản này nên không thể tự khóa, tự hạ quyền hoặc tự xóa." %}
+                    </div>
+                {% else %}
+                    <div class="d-flex flex-column gap-3">
+                        <div class="p-3 border rounded-3">
+                            <div class="fw-semibold small mb-1">
+                                {% if target_user.is_active %}{% trans "Khóa tài khoản" %}{% else %}{% trans "Mở khóa tài khoản" %}{% endif %}
+                            </div>
+                            <p class="text-muted small mb-2">
+                                {% if target_user.is_active %}
+                                    {% trans "Tài khoản bị khóa sẽ không thể đăng nhập vào hệ thống cho đến khi được mở khóa lại." %}
+                                {% else %}
+                                    {% trans "Khôi phục quyền đăng nhập cho tài khoản này." %}
+                                {% endif %}
+                            </p>
+                            <button type="button" class="btn btn-sm {% if target_user.is_active %}btn-outline-warning{% else %}btn-outline-success{% endif %} w-100" data-bs-toggle="modal" data-bs-target="#toggleActiveModal">
+                                {% if target_user.is_active %}
+                                    <i class="bi bi-lock me-1"></i>{% trans "Khóa tài khoản" %}
+                                {% else %}
+                                    <i class="bi bi-unlock me-1"></i>{% trans "Mở khóa tài khoản" %}
+                                {% endif %}
+                            </button>
+                        </div>
+
+                        <div class="p-3 border border-danger-subtle rounded-3">
+                            <div class="fw-semibold text-danger small mb-1">{% trans "Xóa vĩnh viễn tài khoản" %}</div>
+                            <p class="text-muted small mb-2">{% trans "Hành động này không thể hoàn tác. Dữ liệu liên kết có thể bị xóa theo." %}</p>
+                            <button type="button" class="btn btn-sm btn-outline-danger w-100" data-bs-toggle="modal" data-bs-target="#deleteUserModal">
+                                <i class="bi bi-trash me-1"></i>{% trans "Xóa tài khoản" %}
+                            </button>
+                        </div>
+                    </div>
+                {% endif %}
+            </section>
+        </div>
+    </div>
+</div>
+
+{% if not is_self %}
+<!-- Modal xác nhận Khóa / Mở khóa -->
+<div class="modal fade" id="toggleActiveModal" tabindex="-1" aria-labelledby="toggleActiveModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h6 fw-bold" id="toggleActiveModalLabel">
+                    {% if target_user.is_active %}{% trans "Xác nhận khóa tài khoản" %}{% else %}{% trans "Xác nhận mở khóa tài khoản" %}{% endif %}
+                </h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Đóng' %}"></button>
+            </div>
+            <div class="modal-body small">
+                {% if target_user.is_active %}
+                    {% blocktrans with username=target_user.username %}Bạn có chắc chắn muốn khóa tài khoản <strong>@{{ username }}</strong>? Người dùng sẽ không thể đăng nhập cho đến khi được mở khóa.{% endblocktrans %}
+                {% else %}
+                    {% blocktrans with username=target_user.username %}Bạn có chắc chắn muốn mở khóa tài khoản <strong>@{{ username }}</strong>?{% endblocktrans %}
+                {% endif %}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">{% trans "Hủy" %}</button>
+                <form method="post" action="{% url 'tickets:user_toggle_active' target_user.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm {% if target_user.is_active %}btn-warning{% else %}btn-success{% endif %}">
+                        {% if target_user.is_active %}{% trans "Xác nhận khóa" %}{% else %}{% trans "Xác nhận mở khóa" %}{% endif %}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal xác nhận Xóa tài khoản -->
+<div class="modal fade" id="deleteUserModal" tabindex="-1" aria-labelledby="deleteUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h6 fw-bold text-danger" id="deleteUserModalLabel">{% trans "Xác nhận xóa tài khoản" %}</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Đóng' %}"></button>
+            </div>
+            <div class="modal-body small">
+                {% blocktrans with username=target_user.username %}Bạn có chắc chắn muốn xóa vĩnh viễn tài khoản <strong>@{{ username }}</strong>? Hành động này không thể hoàn tác.{% endblocktrans %}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">{% trans "Hủy" %}</button>
+                <form method="post" action="{% url 'tickets:user_delete' target_user.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-danger">{% trans "Xóa vĩnh viễn" %}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

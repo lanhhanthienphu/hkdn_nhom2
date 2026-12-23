@@ -1,13 +1,14 @@
 {% extends 'accounts/auth_base.html' %}
-{% block title %}Xác thực email thành công · Helpdesk{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Xác thực email thành công" %} · Helpdesk{% endblock %}
 {% block content %}
-<p class="eyebrow">HOÀN TẤT XÁC THỰC</p>
-<h1>Email đã được xác thực</h1>
-<p class="auth-subtitle">Tài khoản của bạn đã sẵn sàng sử dụng trên hệ thống Helpdesk.</p>
+<p class="eyebrow">{% trans "HOÀN TẤT XÁC THỰC" %}</p>
+<h1>{% trans "Email đã được xác thực" %}</h1>
+<p class="auth-subtitle">{% trans "Tài khoản của bạn đã sẵn sàng sử dụng trên hệ thống Helpdesk." %}</p>
 <div class="auth-status-box is-success" role="status">
-    Tài khoản <strong>{{ verified_user.get_username }}</strong> ({{ verified_user.email }}) đã xác thực email thành công. Bạn có thể đăng nhập ngay bây giờ.
+    {% blocktrans with username=verified_user.get_username email=verified_user.email %}Tài khoản <strong>{{ username }}</strong> ({{ email }}) đã xác thực email thành công. Bạn có thể đăng nhập ngay bây giờ.{% endblocktrans %}
 </div>
 <div class="auth-actions">
-    <a class="btn btn-primary" href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Đăng nhập ngay <span aria-hidden="true">→</span></a>
+    <a class="btn btn-primary" href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% trans "Đăng nhập ngay" %} <span aria-hidden="true">→</span></a>
 </div>
 {% endblock %}

@@ -130,7 +130,7 @@ class RegisterForm(UserCreationForm):
 
 class ResendVerificationEmailForm(forms.Form):
     email = forms.EmailField(
-        label='Địa chỉ email đã đăng ký',
+        label=_('Địa chỉ email đã đăng ký'),
         required=True,
         widget=forms.EmailInput(attrs={'autocomplete': 'email', 'placeholder': 'tenban@ut.edu.vn'}),
     )
@@ -139,8 +139,8 @@ class ResendVerificationEmailForm(forms.Form):
         super().__init__(*args, **kwargs)
         style_fields(self)
         self.fields['email'].error_messages.update({
-            'required': 'Vui lòng nhập địa chỉ email.',
-            'invalid': 'Địa chỉ email không hợp lệ.',
+            'required': _('Vui lòng nhập địa chỉ email.'),
+            'invalid': _('Địa chỉ email không hợp lệ.'),
         })
 
     def clean_email(self):
@@ -149,7 +149,7 @@ class ResendVerificationEmailForm(forms.Form):
 
 class HelpdeskPasswordResetForm(PasswordResetForm):
     email = forms.EmailField(
-        label='Địa chỉ email',
+        label=_('Địa chỉ email'),
         max_length=254,
         widget=forms.EmailInput(attrs={'autocomplete': 'email', 'placeholder': 'tenban@ut.edu.vn'}),
     )
@@ -158,8 +158,8 @@ class HelpdeskPasswordResetForm(PasswordResetForm):
         super().__init__(*args, **kwargs)
         style_fields(self)
         self.fields['email'].error_messages.update({
-            'required': 'Vui lòng nhập địa chỉ email.',
-            'invalid': 'Địa chỉ email không hợp lệ.',
+            'required': _('Vui lòng nhập địa chỉ email.'),
+            'invalid': _('Địa chỉ email không hợp lệ.'),
         })
 
     def save(
@@ -194,5 +194,9 @@ class HelpdeskSetPasswordForm(SetPasswordForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         style_fields(self)
-        self.fields['new_password1'].label = 'Mật khẩu mới'
-        self.fields['new_password2'].label = 'Xác nhận mật khẩu mới'
+        self.fields['new_password1'].label = _('Mật khẩu mới')
+        self.fields['new_password2'].label = _('Xác nhận mật khẩu mới')
+        for field in self.fields.values():
+            field.error_messages.update({
+                'required': _('Vui lòng nhập thông tin này.'),
+            })

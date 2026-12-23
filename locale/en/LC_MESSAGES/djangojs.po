@@ -159,3 +159,12 @@ msgstr "High latency. Calls may feel laggy. Try testing over a wired LAN connect
 
 msgid "Ẩn mật khẩu"
 msgstr "Hide password"
+
+msgid "Không thể tải tin nhắn."
+msgstr "Unable to load messages."
+
+msgid "Vui lòng nhập nội dung tin nhắn."
+msgstr "Please enter a message."
+
+msgid "Không thể gửi tin nhắn."
+msgstr "Unable to send message."

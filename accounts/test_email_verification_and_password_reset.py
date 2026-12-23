@@ -331,3 +331,27 @@ class PasswordResetTests(TestCase):
         resp = self.client.get(reverse('accounts:password_reset_confirm', args=[uid, verify_tok]), follow=True)
         self.assertEqual(resp.status_code, 200)
         self.assertContains(resp, 'Liên kết đặt lại mật khẩu đã hết hạn')
+
+    def test_password_reset_confirm_i18n_vi_and_en(self):
+        self.client.post(reverse('accounts:password_reset'), {'email': self.user.email})
+        reset_path = self._extract_reset_path(mail.outbox[0].body)
+        set_pw_resp = self.client.get(reset_path, follow=True)
+        set_pw_url = set_pw_resp.redirect_chain[-1][0]
+
+        # VI mode: 100% Vietnamese, including aside.auth-intro, help_text, and MinimumLengthValidator error
+        self.assertNotContains(set_pw_resp, 'UTH ENTERPRISE IT SERVICE DESK')
+        self.assertContains(set_pw_resp, 'Đặt mật khẩu mới')
+        self.assertContains(set_pw_resp, 'Mật khẩu của bạn phải chứa ít nhất 8 ký tự.')
+
+        bad_vi = self.client.post(set_pw_url, {'new_password1': 'abc', 'new_password2': 'abc'})
+        self.assertEqual(bad_vi.status_code, 200)
+        self.assertContains(bad_vi, 'Mật khẩu này quá ngắn. Mật khẩu phải chứa ít nhất 8 ký tự.')
+        self.assertNotContains(bad_vi, 'This password is too short')
+
+        # EN mode: English UI and English validation message
+        self.client.post(reverse('set_language'), {'language': 'en', 'next': set_pw_url})
+        en_resp = self.client.get(set_pw_url)
+        self.assertContains(en_resp, 'Set new password')
+        self.assertContains(en_resp, 'UTH ENTERPRISE IT SERVICE DESK')
+        bad_en = self.client.post(set_pw_url, {'new_password1': 'abc', 'new_password2': 'abc'})
+        self.assertContains(bad_en, 'This password is too short. It must contain at least 8 characters.')
