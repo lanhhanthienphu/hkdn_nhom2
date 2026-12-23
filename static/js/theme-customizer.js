@@ -97,7 +97,7 @@
         summer: ["#F8B828", "#38BDF8", "#FFFFFF", "#7DD3FC"],
         autumn: ["#F59E0B", "#D97706", "#EA580C", "#B45309", "#0F6B73"],
         winter: ["#FFFFFF", "#BAE6FD", "#CBD5E1", "#7DD3FC"],
-        usagi: ["#F5B91B", "#FFD966", "#FFB66D", "#F472B6", "#FFF3D0"],
+        usagi: ["#EC4899", "#F59E0B", "#FB923C", "#F472B6", "#FBBF24", "#FFE066"],
     };
 
     var ParticleController = (function () {
@@ -110,20 +110,20 @@
             var color = palette[Math.floor(Math.random() * palette.length)];
             if (season === "usagi") {
                 var roll = Math.random();
-                var kind = roll < 0.28 ? "heart" : roll < 0.62 ? "sparkle" : "orb";
+                var kind = roll < 0.34 ? "heart" : roll < 0.74 ? "sparkle" : "orb";
                 var floatUp = kind === "heart";
                 return {
                     kind: kind,
                     x: Math.random() * Math.max(w, 120),
                     y: randomY ? Math.random() * Math.max(h, 120) : floatUp ? h + 16 : -16 - Math.random() * 30,
-                    size: kind === "orb" ? 2.4 + Math.random() * 2.8 : 4.2 + Math.random() * 3.8,
-                    speedY: floatUp ? -(12 + Math.random() * 14) : 10 + Math.random() * 14,
-                    driftAmp: 10 + Math.random() * 16,
-                    driftFreq: 0.6 + Math.random() * 0.9,
+                    size: kind === "orb" ? 3.2 + Math.random() * 3.0 : 6.5 + Math.random() * 5.3,
+                    speedY: floatUp ? -(20 + Math.random() * 22) : 16 + Math.random() * 22,
+                    driftAmp: 14 + Math.random() * 22,
+                    driftFreq: 0.9 + Math.random() * 1.2,
                     phase: Math.random() * Math.PI * 2,
-                    angle: (Math.random() - 0.5) * 0.4,
-                    spin: (Math.random() - 0.5) * 0.8,
-                    alpha: 0.42 + Math.random() * 0.40,
+                    angle: (Math.random() - 0.5) * 0.5,
+                    spin: (Math.random() - 0.5) * 1.8,
+                    alpha: 0.68 + Math.random() * 0.28,
                     color: color,
                 };
             }
@@ -170,6 +170,9 @@
                 : slot.role === "preview"
                     ? 14
                     : Math.min(20, Math.max(10, Math.floor(area / 14000)));
+            if (slot.season === "usagi") {
+                count = Math.min(slot.role === "auth" ? 56 : 34, Math.round(count * 1.6));
+            }
             for (var i = 0; i < count; i++) {
                 slot.particles.push(createParticle(slot.season, slot.width, slot.height, true));
             }
@@ -215,22 +218,31 @@
                 ctx.arc(0, 0, p.size, 0, Math.PI * 2);
                 ctx.fill();
             } else if (season === "usagi") {
-                var pulse = 0.55 + 0.45 * Math.sin(t * 2.5 + p.phase);
+                var pulse = 0.72 + 0.28 * Math.sin(t * 3.6 + p.phase);
+                var scale = 0.88 + 0.20 * Math.sin(t * 3.2 + p.phase);
                 ctx.globalAlpha = p.alpha * pulse;
+                ctx.scale(scale, scale);
                 ctx.fillStyle = p.color;
                 if (p.kind === "heart") {
                     ctx.rotate(p.angle * 0.4);
+                    ctx.shadowColor = p.color;
+                    ctx.shadowBlur = 10;
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+                    ctx.lineWidth = 0.8;
                     var hs = p.size * 0.72;
                     ctx.beginPath();
                     ctx.moveTo(0, hs * 0.4);
                     ctx.bezierCurveTo(hs * 0.8, -hs * 0.5, hs * 1.4, hs * 0.5, 0, hs * 1.35);
                     ctx.bezierCurveTo(-hs * 1.4, hs * 0.5, -hs * 0.8, -hs * 0.5, 0, hs * 0.4);
                     ctx.fill();
+                    ctx.stroke();
                 } else if (p.kind === "sparkle") {
                     ctx.rotate(p.angle);
-                    ctx.shadowColor = "#FFD966";
-                    ctx.shadowBlur = 8;
-                    var sp = p.size * 1.1;
+                    ctx.shadowColor = p.color;
+                    ctx.shadowBlur = 12;
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
+                    ctx.lineWidth = 0.8;
+                    var sp = p.size * 1.15;
                     ctx.beginPath();
                     ctx.moveTo(0, -sp);
                     ctx.quadraticCurveTo(0, 0, sp, 0);
@@ -238,9 +250,10 @@
                     ctx.quadraticCurveTo(0, 0, -sp, 0);
                     ctx.quadraticCurveTo(0, 0, 0, -sp);
                     ctx.fill();
+                    ctx.stroke();
                 } else {
-                    ctx.shadowColor = "#F5B91B";
-                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = p.color;
+                    ctx.shadowBlur = 12;
                     ctx.beginPath();
                     ctx.arc(0, 0, p.size, 0, Math.PI * 2);
                     ctx.fill();
