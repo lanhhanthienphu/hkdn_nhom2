@@ -276,11 +276,12 @@ class FirstResolutionTests(TestCase):
                 })
         self.assertEqual(response.status_code, 302)
         ticket = Ticket.objects.get()
-        self.client.force_login(self.tech)
+        self.client.force_login(self.admin)
         with self.captureOnCommitCallbacks(execute=True):
             with patch('django.utils.timezone.now', return_value=self.start + datetime.timedelta(minutes=5)):
                 self.assertEqual(self.client.post(reverse('tickets:assign', args=[ticket.pk]),
                                                  {'technician_id': self.tech.pk}).status_code, 302)
+            self.client.force_login(self.tech)
             with patch('django.utils.timezone.now', return_value=self.start + datetime.timedelta(minutes=20)):
                 self.assertEqual(self.client.post(reverse('tickets:change_status', args=[ticket.pk]),
                                                  {'status': 'resolved'}).status_code, 302)

@@ -90,7 +90,7 @@ class TicketEmailTests(EmailFixture, TestCase):
 
     def test_assignment_post_emails_technician(self):
         ticket = self.ticket()
-        self.client.force_login(self.tech)
+        self.client.force_login(self.admin)
         with self.captureOnCommitCallbacks(execute=True):
             response = self.client.post(reverse('tickets:assign', args=[ticket.pk]), {
                 'technician_id': self.tech.pk,
@@ -101,7 +101,7 @@ class TicketEmailTests(EmailFixture, TestCase):
         self.assertIn('Được phân công xử lý', mail.outbox[0].subject)
         ticket.refresh_from_db()
         self.assertEqual(ticket.status, 'in_progress')
-        self.assertEqual(ticket.histories.get().changed_by, self.tech)
+        self.assertEqual(ticket.histories.get().changed_by, self.admin)
 
     def test_resolution_post_emails_requester(self):
         ticket = self.ticket(status='in_progress', assigned_to=self.tech)
@@ -205,7 +205,7 @@ class TicketEmailTests(EmailFixture, TestCase):
 
     def test_invalid_assignment_id_returns_404(self):
         ticket = self.ticket()
-        self.client.force_login(self.tech)
+        self.client.force_login(self.admin)
         with self.captureOnCommitCallbacks(execute=True):
             for value in ('', 'bad', '-1', str(2 ** 70), '99999'):
                 with self.subTest(value=value):
